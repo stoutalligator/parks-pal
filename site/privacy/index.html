@@ -99,7 +99,7 @@
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective <strong>October 13, 2026</strong> &middot; Applies to the Parks Pal mobile app (iOS &amp; Android)</p>
+  <p class="meta">Effective <strong>December 1, 2026</strong> &middot; Applies to the Parks Pal mobile app (iOS &amp; Android)</p>
 
   <p class="lede">
     Parks Pal is a national park tracker — it tracks the parks you've visited, the trips you log or plan,
@@ -112,7 +112,8 @@
     <ul>
       <li><strong>Account info</strong> — the email address you sign up with, used only to authenticate you.</li>
       <li><strong>Park &amp; trip data</strong> — parks you mark visited, wishlisted, or planned; trip dates, activities, trail and wildlife entries, and any notes you write.</li>
-      <li><strong>Photos</strong> — images you choose to attach to a trip log, uploaded only when you add them.</li>
+      <li><strong>Photos</strong> — images you choose to attach to a trip log, uploaded only when you add them.
+        Each one is checked automatically for content that breaks our <a href="/terms">Terms</a> (see below).</li>
       <li><strong>Profile details</strong> — your display name, explorer style, avatar, park goal, and unit preference (miles/kilometers).</li>
       <li><strong>Problem reports</strong> — if you flag a trail or animal as wrong, the entry you flagged, the reason, and any note you add, linked to your account so we can review and fix it.</li>
       <li><strong>Crash &amp; performance diagnostics</strong> — when the app crashes or hits an error, and for a sample of app sessions, technical details like device model, operating system, app version, the error, and how long screens took to load. These are <em>not</em> linked to your email or account.</li>
@@ -126,6 +127,13 @@
       Solely to power your Parks Pal experience: tracking your progress toward every national park, showing your trip
       history and stats, calculating badges, and syncing your data across your own devices. We do not sell
       your data, and we do not use it for advertising.
+    </p>
+    <p>
+      <strong>Photo safety checks.</strong> To keep illegal and explicit images off our servers, each photo you
+      upload is sent to <strong>OpenAI's moderation service</strong> for an automated check (sexual content,
+      violence, self-harm). OpenAI doesn't use these photos to train its models. If a photo is flagged, we
+      delete it and keep a record of the check (the categories and scores, not the photo); accounts with
+      repeated flags can no longer upload photos. We report illegal content to the authorities.
     </p>
   </section>
 
@@ -150,6 +158,7 @@
           <tr><td>Account &amp; profile</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Trips, trails, wildlife logs</td><td>Supabase (Postgres)</td><td>Until you delete the trip or account</td></tr>
           <tr><td>Trip photos</td><td>Supabase Storage (private)</td><td>Until you delete the photo, trip, or account</td></tr>
+          <tr><td>Photo check records</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Problem reports</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Crash &amp; performance diagnostics</td><td>Sentry</td><td>Deleted automatically after Sentry's retention period</td></tr>
         </tbody>

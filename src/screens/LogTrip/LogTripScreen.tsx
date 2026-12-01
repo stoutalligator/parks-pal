@@ -24,6 +24,7 @@ import {
 import { getParkGuide } from '@/data/parkGuides';
 import PrimaryButton from '@/components/PrimaryButton';
 import PhotoCaptionSheet from '@/components/PhotoCaptionSheet';
+import { preparePhoto } from '@/lib/photos';
 import DateRangePicker from '@/components/DateRangePicker';
 import { showToast } from '@/components/Toast';
 import { convertMiles, convertFeet, toMiles, toFeet, distanceLabel, elevationLabel } from '@/utils/units';
@@ -1373,12 +1374,22 @@ export default function LogTripScreen() {
       Alert.alert('Photo access needed', 'Allow photo library access to add trip photos.');
       return;
     }
+    // Full quality here: preparePhoto does the shrinking and JPEG re-save once, so photos aren't compressed twice.
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
-      quality: 0.7,
     });
     if (result.canceled) return;
-    setPhotos((prev) => [...prev, result.assets[0].uri].slice(0, MAX_PHOTOS));
+    const asset = result.assets[0];
+    // Shrink and convert to JPEG now, on the phone: iPhone HEIC photos can't be safety-checked, and this also strips
+    // location data and cuts the upload from megabytes to a few hundred KB (src/lib/photos.ts).
+    let uri: string;
+    try {
+      uri = await preparePhoto(asset.uri, asset.width, asset.height);
+    } catch {
+      Alert.alert('Couldn’t add that photo', 'Parks Pal couldn’t read that photo. Try a different one.');
+      return;
+    }
+    setPhotos((prev) => [...prev, uri].slice(0, MAX_PHOTOS));
     setPhotoCaptions([...photos.map((_, i) => photoCaptions[i] ?? ''), ''].slice(0, MAX_PHOTOS));
   };
 

@@ -44,6 +44,7 @@ import {
 } from '@/data/outboxCore';
 import { addDays, todayDateString } from '@/utils/dates';
 import { supabase } from '@/lib/supabase';
+import { rejectionMessage, uploadTripPhoto, type PhotoRejection } from '@/lib/photoUpload';
 import { showToast } from '@/components/Toast';
 import { celebrateBadges } from '@/components/BadgeEarnedModal';
 import { celebrateVisit } from '@/components/VisitStamp';
@@ -190,8 +191,9 @@ interface DayWeatherRow {
 }
 
 const TRIP_PHOTOS_BUCKET = 'trip-photos';
-// Must match the bucket's file_size_limit (supabase/schema.sql).
-const MAX_PHOTO_BYTES = 20 * 1024 * 1024;
+// Photos are shrunk to a few hundred KB on the phone before this (src/lib/photos.ts); this only catches the odd
+// huge file. Matches the upload-trip-photo function's limit.
+const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 // The bucket is private (not `public: true`) — trip photos are personal, so
 // they're served through short-lived signed URLs the owning user generates
 // on demand, not a permanent public link anyone with it could view forever.
@@ -233,7 +235,6 @@ async function signedUrlsFromStoragePaths(paths: string[]): Promise<Record<strin
 // attached to its own photo, even if one photo's link can't be produced.
 async function syncTripPhotos(
   tripId: string,
-  userId: string,
   photos: string[],
   captions: string[] = []
 ): Promise<{ photos: string[]; photoCaptions: string[] }> {
@@ -246,7 +247,7 @@ async function syncTripPhotos(
   const finalPaths: string[] = [];
   const finalCaptions: string[] = [];
   let skippedPhotos = 0;
-  let oversizedPhotos = 0;
+  const refused: Partial<Record<PhotoRejection, number>> = {};
   for (const [index, photo] of photos.slice(0, 3).entries()) {
     const caption = (captions[index] ?? '').trim();
     const existingPath = storagePathFromSignedUrl(photo);
@@ -256,7 +257,6 @@ async function syncTripPhotos(
       keptPaths.add(existingPath);
       continue;
     }
-    const path = `${userId}/${tripId}/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
     // Reading a picked photo is purely local, so a failure here is never "no
     // signal" — the file is gone (on web a picked photo's link dies when the
     // page reloads; on a phone the OS can clear its cache). Skip it rather
@@ -270,26 +270,25 @@ async function syncTripPhotos(
       skippedPhotos += 1;
       continue;
     }
-    // The bucket would reject it anyway; skipping here keeps one huge photo
+    // The upload would be refused anyway; skipping here keeps one huge photo
     // from failing (and endlessly retrying) the whole trip's sync.
     if (arrayBuffer.byteLength > MAX_PHOTO_BYTES) {
-      oversizedPhotos += 1;
+      refused.size = (refused.size ?? 0) + 1;
       continue;
     }
-    const { error: uploadError } = await supabase.storage
-      .from(TRIP_PHOTOS_BUCKET)
-      .upload(path, arrayBuffer, { contentType: 'image/jpeg' });
-    if (uploadError) throw uploadError;
-    finalPaths.push(path);
+    // Uploaded through the photo check (src/lib/photoUpload.ts): a refused photo is dropped, never stored; no signal
+    // or a busy check throws, so the sync retries later.
+    const uploaded = await uploadTripPhoto(tripId, arrayBuffer);
+    if ('rejected' in uploaded) {
+      refused[uploaded.rejected] = (refused[uploaded.rejected] ?? 0) + 1;
+      continue;
+    }
+    finalPaths.push(uploaded.path);
     finalCaptions.push(caption);
   }
 
-  if (oversizedPhotos > 0) {
-    showToast(
-      `${oversizedPhotos === 1 ? 'A photo was' : `${oversizedPhotos} photos were`} too large to upload (20 MB max) — try a smaller version.`,
-      'error'
-    );
-  }
+  const refusedMessage = rejectionMessage(refused);
+  if (refusedMessage) showToast(refusedMessage, 'error');
 
   if (skippedPhotos > 0) {
     showToast(
@@ -1334,7 +1333,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     let photos = trip.photos;
     let photoCaptions = trip.photoCaptions;
     if (photos.length || opts.isEdit) {
-      const synced = await syncTripPhotos(trip.id, activeSession.user.id, photos, photoCaptions);
+      const synced = await syncTripPhotos(trip.id, photos, photoCaptions);
       photos = synced.photos;
       photoCaptions = synced.photoCaptions;
     }

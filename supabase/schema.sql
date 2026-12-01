@@ -450,6 +450,54 @@ grant insert on public.content_reports to authenticated;
 grant all on all tables in schema public to service_role;
 
 -- ---------------------------------------------------------------------------
+-- Photo safety: check results, block list and the upload limit
+-- (supabase/migrations/2026-12-01-photo-moderation.sql, docs/photo-safety.md).
+-- Each new trip photo is checked by the check-trip-photo Edge Function; the
+-- trigger and 5-minute sweep that call it are set up by that migration
+-- (they need the project ref and anon key filled in).
+-- ---------------------------------------------------------------------------
+create table public.upload_blocks (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  reason     text,
+  created_at timestamptz not null default now()
+);
+alter table public.upload_blocks enable row level security;
+grant all on public.upload_blocks to service_role;
+
+create table public.photo_checks (
+  storage_path text primary key,
+  user_id      uuid not null references auth.users(id) on delete cascade,
+  status       text not null check (status in ('passed', 'flagged', 'skipped', 'error')),
+  result       jsonb,
+  checked_at   timestamptz not null default now()
+);
+create index photo_checks_user on public.photo_checks (user_id, status);
+alter table public.photo_checks enable row level security;
+grant all on public.photo_checks to service_role;
+
+create function public.photo_checks_strikes() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.status = 'flagged'
+     and (select count(*) from public.photo_checks c where c.user_id = new.user_id and c.status = 'flagged') >= 3 then
+    insert into public.upload_blocks (user_id, reason) values (new.user_id, 'Automatic: 3 photos flagged by moderation')
+    on conflict (user_id) do nothing;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger photo_checks_strikes after insert or update of status on public.photo_checks
+  for each row execute function public.photo_checks_strikes();
+
+create function public.photo_upload_allowed(uid uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select not exists (select 1 from public.upload_blocks b where b.user_id = uid)
+    and (select count(*) from storage.objects o
+         where o.bucket_id = 'trip-photos' and o.owner_id = uid::text and o.created_at > now() - interval '1 day') < 60;
+$$;
+
+-- ---------------------------------------------------------------------------
 -- Storage: trip photos bucket
 -- ---------------------------------------------------------------------------
 
@@ -473,6 +521,8 @@ create policy "users upload their own trip photos"
   with check (
     bucket_id = 'trip-photos'
     and (storage.foldername(name))[1] = auth.uid()::text
+    -- not blocked, and under the daily limit (photo safety, above)
+    and public.photo_upload_allowed(auth.uid())
   );
 
 create policy "users manage their own trip photo files"

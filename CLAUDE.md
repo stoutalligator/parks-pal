@@ -123,6 +123,10 @@ brown:    '#8B6340'  // earthy brown — mascot details, outlined icons
 
 All color and typography values must come from `src/theme/` — never hardcode hex values or font names inline. Every screen uses the white background (`colors.background`); deviating from this will break the visual cohesion. The illustrated moose ranger mascot is a first-class UI element, not an afterthought — if a screen feels empty without it, add it.
 
+**User photos are checked for safety** ([docs/photo-safety.md](docs/photo-safety.md)): every trip photo is run through OpenAI moderation by the `check-trip-photo` Edge Function, and flagged photos are deleted. Photos are shrunk and converted to JPEG on the phone (`src/lib/photos.ts`) and uploaded through the `upload-trip-photo` Edge Function (`src/lib/photoUpload.ts`), never straight to Storage. Any new place users can upload or share images must go through the same check, and nothing should make trip photos visible to other users until PhotoDNA (known-CSAM matching) and a "Report photo" button are in place.
+
+**Shipping:** from the build that added `expo-updates`, JS-only changes ship over the air with `npm run update -- --message "…"` (channel `production`, runtime version by fingerprint). Anything that adds or changes native code (a new library, `app.json` plugins or permissions, an Expo SDK upgrade) needs a new EAS build.
+
 ---
 
 ## Agent Behavior Rules
