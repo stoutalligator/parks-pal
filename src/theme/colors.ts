@@ -43,6 +43,13 @@ export const colors = {
   divider: '#EDE8E0',
   overlay: 'rgba(28, 43, 19, 0.5)',
 
+  // Trail maps
+  mapRoute: '#C2521F',
+  mapCasing: '#FFFFFF',
+  mapTrail: '#7A5232',
+  mapRiver: '#5E93AC',
+  mapPosition: '#2F7FD1',
+
   // Tab bar
   tabActive: '#2D5016',
   tabInactive: '#9BA88D',

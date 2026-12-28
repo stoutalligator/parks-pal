@@ -8,6 +8,8 @@ import { formatDistance, formatElevation } from '@/utils/units';
 interface Props {
   profile: ElevationPoint[];
   units: Units;
+  /** Called with the mile under the finger, e.g. to move a marker on a map. */
+  onScrub?: (mile: number) => void;
 }
 
 const CHART_HEIGHT = 140;
@@ -32,12 +34,17 @@ function interpolateElevation(profile: ElevationPoint[], mile: number): { elevat
   return last;
 }
 
-export default function ElevationProfileChart({ profile, units }: Props) {
+export default function ElevationProfileChart({ profile, units, onScrub }: Props) {
   const [width, setWidth] = useState(0);
   const [dragMile, setDragMile] = useState<number | null>(null);
   const widthRef = useRef(0);
+  // The pan responder is created once, so it reads these through refs.
+  const onScrubRef = useRef(onScrub);
+  onScrubRef.current = onScrub;
+  const maxMileRef = useRef(0);
 
   const maxMile = profile[profile.length - 1].mile;
+  maxMileRef.current = maxMile;
   const elevations = profile.map((p) => p.elevationFt);
   const maxElevation = Math.max(...elevations);
   const minElevation = Math.min(...elevations, 0);
@@ -67,8 +74,9 @@ export default function ElevationProfileChart({ profile, units }: Props) {
   function updateFromTouch(x: number) {
     if (widthRef.current <= 0) return;
     const clampedX = Math.max(0, Math.min(widthRef.current, x));
-    const mile = (clampedX / widthRef.current) * maxMile;
+    const mile = (clampedX / widthRef.current) * maxMileRef.current;
     setDragMile(mile);
+    onScrubRef.current?.(mile);
   }
 
   function onLayout(e: LayoutChangeEvent) {

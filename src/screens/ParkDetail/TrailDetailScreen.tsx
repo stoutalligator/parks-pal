@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Linking, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Polyline, Rect, Line, Circle } from 'react-native-svg';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ParksStackParamList } from '@/navigation/types';
 import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
-import { TrailDifficulty } from '@/types';
+import { TrailDifficulty, TrailRoute } from '@/types';
+import { TRAIL_ROUTES } from '@/data/trailRoutes';
+import TrailMap from '@/components/TrailMap';
+import PrimaryButton from '@/components/PrimaryButton';
+import { parseLocalDate } from '@/utils/dates';
 import ScreenHeader from '@/components/ScreenHeader';
 import ElevationProfileChart from '@/components/ElevationProfileChart';
 import VerifiedNote from '@/components/VerifiedNote';
@@ -24,6 +28,15 @@ const DIFFICULTY_COLOR: Record<TrailDifficulty, string> = {
   Moderate: colors.orange,
   Hard: colors.rose,
 };
+
+const ROUTE_LABEL: Record<TrailRoute['type'], string> = { outAndBack: 'Round trip', loop: 'Loop', oneWay: 'One way' };
+
+function openDirections({ lat, lng }: TrailRoute['trailhead']) {
+  const url = Platform.OS === 'ios'
+    ? `https://maps.apple.com/?daddr=${lat},${lng}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+  Linking.openURL(url);
+}
 
 const MASCOT_TIP = require('@/assets/mascot/mascot-tip.png');
 const MASCOT_THINKING = require('@/assets/mascot/mascot-thinking.png');
@@ -63,9 +76,10 @@ function CompletionToggle({ completed, onToggle }: { completed: boolean; onToggl
 
 export default function TrailDetailScreen({ route, navigation }: Props) {
   const { trailId } = route.params;
-  const { parks, trails, trailDetails, isTrailCompleted, markTrailCompleted, unmarkTrailCompleted, userProfile, parkAlerts, alertsSyncedAt } = useApp();
+  const { parks, trails, trailDetails, isTrailCompleted, markTrailCompleted, unmarkTrailCompleted, trailHikedOn, userProfile, parkAlerts, alertsSyncedAt } = useApp();
   const units = userProfile.units;
   const [reportVisible, setReportVisible] = useState(false);
+  const [scrubMile, setScrubMile] = useState(0);
 
   const trail = trails.find((t) => t.id === trailId);
   const detail = trailDetails[trailId];
@@ -81,6 +95,9 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
   }
 
   const completed = isTrailCompleted(trail.id);
+  const hikedOn = trailHikedOn(trail.id);
+  const trailRoute: TrailRoute | undefined = TRAIL_ROUTES[trail.id];
+  const profile = trailRoute?.profile ?? detail?.elevationProfile;
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
@@ -94,6 +111,11 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
           <View style={styles.titleTextWrap}>
             <Text style={styles.parkName}>{park?.name ?? 'National Park'}</Text>
             <Text style={styles.trailName}>{trail.name}</Text>
+            {hikedOn ? (
+              <Text style={styles.hikedOn}>
+                Hiked {parseLocalDate(hikedOn).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </Text>
+            ) : null}
           </View>
           <CompletionToggle
             completed={completed}
@@ -103,14 +125,16 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
           />
         </View>
 
-        {detail ? (
-          <ElevationProfileChart profile={detail.elevationProfile} units={units} />
+        {trailRoute ? <TrailMap route={trailRoute} mile={scrubMile} /> : null}
+
+        {profile ? (
+          <ElevationProfileChart key={trail.id} profile={profile} units={units} onScrub={setScrubMile} />
         ) : null}
 
         <View style={styles.statRow}>
           <View style={styles.statChip}>
             <Text style={styles.statValue}>{convertMiles(trail.miles, units).toFixed(1)} {distanceLabel(units)}</Text>
-            <Text style={styles.statKey}>Round trip</Text>
+            <Text style={styles.statKey}>{trailRoute ? ROUTE_LABEL[trailRoute.type] : 'Round trip'}</Text>
           </View>
           <View style={styles.statChip}>
             <Text style={styles.statValue}>{Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)}</Text>
@@ -128,6 +152,13 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
             </View>
           )}
         </View>
+
+        {trailRoute ? (
+          <View style={styles.trailhead}>
+            <Text style={styles.trailheadText}>Trailhead: {trailRoute.trailhead.name}</Text>
+            <PrimaryButton label="Directions" onPress={() => openDirections(trailRoute.trailhead)} />
+          </View>
+        ) : null}
 
         {detail && detail.bestSeason ? (
           <View style={styles.seasonBubble}>
@@ -199,6 +230,10 @@ const styles = StyleSheet.create({
   titleTextWrap: { flex: 1 },
   parkName: { ...typography.labelSmall, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
   trailName: { ...typography.h3, color: colors.textPrimary },
+
+  hikedOn: { ...typography.labelSmall, color: colors.sage },
+  trailhead: { gap: spacing.sm },
+  trailheadText: { ...typography.bodySmall, color: colors.textSecondary, textAlign: 'center' },
 
   statRow: { flexDirection: 'row', gap: spacing.sm },
   statChip: { flex: 1, backgroundColor: colors.surfaceWarm, borderRadius: radius.md, paddingVertical: spacing.sm, alignItems: 'center', gap: 2 },

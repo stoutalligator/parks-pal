@@ -436,13 +436,13 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
   },
   "zion-narrows": {
     "id": "zion-narrows",
-    "estimatedTime": "5-8 hrs",
+    "estimatedTime": "Up to 8 hrs",
     "bestSeason": "Late May-Oct (flow and temperature dependent)",
     "tags": [
       "River Wading",
       "Flash Flood Risk"
     ],
-    "trailTip": "No permit is needed for the bottom-up day hike from the Temple of Sinawava (you can go as far as Big Spring), but always check the current Flash Flood Potential rating at a visitor center first and turn back at any sign of rising, muddy water.",
+    "trailTip": "No permit is needed for the bottom-up day hike from the Temple of Sinawava as far as Big Spring. The park closes the Narrows when the river runs above 150 cubic feet per second or during a flash flood warning, so check conditions before you go.",
     "didYouKnow": "The Narrows follows the Virgin River through a gorge that in places is only 20-30 feet wide with walls up to 2,000 feet tall.",
     "elevationProfile": [
       {
@@ -492,18 +492,19 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
         "elevationFt": 0,
         "label": "Temple of Sinawava return"
       }
-    ]
+    ],
+    "lastVerified": "2026-12-28"
   },
   "zion-angels-landing": {
     "id": "zion-angels-landing",
-    "estimatedTime": "4-5 hrs",
+    "estimatedTime": "About 4 hrs",
     "bestSeason": "Year-round (chains can ice over in winter)",
     "tags": [
       "Chains",
       "Exposure",
       "Permit Required"
     ],
-    "trailTip": "As of September 2026, per NPS, a lottery permit from Recreation.gov is required for the final chain section from Scout Lookout to the summit — apply in the seasonal lottery (e.g., spring window Feb 13-25 for Mar-May dates) or the day-before lottery (12:01 a.m.-3 p.m. Mountain Time); the approach to Scout Lookout itself needs no permit.",
+    "trailTip": "A permit from Recreation.gov is required past Scout Lookout, through either the seasonal lottery or the day-before lottery (12:01 a.m. to 3 p.m. Mountain Time). The hike to Scout Lookout needs no permit.",
     "didYouKnow": "The Angels Landing permit pilot program began in 2022 after the park was issuing over 200,000 hikers a year onto the narrow chained section.",
     "elevationProfile": [
       {
@@ -560,7 +561,7 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
         "label": "The Grotto return"
       }
     ],
-    "lastVerified": "2026-09-15"
+    "lastVerified": "2026-12-28"
   },
   "zion-emerald-pools": {
     "id": "zion-emerald-pools",
@@ -622,7 +623,7 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
   },
   "zion-riverside-walk": {
     "id": "zion-riverside-walk",
-    "estimatedTime": "1-1.5 hrs",
+    "estimatedTime": "1.5 hrs",
     "bestSeason": "Year-round",
     "tags": [
       "Paved",
@@ -670,7 +671,8 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
         "elevationFt": 0,
         "label": "Trailhead return"
       }
-    ]
+    ],
+    "lastVerified": "2026-12-28"
   },
   "zion-canyon-overlook": {
     "id": "zion-canyon-overlook",
@@ -726,7 +728,8 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
         "elevationFt": 0,
         "label": "Trailhead return"
       }
-    ]
+    ],
+    "lastVerified": "2026-12-28"
   },
   "zion-west-rim": {
     "id": "zion-west-rim",
@@ -775,18 +778,18 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
         "label": "Scout Lookout / The Grotto"
       }
     ],
-    "lastVerified": "2026-09-15"
+    "lastVerified": "2026-12-28"
   },
   "zion-observation-point": {
     "id": "zion-observation-point",
-    "estimatedTime": "3-4 hrs",
+    "estimatedTime": "About 3 hrs",
     "bestSeason": "May-Oct (access road often muddy or impassable in winter/spring)",
     "tags": [
       "Overlook",
       "4WD Access"
     ],
     "trailTip": "Since a major rockfall cut the old Weeping Rock route from Zion Canyon, Observation Point is reached from the east on the mostly level East Mesa Trail; as of October 2026, per NPS.gov, its trailhead is reachable only by high-clearance/4WD dirt roads off North Fork Road that can turn impassable with mud in winter, spring, and after storms, so check road conditions and never park on the neighboring private land.",
-    "lastVerified": "2026-10-13",
+    "lastVerified": "2026-12-28",
     "didYouKnow": "At 6,507 feet, Observation Point looks down on Angels Landing from nearly 700 feet above it.",
     "elevationProfile": [
       {
@@ -832,7 +835,7 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
   },
   "zion-watchman-trail": {
     "id": "zion-watchman-trail",
-    "estimatedTime": "2-3 hrs",
+    "estimatedTime": "2 hrs",
     "bestSeason": "Year-round (very hot midday in summer)",
     "tags": [
       "Sunset Viewpoint"
@@ -883,11 +886,12 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
         "elevationFt": 0,
         "label": "Visitor Center return"
       }
-    ]
+    ],
+    "lastVerified": "2026-12-28"
   },
   "zion-kolob-arch": {
     "id": "zion-kolob-arch",
-    "estimatedTime": "7-9 hrs (or overnight backpack)",
+    "estimatedTime": "8 hrs",
     "bestSeason": "Mar-Nov",
     "tags": [
       "Permit Required",
@@ -949,7 +953,7 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
         "label": "Trailhead return"
       }
     ],
-    "lastVerified": "2026-09-15"
+    "lastVerified": "2026-12-28"
   },
   "rocky-mountain-dream-lake": {
     "id": "rocky-mountain-dream-lake",

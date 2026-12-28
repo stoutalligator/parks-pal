@@ -17,10 +17,10 @@ export const ALL_TRAILS: Trail[] = [
   { id: 'zion-emerald-pools', parkId: 'zion', name: 'Emerald Pools', description: 'Family-friendly trail past a series of pools and waterfalls.', miles: 3.0, elevationGainFt: 350, difficulty: 'Easy' },
   { id: 'zion-riverside-walk', parkId: 'zion', name: 'Riverside Walk', description: 'Paved, flat path along the Virgin River to the mouth of The Narrows.', miles: 2.2, elevationGainFt: 57, difficulty: 'Easy' },
   { id: 'zion-canyon-overlook', parkId: 'zion', name: 'Canyon Overlook', description: 'Short but rewarding hike to a cliffside view of lower Zion Canyon.', miles: 1.0, elevationGainFt: 163, difficulty: 'Moderate' },
-  { id: 'zion-west-rim', parkId: 'zion', name: 'West Rim Trail', description: 'Long backcountry trail climbing past Scout Lookout to the West Rim plateau.', miles: 14.2, elevationGainFt: 3600, difficulty: 'Hard' },
+  { id: 'zion-west-rim', parkId: 'zion', name: 'West Rim Trail', description: 'Long one-way backcountry trail climbing past Scout Lookout to the West Rim plateau.', miles: 14.2, elevationGainFt: 3400, difficulty: 'Hard' },
   { id: 'zion-observation-point', parkId: 'zion', name: 'Observation Point Trail', description: 'Mostly level mesa-top hike from the East Mesa Trailhead to a sweeping overlook above Angels Landing.', miles: 6.8, elevationGainFt: 300, difficulty: 'Moderate' },
-  { id: 'zion-watchman-trail', parkId: 'zion', name: 'Watchman Trail', description: 'Climbs to a viewpoint framing the Watchman formation above the visitor center.', miles: 3.3, elevationGainFt: 610, difficulty: 'Moderate' },
-  { id: 'zion-kolob-arch', parkId: 'zion', name: 'Kolob Arch Trail', description: "Long trail through La Verkin Creek to one of the world's longest freestanding arches.", miles: 14.0, elevationGainFt: 800, difficulty: 'Hard' },
+  { id: 'zion-watchman-trail', parkId: 'zion', name: 'Watchman Trail', description: 'Climbs to a viewpoint framing the Watchman formation above the visitor center.', miles: 3.3, elevationGainFt: 368, difficulty: 'Moderate' },
+  { id: 'zion-kolob-arch', parkId: 'zion', name: 'Kolob Arch Trail', description: "Long trail through La Verkin Creek to one of the world's longest freestanding arches.", miles: 14.0, elevationGainFt: 1037, difficulty: 'Hard' },
 
   // --- Rocky Mountain ---
   { id: 'rocky-mountain-dream-lake', parkId: 'rocky-mountain', name: 'Dream Lake', description: 'Popular trail to a glassy alpine lake framed by Hallett Peak.', miles: 2.2, elevationGainFt: 425, difficulty: 'Moderate' },

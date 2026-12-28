@@ -203,6 +203,18 @@ export interface ElevationPoint {
  * compendium-research skill) rather than merged into it, so list screens that
  * only need the base shape are unaffected.
  */
+/** Bundled map data for a trail, keyed by Trail.id. Coordinates are in the map image's 720x600 space. */
+export interface TrailRoute {
+  map: number;
+  type: 'outAndBack' | 'loop' | 'oneWay';
+  trailhead: { name: string; lat: number; lng: number };
+  path: string;
+  otherTrails: string;
+  rivers: string;
+  /** The whole hike (out and back again where that applies); elevation is relative to the trailhead. */
+  profile: (ElevationPoint & { x: number; y: number })[];
+}
+
 export interface TrailDetail {
   id: string;
   estimatedTime: string;
@@ -353,6 +365,7 @@ export type ContentReportReason =
 // Row shapes for the per-user trail-completion / animal-sighting tables, as
 // held in AppContext state and in the on-device snapshot cache.
 export interface TrailCompletionRow {
+  completed_at?: string;
   trail_id: string | null;
   trip_id: string | null;
   park_id: string;

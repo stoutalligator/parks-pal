@@ -452,6 +452,8 @@ interface AppContextValue {
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
   isTrailCompleted: (trailId: string) => boolean;
+  /** YYYY-MM-DD of the most recent hike or check-off. */
+  trailHikedOn: (trailId: string) => string | undefined;
   isAnimalSpotted: (animalId: string) => boolean;
   isPlantFound: (plantId: string) => boolean;
   markPlantFound: (plantId: string, parkId: string, name: string) => void;
@@ -902,7 +904,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     loadGateRef.current.then(() => Promise.all([
       supabase
         .from('user_trail_completions')
-        .select('trail_id, trip_id, park_id, name, miles, elevation_gain_ft, day_number')
+        .select('trail_id, trip_id, park_id, name, miles, elevation_gain_ft, day_number, completed_at')
         .eq('user_id', userId),
       supabase
         .from('user_animal_sightings')
@@ -1142,6 +1144,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [trailCompletions]
   );
 
+  // Most recent day the trail was hiked: the trip's day for logged hikes, else when it was checked off.
+  const trailHikedOn = useCallback(
+    (trailId: string) =>
+      trailCompletions
+        .filter((row) => row.trail_id === trailId)
+        .map((row) => {
+          const trip = trips.find((t) => t.id === row.trip_id);
+          if (trip) return addDays(trip.startDate, (row.day_number ?? 1) - 1);
+          if (!row.completed_at) return undefined;
+          const at = new Date(row.completed_at);
+          return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
+        })
+        .filter((date): date is string => !!date)
+        .sort()
+        .pop(),
+    [trailCompletions, trips]
+  );
+
   const isAnimalSpotted = useCallback(
     (animalId: string) => animalSightings.some((row) => row.animal_id === animalId),
     [animalSightings]
@@ -1204,7 +1224,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!requireAccount({ type: 'trail', trailId, parkId, name })) return;
     if (trailCompletions.some((row) => row.trail_id === trailId)) return;
     const row: TrailCompletionRow = { trail_id: trailId, trip_id: null, park_id: parkId, name, miles: 0, elevation_gain_ft: 0 };
-    setTrailCompletions((prev) => [...prev, row]);
+    // The database stamps its own completed_at; this copy just shows the date right away.
+    setTrailCompletions((prev) => [...prev, { ...row, completed_at: new Date().toISOString() }]);
     queueOp({ type: 'trail.complete', row });
     flushInBackground();
   }, [trailCompletions, queueOp, flushInBackground, requireAccount]);
@@ -2055,6 +2076,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         signOut,
         deleteAccount,
         isTrailCompleted,
+        trailHikedOn,
         isAnimalSpotted,
         isPlantFound,
         markPlantFound,

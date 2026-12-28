@@ -5,10 +5,10 @@
   "trails": [
     {
       "id": "zion-narrows",
-      "estimatedTime": "5-8 hrs",
+      "estimatedTime": "Up to 8 hrs",
       "bestSeason": "Late May-Oct (flow and temperature dependent)",
       "tags": ["River Wading", "Flash Flood Risk"],
-      "trailTip": "No permit is needed for the bottom-up day hike from the Temple of Sinawava (you can go as far as Big Spring), but always check the current Flash Flood Potential rating at a visitor center first and turn back at any sign of rising, muddy water.",
+      "trailTip": "No permit is needed for the bottom-up day hike from the Temple of Sinawava as far as Big Spring. The park closes the Narrows when the river runs above 150 cubic feet per second or during a flash flood warning, so check conditions before you go.",
       "didYouKnow": "The Narrows follows the Virgin River through a gorge that in places is only 20-30 feet wide with walls up to 2,000 feet tall.",
       "elevationProfile": [
         { "mile": 0, "elevationFt": 0, "label": "Temple of Sinawava" },
@@ -22,15 +22,16 @@
         { "mile": 7.4, "elevationFt": 120 },
         { "mile": 8.4, "elevationFt": 60 },
         { "mile": 9.4, "elevationFt": 0, "label": "Temple of Sinawava return" }
-      ]
+      ],
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "zion-angels-landing",
-      "estimatedTime": "4-5 hrs",
+      "estimatedTime": "About 4 hrs",
       "bestSeason": "Year-round (chains can ice over in winter)",
       "tags": ["Chains", "Exposure", "Permit Required"],
-      "trailTip": "As of September 2026, per NPS, a lottery permit from Recreation.gov is required for the final chain section from Scout Lookout to the summit — apply in the seasonal lottery (e.g., spring window Feb 13-25 for Mar-May dates) or the day-before lottery (12:01 a.m.-3 p.m. Mountain Time); the approach to Scout Lookout itself needs no permit.",
-      "lastVerified": "2026-09-15",
+      "trailTip": "A permit from Recreation.gov is required past Scout Lookout, through either the seasonal lottery or the day-before lottery (12:01 a.m. to 3 p.m. Mountain Time). The hike to Scout Lookout needs no permit.",
+      "lastVerified": "2026-12-28",
       "didYouKnow": "The Angels Landing permit pilot program began in 2022 after the park was issuing over 200,000 hikers a year onto the narrow chained section.",
       "elevationProfile": [
         { "mile": 0, "elevationFt": 0, "label": "The Grotto" },
@@ -69,7 +70,7 @@
     },
     {
       "id": "zion-riverside-walk",
-      "estimatedTime": "1-1.5 hrs",
+      "estimatedTime": "1.5 hrs",
       "bestSeason": "Year-round",
       "tags": ["Paved", "Family Friendly"],
       "trailTip": "This paved path is fully accessible and is the easiest way to see the canyon narrows without wading — it ends where the maintained trail stops and the river hike begins.",
@@ -84,7 +85,8 @@
         { "mile": 1.7, "elevationFt": 25 },
         { "mile": 2.0, "elevationFt": 10 },
         { "mile": 2.2, "elevationFt": 0, "label": "Trailhead return" }
-      ]
+      ],
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "zion-canyon-overlook",
@@ -104,7 +106,8 @@
         { "mile": 0.8, "elevationFt": 60 },
         { "mile": 0.9, "elevationFt": 20 },
         { "mile": 1.0, "elevationFt": 0, "label": "Trailhead return" }
-      ]
+      ],
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "zion-west-rim",
@@ -112,7 +115,7 @@
       "bestSeason": "Late spring-fall (Lava Point access road closes in winter)",
       "tags": ["Permit Required", "Exposure"],
       "trailTip": "As of September 2026, per NPS, day hiking the West Rim Trail requires no permit, but an overnight Wilderness Permit is required to camp at any of its 9 designated sites between Lava Point and the Grotto.",
-      "lastVerified": "2026-09-15",
+      "lastVerified": "2026-12-28",
       "didYouKnow": "Most thru-hikers arrange a shuttle to the Lava Point trailhead and hike downhill into the canyon, finishing near Angels Landing.",
       "elevationProfile": [
         { "mile": 0, "elevationFt": 0, "label": "Lava Point" },
@@ -127,11 +130,11 @@
     },
     {
       "id": "zion-observation-point",
-      "estimatedTime": "3-4 hrs",
+      "estimatedTime": "About 3 hrs",
       "bestSeason": "May-Oct (access road often muddy or impassable in winter/spring)",
       "tags": ["Overlook", "4WD Access"],
       "trailTip": "Since a major rockfall cut the old Weeping Rock route from Zion Canyon, Observation Point is reached from the east on the mostly level East Mesa Trail; as of October 2026, per NPS.gov, its trailhead is reachable only by high-clearance/4WD dirt roads off North Fork Road that can turn impassable with mud in winter, spring, and after storms, so check road conditions and never park on the neighboring private land.",
-      "lastVerified": "2026-10-13",
+      "lastVerified": "2026-12-28",
       "didYouKnow": "At 6,507 feet, Observation Point looks down on Angels Landing from nearly 700 feet above it.",
       "elevationProfile": [
         { "mile": 0, "elevationFt": 0, "label": "East Mesa Trailhead" },
@@ -147,7 +150,7 @@
     },
     {
       "id": "zion-watchman-trail",
-      "estimatedTime": "2-3 hrs",
+      "estimatedTime": "2 hrs",
       "bestSeason": "Year-round (very hot midday in summer)",
       "tags": ["Sunset Viewpoint"],
       "trailTip": "The trail has almost no shade — hike early morning or in the two hours before sunset in summer, and carry more water than for a typical 3-mile hike.",
@@ -163,15 +166,16 @@
         { "mile": 2.4, "elevationFt": 340 },
         { "mile": 2.8, "elevationFt": 180 },
         { "mile": 3.3, "elevationFt": 0, "label": "Visitor Center return" }
-      ]
+      ],
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "zion-kolob-arch",
-      "estimatedTime": "7-9 hrs (or overnight backpack)",
+      "estimatedTime": "8 hrs",
       "bestSeason": "Mar-Nov",
       "tags": ["Permit Required", "Backcountry"],
       "trailTip": "As of September 2026, per NPS, day hiking to Kolob Arch requires no permit, but overnight camping along La Verkin Creek is limited to designated sites and requires a Wilderness Permit reserved through Recreation.gov or the visitor center wilderness desk.",
-      "lastVerified": "2026-09-15",
+      "lastVerified": "2026-12-28",
       "didYouKnow": "Kolob Arch's exact span has been re-measured over the years and is now generally cited around 287 feet, making it one of the longest freestanding natural arches on Earth.",
       "elevationProfile": [
         { "mile": 0, "elevationFt": 0, "label": "Lee Pass Trailhead" },
