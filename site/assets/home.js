@@ -47,7 +47,9 @@
   var links = $$('.bar-links a');
   var sections = links.map(function (a) { return $(a.getAttribute('href')); });
   var lastOn = null;
+  var splash = $('.splash');
   function mark() {
+    document.body.classList.toggle('scrolled', splash.getBoundingClientRect().bottom < 60);
     var on = null;
     sections.forEach(function (s, i) { if (s.getBoundingClientRect().top < window.innerHeight * 0.4) on = i; });
     if (on !== null && sections[on].getBoundingClientRect().bottom < 80 && on === sections.length - 1) on = null;

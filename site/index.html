@@ -7,7 +7,7 @@
 <meta name="description" content="Track every U.S. national park you visit. Earn felt badges, keep trip scrapbooks, see your year outside, and get to know every national park before you go. Free on the App Store.">
 <link rel="canonical" href="https://parks-pal.com/">
 <meta name="apple-itunes-app" content="app-id=6812453198">
-<meta name="theme-color" content="#A8C5D4">
+<meta name="theme-color" content="#FFFFFF">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Parks Pal">
@@ -26,7 +26,8 @@
 
 <link rel="icon" type="image/png" href="/app/img/favicon.png">
 <link rel="apple-touch-icon" href="/app/img/apple-touch-icon.png">
-<link rel="preload" as="image" href="/app/img/moose-scene-720.webp" imagesrcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" imagesizes="(min-width: 960px) 420px, 100vw">
+<link rel="preload" as="image" media="(max-aspect-ratio: 1/1)" href="/app/img/moose-scene-720.webp" imagesrcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" imagesizes="100vw">
+<link rel="preload" as="image" media="(min-aspect-ratio: 1001/1000)" href="/app/img/splash-lake-1536.webp" imagesrcset="/app/img/splash-lake-960.webp 960w, /app/img/splash-lake-1536.webp 1536w" imagesizes="100vw">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
 
@@ -44,32 +45,37 @@
 </head>
 <body>
 
-<header class="hero">
-  <nav class="top-links" aria-label="Help and legal">
+<header class="topbar">
+  <a class="brand" href="#top"><img src="/app/img/app-icon.webp" width="192" height="192" alt=""><span>Parks Pal</span></a>
+  <nav class="sections" aria-label="Page sections">
+    <div class="bar-links">
+    <a href="#badges">Badges</a>
+    <a href="#progress">Progress</a>
+    <a href="#year">Year in review</a>
+    <a href="#scrapbooks">Scrapbooks</a>
+    <a href="#parks">Parks</a>
+    <a href="#plan">Planning</a>
+  </div>
+  </nav>
+  <nav class="legal" aria-label="Help and legal">
     <a href="/support">Support</a>
     <a href="/privacy">Privacy</a>
     <a href="/terms">Terms</a>
   </nav>
-  <div class="hero-inner">
-    <div class="hero-scene">
-      <img src="/app/img/moose-scene-720.webp"
-           srcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w"
-           sizes="(min-width: 960px) 420px, 100vw"
-           width="720" height="1080"
-           alt="The Parks Pal moose ranger, in a ranger hat and backpack, reading a trail map beside a mountain lake."
-           fetchpriority="high">
-    </div>
-    <div class="hero-copy">
-      <p class="wordmark">PARKS PAL</p>
-      <h1 class="title-group">
-        <span class="eyebrow">NATIONAL PARK</span>
-        <span class="title">TRACKER</span>
-      </h1>
-      <p class="subtitle">Collect memories.<br>Explore more.</p>
-      <img class="heart" src="/app/img/heart.webp" width="37" height="33" alt="">
-    </div>
+  <a class="get" href="https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198">Get the app</a>
+</header>
 
-    <div class="hero-cta">
+<section class="splash">
+  <picture class="splash-art">
+    <source media="(max-aspect-ratio: 1/1)" srcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" sizes="100vw" width="720" height="1080">
+    <img src="/app/img/splash-lake-1536.webp" srcset="/app/img/splash-lake-960.webp 960w, /app/img/splash-lake-1536.webp 1536w" sizes="100vw" width="1536" height="1024"
+         alt="A painting from the Parks Pal app: a trail beside a mountain lake, with pines and snowy peaks." fetchpriority="high">
+  </picture>
+  <div class="splash-inner">
+    <div class="splash-copy">
+      <h1><span class="splash-name">Parks Pal</span> <span class="splash-sub">National Park Tracker</span></h1>
+    </div>
+    <div class="splash-cta">
       <a class="store-btn" href="https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
         <span class="lines"><small>Download on the</small><strong>App Store</strong></span>
@@ -88,34 +94,21 @@
       </div>
     </div>
   </div>
-</header>
-
-<nav class="bar" aria-label="Page sections">
-  <a class="brand" href="#top"><img src="/app/img/app-icon.webp" width="192" height="192" alt=""><span>Parks Pal</span></a>
-  <div class="bar-links">
-    <a href="#badges">Badges</a>
-    <a href="#progress">Progress</a>
-    <a href="#year">Year in review</a>
-    <a href="#scrapbooks">Scrapbooks</a>
-    <a href="#parks">Parks</a>
-    <a href="#plan">Planning</a>
-  </div>
-  <a class="get" href="https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198">Get the app</a>
-</nav>
+</section>
 
 <main id="top">
 
 <section class="intro">
   <div class="wrap">
     <p class="motto rv">COLLECT. EXPLORE. REMEMBER.</p>
-    <h2 class="rv">Your park adventures, all in one place</h2>
-    <p class="lead rv">A field journal for America’s national parks. Get to know them, plan the trip, and keep every memory.</p>
     <dl class="numbers rv">
       <div><dt><b class="count" data-to="64" data-dec="0">64</b></dt><dd>national parks</dd></div>
       <div><dt><b class="count" data-to="490" data-dec="0">490</b>+</dt><dd>trail maps</dd></div>
       <div><dt><b class="count" data-to="1000" data-dec="0">1,000</b>+</dt><dd>field guide entries</dd></div>
       <div><dt><b class="count" data-to="44" data-dec="0">44</b></dt><dd>badges to earn</dd></div>
     </dl>
+    <h2 class="rv">Your park adventures, all in one place</h2>
+    <p class="lead rv">A field journal for America’s national parks. Get to know them, plan the trip, and keep every memory.</p>
     <ul class="trust rv" aria-label="At a glance">
       <li>Free</li><li>Works offline</li><li>No ads or tracking</li>
     </ul>
