@@ -26,8 +26,7 @@
 
 <link rel="icon" type="image/png" href="/app/img/favicon.png">
 <link rel="apple-touch-icon" href="/app/img/apple-touch-icon.png">
-<link rel="preload" as="image" media="(max-aspect-ratio: 1/1)" href="/app/img/moose-scene-720.webp" imagesrcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" imagesizes="100vw">
-<link rel="preload" as="image" media="(min-aspect-ratio: 1001/1000)" href="/app/img/splash-lake-1536.webp" imagesrcset="/app/img/splash-lake-960.webp 960w, /app/img/splash-lake-1536.webp 1536w" imagesizes="100vw">
+<link rel="preload" as="image" href="/app/img/moose-scene-720.webp" imagesrcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" imagesizes="(min-aspect-ratio: 1/1) 460px, 78vw">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
 
@@ -46,34 +45,31 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top"><img src="/app/img/app-icon.webp" width="192" height="192" alt=""><span>Parks Pal</span></a>
-  <nav class="sections" aria-label="Page sections">
-    <div class="bar-links">
-    <a href="#badges">Badges</a>
-    <a href="#progress">Progress</a>
-    <a href="#year">Year in review</a>
-    <a href="#scrapbooks">Scrapbooks</a>
-    <a href="#parks">Parks</a>
-    <a href="#plan">Planning</a>
-  </div>
-  </nav>
-  <nav class="legal" aria-label="Help and legal">
+  <a class="brand" href="/" aria-label="Parks Pal home"><img src="/app/img/app-icon.webp" width="192" height="192" alt=""><span>Parks Pal</span></a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="/" aria-current="page">Home</a>
     <a href="/support">Support</a>
     <a href="/privacy">Privacy</a>
     <a href="/terms">Terms</a>
   </nav>
-  <a class="get" href="https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198">Get the app</a>
+  <a class="get" href="https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198">Get app</a>
 </header>
 
 <section class="splash">
-  <picture class="splash-art">
-    <source media="(max-aspect-ratio: 1/1)" srcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" sizes="100vw" width="720" height="1080">
-    <img src="/app/img/splash-lake-1536.webp" srcset="/app/img/splash-lake-960.webp 960w, /app/img/splash-lake-1536.webp 1536w" sizes="100vw" width="1536" height="1024"
-         alt="A painting from the Parks Pal app: a trail beside a mountain lake, with pines and snowy peaks." fetchpriority="high">
-  </picture>
   <div class="splash-inner">
     <div class="splash-copy">
       <h1><span class="splash-name">Parks Pal</span> <span class="splash-sub">National Park Tracker</span></h1>
+    </div>
+    <div class="welcome">
+      <div class="frame">
+        <img class="scene" src="/app/img/moose-scene-720.webp" srcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" sizes="(min-aspect-ratio: 1/1) 460px, 78vw" width="720" height="1080" alt="The Parks Pal moose ranger, in a ranger hat and backpack, reading a trail map beside a mountain lake." fetchpriority="high">
+        <img class="patch p1" src="/app/img/badge-first-park.webp" width="220" height="220" alt="">
+        <img class="patch p2" src="/app/img/badge-half-dome.webp" width="220" height="220" alt="">
+        <img class="patch p3" src="/app/img/badge-acadia-puffin.webp" width="220" height="220" alt="">
+        <img class="patch p4" src="/app/img/badge-camper.webp" width="220" height="220" alt="">
+        <img class="patch p5" src="/app/img/badge-yellowstone-wolf.webp" width="220" height="220" alt="">
+        <img class="patch p6" src="/app/img/badge-delicate-arch.webp" width="220" height="220" alt="">
+      </div>
     </div>
     <div class="splash-cta">
       <a class="store-btn" href="https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198">
@@ -94,13 +90,14 @@
       </div>
     </div>
   </div>
+  <a class="cue" href="#intro"><span>Scroll to explore</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </section>
 
 <main id="top">
 
-<section class="intro">
+<section class="intro" id="intro">
   <div class="wrap">
-    <p class="motto rv">COLLECT. EXPLORE. REMEMBER.</p>
+    <p class="motto">COLLECT. EXPLORE. REMEMBER.</p>
     <dl class="numbers rv">
       <div><dt><b class="count" data-to="64" data-dec="0">64</b></dt><dd>national parks</dd></div>
       <div><dt><b class="count" data-to="490" data-dec="0">490</b>+</dt><dd>trail maps</dd></div>
@@ -116,6 +113,15 @@
 </section>
 
 <!-- ---------- Badges ---------- -->
+<nav class="jump" aria-label="On this page">
+  <a href="#badges"><span>Badges</span></a>
+  <a href="#progress"><span>Progress</span></a>
+  <a href="#year"><span>Year in review</span></a>
+  <a href="#scrapbooks"><span>Scrapbooks</span></a>
+  <a href="#parks"><span>Parks</span></a>
+  <a href="#plan"><span>Planning</span></a>
+</nav>
+
 <section class="block tint" id="badges" aria-labelledby="badges-h">
   <div class="wrap">
     <div class="head rv">
@@ -385,7 +391,7 @@
 <section class="closer" aria-labelledby="closer-h">
   <div class="wrap">
     <div class="closer-card rv">
-      <img class="felt" src="/app/img/felt-night.webp" width="720" height="1565" loading="lazy" decoding="async" alt="The moose ranger in a tent under a felt night sky.">
+      <img class="moon" src="/app/img/felt-moon.webp" width="320" height="320" loading="lazy" decoding="async" alt="">
       <div>
         <h2 id="closer-h">Ready for your next park?</h2>
         <p>Start your park journal today. It’s free, and it works even when the trail has no signal.</p>
@@ -398,6 +404,7 @@
           <div><strong>Coming soon to Android</strong><span>iPhone-only for now. Check back soon!</span></div>
         </div>
       </div>
+      <img class="camp" src="/app/img/felt-camp.webp" width="1130" height="1010" loading="lazy" decoding="async" alt="The moose ranger peeking out of an orange felt tent among pine trees.">
     </div>
   </div>
 </section>

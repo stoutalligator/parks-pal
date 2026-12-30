@@ -9,17 +9,29 @@
   function format(n, decimals) {
     return n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
+  // The final number stays in place, invisible, to hold the width; the moving one sits on top of it.
+  function zero(el) {
+    var ghost = document.createElement('span'), live = document.createElement('span');
+    ghost.className = 'ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.textContent = el.textContent;
+    live.className = 'live';
+    live.textContent = format(0, Number(el.dataset.dec));
+    el.textContent = '';
+    el.append(ghost, live);
+  }
+  if (!still) $$('.count').forEach(zero);
   function count(el) {
-    var to = Number(el.dataset.to), dec = Number(el.dataset.dec), from = null;
     if (still) return;
+    var to = Number(el.dataset.to), dec = Number(el.dataset.dec), live = el.lastChild, from = null;
+    cancelAnimationFrame(el.raf);
     function step(now) {
       if (from === null) from = now;
-      var p = Math.min((now - from) / 1300, 1);
-      el.textContent = format(to * (1 - Math.pow(1 - p, 3)), dec);
-      if (p < 1) requestAnimationFrame(step);
+      var p = Math.min((now - from) / 1600, 1);
+      live.textContent = format(to * (1 - Math.pow(1 - p, 4)), dec);
+      if (p < 1) el.raf = requestAnimationFrame(step);
     }
-    el.textContent = format(0, dec);
-    requestAnimationFrame(step);
+    el.raf = requestAnimationFrame(step);
   }
 
   // ---------- Reveal on scroll ----------
@@ -43,25 +55,30 @@
     targets.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // ---------- Which section the bar is on ----------
-  var links = $$('.bar-links a');
+  // ---------- Which section the jump links are on, and the scroll cue ----------
+  var links = $$('.jump a');
   var sections = links.map(function (a) { return $(a.getAttribute('href')); });
-  var lastOn = null;
   var splash = $('.splash');
+  var lastOn = null, queued = false;
   function mark() {
-    document.body.classList.toggle('scrolled', splash.getBoundingClientRect().bottom < 60);
+    queued = false;
+    document.body.classList.toggle('moved', window.scrollY > 40);
+    document.body.classList.toggle('scrolled', splash.getBoundingClientRect().bottom < window.innerHeight * 0.3);
     var on = null;
     sections.forEach(function (s, i) { if (s.getBoundingClientRect().top < window.innerHeight * 0.4) on = i; });
-    if (on !== null && sections[on].getBoundingClientRect().bottom < 80 && on === sections.length - 1) on = null;
+    if (on === sections.length - 1 && sections[on].getBoundingClientRect().bottom < 80) on = null;
     if (on === lastOn) return;
     lastOn = on;
-    links.forEach(function (a, i) { a.classList.toggle('on', i === on); });
+    links.forEach(function (a, i) {
+      a.classList.toggle('on', i === on);
+      if (i === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
     if (on !== null) {
       var row = links[on].parentNode;
-      row.scrollTo({ left: links[on].offsetLeft - row.offsetLeft - 40, behavior: still ? 'auto' : 'smooth' });
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: links[on].offsetLeft - 40, behavior: still ? 'auto' : 'smooth' });
     }
   }
-  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
   mark();
 
   // ---------- Badges ----------
@@ -129,6 +146,10 @@
     if (!btn) return;
     press(badgeChips, btn);
     closeSheet();
+    var pins = $('.pins');
+    pins.style.minHeight = '';
+    if (!pins.dataset.full) pins.dataset.full = pins.offsetHeight;
+    if (btn.dataset.value !== 'all') pins.style.minHeight = pins.dataset.full + 'px';
     var shown = 0;
     badges.forEach(function (b) {
       b.hidden = btn.dataset.value !== 'all' && b.dataset.group !== btn.dataset.value;
