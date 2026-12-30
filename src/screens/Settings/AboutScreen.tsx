@@ -4,6 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
 import ScreenHeader from '@/components/ScreenHeader';
+import Paper from '@/components/Paper';
+import appConfig from '../../../app.json';
 
 const SUPPORT_EMAIL = 'parkpal.support@gmail.com';
 
@@ -18,15 +20,16 @@ export default function AboutScreen() {
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
+      <Paper />
       <ScreenHeader title="About Parks Pal" onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <Image source={require('@/assets/mascot/mascot-happy.png')} style={styles.mascot} resizeMode="contain" />
         <Text style={styles.title}>Parks Pal</Text>
-        <Text style={styles.version}>v1.0.0</Text>
+        <Text style={styles.version}>v{appConfig.expo.version}</Text>
         <Text style={styles.motto}>COLLECT. EXPLORE. REMEMBER.</Text>
         <Text style={styles.body}>
           Parks Pal is your cozy companion for tracking every U.S. National Park you visit. Log
-          trips, save memories, collect postcards from every adventure, and watch your national park map fill
+          trips, save memories, keep a scrapbook of every adventure, and watch your national park map fill
           in — one adventure at a time.
         </Text>
         <View style={styles.sourceCard}>
@@ -86,12 +89,13 @@ const styles = StyleSheet.create({
   sourceCard: {
     alignSelf: 'stretch',
     marginTop: spacing.lg,
-    backgroundColor: colors.surfaceWarm,
-    borderRadius: radius.xl,
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
     padding: spacing.xl,
     gap: spacing.sm,
+    ...shadows.md,
   },
-  sourceTitle: { ...typography.labelBold, color: colors.textPrimary },
+  sourceTitle: { ...typography.h5, color: colors.textPrimary },
   sourceText: { ...typography.bodySmall, color: colors.textSecondary, lineHeight: 20 },
   sourceLink: { ...typography.labelSemiBold, color: colors.primary },
   supportCard: {

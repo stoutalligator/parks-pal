@@ -1,17 +1,24 @@
 import React, { useState, useMemo } from 'react';
-import { View, Text, Image, StyleSheet, ScrollView, TextInput, TouchableOpacity } from 'react-native';
+import { View, Text, Image, StyleSheet, FlatList, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useApp } from '@/context/AppContext';
-import { colors, spacing, radius, shadows, typography } from '@/theme';
-import FilterPill from '@/components/FilterPill';
-import ParkCard from '@/components/ParkCard';
+import { colors, spacing, shadows, typography } from '@/theme';
+import FilterTray from '@/components/park/FilterTray';
+import ParkRow from '@/components/park/ParkRow';
 import { ParkStatus } from '@/types';
 import { usePullToRefresh } from '@/components/PullToRefresh';
+import Paper from '@/components/Paper';
 
 type Filter = 'All Parks' | 'Visited' | 'Bucket List' | 'Planned' | 'Not Visited';
 
-const FILTERS: Filter[] = ['All Parks', 'Visited', 'Bucket List', 'Planned', 'Not Visited'];
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: 'All Parks', label: 'All' },
+  { value: 'Visited', label: 'Visited' },
+  { value: 'Bucket List', label: 'Bucket' },
+  { value: 'Planned', label: 'Planned' },
+  { value: 'Not Visited', label: 'To visit' },
+];
 
 // Bucket List filters on the independent `isFavorite` flag, not `status` —
 // every other filter maps straight to a ParkStatus value.
@@ -45,6 +52,7 @@ export default function ExploreScreen() {
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
+      <Paper />
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.title}>Parks</Text>
@@ -64,61 +72,55 @@ export default function ExploreScreen() {
         </View>
       </View>
 
-      {/* Filter pills */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.pillsScroll}
-        contentContainerStyle={styles.pills}
-      >
-        {FILTERS.map((f) => (
-          <FilterPill key={f} label={f} active={filter === f} onPress={() => setFilter(f)} />
-        ))}
-      </ScrollView>
+      <View style={styles.tray}>
+        <FilterTray options={FILTERS} value={filter} onChange={setFilter} />
+      </View>
 
-      {/* Park list */}
-      <ScrollView
+      <FlatList
+        data={filtered}
+        keyExtractor={(park) => park.id}
         style={styles.list}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
         refreshControl={refreshControl}
-      >
-        {filtered.map((park) => (
-          <ParkCard
-            key={park.id}
+        renderItem={({ item: park }) => (
+          <ParkRow
             park={park}
             onPress={() => navigation.navigate('ParkDetail', { parkId: park.id })}
             onFavorite={() => toggleFavorite(park.id)}
             onToggleVisited={() => updateParkStatus(park.id, park.status === 'visited' ? 'notVisited' : 'visited')}
           />
-        ))}
-        {filtered.length === 0 && (
+        )}
+        ListEmptyComponent={
           <View style={styles.empty}>
             <Image source={require('@/assets/mascot/mascot-thinking.png')} style={styles.emptyIcon} resizeMode="contain" />
             <Text style={styles.emptyText}>No parks found. Try a different filter!</Text>
           </View>
-        )}
-      </ScrollView>
+        }
+      />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  header: { paddingHorizontal: spacing.xl, paddingTop: spacing['2xl'], paddingBottom: spacing.sm, gap: 2 },
-  title: { ...typography.h3, color: colors.textPrimary },
-  subtitle: { ...typography.bodySmall, color: colors.textSecondary },
-
-  searchRow: { paddingHorizontal: spacing.xl, marginBottom: spacing.sm },
-  searchBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: radius.lg, paddingHorizontal: spacing.md, ...shadows.sm },
-  searchInput: { flex: 1, height: 44, ...typography.body, color: colors.textPrimary },
-
-  pillsScroll: { flexGrow: 0, flexShrink: 0 },
-  pills: { paddingHorizontal: spacing.xl, paddingBottom: spacing.md, alignItems: 'flex-start' },
-
+  header: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing['2xl'],
+  },
+  title: { ...typography.h2, color: colors.textPrimary },
+  subtitle: { ...typography.labelBold, fontSize: 13, color: colors.textSecondary },
+  searchRow: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
+  searchBox: { backgroundColor: colors.surface, borderRadius: 14, paddingHorizontal: spacing.md, ...shadows.sm },
+  searchInput: { ...typography.body, color: colors.textPrimary, paddingVertical: spacing.sm + 2 },
+  tray: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.xs },
   list: { flex: 1 },
-  listContent: { paddingHorizontal: spacing.xl, paddingBottom: spacing['5xl'] },
-  empty: { alignItems: 'center', paddingTop: spacing['3xl'], gap: spacing.md },
+  listContent: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing['5xl'] },
+  empty: { alignItems: 'center', gap: spacing.md, paddingTop: spacing['4xl'] },
   emptyIcon: { width: 72, height: 72 },
   emptyText: { ...typography.body, color: colors.textSecondary, textAlign: 'center' },
 });

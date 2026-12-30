@@ -1,4 +1,4 @@
-import type { Trip, ParkStatus, UserProfile, TrailCompletionRow, PlantSightingRow, ContentReportInput } from '@/types';
+import type { Trip, ParkStatus, UserProfile, TrailCompletionRow, AnimalSightingRow, PlantSightingRow, ContentReportInput } from '@/types';
 import type { ParkStatusSnapshot } from '@/data/localCache';
 
 // Pure logic for the offline outbox — no React Native or Supabase imports, so
@@ -22,11 +22,15 @@ export type OutboxOp = OpMeta &
     | { type: 'trip.delete'; tripId: string; label?: string }
     | { type: 'trail.complete'; row: TrailCompletionRow }
     | { type: 'trail.uncomplete'; trailId: string }
+    | { type: 'animal.spot'; row: AnimalSightingRow }
+    | { type: 'animal.unspot'; animalId: string }
     | { type: 'plant.find'; row: PlantSightingRow }
     | { type: 'plant.unfind'; plantId: string }
     | { type: 'park.status'; parkId: string; status: ParkStatus; isFavorite: boolean }
     | { type: 'profile.patch'; patch: Partial<UserProfile> }
-    | { type: 'badge.earn'; badges: { badgeId: string; earnedAt: string; progress: number }[] }
+    | { type: 'badge.earn'; badges: { badgeId: string; earnedAt: string; progress: number; tripId: string | null }[] }
+    // A deleted trip took these with it.
+    | { type: 'badge.remove'; badgeIds: string[] }
     | { type: 'report.submit'; report: ContentReportInput }
   );
 
@@ -73,6 +77,14 @@ export function enqueueOp(ops: OutboxOp[], op: NewOutboxOp, meta: { id: string; 
         .find((o) => (o.type === 'trail.complete' && o.row.trail_id === trailId) || (o.type === 'trail.uncomplete' && o.trailId === trailId));
       return lastForTrail && lastForTrail.type === next.type ? ops : [...ops, next];
     }
+    case 'animal.spot':
+    case 'animal.unspot': {
+      const animalId = next.type === 'animal.spot' ? next.row.animal_id : next.animalId;
+      const lastForAnimal = [...ops]
+        .reverse()
+        .find((o) => (o.type === 'animal.spot' && o.row.animal_id === animalId) || (o.type === 'animal.unspot' && o.animalId === animalId));
+      return lastForAnimal && lastForAnimal.type === next.type ? ops : [...ops, next];
+    }
     case 'plant.find':
     case 'plant.unfind': {
       const plantId = next.type === 'plant.find' ? next.row.plant_id : next.plantId;
@@ -115,6 +127,7 @@ export interface DescribeLookup {
   parkName: (parkId: string) => string;
   trailName: (trailId: string) => string;
   plantName: (plantId: string) => string;
+  animalName: (animalId: string) => string;
   badgeName: (badgeId: string) => string;
 }
 
@@ -141,6 +154,10 @@ export function describeOp(op: OutboxOp, lookup: DescribeLookup): ChangeDescript
       return { title: 'Mark trail done', detail: op.row.name };
     case 'trail.uncomplete':
       return { title: 'Unmark trail', detail: lookup.trailName(op.trailId) };
+    case 'animal.spot':
+      return { title: 'Mark animal spotted', detail: op.row.name };
+    case 'animal.unspot':
+      return { title: 'Unmark animal', detail: lookup.animalName(op.animalId) };
     case 'plant.find':
       return { title: 'Mark plant found', detail: op.row.name };
     case 'plant.unfind':
@@ -154,6 +171,8 @@ export function describeOp(op: OutboxOp, lookup: DescribeLookup): ChangeDescript
       return { title: 'Profile update', detail: Object.keys(op.patch).join(', ') };
     case 'badge.earn':
       return { title: 'Badge earned', detail: op.badges.map((b) => lookup.badgeName(b.badgeId)).join(', ') };
+    case 'badge.remove':
+      return { title: 'Badge removed', detail: op.badgeIds.map((id) => lookup.badgeName(id)).join(', ') };
     case 'report.submit':
       return { title: 'Report', detail: op.report.entryName };
   }
@@ -197,11 +216,25 @@ export function overlayTrailCompletions(rows: TrailCompletionRow[], ops: OutboxO
   return result;
 }
 
+export function overlayAnimalSightings(rows: AnimalSightingRow[], ops: OutboxOp[]): AnimalSightingRow[] {
+  let result = rows;
+  for (const op of ops) {
+    if (op.type === 'animal.spot') {
+      const exists = result.some((r) => r.animal_id === op.row.animal_id && r.trip_id === op.row.trip_id);
+      if (!exists) result = [...result, op.row];
+    }
+    if (op.type === 'animal.unspot') {
+      result = result.filter((r) => !(r.animal_id === op.animalId && r.trip_id === null));
+    }
+  }
+  return result;
+}
+
 export function overlayPlantSightings(rows: PlantSightingRow[], ops: OutboxOp[]): PlantSightingRow[] {
   let result = rows;
   for (const op of ops) {
     if (op.type === 'plant.find') {
-      const exists = result.some((r) => r.plant_id === op.row.plant_id && r.trip_id === null);
+      const exists = result.some((r) => r.plant_id === op.row.plant_id && r.trip_id === op.row.trip_id);
       if (!exists) result = [...result, op.row];
     }
     if (op.type === 'plant.unfind') {

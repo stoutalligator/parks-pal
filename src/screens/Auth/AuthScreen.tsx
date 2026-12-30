@@ -12,6 +12,7 @@ import { supabase } from '@/lib/supabase';
 import { PENDING_ONBOARDING_KEY } from '@/context/AppContext';
 import PrimaryButton from '@/components/PrimaryButton';
 import SegmentedToggle from '@/components/SegmentedToggle';
+import Paper from '@/components/Paper';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Auth'>;
 
@@ -303,6 +304,7 @@ export default function AuthScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <Paper />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()} hitSlop={10}>
@@ -403,7 +405,7 @@ export default function AuthScreen({ navigation, route }: Props) {
               <View style={styles.grid}>
                 {STYLES.map(({ label, render }) => {
                   const active = selectedStyle === label;
-                  const iconColor = active ? colors.textInverse : colors.brown;
+                  const iconColor = active ? colors.onPrimary : colors.brown;
                   return (
                     <TouchableOpacity
                       key={label}
@@ -425,7 +427,7 @@ export default function AuthScreen({ navigation, route }: Props) {
                 {/* The stored goal value predates park #64, so only its display tracks the live count. */}
                 {GOALS.map(({ label, render }) => {
                   const active = selectedGoal === label;
-                  const iconColor = active ? colors.textInverse : colors.brown;
+                  const iconColor = active ? colors.onPrimary : colors.brown;
                   return (
                     <TouchableOpacity
                       key={label}
@@ -519,7 +521,7 @@ const styles = StyleSheet.create({
   optionActive: { borderColor: colors.primary, backgroundColor: colors.primary },
   optionIconImg: { width: 22, height: 22 },
   optionLabel: { ...typography.labelSemiBold, color: colors.textSecondary, textAlign: 'center' },
-  optionLabelActive: { color: colors.textInverse },
+  optionLabelActive: { color: colors.onPrimary },
 
   errorText: { ...typography.bodySmall, color: colors.rose, textAlign: 'center', marginTop: spacing.lg },
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { PickChip } from '@/components/Pills';
 import {
   View,
   Text,
@@ -124,14 +125,7 @@ export default function ReportSheet({ visible, onClose, entryType, entryId, entr
             {REASONS[entryType].map((option) => {
               const selected = option.value === reason;
               return (
-                <TouchableOpacity
-                  key={option.value}
-                  style={[styles.chip, selected && styles.chipSelected]}
-                  activeOpacity={0.8}
-                  onPress={() => setReason(option.value)}
-                >
-                  <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{option.label}</Text>
-                </TouchableOpacity>
+                <PickChip key={option.value} label={option.label} selected={selected} onPress={() => setReason(option.value)} />
               );
             })}
           </View>
@@ -186,17 +180,6 @@ const styles = StyleSheet.create({
   subtitle: { ...typography.bodySmall, color: colors.textSecondary },
 
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  chip: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.full,
-    backgroundColor: colors.surfaceWarm,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  chipSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  chipText: { ...typography.labelSemiBold, color: colors.brownDark },
-  chipTextSelected: { color: colors.textInverse },
 
   input: {
     minHeight: 84,

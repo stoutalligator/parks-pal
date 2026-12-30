@@ -10,13 +10,18 @@ interface Props {
   units: Units;
   /** Called with the mile under the finger, e.g. to move a marker on a map. */
   onScrub?: (mile: number) => void;
+  /** Sets the handle from outside, e.g. when the trail is tapped on a map. */
+  mile?: number;
+  /** Just the line, shaded as far as the handle, for a parent that shows the numbers itself. */
+  bare?: boolean;
 }
 
 const CHART_HEIGHT = 140;
+const BARE_HEIGHT = 108;
 const TOP_PAD = 16;
 const BOTTOM_PAD = 8;
 
-function interpolateElevation(profile: ElevationPoint[], mile: number): { elevationFt: number; label?: string } {
+export function interpolateElevation(profile: ElevationPoint[], mile: number): { elevationFt: number; label?: string } {
   if (mile <= profile[0].mile) return profile[0];
   const last = profile[profile.length - 1];
   if (mile >= last.mile) return last;
@@ -34,7 +39,10 @@ function interpolateElevation(profile: ElevationPoint[], mile: number): { elevat
   return last;
 }
 
-export default function ElevationProfileChart({ profile, units, onScrub }: Props) {
+export default function ElevationProfileChart({ profile, units, onScrub, mile, bare }: Props) {
+  const height = bare ? BARE_HEIGHT : CHART_HEIGHT;
+  // Room at both ends so the handle isn't cut off when there's no box around the chart.
+  const side = bare ? spacing.sm : 0;
   const [width, setWidth] = useState(0);
   const [dragMile, setDragMile] = useState<number | null>(null);
   const widthRef = useRef(0);
@@ -50,9 +58,9 @@ export default function ElevationProfileChart({ profile, units, onScrub }: Props
   const minElevation = Math.min(...elevations, 0);
   const elevationRange = Math.max(maxElevation - minElevation, 1);
 
-  const toX = (mile: number) => (width <= 0 ? 0 : (mile / maxMile) * width);
+  const toX = (mile: number) => (width <= 0 ? 0 : side + (mile / maxMile) * (width - side * 2));
   const toY = (elevationFt: number) =>
-    TOP_PAD + (1 - (elevationFt - minElevation) / elevationRange) * (CHART_HEIGHT - TOP_PAD - BOTTOM_PAD);
+    TOP_PAD + (1 - (elevationFt - minElevation) / elevationRange) * (height - TOP_PAD - BOTTOM_PAD);
   const baselineY = toY(minElevation);
 
   const linePoints = useMemo(
@@ -73,8 +81,9 @@ export default function ElevationProfileChart({ profile, units, onScrub }: Props
 
   function updateFromTouch(x: number) {
     if (widthRef.current <= 0) return;
-    const clampedX = Math.max(0, Math.min(widthRef.current, x));
-    const mile = (clampedX / widthRef.current) * maxMileRef.current;
+    const span = widthRef.current - side * 2;
+    const clampedX = Math.max(0, Math.min(span, x - side));
+    const mile = (clampedX / span) * maxMileRef.current;
     setDragMile(mile);
     onScrubRef.current?.(mile);
   }
@@ -85,35 +94,42 @@ export default function ElevationProfileChart({ profile, units, onScrub }: Props
     setWidth(w);
   }
 
-  const activeMile = dragMile ?? profile[0].mile;
+  const activeMile = mile ?? dragMile ?? profile[0].mile;
   const activePoint = interpolateElevation(profile, activeMile);
   const handleX = toX(activeMile);
   const handleY = toY(activePoint.elevationFt);
 
+  const donePoints = [
+    `${toX(0)},${baselineY}`,
+    ...profile.filter((p) => p.mile < activeMile).map((p) => `${toX(p.mile)},${toY(p.elevationFt)}`),
+    `${handleX},${handleY} ${handleX},${baselineY}`,
+  ].join(' ');
+
   return (
-    <View style={styles.wrap}>
-      <View style={styles.readoutRow}>
+    <View style={bare ? null : styles.wrap}>
+      {bare ? null : <View style={styles.readoutRow}>
         <Text style={styles.readoutValue}>{formatDistance(activeMile, units)}</Text>
         <Text style={styles.readoutDivider}>·</Text>
         <Text style={styles.readoutValue}>{formatElevation(activePoint.elevationFt, units)}</Text>
         {activePoint.label ? <Text style={styles.readoutLabel} numberOfLines={1}>{activePoint.label}</Text> : null}
-      </View>
-      <View style={styles.chartArea} onLayout={onLayout} {...panResponder.panHandlers}>
+      </View>}
+      <View style={[styles.chartArea, { height }]} onLayout={onLayout} {...panResponder.panHandlers}>
         {width > 0 && (
-          <Svg width={width} height={CHART_HEIGHT}>
+          <Svg width={width} height={height}>
             <Polygon points={fillPoints} fill={colors.sage} fillOpacity={0.18} />
+            {bare ? <Polygon points={donePoints} fill={colors.mapRoute} fillOpacity={0.22} /> : null}
             <Polyline points={linePoints} fill="none" stroke={colors.primary} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
             {profile
               .filter((p) => p.label)
               .map((p) => (
                 <Circle key={p.mile} cx={toX(p.mile)} cy={toY(p.elevationFt)} r={3} fill={colors.brown} />
               ))}
-            <Line x1={handleX} y1={TOP_PAD - 4} x2={handleX} y2={CHART_HEIGHT - BOTTOM_PAD} stroke={colors.orange} strokeWidth={1.5} strokeDasharray="3,3" />
+            <Line x1={handleX} y1={TOP_PAD - 4} x2={handleX} y2={height - BOTTOM_PAD} stroke={colors.orange} strokeWidth={1.5} strokeDasharray="3,3" />
             <Circle cx={handleX} cy={handleY} r={7} fill={colors.orange} stroke={colors.surface} strokeWidth={2} />
           </Svg>
         )}
       </View>
-      <Text style={styles.dragHint}>Drag along the trail to explore elevation</Text>
+      {bare ? null : <Text style={styles.dragHint}>Drag along the trail to explore elevation</Text>}
     </View>
   );
 }
@@ -124,6 +140,6 @@ const styles = StyleSheet.create({
   readoutValue: { ...typography.labelBold, color: colors.textPrimary, fontSize: 16 },
   readoutDivider: { color: colors.textMuted },
   readoutLabel: { ...typography.bodySmall, color: colors.textSecondary, flexShrink: 1, marginLeft: spacing.xs },
-  chartArea: { height: CHART_HEIGHT, width: '100%' },
+  chartArea: { width: '100%' },
   dragHint: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
 });

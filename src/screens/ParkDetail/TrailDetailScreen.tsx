@@ -1,84 +1,43 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Linking, Platform } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Polyline, Rect, Line, Circle } from 'react-native-svg';
+import React, { useRef, useState } from 'react';
+import { Alert, View, Text, StyleSheet, ScrollView, ImageBackground, Pressable } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
+import Svg, { Path } from 'react-native-svg';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ParksStackParamList } from '@/navigation/types';
 import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
-import { TrailDifficulty, TrailRoute } from '@/types';
+import { Trip, TrailRoute } from '@/types';
 import { TRAIL_ROUTES } from '@/data/trailRoutes';
-import TrailMap from '@/components/TrailMap';
-import PrimaryButton from '@/components/PrimaryButton';
-import { parseLocalDate } from '@/utils/dates';
+import { alertsForTrail } from '@/data/npsAlerts';
+import { getParkGuide } from '@/data/parkGuides';
+import { getParkScene } from '@/data/parkImages';
+import { addDays } from '@/utils/dates';
+import { tapHaptic } from '@/utils/haptics';
+import { convertMiles, convertFeet, distanceLabel, elevationLabel } from '@/utils/units';
+import TrailMap, { withTrailMiles } from '@/components/TrailMap';
 import ScreenHeader from '@/components/ScreenHeader';
 import ElevationProfileChart from '@/components/ElevationProfileChart';
 import VerifiedNote from '@/components/VerifiedNote';
 import NpsAlertsCard from '@/components/NpsAlertsCard';
-import { alertsForTrail } from '@/data/npsAlerts';
-import { getParkGuide } from '@/data/parkGuides';
 import ReportSheet, { ReportFlagButton } from '@/components/ReportSheet';
-import { convertMiles, convertFeet, distanceLabel, elevationLabel } from '@/utils/units';
-import { tapHaptic } from '@/utils/haptics';
+import { InkPill, difficultyInk, tagInk } from '@/components/Pills';
+import { Stamp, WhenSheet } from '@/components/park/SpeciesProfile';
+import PressableScale from '@/components/PressableScale';
+import Paper from '@/components/Paper';
 
 type Props = NativeStackScreenProps<ParksStackParamList, 'TrailDetail'>;
 
-const DIFFICULTY_COLOR: Record<TrailDifficulty, string> = {
-  Easy: colors.sage,
-  Moderate: colors.orange,
-  Hard: colors.rose,
-};
-
-const ROUTE_LABEL: Record<TrailRoute['type'], string> = { outAndBack: 'Round trip', loop: 'Loop', oneWay: 'One way' };
-
-function openDirections({ lat, lng }: TrailRoute['trailhead']) {
-  const url = Platform.OS === 'ios'
-    ? `https://maps.apple.com/?daddr=${lat},${lng}`
-    : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-  Linking.openURL(url);
-}
-
-const MASCOT_TIP = require('@/assets/mascot/mascot-tip.png');
-const MASCOT_THINKING = require('@/assets/mascot/mascot-thinking.png');
-
-function SeasonIcon() {
-  return (
-    <Svg width={18} height={18} viewBox="0 0 24 24">
-      <Rect x={3} y={5} width={18} height={16} rx={3} fill="none" stroke={colors.orange} strokeWidth={2} />
-      <Line x1={3} y1={10} x2={21} y2={10} stroke={colors.orange} strokeWidth={2} />
-      <Line x1={7.5} y1={2.5} x2={7.5} y2={6.5} stroke={colors.orange} strokeWidth={2} strokeLinecap="round" />
-      <Line x1={16.5} y1={2.5} x2={16.5} y2={6.5} stroke={colors.orange} strokeWidth={2} strokeLinecap="round" />
-      <Circle cx={8.5} cy={14.5} r={1.4} fill={colors.orange} />
-      <Circle cx={12} cy={14.5} r={1.4} fill={colors.orange} />
-      <Circle cx={15.5} cy={14.5} r={1.4} fill={colors.orange} />
-      <Circle cx={8.5} cy={17.8} r={1.4} fill={colors.orange} />
-      <Circle cx={12} cy={17.8} r={1.4} fill={colors.orange} />
-    </Svg>
-  );
-}
-
-function CompletionToggle({ completed, onToggle }: { completed: boolean; onToggle: () => void }) {
-  return (
-    <TouchableOpacity
-      onPress={onToggle}
-      hitSlop={10}
-      activeOpacity={0.7}
-      style={[styles.checkBadge, completed && styles.checkBadgeCompleted]}
-    >
-      {completed && (
-        <Svg width={14} height={14} viewBox="0 0 12 12">
-          <Polyline points="2,6 5,9 10,3" fill="none" stroke={colors.textInverse} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-        </Svg>
-      )}
-    </TouchableOpacity>
-  );
-}
+export const ROUTE_LABEL: Record<TrailRoute['type'], string> = { outAndBack: 'Round trip', loop: 'Loop', oneWay: 'One way', mapOnly: 'Distance' };
 
 export default function TrailDetailScreen({ route, navigation }: Props) {
   const { trailId } = route.params;
-  const { parks, trails, trailDetails, isTrailCompleted, markTrailCompleted, unmarkTrailCompleted, trailHikedOn, userProfile, parkAlerts, alertsSyncedAt } = useApp();
+  const { parks, trails, trips, trailDetails, isTrailCompleted, markTrailCompleted, unmarkTrailCompleted, updateTrip, trailHikedOn, userProfile, parkAlerts, alertsSyncedAt } = useApp();
   const units = userProfile.units;
+  const insets = useSafeAreaInsets();
+  const scroll = useRef<ScrollView>(null);
   const [reportVisible, setReportVisible] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [scrubMile, setScrubMile] = useState(0);
 
   const trail = trails.find((t) => t.id === trailId);
@@ -88,6 +47,7 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
   if (!trail) {
     return (
       <SafeAreaView edges={['top']} style={styles.container}>
+        <Paper />
         <ScreenHeader title="Trail" onBack={() => navigation.goBack()} />
         <Text style={styles.notFound}>Trail not found.</Text>
       </SafeAreaView>
@@ -95,120 +55,202 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
   }
 
   const completed = isTrailCompleted(trail.id);
-  const hikedOn = trailHikedOn(trail.id);
-  const trailRoute: TrailRoute | undefined = TRAIL_ROUTES[trail.id];
-  const profile = trailRoute?.profile ?? detail?.elevationProfile;
+  const hikedOn = completed ? trailHikedOn(trail.id) ?? null : null;
+  const bundled: TrailRoute | undefined = TRAIL_ROUTES[trail.id];
+  const trailRoute = bundled && withTrailMiles(bundled, trail.miles);
+  // A map with no line gets no chart either. Without any map, the written profile is stretched to the trail's miles.
+  const written = detail?.elevationProfile;
+  const writtenMiles = written?.[written.length - 1]?.mile;
+  const profile = trailRoute
+    ? trailRoute.profile.length ? trailRoute.profile : undefined
+    : writtenMiles ? written?.map((p) => ({ ...p, mile: (p.mile / writtenMiles) * trail.miles })) : undefined;
+  const parkTrails = trails.filter((t) => t.parkId === trail.parkId);
+  const parkTrips = trips
+    .filter((t) => t.parkId === trail.parkId && t.tripType === 'logged' && t.days?.length)
+    .sort((a, b) => b.startDate.localeCompare(a.startDate));
+  const ink = difficultyInk()[trail.difficulty];
+  const openMap = () => navigation.navigate('TrailMap', { trailId: trail.id });
+  const markToday = () => markTrailCompleted(trail.id, trail.parkId, trail.name);
+
+  const stampPress = () => {
+    if (completed) {
+      tapHaptic();
+      unmarkTrailCompleted(trail.id);
+      // A hike that came from a trip belongs to that trip's record.
+      if (trips.some((t) => t.trailsHiked?.some((h) => h.trailId === trail.id))) {
+        Alert.alert('Saved on a trip', 'Edit that trip to remove it.');
+      }
+    } else if (parkTrips.length) {
+      tapHaptic();
+      setAsking(true);
+    } else {
+      markToday();
+    }
+  };
+
+  // Saved through the trip itself, so its miles and climb include this hike.
+  const hikeOnTrip = (trip: Trip, dayNumber: number) => {
+    const entry = { trailId: trail.id, name: trail.name, miles: trail.miles, elevationGainFt: trail.elevationGainFt, dayNumber, edited: false };
+    const days = trip.days ?? [];
+    const full = days.some((d) => d.dayNumber === dayNumber)
+      ? days
+      : [...days, { dayNumber, date: addDays(trip.startDate, Math.max(0, dayNumber - 1)), activities: [], trailsHiked: [], wildlifeSightings: [], floraSightings: [] }].sort(
+          (a, b) => a.dayNumber - b.dayNumber
+        );
+    updateTrip({ ...trip, days: full.map((d) => (d.dayNumber === dayNumber ? { ...d, trailsHiked: [...d.trailsHiked, entry] } : d)) });
+  };
+
+  const stats: [string, string][] = [
+    [`${convertMiles(trail.miles, units).toFixed(1)} ${distanceLabel(units)}`, trailRoute ? ROUTE_LABEL[trailRoute.type] : 'Round trip'],
+    [`${Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} ${elevationLabel(units)}`, 'Climb'],
+    ...(detail ? [[detail.estimatedTime, 'Time'] as [string, string]] : []),
+  ];
 
   return (
-    <SafeAreaView edges={['top']} style={styles.container}>
-      <ScreenHeader
-        title={trail.name}
-        onBack={() => navigation.goBack()}
-        right={<ReportFlagButton onPress={() => setReportVisible(true)} />}
-      />
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <View style={styles.titleRow}>
-          <View style={styles.titleTextWrap}>
-            <Text style={styles.parkName}>{park?.name ?? 'National Park'}</Text>
-            <Text style={styles.trailName}>{trail.name}</Text>
-            {hikedOn ? (
-              <Text style={styles.hikedOn}>
-                Hiked {parseLocalDate(hikedOn).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+    <View style={styles.container}>
+      <Paper />
+      <ScrollView ref={scroll} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        <ImageBackground source={getParkScene(trail.parkId)} style={[styles.scene, { height: insets.top + 250 }]} resizeMode="cover">
+          <LinearGradient colors={['transparent', colors.background]} style={styles.fade} />
+        </ImageBackground>
+
+        <View style={styles.card}>
+          <View style={[styles.frame, { borderColor: ink }]}>
+            <View style={styles.cardTop}>
+              <Text style={styles.number}>
+                {park?.name ?? 'National Park'} · Trail {parkTrails.findIndex((t) => t.id === trail.id) + 1} of {parkTrails.length}
               </Text>
-            ) : null}
+              <InkPill label={trail.difficulty} color={ink} upper />
+            </View>
+
+            {trailRoute && (
+              <PressableScale onPress={openMap} containerStyle={styles.stretch} accessibilityLabel="Open the trail map">
+                <View pointerEvents="none">
+                  <TrailMap route={trailRoute} mile={scrubMile} />
+                </View>
+                <Text style={styles.expand}>Tap to explore ›</Text>
+              </PressableScale>
+            )}
+
+            <Text style={styles.name}>{trail.name}</Text>
+            <Text style={styles.description}>{trail.description}</Text>
+
+            <View style={styles.stats}>
+              {stats.map(([value, key], i) => (
+                <View key={key} style={[styles.stat, i > 0 && styles.statRule]}>
+                  <Text style={styles.statValue}>{value}</Text>
+                  <Text style={styles.label}>{key}</Text>
+                </View>
+              ))}
+            </View>
+
+            <Stamp key={trail.id} date={hikedOn} verb="Hiked" onPress={stampPress} />
           </View>
-          <CompletionToggle
-            completed={completed}
-            onToggle={() =>
-              (tapHaptic(), completed ? unmarkTrailCompleted(trail.id) : markTrailCompleted(trail.id, trail.parkId, trail.name))
-            }
-          />
         </View>
 
-        {trailRoute ? <TrailMap route={trailRoute} mile={scrubMile} /> : null}
+        <View style={styles.below}>
+          {profile && <ElevationProfileChart key={trail.id} profile={profile} units={units} onScrub={setScrubMile} />}
 
-        {profile ? (
-          <ElevationProfileChart key={trail.id} profile={profile} units={units} onScrub={setScrubMile} />
-        ) : null}
+          <NpsAlertsCard
+            alerts={alertsForTrail(parkAlerts, trail, detail?.alertKeywords)}
+            syncedAt={alertsSyncedAt}
+            npsCode={getParkGuide(trail.parkId)?.npsCode}
+            title="NPS alerts mentioning this trail"
+          />
 
-        <View style={styles.statRow}>
-          <View style={styles.statChip}>
-            <Text style={styles.statValue}>{convertMiles(trail.miles, units).toFixed(1)} {distanceLabel(units)}</Text>
-            <Text style={styles.statKey}>{trailRoute ? ROUTE_LABEL[trailRoute.type] : 'Round trip'}</Text>
-          </View>
-          <View style={styles.statChip}>
-            <Text style={styles.statValue}>{Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)}</Text>
-            <Text style={styles.statKey}>Elevation</Text>
-          </View>
-          {detail ? (
-            <View style={styles.statChip}>
-              <Text style={styles.statValue}>{detail.estimatedTime}</Text>
-              <Text style={styles.statKey}>Time</Text>
-            </View>
-          ) : (
-            <View style={styles.statChip}>
-              <Text style={[styles.statValue, { color: DIFFICULTY_COLOR[trail.difficulty] }]}>{trail.difficulty}</Text>
-              <Text style={styles.statKey}>Difficulty</Text>
+          {(trailRoute || detail) && (
+            <View style={styles.notes}>
+              {trailRoute && (
+                <View style={styles.note}>
+                  <Text style={styles.label}>{trailRoute.profile.length ? 'Trailhead' : 'Where it is'}</Text>
+                  <View style={styles.trailhead}>
+                    <View style={styles.dot} />
+                    <Text style={[styles.noteText, styles.flex]}>{trailRoute.trailhead.name}</Text>
+                  </View>
+                </View>
+              )}
+              {detail && (
+                <>
+                  <View style={[styles.note, !!trailRoute && styles.noteRule]}>
+                    <Text style={styles.label}>Trail tip</Text>
+                    <Text style={styles.noteText}>{detail.trailTip}</Text>
+                    <View style={styles.tags}>
+                      {detail.tags.map((tag) => (
+                        <InkPill key={tag} label={tag} color={tagInk(tag)} />
+                      ))}
+                    </View>
+                  </View>
+                  <View style={[styles.note, styles.noteRule]}>
+                    <Text style={styles.label}>Did you know</Text>
+                    <Text style={styles.noteText}>{detail.didYouKnow}</Text>
+                  </View>
+                </>
+              )}
             </View>
           )}
+
+          {parkTrails.length > 1 && (
+            <View>
+              <Text style={styles.label}>More {park?.name} trails</Text>
+              {/* Runs to the screen edges, with room for the shadows. */}
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.more} contentContainerStyle={styles.moreContent}>
+                {parkTrails
+                  .filter((t) => t.id !== trail.id)
+                  .map((t) => (
+                    <Pressable
+                      key={t.id}
+                      style={styles.mini}
+                      onPress={() => {
+                        setScrubMile(0);
+                        navigation.setParams({ trailId: t.id });
+                        scroll.current?.scrollTo({ y: 0 });
+                      }}
+                      accessibilityRole="button"
+                      accessibilityLabel={t.name}
+                    >
+                      <Text style={styles.miniName} numberOfLines={2}>{t.name}</Text>
+                      <Text style={styles.miniMiles}>
+                        {convertMiles(t.miles, units).toFixed(1)} {distanceLabel(units)}
+                        {isTrailCompleted(t.id) ? ' · Hiked' : ''}
+                      </Text>
+                      <InkPill label={t.difficulty} color={difficultyInk()[t.difficulty]} upper style={styles.miniPill} />
+                    </Pressable>
+                  ))}
+              </ScrollView>
+            </View>
+          )}
+
+          {detail && <VerifiedNote lastVerified={detail.lastVerified} tags={detail.tags} />}
         </View>
-
-        {trailRoute ? (
-          <View style={styles.trailhead}>
-            <Text style={styles.trailheadText}>Trailhead: {trailRoute.trailhead.name}</Text>
-            <PrimaryButton label="Directions" onPress={() => openDirections(trailRoute.trailhead)} />
-          </View>
-        ) : null}
-
-        {detail && detail.bestSeason ? (
-          <View style={styles.seasonBubble}>
-            <SeasonIcon />
-            <Text style={styles.seasonBubbleText}>Best season: <Text style={styles.seasonBubbleValue}>{detail.bestSeason}</Text></Text>
-          </View>
-        ) : null}
-
-        {detail && (
-          <View style={styles.tagRow}>
-            <View style={[styles.difficultyTag, { backgroundColor: DIFFICULTY_COLOR[trail.difficulty] }]}>
-              <Text style={styles.difficultyTagText}>{trail.difficulty}</Text>
-            </View>
-            {detail.tags.map((tag) => (
-              <View key={tag} style={styles.tag}>
-                <Text style={styles.tagText}>{tag}</Text>
-              </View>
-            ))}
-          </View>
-        )}
-
-        <Text style={styles.description}>{trail.description}</Text>
-
-        <NpsAlertsCard
-          alerts={alertsForTrail(parkAlerts, trail, detail?.alertKeywords)}
-          syncedAt={alertsSyncedAt}
-          npsCode={getParkGuide(trail.parkId)?.npsCode}
-          title="NPS alerts mentioning this trail"
-        />
-
-        {detail && (
-          <>
-            <View style={[styles.callout, styles.calloutTip]}>
-              <Image source={MASCOT_TIP} style={styles.calloutMascot} resizeMode="contain" />
-              <View style={styles.calloutTextWrap}>
-                <Text style={styles.calloutLabelTip}>TRAIL TIP</Text>
-                <Text style={styles.calloutTextTip}>{detail.trailTip}</Text>
-              </View>
-            </View>
-            <View style={[styles.callout, styles.calloutFact]}>
-              <Image source={MASCOT_THINKING} style={styles.calloutMascot} resizeMode="contain" />
-              <View style={styles.calloutTextWrap}>
-                <Text style={styles.calloutLabelFact}>DID YOU KNOW</Text>
-                <Text style={styles.calloutTextFact}>{detail.didYouKnow}</Text>
-              </View>
-            </View>
-            <VerifiedNote lastVerified={detail.lastVerified} tags={detail.tags} />
-          </>
-        )}
       </ScrollView>
+
+      <View style={[styles.topBar, { top: insets.top + spacing.sm }]} pointerEvents="box-none">
+        <Pressable onPress={() => navigation.goBack()} style={styles.round} accessibilityRole="button" accessibilityLabel="Go back">
+          <Svg width={20} height={20} viewBox="0 0 24 24">
+            <Path d="M15 5l-7 7 7 7" fill="none" stroke={colors.textPrimary} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+          </Svg>
+        </Pressable>
+        <View style={styles.round}>
+          <ReportFlagButton onPress={() => setReportVisible(true)} />
+        </View>
+      </View>
+
+      <WhenSheet
+        visible={asking}
+        question="When did you hike it?"
+        name={trail.name}
+        verb="Hiked"
+        trips={parkTrips}
+        onClose={() => setAsking(false)}
+        onToday={() => {
+          setAsking(false);
+          markToday();
+        }}
+        onDay={(trip, dayNumber) => {
+          setAsking(false);
+          hikeOnTrip(trip, dayNumber);
+        }}
+      />
       <ReportSheet
         visible={reportVisible}
         onClose={() => setReportVisible(false)}
@@ -217,51 +259,47 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
         entryName={trail.name}
         parkId={trail.parkId}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  scroll: { paddingHorizontal: spacing.xl, paddingBottom: spacing['5xl'], gap: spacing.md },
   notFound: { ...typography.body, color: colors.textSecondary, textAlign: 'center', marginTop: spacing.xl },
+  scroll: { paddingBottom: spacing['5xl'] },
+  scene: { width: '100%', justifyContent: 'flex-end' },
+  fade: { height: 90 },
+  topBar: { position: 'absolute', left: spacing.lg, right: spacing.lg, flexDirection: 'row', justifyContent: 'space-between' },
+  round: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.md },
+  flex: { flex: 1 },
+  stretch: { alignSelf: 'stretch' },
 
-  titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  titleTextWrap: { flex: 1 },
-  parkName: { ...typography.labelSmall, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  trailName: { ...typography.h3, color: colors.textPrimary },
+  card: { marginTop: -(250 - 64), marginHorizontal: spacing.xl, padding: spacing.sm, borderRadius: 24, backgroundColor: colors.surfaceWarm, ...shadows.md },
+  frame: { borderWidth: 3, borderRadius: 18, backgroundColor: colors.surface, padding: spacing.md, alignItems: 'center', gap: spacing.sm },
+  cardTop: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
+  number: { ...typography.labelSmall, color: colors.textMuted, flex: 1 },
+  expand: { ...typography.labelSmall, position: 'absolute', left: spacing.sm, bottom: spacing.sm, color: colors.primary, backgroundColor: colors.surface, paddingHorizontal: spacing.md, paddingVertical: 4, borderRadius: radius.full, overflow: 'hidden' },
+  name: { ...typography.h3, color: colors.textPrimary, textAlign: 'center' },
+  description: { ...typography.bodySmall, color: colors.textSecondary, lineHeight: 20, textAlign: 'center' },
+  stats: { alignSelf: 'stretch', flexDirection: 'row', paddingVertical: spacing.sm, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.divider },
+  stat: { flex: 1, alignItems: 'center', paddingHorizontal: 2 },
+  statRule: { borderLeftWidth: 1, borderLeftColor: colors.divider },
+  statValue: { ...typography.h5, color: colors.primary, textAlign: 'center' },
+  label: { ...typography.labelSmall, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5, fontSize: 10 },
 
-  hikedOn: { ...typography.labelSmall, color: colors.sage },
-  trailhead: { gap: spacing.sm },
-  trailheadText: { ...typography.bodySmall, color: colors.textSecondary, textAlign: 'center' },
+  below: { paddingHorizontal: spacing.xl, marginTop: spacing.lg, gap: spacing.lg },
+  notes: { backgroundColor: colors.surface, borderRadius: radius.lg, paddingHorizontal: spacing.lg, ...shadows.md },
+  note: { paddingVertical: spacing.md, gap: 4 },
+  noteRule: { borderTopWidth: 1, borderTopColor: colors.divider },
+  noteText: { ...typography.bodySmall, color: colors.textPrimary, lineHeight: 20 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: 4 },
+  trailhead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  dot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.primary, borderWidth: 2, borderColor: colors.mapCasing, ...shadows.sm },
 
-  statRow: { flexDirection: 'row', gap: spacing.sm },
-  statChip: { flex: 1, backgroundColor: colors.surfaceWarm, borderRadius: radius.md, paddingVertical: spacing.sm, alignItems: 'center', gap: 2 },
-  statValue: { ...typography.labelBold, color: colors.primary, fontSize: 14 },
-  statKey: { ...typography.caption, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.3, fontSize: 9 },
-
-  tagRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.xs },
-  difficultyTag: { paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.full },
-  difficultyTagText: { ...typography.labelSmall, color: colors.textInverse, fontSize: 10 },
-  tag: { paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.full, backgroundColor: colors.cream },
-  tagText: { ...typography.labelSmall, color: colors.brownDark, fontSize: 10 },
-
-  description: { ...typography.body, color: colors.textSecondary, lineHeight: 21 },
-
-  callout: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, borderRadius: radius.md, padding: spacing.md, ...shadows.sm },
-  calloutMascot: { width: 40, height: 46, marginTop: -4 },
-  calloutTextWrap: { flex: 1, gap: 4 },
-  calloutTip: { backgroundColor: colors.cream },
-  calloutFact: { backgroundColor: colors.surfaceWarm },
-  calloutLabelTip: { ...typography.labelSmall, color: colors.orange, fontSize: 10, letterSpacing: 0.4 },
-  calloutLabelFact: { ...typography.labelSmall, color: colors.sage, fontSize: 10, letterSpacing: 0.4 },
-  calloutTextTip: { ...typography.bodySmall, color: colors.brownDark, lineHeight: 19 },
-  calloutTextFact: { ...typography.bodySmall, color: colors.textPrimary, lineHeight: 19 },
-
-  seasonBubble: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, backgroundColor: colors.cream, borderRadius: radius.full, paddingVertical: spacing.xs, paddingHorizontal: spacing.md, alignSelf: 'center' },
-  seasonBubbleText: { ...typography.bodySmall, color: colors.brownDark },
-  seasonBubbleValue: { ...typography.labelBold, color: colors.brownDark, fontSize: 13 },
-
-  checkBadge: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.surfaceWarm, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', marginTop: spacing.xs },
-  checkBadgeCompleted: { backgroundColor: colors.primary, borderColor: colors.primary },
+  more: { marginHorizontal: -spacing.xl },
+  moreContent: { paddingHorizontal: spacing.xl, paddingVertical: spacing.sm, gap: spacing.sm },
+  mini: { width: 150, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, gap: 4, ...shadows.md },
+  miniName: { ...typography.h5, fontSize: 14, lineHeight: 17, minHeight: 34, color: colors.textPrimary },
+  miniMiles: { ...typography.caption, color: colors.textSecondary },
+  miniPill: { marginTop: 2 },
 });

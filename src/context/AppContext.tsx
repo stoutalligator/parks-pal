@@ -5,9 +5,12 @@ import NetInfo from '@react-native-community/netinfo';
 import * as Crypto from 'expo-crypto';
 import type { Session } from '@supabase/supabase-js';
 import { EventNotice, ParkAlert, Park, Trip, TripType, TripTrailEntry, TripDayEntry, WeatherType, Badge, UserStats, UserProfile, ParkStatus, TripActivity, ProfileBackground, ProfileAvatar, Units, Trail, Animal, Plant, TrailDetail, AnimalDetail, PlantDetail, ContentReportInput, TrailCompletionRow, AnimalSightingRow, PlantSightingRow } from '@/types';
+import { placeOnDayOne, storedRating } from '@/data/tripRules';
 import { ALL_PARKS, UPCOMING_PARKS, visibleParks } from '@/data/parks';
 import { ALL_BADGES } from '@/data/badges';
-import { BADGE_PROGRESS } from '@/data/badgeRules';
+import { loadMapSecrets, saveMapSecrets, MAP_SECRETS, MapSecretId } from '@/data/mapSecrets';
+import { successHaptic } from '@/utils/haptics';
+import { BADGE_PROGRESS, badgeTrip } from '@/data/badgeRules';
 import { ALL_TRAILS } from '@/data/trails';
 import { ALL_ANIMALS } from '@/data/animals';
 import { ALL_PLANTS } from '@/data/plants';
@@ -37,6 +40,7 @@ import {
   overlayParkStatus,
   overlayTrailCompletions,
   overlayPlantSightings,
+  overlayAnimalSightings,
   overlayProfile,
   describeOp,
   DescribeLookup,
@@ -68,6 +72,7 @@ export type GuestAction =
   | { type: 'status'; parkId: string; status: ParkStatus }
   | { type: 'trail'; trailId: string; parkId: string; name: string }
   | { type: 'plant'; plantId: string; parkId: string; name: string }
+  | { type: 'animal'; animalId: string; parkId: string; name: string }
   | { type: 'tripForm'; parkId?: string; tripType: TripType }
   | { type: 'tab'; tab: 'LogTrip' | 'TripsTab' | 'ProfileTab' };
 
@@ -236,8 +241,9 @@ async function signedUrlsFromStoragePaths(paths: string[]): Promise<Record<strin
 async function syncTripPhotos(
   tripId: string,
   photos: string[],
-  captions: string[] = []
-): Promise<{ photos: string[]; photoCaptions: string[] }> {
+  captions: string[] = [],
+  days: (number | null)[] = []
+): Promise<{ photos: string[]; photoCaptions: string[]; photoDays: (number | null)[] }> {
   const { data: existingRows } = await supabase
     .from('trip_photos')
     .select('storage_path')
@@ -246,14 +252,16 @@ async function syncTripPhotos(
   const keptPaths = new Set<string>();
   const finalPaths: string[] = [];
   const finalCaptions: string[] = [];
+  const finalDays: (number | null)[] = [];
   let skippedPhotos = 0;
   const refused: Partial<Record<PhotoRejection, number>> = {};
-  for (const [index, photo] of photos.slice(0, 3).entries()) {
+  for (const [index, photo] of photos.slice(0, 60).entries()) {
     const caption = (captions[index] ?? '').trim();
     const existingPath = storagePathFromSignedUrl(photo);
     if (existingPath) {
       finalPaths.push(existingPath);
       finalCaptions.push(caption);
+      finalDays.push(days[index] ?? null);
       keptPaths.add(existingPath);
       continue;
     }
@@ -285,6 +293,7 @@ async function syncTripPhotos(
     }
     finalPaths.push(uploaded.path);
     finalCaptions.push(caption);
+    finalDays.push(days[index] ?? null);
   }
 
   const refusedMessage = rejectionMessage(refused);
@@ -316,14 +325,15 @@ async function syncTripPhotos(
           storage_path,
           slot,
           caption: finalCaptions[slot] || null,
+          day_number: finalDays[slot],
         }))
       );
     if (insertError) throw insertError;
   }
 
   const urlMap = await signedUrlsFromStoragePaths(finalPaths);
-  const shown = finalPaths.map((path, i) => ({ url: urlMap[path], caption: finalCaptions[i] })).filter((p) => !!p.url);
-  return { photos: shown.map((p) => p.url), photoCaptions: shown.map((p) => p.caption) };
+  const shown = finalPaths.map((path, i) => ({ url: urlMap[path], caption: finalCaptions[i], day: finalDays[i] })).filter((p) => !!p.url);
+  return { photos: shown.map((p) => p.url), photoCaptions: shown.map((p) => p.caption), photoDays: shown.map((p) => p.day) };
 }
 
 // Shared row-building for user_trail_completions / user_animal_sightings /
@@ -340,6 +350,7 @@ function buildTrailRows(days: TripDayEntry[], tripId: string, parkId: string): T
       miles: t.miles,
       elevation_gain_ft: t.elevationGainFt,
       day_number: day.dayNumber,
+      edited: t.edited ?? null,
     }))
   );
 }
@@ -391,6 +402,18 @@ function buildDayWeatherRows(days: TripDayEntry[], tripId: string): DayWeatherRo
     }));
 }
 
+// Day 0 is the trip as a whole, whose journal and rating live on the trip row.
+function buildDayJournalRows(days: TripDayEntry[], tripId: string) {
+  return days
+    .filter((day) => day.dayNumber >= 1 && (day.journal?.trim() || day.rating))
+    .map((day) => ({
+      trip_id: tripId,
+      day_number: day.dayNumber,
+      journal: day.journal?.trim() || null,
+      rating: day.rating ?? null,
+    }));
+}
+
 // The flat `activities`/`wildlifeSightings`/`trailsHiked`/miles/elevation
 // fields on Trip stay populated as aggregates across all days — this is
 // what keeps badgeRules.ts and stats working unchanged even though the
@@ -414,6 +437,8 @@ interface AppContextValue {
   eventNotice: EventNotice | null;
   /** The live notice whether or not it's dismissed, so it can be shown again. */
   liveEventNotice: EventNotice | null;
+  /** Records Easter eggs seen on the Home map; all of them earn a secret badge. */
+  findMapSecrets: (ids: MapSecretId[]) => void;
   setEventNoticeHidden: (id: string, hidden: boolean) => void;
   trips: Trip[];
   badges: Badge[];
@@ -455,9 +480,15 @@ interface AppContextValue {
   /** YYYY-MM-DD of the most recent hike or check-off. */
   trailHikedOn: (trailId: string) => string | undefined;
   isAnimalSpotted: (animalId: string) => boolean;
+  markAnimalSpotted: (animalId: string, parkId: string, name: string) => void;
+  unmarkAnimalSpotted: (animalId: string) => void;
   isPlantFound: (plantId: string) => boolean;
   markPlantFound: (plantId: string, parkId: string, name: string) => void;
   unmarkPlantFound: (plantId: string) => void;
+  /** The day (YYYY-MM-DD) a species was first seen, or null if never. */
+  sightingDate: (kind: 'animal' | 'plant', id: string) => string | null;
+  /** Records a sighting on one day of a logged trip that has a day-by-day record. */
+  spotOnTrip: (kind: 'animal' | 'plant', id: string, name: string, tripId: string, dayNumber: number) => void;
   markTrailCompleted: (trailId: string, parkId: string, name: string) => void;
   unmarkTrailCompleted: (trailId: string) => void;
   isTripPending: (tripId: string) => boolean;
@@ -483,6 +514,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [trips, setTrips] = useState<Trip[]>([]);
   const [earnedDates, setEarnedDates] = useState<Record<string, string>>({});
   const earnedIdsRef = useRef<Set<string>>(new Set());
+  // The trip each saved badge is recorded against (null = earned outside a trip).
+  const savedBadgeTripRef = useRef<Record<string, string | null>>({});
+  // Badges earned on a trip that was just deleted, to remove if nothing else still earns them.
+  const atRiskBadgesRef = useRef<{ tripId: string; badgeIds: string[] } | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [session, setSession] = useState<Session | null>(null);
   const [guestMode, setGuestMode] = useState(false);
@@ -862,26 +897,41 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!userId) {
       setEarnedDates({});
       earnedIdsRef.current = new Set();
+      savedBadgeTripRef.current = {};
       setBadgesLoaded(false);
       return;
     }
     if (!silentReloadRef.current) setBadgesLoaded(false);
     loadGateRef.current
       .then(() =>
-        supabase.from('user_badges').select('badge_id, earned_date').eq('user_id', userId).eq('earned', true)
+        supabase.from('user_badges').select('badge_id, earned_date, trip_id').eq('user_id', userId).eq('earned', true)
       )
       .then(({ data, error }) => {
         if (error || !data) return; // keep cached badge dates on a failed load
         syncedRef.current.badges = 'network';
         const dates: Record<string, string> = {};
+        const savedTrips: Record<string, string | null> = {};
         data.forEach((row) => {
           if (row.earned_date) dates[row.badge_id] = row.earned_date;
+          savedTrips[row.badge_id] = row.trip_id;
         });
         // A badge earned offline that hasn't synced yet still counts as earned.
         outboxRef.current.forEach((op) => {
-          if (op.type === 'badge.earn') op.badges.forEach((b) => (dates[b.badgeId] ??= b.earnedAt));
+          if (op.type === 'badge.earn') {
+            op.badges.forEach((b) => {
+              dates[b.badgeId] ??= b.earnedAt;
+              savedTrips[b.badgeId] = b.tripId;
+            });
+          }
+          if (op.type === 'badge.remove') {
+            op.badgeIds.forEach((id) => {
+              delete dates[id];
+              delete savedTrips[id];
+            });
+          }
         });
         setEarnedDates(dates);
+        savedBadgeTripRef.current = savedTrips;
         earnedIdsRef.current = new Set(Object.keys(dates));
       })
       .then(() => {
@@ -904,15 +954,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     loadGateRef.current.then(() => Promise.all([
       supabase
         .from('user_trail_completions')
-        .select('trail_id, trip_id, park_id, name, miles, elevation_gain_ft, day_number, completed_at')
+        .select('trail_id, trip_id, park_id, name, miles, elevation_gain_ft, day_number, completed_at, edited')
         .eq('user_id', userId),
       supabase
         .from('user_animal_sightings')
-        .select('animal_id, trip_id, park_id, name, day_number')
+        .select('animal_id, trip_id, park_id, name, day_number, spotted_at')
         .eq('user_id', userId),
       supabase
         .from('user_plant_sightings')
-        .select('plant_id, trip_id, park_id, name, day_number')
+        .select('plant_id, trip_id, park_id, name, day_number, spotted_at')
         .eq('user_id', userId),
       supabase
         .from('trip_day_activities')
@@ -929,10 +979,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         .order('start_date', { ascending: false }),
       supabase
         .from('trip_photos')
-        .select('trip_id, storage_path, slot, caption')
+        .select('trip_id, storage_path, slot, caption, day_number')
         .eq('user_id', userId),
       loadPendingTrips(userId),
-    ])).then(async ([trailRes, animalRes, plantRes, dayActivityRes, dayWeatherRes, tripRes, photoRes, loadedPendingTrips]) => {
+      supabase
+        .from('trip_day_journal')
+        .select('trip_id, day_number, journal, rating')
+        .eq('user_id', userId),
+    ])).then(async ([trailRes, animalRes, plantRes, dayActivityRes, dayWeatherRes, tripRes, photoRes, loadedPendingTrips, dayJournalRes]) => {
       // Offline, or any one of these failing: supabase-js resolves with an
       // error rather than throwing. A half-loaded set would silently drop trips'
       // photos/days and then be cached as if it were complete, so treat it as
@@ -942,7 +996,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       // table; that just means no plant discoveries, not a failed refresh.
       const plantTableMissing = plantRes.error?.code === '42P01' || plantRes.error?.code === 'PGRST205';
       const refreshFailed =
-        [trailRes, animalRes, dayActivityRes, dayWeatherRes, tripRes, photoRes].some((res) => res.error) ||
+        [trailRes, animalRes, dayActivityRes, dayWeatherRes, tripRes, photoRes, dayJournalRes].some((res) => res.error) ||
         (!!plantRes.error && !plantTableMissing);
       if (refreshFailed) {
         setPendingTrips(loadedPendingTrips);
@@ -957,7 +1011,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const dayWeatherRows: DayWeatherRow[] = dayWeatherRes.data ?? [];
       const photoRows = photoRes.data ?? [];
       setTrailCompletions(overlayTrailCompletions(trailRows, outboxRef.current));
-      setAnimalSightings(animalRows);
+      setAnimalSightings(overlayAnimalSightings(animalRows, outboxRef.current));
       setPlantSightings(overlayPlantSightings(plantRows, outboxRef.current));
       const fetchedTripRows = tripRes.data ?? [];
       const fetchedIds = new Set(fetchedTripRows.map((row) => row.id));
@@ -982,6 +1036,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const tripPlantRows = plantRows.filter((p) => p.trip_id === row.id);
           const tripDayActivityRows = dayActivityRows.filter((a) => a.trip_id === row.id);
           const tripDayWeatherRows = dayWeatherRows.filter((w) => w.trip_id === row.id);
+          const tripJournalRows = (dayJournalRes.data ?? []).filter((j) => j.trip_id === row.id);
           // Keep only photos whose link could be produced, so each caption
           // stays attached to the photo it was written for.
           const tripPhotos = photoRows
@@ -998,11 +1053,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               ...tripPlantRows.map((p) => p.day_number).filter((n): n is number => n != null),
               ...tripDayActivityRows.map((a) => a.day_number),
               ...tripDayWeatherRows.map((w) => w.day_number),
+              ...tripJournalRows.map((j) => j.day_number),
+              ...tripPhotos.map((p) => p.day_number).filter((n): n is number => n != null),
             ])
           ).sort((a, b) => a - b);
           const days: TripDayEntry[] = dayNumbers.map((dayNumber) => ({
             dayNumber,
-            date: addDays(row.start_date, dayNumber - 1),
+            // Day 0 holds what was added to the trip as a whole.
+            date: addDays(row.start_date, Math.max(0, dayNumber - 1)),
             activities: tripDayActivityRows
               .filter((a) => a.day_number === dayNumber)
               .map((a) => ({ activity: a.activity as TripActivity, viewpoint: a.viewpoint ?? undefined })),
@@ -1014,12 +1072,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 miles: t.miles,
                 elevationGainFt: t.elevation_gain_ft,
                 dayNumber,
+                edited: t.edited ?? undefined,
               })),
             wildlifeSightings: tripAnimalRows.filter((a) => a.day_number === dayNumber).map((a) => a.name),
             floraSightings: tripPlantRows.filter((p) => p.day_number === dayNumber).map((p) => p.name),
             weather: tripDayWeatherRows.find((w) => w.day_number === dayNumber)?.weather as WeatherType | undefined,
+            journal: tripJournalRows.find((j) => j.day_number === dayNumber)?.journal ?? undefined,
+            rating: tripJournalRows.find((j) => j.day_number === dayNumber)?.rating ?? undefined,
           }));
-          return {
+          return placeOnDayOne({
             id: row.id,
             parkId: row.park_id,
             tripType: (row.trip_type as TripType) ?? 'logged',
@@ -1029,6 +1090,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             notes: row.notes,
             photos: tripPhotos.map((p) => photoUrlMap[p.storage_path]),
             photoCaptions: tripPhotos.map((p) => p.caption ?? ''),
+            photoDays: tripPhotos.map((p) => p.day_number ?? null),
             weather: row.weather ?? undefined,
             favoriteTrail: row.favorite_trail ?? undefined,
             wildlifeSightings: tripAnimalRows.map((a) => a.name),
@@ -1039,12 +1101,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               miles: t.miles,
               elevationGainFt: t.elevation_gain_ft,
               dayNumber: t.day_number ?? undefined,
+              edited: t.edited ?? undefined,
             })),
             rating: row.rating ?? undefined,
             milesHiked: row.miles_hiked ?? undefined,
             elevationGainFt: row.elevation_gain_ft ?? undefined,
             days: days.length > 0 ? days : undefined,
-          };
+          });
       });
       setTrips(
         [...stillPending, ...overlayTrips(fetchedTrips, outboxRef.current)].sort((a, b) =>
@@ -1100,7 +1163,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (snapshot.trips && synced.trips === 'none') {
         synced.trips = 'cache';
         setTrailCompletions(overlayTrailCompletions(snapshot.trailCompletions ?? [], ops));
-        setAnimalSightings(snapshot.animalSightings ?? []);
+        setAnimalSightings(overlayAnimalSightings(snapshot.animalSightings ?? [], ops));
         setPlantSightings(overlayPlantSightings(snapshot.plantSightings ?? [], ops));
         setPendingTrips(queued);
         setTrips(mergePendingTrips(overlayTrips(snapshot.trips, ops), queued));
@@ -1151,7 +1214,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         .filter((row) => row.trail_id === trailId)
         .map((row) => {
           const trip = trips.find((t) => t.id === row.trip_id);
-          if (trip) return addDays(trip.startDate, (row.day_number ?? 1) - 1);
+          if (trip) return addDays(trip.startDate, Math.max(1, row.day_number ?? 1) - 1);
           if (!row.completed_at) return undefined;
           const at = new Date(row.completed_at);
           return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
@@ -1172,6 +1235,34 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [plantSightings]
   );
 
+  // Kept per account on this device; guests keep their own until they sign up.
+  const secretsOwner = userId ?? 'guest';
+  const [mapSecrets, setMapSecrets] = useState<{ owner: string; found: MapSecretId[] }>({ owner: '', found: [] });
+  useEffect(() => {
+    let current = true;
+    loadMapSecrets(secretsOwner).then((found) => {
+      if (current) setMapSecrets({ owner: secretsOwner, found });
+    });
+    return () => {
+      current = false;
+    };
+  }, [secretsOwner]);
+
+  const findMapSecrets = useCallback(
+    (ids: MapSecretId[]) => {
+      if (mapSecrets.owner !== secretsOwner) return;
+      const fresh = ids.filter((id) => !mapSecrets.found.includes(id));
+      if (fresh.length === 0) return;
+      const found = [...mapSecrets.found, ...fresh];
+      saveMapSecrets(secretsOwner, found);
+      setMapSecrets({ owner: secretsOwner, found });
+      successHaptic();
+      const names = fresh.map((id) => MAP_SECRETS.find((s) => s.id === id)?.name).join(' and ');
+      showToast(`You spotted ${names}! ${found.length} of ${MAP_SECRETS.length} secrets found`, 'success');
+    },
+    [mapSecrets, secretsOwner]
+  );
+
   const badges: Badge[] = useMemo(() => {
     // Only actually-taken trips count toward badge progress — a planned trip
     // hasn't happened yet, so it must not be able to trigger e.g. 'camper' or
@@ -1181,40 +1272,78 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const spottedAnimalIds = animalSightings.map((row) => row.animal_id).filter((id): id is string => !!id);
     return ALL_BADGES.map((badge) => {
       const goal = badge.id === 'parks-all' ? parks.length : badge.goal ?? 1;
-      const rawProgress = BADGE_PROGRESS[badge.id]?.({ parks, trips: loggedTrips, completedTrailIds, spottedAnimalIds }) ?? 0;
+      const rawProgress = BADGE_PROGRESS[badge.id]?.({ parks, trips: loggedTrips, completedTrailIds, spottedAnimalIds, mapSecrets: mapSecrets.found }) ?? 0;
       const progress = Math.min(rawProgress, goal);
       const earned = progress >= goal;
-      return { ...badge, progress, goal, earned, earnedDate: earned ? earnedDates[badge.id] : undefined };
+      const earnedTripId = earned
+        ? badgeTrip(badge.id, goal, { parks, trips: loggedTrips, trails: trailCompletions, animals: animalSightings, mapSecrets: mapSecrets.found })
+        : undefined;
+      return { ...badge, progress, goal, earned, earnedDate: earned ? earnedDates[badge.id] : undefined, earnedTripId };
     });
-  }, [parks, trips, trailCompletions, animalSightings, earnedDates]);
+  }, [parks, trips, trailCompletions, animalSightings, earnedDates, mapSecrets]);
 
   // The first time a badge's live-computed progress clears its goal, freeze
   // an earned_date server-side so "earned N days ago" stays stable rather
   // than recalculating to "today" on every load.
   useEffect(() => {
     if (!session) return;
+
+    const atRisk = atRiskBadgesRef.current;
+    if (atRisk && !trips.some((t) => t.id === atRisk.tripId)) {
+      atRiskBadgesRef.current = null;
+      const lost = atRisk.badgeIds.filter((id) => !badges.some((b) => b.id === id && b.earned));
+      if (lost.length) {
+        lost.forEach((id) => {
+          earnedIdsRef.current.delete(id);
+          delete savedBadgeTripRef.current[id];
+        });
+        queueOp({ type: 'badge.remove', badgeIds: lost });
+        flushInBackground();
+        setEarnedDates((prev) => Object.fromEntries(Object.entries(prev).filter(([id]) => !lost.includes(id))));
+      }
+    }
+
+    const now = new Date().toISOString();
     const newlyEarned = badges.filter((b) => b.earned && !earnedIdsRef.current.has(b.id));
-    if (newlyEarned.length === 0) return;
-    const earnedAt = new Date().toISOString();
+    // Saved badges whose trip is missing or out of date (including every one saved before trips were recorded).
+    const moved =
+      syncedRef.current.badges === 'network'
+        ? badges.filter(
+            (b) => b.earned && earnedIdsRef.current.has(b.id) && b.earnedDate && savedBadgeTripRef.current[b.id] !== (b.earnedTripId ?? null)
+          )
+        : [];
+    if (newlyEarned.length === 0 && moved.length === 0) return;
     // Only pop the celebration once the initial server hydration (badgesLoaded)
     // has actually completed — otherwise the async race between trips/parks
     // loading and user_badges loading would make every already-earned badge
     // look "newly earned" on a plain app open.
-    if (badgesLoaded) celebrateBadges(newlyEarned);
+    if (badgesLoaded && newlyEarned.length) celebrateBadges(newlyEarned);
     newlyEarned.forEach((b) => earnedIdsRef.current.add(b.id));
-    queueOp({
-      type: 'badge.earn',
-      badges: newlyEarned.map((b) => ({ badgeId: b.id, earnedAt, progress: b.progress ?? 0 })),
+    const changed = [...newlyEarned, ...moved];
+    changed.forEach((b) => {
+      savedBadgeTripRef.current[b.id] = b.earnedTripId ?? null;
+    });
+    // The map badge syncs on its own, so that a database without its row yet
+    // can't take other badges earned at the same moment down with it.
+    const groups = [changed.filter((b) => b.id !== 'off-the-map'), changed.filter((b) => b.id === 'off-the-map')];
+    groups.forEach((group) => {
+      if (group.length === 0) return;
+      queueOp({
+        type: 'badge.earn',
+        badges: group.map((b) => ({ badgeId: b.id, earnedAt: b.earnedDate ?? now, progress: b.progress ?? 0, tripId: b.earnedTripId ?? null })),
+      });
     });
     flushInBackground();
-    setEarnedDates((prev) => {
-      const next = { ...prev };
-      newlyEarned.forEach((b) => {
-        next[b.id] = earnedAt;
+    if (newlyEarned.length) {
+      setEarnedDates((prev) => {
+        const next = { ...prev };
+        newlyEarned.forEach((b) => {
+          next[b.id] = now;
+        });
+        return next;
       });
-      return next;
-    });
-  }, [badges, session, badgesLoaded, queueOp, flushInBackground]);
+    }
+  }, [badges, trips, session, badgesLoaded, queueOp, flushInBackground]);
 
   // Lets a user hand-check a trail that was part of a custom/combined route
   // they logged rather than picked from the catalog. Recorded as a
@@ -1239,12 +1368,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     flushInBackground();
   }, [queueOp, flushInBackground, requireAccount]);
 
+  // Spotted outside a logged trip: a trip_id-less row, like a found plant.
+  const markAnimalSpotted = useCallback((animalId: string, parkId: string, name: string) => {
+    if (!requireAccount({ type: 'animal', animalId, parkId, name })) return;
+    if (animalSightings.some((row) => row.animal_id === animalId)) return;
+    const row: AnimalSightingRow = { animal_id: animalId, trip_id: null, park_id: parkId, name, spotted_at: new Date().toISOString() };
+    setAnimalSightings((prev) => [...prev, row]);
+    queueOp({ type: 'animal.spot', row });
+    flushInBackground();
+  }, [animalSightings, queueOp, flushInBackground, requireAccount]);
+
+  // Only clears the manual mark; a sighting logged on a trip stays.
+  const unmarkAnimalSpotted = useCallback((animalId: string) => {
+    if (!requireAccount()) return;
+    setAnimalSightings((prev) => prev.filter((row) => !(row.animal_id === animalId && row.trip_id === null)));
+    queueOp({ type: 'animal.unspot', animalId });
+    flushInBackground();
+  }, [queueOp, flushInBackground, requireAccount]);
+
   // Same as markTrailCompleted: a trip_id-less row, for a plant found
   // outside a logged trip.
   const markPlantFound = useCallback((plantId: string, parkId: string, name: string) => {
     if (!requireAccount({ type: 'plant', plantId, parkId, name })) return;
     if (plantSightings.some((row) => row.plant_id === plantId)) return;
-    const row: PlantSightingRow = { plant_id: plantId, trip_id: null, park_id: parkId, name };
+    const row: PlantSightingRow = { plant_id: plantId, trip_id: null, park_id: parkId, name, spotted_at: new Date().toISOString() };
     setPlantSightings((prev) => [...prev, row]);
     queueOp({ type: 'plant.find', row });
     flushInBackground();
@@ -1257,6 +1404,65 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     queueOp({ type: 'plant.unfind', plantId });
     flushInBackground();
   }, [queueOp, flushInBackground, requireAccount]);
+
+  const sightingDate = useCallback(
+    (kind: 'animal' | 'plant', id: string) => {
+      const rows: { trip_id: string | null; day_number?: number | null; spotted_at?: string }[] =
+        kind === 'animal' ? animalSightings.filter((r) => r.animal_id === id) : plantSightings.filter((r) => r.plant_id === id);
+      const dates = rows.map((row) => {
+        const trip = row.trip_id ? trips.find((t) => t.id === row.trip_id) : undefined;
+        if (trip) return addDays(trip.startDate, Math.max(1, row.day_number ?? 1) - 1);
+        const when = row.spotted_at ? new Date(row.spotted_at) : new Date();
+        return `${when.getFullYear()}-${String(when.getMonth() + 1).padStart(2, '0')}-${String(when.getDate()).padStart(2, '0')}`;
+      });
+      return dates.sort()[0] ?? null;
+    },
+    [animalSightings, plantSightings, trips]
+  );
+
+  // Adds just the one row, rather than saving the whole trip again.
+  const spotOnTrip = useCallback(
+    (kind: 'animal' | 'plant', id: string, name: string, tripId: string, dayNumber: number) => {
+      if (!requireAccount()) return;
+      const trip = trips.find((t) => t.id === tripId);
+      if (!trip) return;
+      const days = trip.days ?? [];
+      const updated: Trip = {
+        ...trip,
+        // A day with nothing logged yet has no entry, so one is added for it.
+        days: (days.some((day) => day.dayNumber === dayNumber)
+          ? days
+          : [...days, { dayNumber, date: addDays(trip.startDate, Math.max(0, dayNumber - 1)), activities: [], trailsHiked: [], wildlifeSightings: [], floraSightings: [] }].sort(
+              (x, y) => x.dayNumber - y.dayNumber
+            )
+        ).map((day) =>
+          day.dayNumber !== dayNumber
+            ? day
+            : kind === 'animal'
+              ? { ...day, wildlifeSightings: [...day.wildlifeSightings, name] }
+              : { ...day, floraSightings: [...(day.floraSightings ?? []), name] }
+        ),
+        wildlifeSightings: kind === 'animal' ? [...(trip.wildlifeSightings ?? []), name] : trip.wildlifeSightings,
+        floraSightings: kind === 'plant' ? [...(trip.floraSightings ?? []), name] : trip.floraSightings,
+      };
+      setTrips((prev) => prev.map((t) => (t.id === tripId ? updated : t)));
+      const shared = { trip_id: tripId, park_id: trip.parkId, name, day_number: dayNumber };
+      // A trip still waiting to upload carries the sighting in its own days.
+      const pending = pendingTripsRef.current.some((t) => t.id === tripId);
+      if (pending) commitPendingTrips((prev) => prev.map((t) => (t.id === tripId ? updated : t)));
+      if (kind === 'animal') {
+        const row: AnimalSightingRow = { animal_id: id, ...shared };
+        setAnimalSightings((prev) => [...prev, row]);
+        if (!pending) queueOp({ type: 'animal.spot', row });
+      } else {
+        const row: PlantSightingRow = { plant_id: id, ...shared };
+        setPlantSightings((prev) => [...prev, row]);
+        if (!pending) queueOp({ type: 'plant.find', row });
+      }
+      flushInBackground();
+    },
+    [trips, commitPendingTrips, queueOp, flushInBackground, requireAccount]
+  );
 
   // A user flagging a trail/animal/plant as wrong. It's queued like any other change,
   // so a report made with no signal isn't lost — it goes out on reconnect.
@@ -1353,8 +1559,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     let photos = trip.photos;
     let photoCaptions = trip.photoCaptions;
+    let photoDays = trip.photoDays;
     if (photos.length || opts.isEdit) {
-      const synced = await syncTripPhotos(trip.id, photos, photoCaptions);
+      const synced = await syncTripPhotos(trip.id, photos, photoCaptions, photoDays);
+      photoDays = synced.photoDays;
       photos = synced.photos;
       photoCaptions = synced.photoCaptions;
     }
@@ -1367,6 +1575,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         supabase.from('user_plant_sightings').delete().eq('trip_id', trip.id),
         supabase.from('trip_day_activities').delete().eq('trip_id', trip.id),
         supabase.from('trip_day_weather').delete().eq('trip_id', trip.id),
+        supabase.from('trip_day_journal').delete().eq('trip_id', trip.id),
       ]);
       const trailRows = buildTrailRows(days, trip.id, trip.parkId);
       const animalRows = buildAnimalRows(days, trip.id, trip.parkId, animals);
@@ -1396,9 +1605,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const { error } = await supabase.from('trip_day_weather').insert(weatherRows);
         if (error) throw error;
       }
+      const journalRows = buildDayJournalRows(days, trip.id);
+      if (journalRows.length) {
+        const { error } = await supabase.from('trip_day_journal').insert(journalRows);
+        if (error) throw error;
+      }
     }
 
-    return { ...trip, photos, photoCaptions };
+    return { ...trip, photos, photoCaptions, photoDays };
   }, [animals, plants]);
 
   // Removes a trip server-side, including its photo files (Storage objects
@@ -1459,14 +1673,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           if (error) throw error;
           return;
         }
+        case 'animal.spot': {
+          if (!op.row.animal_id) return;
+          const query = supabase
+            .from('user_animal_sightings')
+            .select('animal_id')
+            .eq('animal_id', op.row.animal_id);
+          const { data, error } = await (op.row.trip_id ? query.eq('trip_id', op.row.trip_id) : query.is('trip_id', null)).limit(1);
+          if (error) throw error;
+          if (data?.length) return; // already recorded — a replay must not duplicate it
+          const { error: insertError } = await supabase.from('user_animal_sightings').insert(op.row);
+          if (insertError) throw insertError;
+          return;
+        }
+        case 'animal.unspot': {
+          const { error } = await supabase
+            .from('user_animal_sightings')
+            .delete()
+            .eq('animal_id', op.animalId)
+            .is('trip_id', null);
+          if (error) throw error;
+          return;
+        }
         case 'plant.find': {
           if (!op.row.plant_id) return;
-          const { data, error } = await supabase
+          const query = supabase
             .from('user_plant_sightings')
             .select('plant_id')
-            .eq('plant_id', op.row.plant_id)
-            .is('trip_id', null)
-            .limit(1);
+            .eq('plant_id', op.row.plant_id);
+          const { data, error } = await (op.row.trip_id ? query.eq('trip_id', op.row.trip_id) : query.is('trip_id', null)).limit(1);
           if (error) throw error;
           if (data?.length) return; // already recorded — a replay must not duplicate it
           const { error: insertError } = await supabase.from('user_plant_sightings').insert(op.row);
@@ -1498,9 +1733,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         }
         case 'badge.earn': {
           const { error } = await supabase.from('user_badges').upsert(
-            op.badges.map((b) => ({ badge_id: b.badgeId, earned: true, earned_date: b.earnedAt, progress: b.progress })),
+            op.badges.map((b) => ({ badge_id: b.badgeId, earned: true, earned_date: b.earnedAt, progress: b.progress, trip_id: b.tripId ?? null })),
             { onConflict: 'user_id,badge_id' }
           );
+          if (error) throw error;
+          return;
+        }
+        case 'badge.remove': {
+          const { error } = await supabase.from('user_badges').delete().in('badge_id', op.badgeIds);
           if (error) throw error;
           return;
         }
@@ -1667,6 +1907,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       parkName: (id) => parks.find((p) => p.id === id)?.name ?? id,
       trailName: (id) => trails.find((t) => t.id === id)?.name ?? id,
       plantName: (id) => plants.find((p) => p.id === id)?.name ?? id,
+      animalName: (id) => animals.find((a) => a.id === id)?.name ?? id,
       badgeName: (id) => ALL_BADGES.find((b) => b.id === id)?.name ?? id,
     };
     const newTrips = pendingTrips.map((t) => ({
@@ -1689,7 +1930,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const elevationGainFt = aggregate?.elevationGainFt ?? trip.trailsHiked?.reduce((acc, t) => acc + t.elevationGainFt, 0) ?? trip.elevationGainFt;
 
     const tripId = Crypto.randomUUID();
-    const newTrip: Trip = { ...trip, activities, wildlifeSightings, floraSightings, trailsHiked, milesHiked, elevationGainFt, id: tripId };
+    const newTrip: Trip = { ...trip, activities, wildlifeSightings, floraSightings, trailsHiked, milesHiked, elevationGainFt, rating: storedRating(trip), id: tripId };
 
     // Show it right away, before any network attempt — the point of this
     // queue is that "did this save" shouldn't wait on connectivity.
@@ -1804,7 +2045,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const trailsHiked = aggregate?.trailsHiked ?? trip.trailsHiked;
     const milesHiked = aggregate?.milesHiked ?? trip.milesHiked;
     const elevationGainFt = aggregate?.elevationGainFt ?? trip.elevationGainFt;
-    const updatedTrip: Trip = { ...trip, activities, wildlifeSightings, floraSightings, trailsHiked, milesHiked, elevationGainFt };
+    const updatedTrip: Trip = { ...trip, activities, wildlifeSightings, floraSightings, trailsHiked, milesHiked, elevationGainFt, rating: storedRating(trip) };
     await saveTripChanges(updatedTrip);
 
     // Editing a still-planned trip onto a different park moves the
@@ -1840,7 +2081,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const trailsHiked = aggregate?.trailsHiked ?? trip.trailsHiked;
     const milesHiked = aggregate?.milesHiked ?? trip.trailsHiked?.reduce((acc, t) => acc + t.miles, 0) ?? trip.milesHiked;
     const elevationGainFt = aggregate?.elevationGainFt ?? trip.trailsHiked?.reduce((acc, t) => acc + t.elevationGainFt, 0) ?? trip.elevationGainFt;
-    const completedTrip: Trip = { ...trip, tripType: 'logged', activities, wildlifeSightings, floraSightings, trailsHiked, milesHiked, elevationGainFt };
+    const completedTrip: Trip = { ...trip, tripType: 'logged', activities, wildlifeSightings, floraSightings, trailsHiked, milesHiked, elevationGainFt, rating: storedRating(trip) };
 
     setParks((prev) => prev.map((p) => (p.id === trip.parkId ? { ...p, status: 'visited' } : p)));
     const isFavorite = parks.find((p) => p.id === trip.parkId)?.isFavorite ?? false;
@@ -1855,6 +2096,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     // Only a trip that has never reached the server is "pending" here — one
     // with just a queued edit does exist server-side and must be deleted there.
     const wasPending = pendingTripsRef.current.some((t) => t.id === tripId);
+    atRiskBadgesRef.current = { tripId, badgeIds: badges.filter((b) => b.earnedTripId === tripId).map((b) => b.id) };
     setTrips((prev) => prev.filter((t) => t.id !== tripId));
     if (wasPending) {
       // No row exists server-side yet for a still-queued trip — nothing to
@@ -1887,7 +2129,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         updateParkStatus(deletedTrip.parkId, 'notVisited');
       }
     }
-  }, [trips, parks, updateParkStatus, commitPendingTrips, queueOp, flushInBackground]);
+  }, [trips, parks, badges, updateParkStatus, commitPendingTrips, queueOp, flushInBackground]);
 
   // Patches profile fields without touching onboarding_complete — used by
   // Settings screens editing an already-onboarded profile. completeOnboarding
@@ -1974,6 +2216,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       case 'trail':
         markTrailCompleted(action.trailId, action.parkId, action.name);
         return;
+      case 'animal':
+        markAnimalSpotted(action.animalId, action.parkId, action.name);
+        return;
       case 'plant':
         markPlantFound(action.plantId, action.parkId, action.name);
         return;
@@ -1988,13 +2233,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       case 'tab':
         if (!navigationRef.isReady()) return;
         if (action.tab === 'LogTrip') {
-          navigationRef.navigate('Main', { screen: 'LogTrip', params: { screen: 'TripChooser' } });
+          navigationRef.navigate('Main', { screen: 'LogTrip', params: { screen: 'LogTripForm' } });
         } else {
           navigationRef.navigate('Main', { screen: action.tab });
         }
         return;
     }
-  }, [session, dataLoading, parks, toggleFavorite, updateParkStatus, markTrailCompleted, markPlantFound]);
+  }, [session, dataLoading, parks, toggleFavorite, updateParkStatus, markTrailCompleted, markPlantFound, markAnimalSpotted]);
 
   const signOut = useCallback(async () => {
     await supabase.auth.signOut();
@@ -2044,6 +2289,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         alertsSyncedAt,
         eventNotice,
         liveEventNotice,
+        findMapSecrets,
         setEventNoticeHidden,
         trips,
         badges,
@@ -2078,9 +2324,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         isTrailCompleted,
         trailHikedOn,
         isAnimalSpotted,
+        markAnimalSpotted,
+        unmarkAnimalSpotted,
         isPlantFound,
         markPlantFound,
         unmarkPlantFound,
+        sightingDate,
+        spotOnTrip,
         markTrailCompleted,
         unmarkTrailCompleted,
         isTripPending,

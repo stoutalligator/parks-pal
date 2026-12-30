@@ -1,0 +1,156 @@
+{
+  "cuyahoga-valley-plateau": {
+    "miles": 4.6,
+    "climbFt": 200,
+    "routeType": "loop",
+    "trailhead": "Oak Hill Trailhead, Oak Hill Road",
+    "endPoint": "Back at the trailhead",
+    "source": "nps",
+    "url": "https://www.nps.gov/cuva/planyourvisit/hiking.htm",
+    "checked": "2026-12-30",
+    "note": "Park map also says 4.9"
+  },
+  "indiana-dunes-west-beach": {
+    "miles": 0.9,
+    "climbFt": 81,
+    "routeType": "loop",
+    "trailhead": "West Beach parking lot, 376 N County Line Road",
+    "endPoint": "270 stairs to the lake overlook, then back",
+    "source": "nps",
+    "url": "https://www.nps.gov/places/west-beach-trails.htm",
+    "checked": "2026-12-30",
+    "note": "Loop 1 of the 3-loop system (3.4 mi)"
+  },
+  "voyageurs-oberholtzer": {
+    "miles": 1.6,
+    "climbFt": null,
+    "routeType": "loop",
+    "trailhead": "South side of Rainy Lake Visitor Center",
+    "endPoint": "Two overlooks, back at the start",
+    "source": "nps",
+    "url": "https://www.nps.gov/thingstodo/oberholtzer-trail.htm",
+    "checked": "2026-12-30",
+    "note": "Page video says 1.7"
+  },
+  "wind-cave-lookout-point": {
+    "miles": 4.4,
+    "climbFt": null,
+    "routeType": "outAndBack",
+    "trailhead": "Highway 87, north of the visitor center",
+    "endPoint": "Beaver Creek",
+    "source": "nps",
+    "url": "https://www.nps.gov/wica/planyourvisit/hiking.htm",
+    "checked": "2026-12-30",
+    "note": "2.2 mi one way"
+  },
+  "hot-springs-peak": {
+    "miles": 1.2,
+    "climbFt": 400,
+    "routeType": "outAndBack",
+    "trailhead": "Grand Promenade, stairs behind the Shell Fountain",
+    "endPoint": "Hot Springs Mountain Tower",
+    "source": "nps",
+    "url": "https://www.nps.gov/thingstodo/hike-the-peak-trail-to-the-hot-springs-mountain-tower.htm",
+    "checked": "2026-12-30",
+    "note": "Page gives 0.6 mi, read as one way"
+  },
+  "canyonlands-upheaval-dome": {
+    "miles": 1.2,
+    "climbFt": 115,
+    "routeType": "outAndBack",
+    "trailhead": "Upheaval Dome parking area",
+    "endPoint": "Second overlook",
+    "source": "nps",
+    "url": "https://www.nps.gov/places/upheaval-dome-overlook-trails.htm",
+    "checked": "2026-12-30",
+    "note": "First overlook is 0.6 round trip"
+  },
+  "carlsbad-caverns-slaughter-canyon": {
+    "miles": 1.0,
+    "climbFt": 500,
+    "routeType": "outAndBack",
+    "trailhead": "Slaughter Canyon parking area",
+    "endPoint": "Cave entrance",
+    "source": "nps",
+    "url": "https://www.nps.gov/cave/slaughter-canyon-cave-trail.htm",
+    "checked": "2026-12-30",
+    "note": "0.5 mi one way; closed for flood damage (page dated 2026-10-28)"
+  },
+  "channel-islands-torrey-pines": {
+    "miles": 5.0,
+    "climbFt": null,
+    "routeType": "outAndBack",
+    "trailhead": "Bechers Bay pier, Santa Rosa Island",
+    "endPoint": "Base of the pine grove",
+    "source": "nps",
+    "url": "https://www.nps.gov/places/torrey-pines-hike.htm",
+    "checked": "2026-12-30",
+    "note": "7.5 mi as a loop over the grove"
+  },
+  "pinnacles-condor-gulch": {
+    "miles": 3.4,
+    "climbFt": 1100,
+    "routeType": "outAndBack",
+    "trailhead": "Bear Gulch Day Use Area",
+    "endPoint": "High Peaks Trail junction",
+    "source": "nps",
+    "url": "https://www.nps.gov/pinn/planyourvisit/trails.htm",
+    "checked": "2026-12-30",
+    "note": "1.7 mi one way; overlook at 1 mi"
+  },
+  "haleakala-supply-trail": {
+    "miles": 4.6,
+    "climbFt": 975,
+    "routeType": "outAndBack",
+    "trailhead": "Near Hosmer Grove",
+    "endPoint": "Junction with the Halemau'u Trail",
+    "source": "nps",
+    "url": "https://www.nps.gov/hale/planyourvisit/hiking.htm",
+    "checked": "2026-12-30",
+    "note": ""
+  },
+  "national-park-samoa-lower-sauma-ridge": {
+    "miles": 0.4,
+    "climbFt": 232,
+    "routeType": "outAndBack",
+    "trailhead": "Afono Pass road",
+    "endPoint": "Archaeological site and overlook",
+    "source": "nps",
+    "url": "https://www.nps.gov/thingstodo/lower-sauma-ridge-trail.htm",
+    "checked": "2026-12-30",
+    "note": "Trailhead not named on the page"
+  },
+  "denali-eielson-alpine": {
+    "miles": 2.0,
+    "climbFt": 1000,
+    "routeType": "outAndBack",
+    "trailhead": "Across the road from Eielson Visitor Center",
+    "endPoint": "Ridge top",
+    "source": "guide",
+    "url": "https://www.theoutbound.com/alaska/hiking/hike-the-eielson-alpine-trail-denali-np",
+    "checked": "2026-12-30",
+    "note": "User-added listing; no NPS figure found"
+  },
+  "kenai-fjords-marmot-meadows": {
+    "miles": 3.0,
+    "climbFt": 1259,
+    "routeType": "outAndBack",
+    "trailhead": "Harding Icefield Trail register",
+    "endPoint": "Marmot Meadows viewpoint",
+    "source": "nps",
+    "url": "https://www.nps.gov/kefj/planyourvisit/upload/NPS-Kenai-Fjords-HIT-Map-508.pdf",
+    "checked": "2026-12-30",
+    "note": "1.5 mi one way, 426 to 1685 ft"
+  },
+  "chiricahua-silver-spur-meadow": {
+    "miles": 3.0,
+    "climbFt": null,
+    "routeType": "outAndBack",
+    "trailhead": "Faraway Ranch parking",
+    "endPoint": "Visitor Center",
+    "source": "nps",
+    "url": "https://www.nps.gov/chir/planyourvisit/upload/2026_Park_Hiking_Guide_8x14_Remediated.pdf",
+    "checked": "2026-12-30",
+    "note": "Listed as Faraway Ranch to Visitor Center, 3 mi round trip"
+  }
+}

@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert, Dimensions, Platform, NativeSyntheticEvent, NativeScrollEvent } from 'react-native';
+import { PickChip } from '@/components/Pills';
+import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert, Dimensions, Platform, NativeSyntheticEvent, NativeScrollEvent, ImageSourcePropType } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import Svg, { Path, Polygon, Circle, Line, Polyline } from 'react-native-svg';
-import { useNavigation, useFocusEffect, useRoute, StackActions } from '@react-navigation/native';
+import { useNavigation, useRoute, StackActions } from '@react-navigation/native';
 import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
 import {
@@ -20,42 +21,28 @@ import {
   Animal,
   Plant,
   Units,
+  TripType,
 } from '@/types';
 import { getParkGuide } from '@/data/parkGuides';
 import PrimaryButton from '@/components/PrimaryButton';
+import SecondaryButton from '@/components/SecondaryButton';
+import { TRAIL_ROUTES } from '@/data/trailRoutes';
+import { ANIMAL_ART } from '@/data/animalArt';
+import { PLANT_ART } from '@/data/plantArt';
 import PhotoCaptionSheet from '@/components/PhotoCaptionSheet';
 import { preparePhoto } from '@/lib/photos';
-import DateRangePicker from '@/components/DateRangePicker';
+import TripTicket, { TripSheets, PillSwitch } from './TripTicket';
 import { showToast } from '@/components/Toast';
 import { convertMiles, convertFeet, toMiles, toFeet, distanceLabel, elevationLabel } from '@/utils/units';
 import { formatDateRange, addDays, dayCountBetween, parseLocalDate, todayDateString } from '@/utils/dates';
-import { successHaptic } from '@/utils/haptics';
+import { successHaptic, selectHaptic } from '@/utils/haptics';
 import { MONTH_ABBR, isInBloom } from '@/utils/bloom';
 import { FieldGuideIcon, FlowerIcon } from '@/components/FieldGuideIcons';
+import Paper from '@/components/Paper';
+import TapedPage, { JOURNAL_LINE } from '@/components/trips/TapedPage';
+import { photoLimit, spreadNote, toDayByDay, toWholeTrip } from '@/data/tripRules';
 
 type FormMode = 'plan' | 'log' | 'complete';
-
-const HERO_ACTIVITY_IMAGES: number[] = [
-  require('@/assets/activities/pal-hiking.png'),
-  require('@/assets/activities/pal-camping.png'),
-  require('@/assets/activities/pal-wildlife-viewing.png'),
-  require('@/assets/activities/pal-kayaking.png'),
-  require('@/assets/activities/pal-scenic-drive.png'),
-  require('@/assets/activities/pal-photography.png'),
-  require('@/assets/activities/pal-backpacking.png'),
-  require('@/assets/activities/pal-stargazing.png'),
-  require('@/assets/activities/pal-fishing.png'),
-  require('@/assets/activities/pal-horseback-riding.png'),
-  require('@/assets/activities/pal-nature-walk.png'),
-  require('@/assets/activities/pal-waterfall-hike.png'),
-  require('@/assets/activities/pal-picnic.png'),
-  require('@/assets/activities/pal-rock-climbing.png'),
-  require('@/assets/activities/pal-winter-activity.png'),
-];
-
-function randomHeroImage(): number {
-  return HERO_ACTIVITY_IMAGES[Math.floor(Math.random() * HERO_ACTIVITY_IMAGES.length)];
-}
 
 function BackArrowIcon() {
   return (
@@ -472,6 +459,14 @@ function CloseIcon({ color, size = 10 }: { color: string; size?: number }) {
   );
 }
 
+function JournalIcon({ color }: { color: string }) {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
+
 function CheckIcon({ color, size = 14 }: { color: string; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 12 12">
@@ -479,42 +474,6 @@ function CheckIcon({ color, size = 14 }: { color: string; size?: number }) {
     </Svg>
   );
 }
-
-function ChevronIcon({ expanded }: { expanded: boolean }) {
-  return (
-    <Svg width={14} height={14} viewBox="0 0 14 14" style={expanded ? styles.chevronExpanded : undefined}>
-      <Path d="M3 5l4 4 4-4" fill="none" stroke={colors.textSecondary} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-    </Svg>
-  );
-}
-
-interface AccordionProps {
-  title: string;
-  summary: string;
-  expanded: boolean;
-  onToggle: () => void;
-  children: React.ReactNode;
-}
-
-// Each field group (Park, Dates, Activities, Trails, Wildlife, Notes,
-// Photos) collapses into a one-line summary until tapped — the form used to
-// show everything at once, which made it feel long and hard to scan.
-function Accordion({ title, summary, expanded, onToggle, children }: AccordionProps) {
-  return (
-    <View style={styles.accordionCard}>
-      <TouchableOpacity style={styles.accordionHeader} onPress={onToggle} activeOpacity={0.75}>
-        <View style={styles.accordionHeaderText}>
-          <Text style={styles.accordionTitle}>{title}</Text>
-          <Text style={styles.accordionSummary} numberOfLines={1}>{summary}</Text>
-        </View>
-        <ChevronIcon expanded={expanded} />
-      </TouchableOpacity>
-      {expanded && <View style={styles.accordionBody}>{children}</View>}
-    </View>
-  );
-}
-
-const MAX_PHOTOS = 3;
 
 const DIFFICULTY_RANK: Record<TrailDifficulty, number> = { Easy: 0, Moderate: 1, Hard: 2 };
 const RARITY_RANK: Record<AnimalRarity, number> = { Common: 0, Uncommon: 1, Rare: 2 };
@@ -561,7 +520,7 @@ function RatingStarIcon({ filled, size = 26 }: { filled: boolean; size?: number 
     <Svg width={size} height={size} viewBox="0 0 24 24">
       <Polygon
         points="12,2 14.9,9 22.5,9.3 16.4,14 18.5,21.3 12,17.1 5.5,21.3 7.6,14 1.5,9.3 9.1,9"
-        fill={filled ? colors.orange : colors.divider}
+        fill={filled ? colors.orange : colors.border}
       />
     </Svg>
   );
@@ -576,11 +535,27 @@ interface DayFormState {
   wildlife: string[];
   flora: string[];
   weather?: WeatherType;
+  journal?: string;
+  rating?: number;
 }
 
 function emptyDay(): DayFormState {
   return { activities: [], trails: [], wildlife: [], flora: [] };
 }
+
+/** Day number for things added to the trip as a whole rather than to one day. */
+const WHOLE_TRIP = 0;
+
+const hasContent = (e: DayFormState | undefined) =>
+  !!e && (e.activities.length + e.trails.length + e.wildlife.length + e.flora.length > 0 || !!e.weather || !!e.journal?.trim() || !!e.rating);
+
+const countItems = (e: DayFormState) => e.activities.length + e.trails.length + e.wildlife.length + e.flora.length + (e.weather ? 1 : 0) + (e.journal?.trim() ? 1 : 0) + (e.rating ? 1 : 0);
+
+// A trip opens on the whole-trip page when that's all it has.
+const startsByDay = (trip: { days?: TripDayEntry[]; notes?: string } | undefined) =>
+  !!trip?.days?.some((d) => d.dayNumber !== WHOLE_TRIP) || (!trip?.days?.length && !trip?.notes?.trim());
+
+type Pages = { notes: string; rating: number; days: Record<number, DayFormState>; photoDays: (number | null)[] };
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const PAGE_WIDTH = SCREEN_WIDTH - spacing.xl * 2;
@@ -599,55 +574,32 @@ interface DayPageProps {
   value: DayFormState;
   onChange: (next: DayFormState) => void;
   width: number;
+  tab: DayTab;
+  onTab: (tab: DayTab) => void;
+  /** This page's journal and rating: a day's own, or the trip's on the whole-trip page. */
+  journal: string;
+  onJournal: (text: string) => void;
+  rating: number;
+  onRating: (rating: number) => void;
+  wholeTrip: boolean;
+  /** This page's photos; `index` is the photo's place in the trip's list. */
+  photos: { uri: string; caption: string; index: number }[];
+  photosLeft: number;
+  onAddPhoto: () => void;
+  onRemovePhoto: (index: number) => void;
+  onCaption: (index: number) => void;
+  photoHint?: string;
 }
 
-type DaySectionKey = 'trails' | 'discoveries' | 'weather';
+type DaySectionKey = 'activities' | 'trails' | 'discoveries' | 'weather' | 'journal';
+type DayTab = DaySectionKey;
 
-// A collapsible group on a day page: a one-line summary while closed, so a
-// day reads at a glance and the page stays short.
-function DaySection({
-  icon,
-  title,
-  summary,
-  filled,
-  expanded,
-  onToggle,
-  children,
-}: {
-  icon: React.ReactElement;
-  title: string;
-  summary: string;
-  filled: boolean;
-  expanded: boolean;
-  onToggle: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <View style={[styles.daySection, expanded && styles.daySectionOpen]}>
-      <TouchableOpacity
-        style={styles.daySectionHeader}
-        onPress={onToggle}
-        activeOpacity={0.75}
-        accessibilityRole="button"
-        accessibilityState={{ expanded }}
-      >
-        <View style={styles.daySectionIcon}>{icon}</View>
-        <View style={styles.daySectionText}>
-          <Text style={styles.daySectionTitle}>{title}</Text>
-          <Text style={[styles.daySectionSummary, filled && styles.daySectionSummaryFilled]} numberOfLines={1}>
-            {summary}
-          </Text>
-        </View>
-        <ChevronIcon expanded={expanded} />
-      </TouchableOpacity>
-      {expanded && <View style={styles.daySectionBody}>{children}</View>}
-    </View>
-  );
-}
+const TAB_LABEL: Record<DayTab, string> = { activities: 'Activities', trails: 'Trails', discoveries: 'Sightings', weather: 'Weather', journal: 'Journal' };
 
 interface DiscoveryChip {
   key: string;
   name: string;
+  art?: ImageSourcePropType;
   blooming?: boolean;
 }
 
@@ -703,18 +655,27 @@ function DiscoveryPanel({
         ) : null}
       </View>
       {chips.length > 0 && (
-        <View style={styles.discoveryChipRow}>
+        <View style={styles.artGrid}>
           {chips.map((chip) => {
             const active = isSelected(chip.name);
             return (
               <TouchableOpacity
                 key={chip.key}
-                style={[styles.animalChip, styles.discoveryChip, active && styles.animalChipActive]}
-                onPress={() => onToggle(chip.name)}
+                style={styles.artCell}
+                onPress={() => {
+                  selectHaptic();
+                  onToggle(chip.name);
+                }}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={chip.name}
               >
-                {chip.blooming && <View style={[styles.bloomDot, active && styles.bloomDotActive]} />}
-                <Text style={[styles.animalChipText, active && styles.animalChipTextActive]}>{chip.name}</Text>
+                <View style={[styles.artRing, active && styles.artRingOn]}>
+                  {chip.art ? <Image source={chip.art} style={styles.art} /> : <View style={[styles.art, styles.artMissing]}>{icon}</View>}
+                  {chip.blooming ? <View style={[styles.bloomDot, styles.artBloom]} /> : null}
+                </View>
+                <Text style={[styles.artName, active && styles.artNameOn]} numberOfLines={2}>{chip.name}</Text>
               </TouchableOpacity>
             );
           })}
@@ -723,12 +684,14 @@ function DiscoveryPanel({
       {custom.length > 0 && (
         <View style={styles.discoveryChipRow}>
           {custom.map((name) => (
-            <View key={name} style={styles.customTag}>
-              <Text style={styles.customTagText}>{name}</Text>
-              <TouchableOpacity onPress={() => onToggle(name)} hitSlop={8} accessibilityLabel={`Remove ${name}`}>
-                <CloseIcon color={colors.textInverse} />
-              </TouchableOpacity>
-            </View>
+            <PickChip
+              key={name}
+              label={name}
+              selected
+              onPress={() => onToggle(name)}
+              accessibilityLabel={`Remove ${name}`}
+              icon={<CloseIcon color={colors.primary} />}
+            />
           ))}
         </View>
       )}
@@ -762,8 +725,7 @@ function DiscoveryPanel({
 // form used to show once for the whole trip (activity chips + viewpoint,
 // trail picker with custom-add, wildlife picker with custom-add, weather),
 // just scoped to a single day's DayFormState instead of the whole trip.
-function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, parkActivities, value, onChange, width }: DayPageProps) {
-  const [openSection, setOpenSection] = useState<DaySectionKey | null>(null);
+function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, parkActivities, value, onChange, width, tab, onTab, journal, onJournal, rating, onRating, wholeTrip, photos, photosLeft, onAddPhoto, onRemovePhoto, onCaption, photoHint }: DayPageProps) {
   const [addingTrail, setAddingTrail] = useState(false);
   const [customTrailName, setCustomTrailName] = useState('');
   const [customTrailMiles, setCustomTrailMiles] = useState('');
@@ -824,10 +786,7 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
       if (editingTrailKey === trailId) setEditingTrailKey(null);
       return;
     }
-    onChange({ ...value, trails: [...value.trails, { trailId, name, miles, elevationGainFt }] });
-    setEditingTrailKey(trailId);
-    setEditMiles(convertMiles(miles, units).toFixed(1));
-    setEditElevation(Math.round(convertFeet(elevationGainFt, units)).toString());
+    onChange({ ...value, trails: [...value.trails, { trailId, name, miles, elevationGainFt, edited: false }] });
   };
 
   const addCustomTrail = () => {
@@ -859,11 +818,15 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
 
   const saveEditTrail = (entry: TripTrailEntry) => {
     const enteredDistance = parseFloat(editMiles);
-    const miles = Number.isNaN(enteredDistance) ? entry.miles : toMiles(enteredDistance, units);
-    const elevationGainFt = toFeet(parseFloat(editElevation) || 0, units);
+    // Untouched fields keep their exact value: the text shown is rounded and in the hiker's units.
+    const milesKept = Number.isNaN(enteredDistance) || editMiles === convertMiles(entry.miles, units).toFixed(1);
+    const climbKept = editElevation === Math.round(convertFeet(entry.elevationGainFt, units)).toString();
+    const miles = milesKept ? entry.miles : toMiles(enteredDistance, units);
+    const elevationGainFt = climbKept ? entry.elevationGainFt : toFeet(parseFloat(editElevation) || 0, units);
+    const edited = entry.trailId ? entry.edited || !milesKept || !climbKept : undefined;
     onChange({
       ...value,
-      trails: value.trails.map((t) => (trailKeyOf(t) === trailKeyOf(entry) ? { ...t, miles, elevationGainFt } : t)),
+      trails: value.trails.map((t) => (trailKeyOf(t) === trailKeyOf(entry) ? { ...t, miles, elevationGainFt, edited } : t)),
     });
     setEditingTrailKey(null);
   };
@@ -887,11 +850,10 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
   };
 
   const plantChips: DiscoveryChip[] = parkPlants
-    .map((p) => ({ key: p.id, name: p.name, blooming: isInBloom(p, month) }))
+    .map((p) => ({ key: p.id, name: p.name, art: PLANT_ART[p.name], blooming: isInBloom(p, month) }))
     .sort((a, b) => Number(b.blooming) - Number(a.blooming));
   const anyBlooming = plantChips.some((c) => c.blooming);
 
-  const toggleSection = (key: DaySectionKey) => setOpenSection((cur) => (cur === key ? null : key));
   const trailMiles = value.trails.reduce((acc, t) => acc + t.miles, 0);
   const trailSummary = value.trails.length
     ? `${value.trails.length} ${value.trails.length === 1 ? 'trail' : 'trails'} · ${convertMiles(trailMiles, units).toFixed(1)} ${distanceLabel(units)}`
@@ -911,109 +873,69 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
     onChange({ ...value, weather: value.weather === type ? undefined : type });
   };
 
-  return (
-    <View style={[styles.dayPage, { width }]}>
-      <ScrollView
-        ref={pageScrollRef}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.dayPageContent}
-        nestedScrollEnabled
-        onScroll={(e) => { pageScrollY.current = e.nativeEvent.contentOffset.y; }}
-        scrollEventThrottle={16}
-      >
-        <Text style={styles.sublabel}>{mode === 'plan' ? 'What are you hoping to do?' : 'What did you do?'}</Text>
-        <View style={styles.activityGrid}>
-          {ACTIVITIES.map(({ label, render }) => {
-            const active = value.activities.some((a) => a.activity === label);
-            const iconColor = active ? colors.textInverse : colors.brown;
-            return (
-              <TouchableOpacity
-                key={label}
-                style={[styles.activityChip, active && styles.activityChipActive]}
-                onPress={() => toggleActivity(label)}
-                activeOpacity={0.8}
-              >
-                {render(iconColor)}
-                <Text style={[styles.activityLabel, active && styles.activityLabelActive]} numberOfLines={1} adjustsFontSizeToFit>{label}</Text>
-              </TouchableOpacity>
-            );
-          })}
+
+  const activityNames: TripActivity[] = [...ACTIVITIES.map((x) => x.label), ...parkActivities];
+  const activitiesBlock = (
+    <>
+      <View style={styles.discoveryChipRow}>
+        {activityNames.map((label) => (
+          <PickChip key={label} label={label} selected={value.activities.some((a) => a.activity === label)} onPress={() => toggleActivity(label)} />
+        ))}
+      </View>
+      {/* Hiking and Wildlife already get their "what/where" from the trail
+          and animal pickers below, so a separate viewpoint field would just
+          duplicate that. "Other" asks what happened instead of where,
+          since there's no picker to fall back on for it. */}
+      {value.activities.some((a) => a.activity !== 'Hiking' && a.activity !== 'Wildlife') && (
+        <View style={styles.viewpointList}>
+          {value.activities
+            .filter((a) => a.activity !== 'Hiking' && a.activity !== 'Wildlife')
+            .map((a) => (
+              <View key={a.activity} style={styles.viewpointRow}>
+                <Text style={styles.viewpointLabel}>{a.activity}</Text>
+                <TextInput
+                  style={styles.wildlifeInput}
+                  placeholder={viewpointPlaceholder(a.activity)}
+                  placeholderTextColor={colors.textMuted}
+                  value={a.viewpoint ?? ''}
+                  onChangeText={(t) => setViewpoint(a.activity, t)}
+                />
+              </View>
+            ))}
         </View>
+      )}
+    </>
+  );
 
-        {parkActivities.length > 0 && (
-          <>
-            <Text style={[styles.sublabel, styles.sublabelSpaced]}>Only at this park</Text>
-            <View style={styles.activityGrid}>
-              {parkActivities.map((label) => {
-                const active = value.activities.some((a) => a.activity === label);
-                const iconColor = active ? colors.textInverse : colors.brown;
-                return (
-                  <TouchableOpacity
-                    key={label}
-                    style={[styles.activityChip, active && styles.activityChipActive]}
-                    onPress={() => toggleActivity(label)}
-                    activeOpacity={0.8}
-                  >
-                    {PARK_ACTIVITY_ICONS[label](iconColor)}
-                    <Text style={[styles.activityLabel, active && styles.activityLabelActive]} numberOfLines={2}>{label}</Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-          </>
-        )}
-
-        {/* Hiking and Wildlife already get their "what/where" from the trail
-            and animal pickers below, so a separate viewpoint field would just
-            duplicate that. "Other" asks what happened instead of where,
-            since there's no picker to fall back on for it. */}
-        {value.activities.some((a) => a.activity !== 'Hiking' && a.activity !== 'Wildlife') && (
-          <View style={styles.viewpointList}>
-            {value.activities
-              .filter((a) => a.activity !== 'Hiking' && a.activity !== 'Wildlife')
-              .map((a) => (
-                <View key={a.activity} style={styles.viewpointRow}>
-                  <Text style={styles.viewpointLabel}>{a.activity}</Text>
-                  <TextInput
-                    style={styles.wildlifeInput}
-                    placeholder={viewpointPlaceholder(a.activity)}
-                    placeholderTextColor={colors.textMuted}
-                    value={a.viewpoint ?? ''}
-                    onChangeText={(t) => setViewpoint(a.activity, t)}
-                  />
-                </View>
-              ))}
-          </View>
-        )}
-
-        {/* Trails can be planned ahead of time too — picking them now doesn't
-            affect stats/badges, since those only ever look at logged trips,
-            but it lets someone map out which trails they want each day
-            before the trip happens. */}
-        <View style={styles.daySectionStack}>
-        <DaySection
-          icon={<BootIcon color={colors.brown} size={20} />}
-          title={mode === 'plan' ? "Trails you'd like to hike" : 'Trails'}
-          summary={trailSummary}
-          filled={value.trails.length > 0}
-          expanded={openSection === 'trails'}
-          onToggle={() => toggleSection('trails')}
-        >
+  const trailsBlock = (
+    <>
             {parkTrails.length > 0 && (
               <View style={styles.trailList}>
                 {parkTrails.map((trail) => {
                   const active = value.trails.some((t) => t.trailId === trail.id);
+                  const art = TRAIL_ROUTES[trail.id]?.map;
                   return (
                     <TouchableOpacity
                       key={trail.id}
-                      style={[styles.trailChip, active && styles.trailChipActive]}
-                      onPress={() => toggleTrail(trail.id, trail.name, trail.miles, trail.elevationGainFt)}
+                      style={styles.trailCard}
+                      onPress={() => {
+                        selectHaptic();
+                        toggleTrail(trail.id, trail.name, trail.miles, trail.elevationGainFt);
+                      }}
                       activeOpacity={0.8}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: active }}
                     >
-                      <Text style={[styles.trailChipName, active && styles.trailChipNameActive]}>{trail.name}</Text>
-                      <Text style={[styles.trailChipMeta, active && styles.trailChipMetaActive]}>
-                        {convertMiles(trail.miles, units).toFixed(1)} {distanceLabel(units)} · {Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)} gain
-                      </Text>
+                      {art ? <Image source={art} style={styles.trailThumb} /> : <View style={[styles.trailThumb, styles.artMissing]}><BootIcon color={colors.brown} size={22} /></View>}
+                      <View style={styles.trailCardText}>
+                        <Text style={styles.trailCardName}>{trail.name}</Text>
+                        <Text style={styles.trailChipMeta}>
+                          {convertMiles(trail.miles, units).toFixed(1)} {distanceLabel(units)} · {Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)}
+                        </Text>
+                      </View>
+                      <View style={[styles.pickDot, active && styles.pickDotOn]}>
+                        {active ? <CheckIcon color={colors.onPrimary} /> : <Text style={styles.pickPlus}>+</Text>}
+                      </View>
                     </TouchableOpacity>
                   );
                 })}
@@ -1092,7 +1014,7 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
                                 onChangeText={setEditElevation}
                               />
                               <TouchableOpacity style={styles.wildlifeAddBtn} onPress={() => saveEditTrail(entry)} activeOpacity={0.8}>
-                                <CheckIcon color={colors.textInverse} />
+                                <CheckIcon color={colors.onPrimary} />
                               </TouchableOpacity>
                             </View>
                           </>
@@ -1116,23 +1038,15 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
                 </View>
               </>
             )}
-        </DaySection>
+    </>
+  );
 
-        {mode !== 'plan' && (
-          <>
-            <DaySection
-              icon={<FieldGuideIcon size={20} />}
-              title="Discoveries"
-              summary={discoverySummary}
-              filled={value.wildlife.length + value.flora.length > 0}
-              expanded={openSection === 'discoveries'}
-              onToggle={() => toggleSection('discoveries')}
-            >
+  const discoveriesBlock = (
             <View style={styles.discoveryStack}>
               <DiscoveryPanel
                 icon={<PawIcon color={colors.brown} size={16} />}
-                title="Fauna"
-                chips={parkAnimals.map((a) => ({ key: a.id, name: a.name }))}
+                title="Animals"
+                chips={parkAnimals.map((a) => ({ key: a.id, name: a.name, art: ANIMAL_ART[a.name] }))}
                 selected={value.wildlife}
                 onToggle={toggleAnimal}
                 addLabel="Add an animal we don't list"
@@ -1141,7 +1055,7 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
               {parkPlants.length > 0 && (
                 <DiscoveryPanel
                   icon={<FlowerIcon size={16} />}
-                  title="Flora"
+                  title="Plants"
                   legend={anyBlooming ? `Blooms in ${MONTH_ABBR[month - 1]}` : undefined}
                   chips={plantChips}
                   selected={value.flora}
@@ -1151,20 +1065,13 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
                 />
               )}
             </View>
-            </DaySection>
+  );
 
-            <DaySection
-              icon={<WeatherPartlyCloudyIcon color={colors.brown} size={20} />}
-              title="Weather"
-              summary={weatherLabel ?? 'How was the weather?'}
-              filled={!!weatherLabel}
-              expanded={openSection === 'weather'}
-              onToggle={() => toggleSection('weather')}
-            >
+  const weatherBlock = (
             <View style={styles.weatherRow}>
               {WEATHER_OPTIONS.map(({ type, label, render }) => {
                 const active = value.weather === type;
-                const iconColor = active ? colors.textInverse : colors.brown;
+                const iconColor = active ? colors.onPrimary : colors.brown;
                 return (
                   <TouchableOpacity
                     key={type}
@@ -1178,19 +1085,140 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
                 );
               })}
             </View>
-            </DaySection>
-          </>
-        )}
+  );
+
+  // Frames for what's here, plus room to fill out the row while the trip has photos left.
+  const emptyFrames = Math.min(photosLeft, Math.max(1, 3 - photos.length));
+
+  const journalBlock = (
+    <>
+      {mode !== 'plan' && (
+        <View style={styles.rateCard}>
+          <Text style={styles.discoveryTitle}>{wholeTrip ? 'Rate the trip' : 'Rate this day'}</Text>
+          <View style={styles.ratingRow}>
+            {[1, 2, 3, 4, 5].map((i) => (
+              <TouchableOpacity key={i} onPress={() => onRating(rating === i ? 0 : i)} hitSlop={6} accessibilityLabel={`${i} stars`}>
+                <RatingStarIcon filled={i <= rating} />
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
+      )}
+
+      <TapedPage tilt={false}>
+        <TextInput
+          style={styles.journalInput}
+          placeholder={mode === 'plan' ? 'Anything to remember?' : wholeTrip ? 'Write about your trip…' : 'Write about this day…'}
+          placeholderTextColor={colors.textMuted}
+          multiline
+          scrollEnabled={false}
+          maxLength={MAX_NOTES_LENGTH}
+          value={journal}
+          onChangeText={onJournal}
+        />
+      </TapedPage>
+
+      {mode !== 'plan' && (
+        <View style={styles.photoCard}>
+          <View style={styles.photoHeader}>
+            <Text style={styles.discoveryTitle}>Photos</Text>
+            <Text style={styles.photosLeft}>{photosLeft > 0 ? `${photosLeft} left for the trip` : 'All used'}</Text>
+          </View>
+          <View style={styles.photoRow}>
+            {photos.map((photo) => (
+              <View key={photo.uri} style={styles.photoItem}>
+                <TouchableOpacity onPress={() => onCaption(photo.index)} activeOpacity={0.8}>
+                  <Image source={{ uri: photo.uri }} style={styles.photoThumb} resizeMode="cover" />
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.photoRemoveBadge} onPress={() => onRemovePhoto(photo.index)} hitSlop={8} accessibilityLabel="Remove photo">
+                  <CloseIcon color={colors.textInverse} />
+                </TouchableOpacity>
+                <Text style={styles.photoCaptionText} numberOfLines={1}>{photo.caption || 'Add caption'}</Text>
+              </View>
+            ))}
+            {Array.from({ length: emptyFrames }, (_, i) => (
+              <TouchableOpacity key={i} style={[styles.photoItem, styles.photoFrame]} onPress={onAddPhoto} activeOpacity={0.8} accessibilityLabel="Add a photo">
+                <Text style={styles.photoAddText}>+ Photo</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          {photoHint ? <Text style={styles.photoHint}>{photoHint}</Text> : null}
+        </View>
+      )}
+    </>
+  );
+
+  const blocks: Record<DayTab, React.ReactNode> = { activities: activitiesBlock, trails: trailsBlock, discoveries: discoveriesBlock, weather: weatherBlock, journal: journalBlock };
+  // Sightings and weather only make sense once the trip has happened.
+  const parts: DayTab[] = mode === 'plan' ? ['activities', 'trails', 'journal'] : ['activities', 'trails', 'discoveries', 'weather', 'journal'];
+  const shownTab = parts.includes(tab) ? tab : 'activities';
+
+  const icons: Record<DayTab, (color: string) => React.ReactElement> = {
+    activities: (color) => <CompassIcon color={color} size={20} />,
+    trails: (color) => <BootIcon color={color} size={20} />,
+    discoveries: (color) => <PawIcon color={color} size={20} />,
+    weather: (color) => <WeatherPartlyCloudyIcon color={color} size={20} />,
+    journal: (color) => <JournalIcon color={color} />,
+  };
+  return (
+    <View style={[styles.dayPage, { width }]}>
+      <View style={styles.partTabs}>
+        {parts.map((key) => {
+          const on = key === shownTab;
+          return (
+            <TouchableOpacity
+              key={key}
+              style={[styles.partTab, on && styles.partTabOn]}
+              onPress={() => {
+                selectHaptic();
+                onTab(key);
+              }}
+              activeOpacity={0.8}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+            >
+              {icons[key](on ? colors.onPrimary : colors.brown)}
+              <Text style={[styles.partTabText, on && styles.partTabTextOn]}>{key === 'journal' && mode === 'plan' ? 'Notes' : TAB_LABEL[key]}</Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+      <ScrollView
+        ref={pageScrollRef}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.dayPageContent}
+        nestedScrollEnabled
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        onScroll={(e) => { pageScrollY.current = e.nativeEvent.contentOffset.y; }}
+        scrollEventThrottle={16}
+      >
+        {blocks[shownTab]}
       </ScrollView>
     </View>
   );
 }
 
+function DetailRow({ label, value, empty, mark, onPress, ruled }: { label: string; value: string; empty: boolean; mark: string; onPress: () => void; ruled?: boolean }) {
+  return (
+    <TouchableOpacity style={[styles.detailRow, ruled && styles.detailRule]} onPress={onPress} activeOpacity={0.7} accessibilityRole="button">
+      <View style={styles.detailText}>
+        <Text style={styles.detailLabel}>{label}</Text>
+        <Text style={[styles.detailValue, empty && styles.detailEmpty]} numberOfLines={1}>{value}</Text>
+      </View>
+      <Text style={styles.detailMark}>{mark}</Text>
+    </TouchableOpacity>
+  );
+}
+
+// The whole-trip stars. When days are rated, trips.rating is only their average, so there's nothing to show here.
+const wholeRating = (trip: { rating?: number; days?: TripDayEntry[] } | undefined) =>
+  trip?.days?.some((d) => d.dayNumber !== WHOLE_TRIP && d.rating) ? 0 : trip?.rating ?? 0;
+
 function buildDayEntriesMap(trip: { days?: TripDayEntry[] } | undefined): Record<number, DayFormState> {
   const map: Record<number, DayFormState> = {};
   trip?.days?.forEach((d) => {
-    map[d.dayNumber] = { activities: d.activities, trails: d.trailsHiked, wildlife: d.wildlifeSightings, flora: d.floraSightings ?? [], weather: d.weather };
+    map[d.dayNumber] = { activities: d.activities, trails: d.trailsHiked, wildlife: d.wildlifeSightings, flora: d.floraSightings ?? [], weather: d.weather, journal: d.journal, rating: d.rating };
   });
   return map;
 }
@@ -1202,22 +1230,24 @@ export default function LogTripScreen() {
   const route = useRoute<any>();
   const editingTrip = route.params?.tripId ? trips.find((t) => t.id === route.params.tripId) : undefined;
   const completingTrip = route.params?.completeTripId ? trips.find((t) => t.id === route.params.completeTripId) : undefined;
+  const [newType, setNewType] = useState<TripType>(route.params?.initialTripType ?? 'planned');
   const mode: FormMode = completingTrip
     ? 'complete'
     : editingTrip
       ? (editingTrip.tripType === 'planned' ? 'plan' : 'log')
-      : (route.params?.initialTripType === 'planned' ? 'plan' : 'log');
-  const [heroImage, setHeroImage] = useState<number>(randomHeroImage);
+      : newType === 'planned' ? 'plan' : 'log';
   const [selectedParkId, setSelectedParkId] = useState<string>(editingTrip?.parkId ?? completingTrip?.parkId ?? route.params?.parkId ?? '');
   const [startDate, setStartDate] = useState(editingTrip?.startDate ?? '');
   const [endDate, setEndDate] = useState(editingTrip?.endDate ?? '');
   const [notes, setNotes] = useState(editingTrip?.notes ?? '');
-  const [showParkPicker, setShowParkPicker] = useState(false);
+  const [sheet, setSheet] = useState<'park' | 'dates' | null>(null);
   const [photos, setPhotos] = useState<string[]>(editingTrip?.photos ?? []);
   // Index-aligned with `photos`; a missing entry just means no caption.
   const [photoCaptions, setPhotoCaptions] = useState<string[]>(editingTrip?.photoCaptions ?? []);
+  // Index-aligned with `photos`: the day each one belongs to, null for the whole trip.
+  const [photoDays, setPhotoDays] = useState<(number | null)[]>(editingTrip?.photoDays ?? []);
   const [captionIndex, setCaptionIndex] = useState<number | null>(null);
-  const [rating, setRating] = useState<number>(editingTrip?.rating ?? completingTrip?.rating ?? 0);
+  const [rating, setRating] = useState<number>(() => wholeRating(editingTrip ?? completingTrip));
   const [saving, setSaving] = useState(false);
   // Step 1 ("details") collects everything trip-wide — park, dates, notes,
   // photos, rating. Step 2 ("days") is the per-day pager. Splitting the form
@@ -1227,26 +1257,14 @@ export default function LogTripScreen() {
   const [step, setStep] = useState<'details' | 'days'>('details');
   const [pageIndex, setPageIndex] = useState(0);
   const dayScrollRef = useRef<ScrollView>(null);
-  const dayTabsRef = useRef<ScrollView>(null);
-  const [parkQuery, setParkQuery] = useState('');
+  const [byDay, setByDay] = useState(() => startsByDay(editingTrip ?? completingTrip));
+  const [dayTab, setDayTab] = useState<DayTab>('activities');
   const [dayEntries, setDayEntries] = useState<Record<number, DayFormState>>(() =>
     buildDayEntriesMap(editingTrip ?? completingTrip)
   );
-  // Only the first required section that's still empty starts open (park,
-  // then dates); filled ones stay collapsed to their summary line.
-  const initialSections = (parkId: string, start: string): Record<string, boolean> =>
-    !parkId ? { park: true } : !start ? { when: true } : {};
-  const [expanded, setExpanded] = useState<Record<string, boolean>>(() =>
-    initialSections(selectedParkId, (editingTrip ?? completingTrip)?.startDate ?? '')
-  );
-  const toggleSection = (key: string) => setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   const today = todayDateString();
-
-  useFocusEffect(
-    useCallback(() => {
-      setHeroImage(randomHeroImage());
-    }, [])
-  );
+  // Both sides of the last switch, so switching straight back puts everything where it was.
+  const switched = useRef<{ from: Pages; to: Pages } | null>(null);
 
   // The LogTrip tab stays mounted once visited, so useState's initial value
   // above only ever applies to the very first time this screen is opened.
@@ -1258,6 +1276,7 @@ export default function LogTripScreen() {
   const editingTripId: string | undefined = route.params?.tripId;
   const completeTripId: string | undefined = route.params?.completeTripId;
   const requestedParkId: string | undefined = route.params?.parkId;
+  const requestedType: TripType | undefined = route.params?.initialTripType;
   const resetForm = () => {
     const trip = editingTripId
       ? trips.find((t) => t.id === editingTripId)
@@ -1271,7 +1290,8 @@ export default function LogTripScreen() {
       setNotes(trip.notes);
       setPhotos(trip.photos ?? []);
       setPhotoCaptions(trip.photoCaptions ?? []);
-      setRating(trip.rating ?? 0);
+      setPhotoDays(trip.photoDays ?? []);
+      setRating(wholeRating(trip));
     } else {
       setSelectedParkId(requestedParkId ?? '');
       setStartDate('');
@@ -1279,16 +1299,20 @@ export default function LogTripScreen() {
       setNotes('');
       setPhotos([]);
       setPhotoCaptions([]);
+      setPhotoDays([]);
       setRating(0);
     }
-    setExpanded(initialSections(trip?.parkId ?? requestedParkId ?? '', trip?.startDate ?? ''));
-    setShowParkPicker(false);
+    setNewType(requestedType ?? 'planned');
+    setSheet(null);
     setDayEntries(buildDayEntriesMap(trip));
+    setByDay(startsByDay(trip));
+    switched.current = null;
+    setDayTab('activities');
     setStep('details');
     setPageIndex(0);
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(resetForm, [editingTripId, completeTripId, requestedParkId]);
+  useEffect(resetForm, [editingTripId, completeTripId, requestedParkId, requestedType]);
 
   // Take the finished form off its stack so returning to that tab doesn't
   // show it again, still filled in and one tap from saving a duplicate. A
@@ -1312,7 +1336,8 @@ export default function LogTripScreen() {
     startDate !== (baselineTrip?.startDate ?? '') ||
     endDate !== (baselineTrip?.endDate ?? '') ||
     notes !== (baselineTrip?.notes ?? '') ||
-    rating !== (baselineTrip?.rating ?? 0) ||
+    rating !== wholeRating(baselineTrip) ||
+    photoDays.join('|') !== (baselineTrip?.photoDays ?? []).join('|') ||
     photos.join('|') !== (baselineTrip?.photos ?? []).join('|') ||
     photoCaptions.join('|') !== (baselineTrip?.photoCaptions ?? []).join('|') ||
     JSON.stringify(dayEntries) !== JSON.stringify(buildDayEntriesMap(baselineTrip));
@@ -1346,11 +1371,6 @@ export default function LogTripScreen() {
   }, [navigation, isDirty]);
 
   const selectedPark = parks.find((p) => p.id === selectedParkId);
-  const sortedParks = [...parks].sort((a, b) => a.name.localeCompare(b.name));
-  const parkQueryLower = parkQuery.trim().toLowerCase();
-  const filteredParks = parkQueryLower
-    ? sortedParks.filter((p) => p.name.toLowerCase().includes(parkQueryLower) || p.state.toLowerCase().includes(parkQueryLower))
-    : sortedParks;
   const parkTrails = trails.filter((t) => t.parkId === selectedParkId).sort(
     (a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty]
   );
@@ -1368,7 +1388,7 @@ export default function LogTripScreen() {
     setDayEntries((prev) => ({ ...prev, [dayNumber]: next }));
   };
 
-  const pickPhoto = async () => {
+  const pickPhoto = async (day: number | null) => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (status !== 'granted') {
       Alert.alert('Photo access needed', 'Allow photo library access to add trip photos.');
@@ -1389,13 +1409,17 @@ export default function LogTripScreen() {
       Alert.alert('Couldn’t add that photo', 'Parks Pal couldn’t read that photo. Try a different one.');
       return;
     }
-    setPhotos((prev) => [...prev, uri].slice(0, MAX_PHOTOS));
-    setPhotoCaptions([...photos.map((_, i) => photoCaptions[i] ?? ''), ''].slice(0, MAX_PHOTOS));
+    const captions = photos.map((_, i) => photoCaptions[i] ?? '');
+    const onDays = photos.map((_, i) => photoDays[i] ?? null);
+    setPhotos([...photos, uri]);
+    setPhotoCaptions([...captions, '']);
+    setPhotoDays([...onDays, day]);
   };
 
   const removePhoto = (index: number) => {
-    setPhotos((prev) => prev.filter((_, i) => i !== index));
+    setPhotos(photos.filter((_, i) => i !== index));
     setPhotoCaptions(photos.map((_, i) => photoCaptions[i] ?? '').filter((_, i) => i !== index));
+    setPhotoDays(photos.map((_, i) => photoDays[i] ?? null).filter((_, i) => i !== index));
   };
 
   const saveCaption = (caption: string) => {
@@ -1404,7 +1428,97 @@ export default function LogTripScreen() {
     setCaptionIndex(null);
   };
 
+  // Everything moves with the switch, so only one side ever holds anything.
+  const switchPages = (toDays: boolean) => {
+    if (toDays === byDay) return;
+    const now: Pages = { notes, rating, days: dayEntries, photoDays };
+    const before = switched.current;
+    let next: Pages;
+    if (before && before.to.notes === notes && before.to.rating === rating && before.to.days === dayEntries && before.to.photoDays === photoDays) {
+      next = before.from;
+    } else if (toDays) {
+      next = { notes: '', rating: 0, days: toDayByDay(notes, rating, dayEntries, emptyDay), photoDays: photos.map((_, i) => photoDays[i] ?? 1) };
+    } else {
+      next = { ...toWholeTrip(notes, rating, dayEntries, dayCount), photoDays: photos.map(() => null) };
+    }
+    switched.current = { from: now, to: next };
+    setNotes(next.notes);
+    setRating(next.rating);
+    setDayEntries(next.days);
+    setPhotoDays(next.photoDays);
+    setByDay(toDays);
+  };
+
+  // Journal, rating and photos for one page of the days step.
+  const pageProps = (dayNumber: number) => {
+    const whole = dayNumber === WHOLE_TRIP;
+    const entry = dayEntries[dayNumber] ?? emptyDay();
+    // A one-day trip has no whole-trip switch, so its only page holds the trip's own photos too.
+    const here = (day: number | null) => (whole ? day === null : day === dayNumber || (dayCount === 1 && day === null));
+    const limit = photoLimit(dayCount, byDay);
+    return {
+      wholeTrip: whole,
+      // A one-day trip has no other page, so a note on the trip shows on its day.
+      journal: whole ? notes : entry.journal ?? (dayCount === 1 ? notes : ''),
+      onJournal: whole
+        ? setNotes
+        : (journal: string) => {
+            setDayEntry(dayNumber, { ...entry, journal });
+            if (dayCount === 1) setNotes('');
+          },
+      rating: whole ? rating : entry.rating ?? 0,
+      onRating: whole ? setRating : (next: number) => setDayEntry(dayNumber, { ...entry, rating: next || undefined }),
+      photos: photos
+        .map((uri, index) => ({ uri, index, caption: photoCaptions[index] ?? '' }))
+        .filter((p) => here(photoDays[p.index] ?? null)),
+      photosLeft: Math.max(0, limit - photos.length),
+      onAddPhoto: () => pickPhoto(whole ? null : dayNumber),
+      onRemovePhoto: removePhoto,
+      onCaption: setCaptionIndex,
+      photoHint: whole && photoLimit(dayCount, true) > limit && photos.every((_, i) => (photoDays[i] ?? null) === null) ? `Track it day by day to add up to ${photoLimit(dayCount, true)} photos.` : undefined,
+    };
+  };
+
   const canProceedToDays = !!selectedParkId && !!startDate;
+
+  const pickPark = (id: string) => {
+    if (id !== selectedParkId) {
+      setSelectedParkId(id);
+      // Trails and sightings belong to the park they were picked in.
+      setDayEntries({});
+    }
+    setSheet(startDate ? null : 'dates');
+  };
+
+  // A plan is ahead and a logged trip is behind, so dates on the wrong side are cleared.
+  const changeType = (type: TripType) => {
+    setNewType(type);
+    if (startDate && (type === 'logged' ? (endDate || startDate) > today : startDate < today)) {
+      setStartDate('');
+      setEndDate('');
+    }
+  };
+
+  // At the root of the tab there is nothing to pop, so closing has to ask and clear the form itself.
+  const close = () => {
+    if (navigation.getState().index > 0 || !isDirty) {
+      navigation.goBack();
+      return;
+    }
+    const discard = () => {
+      resetForm();
+      navigation.goBack();
+    };
+    const message = 'You have unsaved changes. Leave and discard them?';
+    if (Platform.OS === 'web') {
+      if (window.confirm(message)) discard();
+      return;
+    }
+    Alert.alert('Discard changes?', message, [
+      { text: 'Keep editing', style: 'cancel' },
+      { text: 'Discard', style: 'destructive', onPress: discard },
+    ]);
+  };
 
   const handleNext = () => {
     if (!canProceedToDays) {
@@ -1434,26 +1548,23 @@ export default function LogTripScreen() {
     dayScrollRef.current?.scrollTo({ x: index * PAGE_WIDTH, animated: true });
   };
 
-  // Keep the active day's tab in view on long trips, whether it was tapped
-  // or reached by swiping the pager.
-  useEffect(() => {
-    const tabStride = DAY_TAB_WIDTH + spacing.sm;
-    dayTabsRef.current?.scrollTo({ x: Math.max(0, pageIndex * tabStride - PAGE_WIDTH / 2 + tabStride / 2), animated: true });
-  }, [pageIndex]);
-
-  const buildDays = (): TripDayEntry[] =>
-    dayNumbers.map((dayNumber) => {
-      const entry = dayEntries[dayNumber] ?? emptyDay();
+  const buildDays = (entries: Record<number, DayFormState>): TripDayEntry[] => {
+    const numbers = byDay ? dayNumbers : hasContent(entries[WHOLE_TRIP]) ? [WHOLE_TRIP] : [];
+    return numbers.map((dayNumber) => {
+      const entry = entries[dayNumber] ?? emptyDay();
       return {
         dayNumber,
-        date: addDays(startDate, dayNumber - 1),
+        date: addDays(startDate, Math.max(0, dayNumber - 1)),
         activities: entry.activities,
         trailsHiked: entry.trails.map((t) => ({ ...t, dayNumber })),
-        wildlifeSightings: entry.wildlife,
-        floraSightings: entry.flora,
-        weather: entry.weather,
+        wildlifeSightings: mode === 'plan' ? [] : entry.wildlife,
+        floraSightings: mode === 'plan' ? [] : entry.flora,
+        weather: mode === 'plan' ? undefined : entry.weather,
+        journal: dayNumber === WHOLE_TRIP ? undefined : entry.journal,
+        rating: mode === 'plan' || dayNumber === WHOLE_TRIP ? undefined : entry.rating,
       };
     });
+  };
 
   const handleSave = async () => {
     if (saving) return;
@@ -1462,7 +1573,15 @@ export default function LogTripScreen() {
       return;
     }
 
-    const days = buildDays();
+    // Day by day, anything still on the trip itself belongs to day 1, as does a photo
+    // on a day that the dates no longer include.
+    const days = buildDays(byDay ? toDayByDay(notes, 0, dayEntries, emptyDay) : dayEntries);
+    const savedNotes = byDay ? '' : notes;
+    const savedPhotoDays = photos.map((_, i) => {
+      if (!byDay) return null;
+      const day = photoDays[i] ?? 1;
+      return day >= 1 && day <= dayCount ? day : 1;
+    });
     setSaving(true);
     try {
       if (mode === 'complete' && completingTrip) {
@@ -1472,9 +1591,10 @@ export default function LogTripScreen() {
           startDate,
           endDate: endDate || startDate,
           activities: [],
-          notes,
+          notes: savedNotes,
           photos,
           photoCaptions: photos.map((_, i) => photoCaptions[i] ?? ''),
+          photoDays: savedPhotoDays,
           wildlifeSightings: [],
           trailsHiked: [],
           milesHiked: undefined,
@@ -1486,7 +1606,7 @@ export default function LogTripScreen() {
         // form so nothing the user typed is lost.
         if (!saved) return;
         successHaptic();
-        showToast('Trip completed! A new postcard was added to your collection.', 'success');
+        showToast('Trip completed! A new scrapbook is on your shelf.', 'success');
         leaveForm();
         return;
       }
@@ -1499,9 +1619,10 @@ export default function LogTripScreen() {
           startDate,
           endDate: endDate || startDate,
           activities: [],
-          notes,
+          notes: savedNotes,
           photos,
           photoCaptions: photos.map((_, i) => photoCaptions[i] ?? ''),
+          photoDays: savedPhotoDays,
           wildlifeSightings: [],
           trailsHiked: [],
           milesHiked: undefined,
@@ -1522,12 +1643,13 @@ export default function LogTripScreen() {
         startDate,
         endDate: endDate || startDate,
         activities: [],
-        notes,
-        photos,
-        photoCaptions: photos.map((_, i) => photoCaptions[i] ?? ''),
+        notes: savedNotes,
+        photos: mode === 'plan' ? [] : photos,
+        photoCaptions: mode === 'plan' ? [] : photos.map((_, i) => photoCaptions[i] ?? ''),
+        photoDays: mode === 'plan' ? [] : savedPhotoDays,
         wildlifeSightings: [],
         trailsHiked: [],
-        rating: rating || undefined,
+        rating: mode === 'plan' ? undefined : rating || undefined,
         days,
       });
       // Alert.alert is a no-op on web (same limitation worked around in
@@ -1537,7 +1659,7 @@ export default function LogTripScreen() {
       // it, leaving the user stranded on a blank form instead of seeing where
       // the trip landed.
       successHaptic();
-      showToast(mode === 'plan' ? 'Trip planned! We’ll be ready when you are.' : 'Adventure saved! A new postcard was added to your collection.', 'success');
+      showToast(mode === 'plan' ? 'Trip planned! We’ll be ready when you are.' : 'Adventure saved! A new scrapbook is on your shelf.', 'success');
       leaveForm();
       (navigation as any).navigate('TripsTab', { screen: 'Trips' });
     } finally {
@@ -1547,180 +1669,51 @@ export default function LogTripScreen() {
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
+      <Paper />
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backBtn}
-          onPress={() => (step === 'days' ? setStep('details') : navigation.goBack())}
+          onPress={() => (step === 'days' ? setStep('details') : close())}
           hitSlop={10}
+          accessibilityLabel={step === 'days' ? 'Back' : 'Close'}
         >
-          <BackArrowIcon />
+          {step === 'details' && !editingTrip && !completingTrip ? <CloseIcon color={colors.textPrimary} size={14} /> : <BackArrowIcon />}
         </TouchableOpacity>
         <Text style={styles.screenTitle}>
-          {mode === 'complete' ? 'Mark as Completed' : editingTrip ? 'Edit Trip' : mode === 'plan' ? 'Plan a Trip' : 'Log a Trip'}
+          {mode === 'complete' ? 'Mark as Completed' : editingTrip ? 'Edit Trip' : step === 'details' ? 'New Trip' : mode === 'plan' ? 'Plan a Trip' : 'Log a Trip'}
         </Text>
         <View style={styles.headerSpacer} />
       </View>
 
       {step === 'details' ? (
-        <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-          {/* Header illustration */}
-          <View style={styles.heroArea}>
-            <Image source={heroImage} style={styles.heroImage} resizeMode="contain" />
-          </View>
-
-          {/* Park selector */}
-          <Accordion
-            title="Which park?"
-            summary={selectedPark?.name ?? 'Select a park'}
-            expanded={!!expanded.park}
-            onToggle={() => toggleSection('park')}
-          >
-            <TouchableOpacity
-              style={styles.selector}
-              onPress={() => {
-                setShowParkPicker(!showParkPicker);
-                setParkQuery('');
-              }}
-            >
-              <Text style={styles.selectorText}>{selectedPark?.name ?? 'Select a park'}</Text>
-              <Text style={styles.selectorIcon}>{'▾'}</Text>
-            </TouchableOpacity>
-            {showParkPicker && (
-              <View style={styles.dropdown}>
-                <TextInput
-                  style={styles.parkSearchInput}
-                  placeholder="Search parks or states..."
-                  placeholderTextColor={colors.textMuted}
-                  value={parkQuery}
-                  onChangeText={setParkQuery}
-                  autoCorrect={false}
-                />
-                <ScrollView style={{ maxHeight: 240 }} nestedScrollEnabled keyboardShouldPersistTaps="handled">
-                  {filteredParks.length === 0 && (
-                    <Text style={styles.dropdownEmpty}>No parks match “{parkQuery.trim()}”</Text>
-                  )}
-                  {filteredParks.map((p) => (
-                    <TouchableOpacity
-                      key={p.id}
-                      style={styles.dropdownItem}
-                      onPress={() => {
-                        setSelectedParkId(p.id);
-                        setShowParkPicker(false);
-                        setParkQuery('');
-                        setDayEntries({});
-                        setExpanded((prev) => ({ ...prev, park: false, when: prev.when || !startDate }));
-                      }}
-                    >
-                      <Text style={[styles.dropdownText, selectedParkId === p.id && styles.dropdownTextActive]}>{p.name}</Text>
-                    </TouchableOpacity>
-                  ))}
-                </ScrollView>
-              </View>
+        <View style={styles.flexFill}>
+          <ScrollView contentContainerStyle={styles.details} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            {!editingTrip && !completingTrip && (
+              <PillSwitch options={[['planned', 'Plan a trip'], ['logged', 'Log a trip']] as const} value={newType} onChange={changeType} />
             )}
-          </Accordion>
 
-          {/* Date */}
-          <Accordion
-            title={mode === 'plan' ? 'When are you planning to go?' : 'When did you go?'}
-            summary={startDate ? formatDateRange(startDate, endDate || startDate) : 'Not set'}
-            expanded={!!expanded.when}
-            onToggle={() => toggleSection('when')}
-          >
-            <DateRangePicker
-              startDate={startDate}
-              endDate={endDate}
-              minDate={mode === 'plan' ? today : undefined}
-              maxDate={mode === 'plan' ? undefined : today}
-              onChange={(s, e) => {
-                setStartDate(s);
-                setEndDate(e);
-                if (e) setExpanded((prev) => ({ ...prev, when: false }));
-              }}
-            />
-          </Accordion>
+            <TripTicket park={selectedPark} startDate={startDate} endDate={endDate} onPark={() => setSheet('park')} onDates={() => setSheet('dates')} />
 
-          {/* Notes */}
-          <Accordion
-            title="Notes / Memories"
-            summary={notes.trim() ? notes.trim() : 'Add notes'}
-            expanded={!!expanded.notes}
-            onToggle={() => toggleSection('notes')}
-          >
-            <View style={styles.notesBox}>
-              <TextInput
-                style={styles.notesInput}
-                placeholder="Amazing views! We saw elk and hiked to the waterfall."
-                placeholderTextColor={colors.textMuted}
-                multiline
-                maxLength={MAX_NOTES_LENGTH}
-                value={notes}
-                onChangeText={setNotes}
+            <View style={styles.rows}>
+              <DetailRow
+                label="Dates"
+                value={startDate ? `${formatDateRange(startDate, endDate || startDate)} · ${dayCount} ${dayCount === 1 ? 'day' : 'days'}` : mode === 'plan' ? 'When are you going?' : 'When did you go?'}
+                empty={!startDate}
+                mark="›"
+                onPress={() => setSheet('dates')}
               />
-              <Text style={styles.charCount}>{notes.length}/{MAX_NOTES_LENGTH}</Text>
             </View>
-          </Accordion>
 
-          {/* Rating — trip-wide, not per-day, and only meaningful once
-              something's actually happened. */}
-          {mode !== 'plan' && (
-            <Accordion
-              title="Rate This Trip"
-              summary={rating ? `${rating} of 5 stars` : 'Not rated yet'}
-              expanded={!!expanded.rating}
-              onToggle={() => toggleSection('rating')}
-            >
-              <View style={styles.ratingRow}>
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <TouchableOpacity key={i} onPress={() => setRating(rating === i ? 0 : i)} hitSlop={6}>
-                    <RatingStarIcon filled={i <= rating} />
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </Accordion>
-          )}
+            {!canProceedToDays && <Text style={styles.needed}>Pick a park and dates to carry on.</Text>}
+          </ScrollView>
 
-          {/* Add Photos */}
-          {mode !== 'plan' && (
-            <Accordion
-              title="Add Photos"
-              summary={photos.length ? `${photos.length} of ${MAX_PHOTOS} added` : 'Add photos'}
-              expanded={!!expanded.photos}
-              onToggle={() => toggleSection('photos')}
-            >
-              <View style={styles.photoRow}>
-                {photos.map((uri, i) => (
-                  <View key={uri} style={styles.photoItem}>
-                    <View style={styles.photoThumbWrap}>
-                      <TouchableOpacity onPress={() => setCaptionIndex(i)} activeOpacity={0.8}>
-                        <Image source={{ uri }} style={styles.photoThumb} resizeMode="cover" />
-                      </TouchableOpacity>
-                      <TouchableOpacity style={styles.photoRemoveBadge} onPress={() => removePhoto(i)} hitSlop={8}>
-                        <CloseIcon color={colors.textInverse} />
-                      </TouchableOpacity>
-                    </View>
-                    <Text style={styles.photoCaptionText} numberOfLines={1}>
-                      {photoCaptions[i] || 'Add caption'}
-                    </Text>
-                  </View>
-                ))}
-                {photos.length < MAX_PHOTOS && (
-                  <TouchableOpacity style={[styles.photoThumb, styles.photoAdd]} onPress={pickPhoto} activeOpacity={0.8}>
-                    <Text style={styles.photoAddIcon}>+</Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </Accordion>
-          )}
-
-          <PrimaryButton
-            label="NEXT: DAY-BY-DAY"
-            icon={<TreeIcon color={colors.textInverse} />}
-            onPress={handleNext}
-            disabled={!canProceedToDays}
-            style={styles.saveBtn}
-          />
-        </ScrollView>
+          <View style={styles.footer}>
+            <View style={styles.footerButton}>
+              <PrimaryButton label="NEXT: YOUR DAYS" onPress={handleNext} disabled={!canProceedToDays} />
+            </View>
+          </View>
+        </View>
       ) : (
         <View style={styles.daysStepContainer}>
           <View style={styles.daysHeaderRow}>
@@ -1735,69 +1728,132 @@ export default function LogTripScreen() {
             </TouchableOpacity>
           </View>
 
-          {dayCount > 1 && (
-            <ScrollView
-              ref={dayTabsRef}
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={styles.dayTabsScroll}
-              contentContainerStyle={styles.dayTabs}
-            >
-              {dayNumbers.map((n, i) => {
-                const active = i === pageIndex;
-                return (
-                  <TouchableOpacity
-                    key={n}
-                    style={[styles.dayTab, active && styles.dayTabActive]}
-                    onPress={() => goToDay(i)}
-                    activeOpacity={0.8}
-                  >
-                    <Text style={[styles.dayTabLabel, active && styles.dayTabTextActive]}>Day {n}</Text>
-                    <Text style={[styles.dayTabDate, active && styles.dayTabTextActive]}>
-                      {parseLocalDate(addDays(startDate, i)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
+          {(dayCount > 1 || !byDay) && (
+            <View style={styles.modeSwitch}>
+              <PillSwitch
+                options={[['days', 'Day by day'], ['whole', 'Whole trip']] as const}
+                value={byDay ? 'days' : 'whole'}
+                onChange={(next) => {
+                  switchPages(next === 'days');
+                  setPageIndex(0);
+                  setDayTab('activities');
+                }}
+              />
+            </View>
           )}
 
-          <ScrollView
-            ref={dayScrollRef}
-            horizontal
-            pagingEnabled
-            showsHorizontalScrollIndicator={false}
-            onMomentumScrollEnd={handleDayScrollEnd}
-            onScroll={handleDayScroll}
-            scrollEventThrottle={32}
-            style={styles.dayPager}
-          >
-            {dayNumbers.map((dayNumber) => (
+          {byDay && dayCount > 1 && (
+            <View style={styles.dayNav}>
+              <TouchableOpacity style={[styles.dayArrow, pageIndex === 0 && styles.dayArrowOff]} disabled={pageIndex === 0} onPress={() => goToDay(pageIndex - 1)} accessibilityLabel="Previous day">
+                <Text style={styles.dayArrowText}>‹</Text>
+              </TouchableOpacity>
+              <View style={styles.dayNavText}>
+                <Text style={styles.dayNavTitle}>Day {pageIndex + 1} of {dayCount}</Text>
+                <Text style={styles.daysHeaderSubtitle}>
+                  {parseLocalDate(addDays(startDate, pageIndex)).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}
+                </Text>
+              </View>
+              <TouchableOpacity style={[styles.dayArrow, pageIndex >= dayCount - 1 && styles.dayArrowOff]} disabled={pageIndex >= dayCount - 1} onPress={() => goToDay(pageIndex + 1)} accessibilityLabel="Next day">
+                <Text style={styles.dayArrowText}>›</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+
+          {byDay ? (
+            <ScrollView
+              ref={dayScrollRef}
+              horizontal
+              pagingEnabled
+              showsHorizontalScrollIndicator={false}
+              onMomentumScrollEnd={handleDayScrollEnd}
+              onScroll={handleDayScroll}
+              scrollEventThrottle={32}
+              style={styles.dayPager}
+            >
+              {dayNumbers.map((dayNumber) => (
+                <DayPage
+                  key={dayNumber}
+                  {...pageProps(dayNumber)}
+                  tab={dayTab}
+                  onTab={setDayTab}
+                  mode={mode}
+                  units={units}
+                  parkTrails={parkTrails}
+                  parkAnimals={parkAnimals}
+                  parkPlants={parkPlants}
+                  month={parseLocalDate(addDays(startDate, dayNumber - 1)).getMonth() + 1}
+                  parkActivities={parkActivities}
+                  value={dayEntries[dayNumber] ?? emptyDay()}
+                  onChange={(next) => setDayEntry(dayNumber, next)}
+                  width={PAGE_WIDTH}
+                />
+              ))}
+            </ScrollView>
+          ) : (
+            <View style={styles.dayPager}>
               <DayPage
-                key={dayNumber}
+                {...pageProps(WHOLE_TRIP)}
+                tab={dayTab}
+                onTab={setDayTab}
                 mode={mode}
                 units={units}
                 parkTrails={parkTrails}
                 parkAnimals={parkAnimals}
                 parkPlants={parkPlants}
-                month={parseLocalDate(addDays(startDate, dayNumber - 1)).getMonth() + 1}
+                month={parseLocalDate(startDate || today).getMonth() + 1}
                 parkActivities={parkActivities}
-                value={dayEntries[dayNumber] ?? emptyDay()}
-                onChange={(next) => setDayEntry(dayNumber, next)}
+                value={dayEntries[WHOLE_TRIP] ?? emptyDay()}
+                onChange={(next) => setDayEntry(WHOLE_TRIP, next)}
                 width={PAGE_WIDTH}
               />
-            ))}
-          </ScrollView>
+            </View>
+          )}
 
-          <PrimaryButton
-            label={mode === 'complete' ? 'MARK AS COMPLETED' : mode === 'plan' ? 'SAVE PLAN' : editingTrip ? 'SAVE CHANGES' : 'SAVE TRIP'}
-            icon={<TreeIcon color={colors.textInverse} />}
-            onPress={handleSave}
-            loading={saving}
-            style={styles.saveBtn}
-          />
+          <View style={styles.footer}>
+            {byDay && pageIndex < dayCount - 1 ? (
+              <>
+                <View style={styles.footerButton}>
+                  <SecondaryButton label={mode === 'complete' ? 'COMPLETE' : mode === 'plan' ? 'SAVE PLAN' : 'SAVE'} onPress={handleSave} />
+                </View>
+                <View style={styles.footerButton}>
+                  <PrimaryButton
+                    label="NEXT DAY"
+                    onPress={() => {
+                      setDayTab('activities');
+                      goToDay(pageIndex + 1);
+                    }}
+                  />
+                </View>
+              </>
+            ) : (
+              <View style={styles.footerButton}>
+                <PrimaryButton
+                  label={mode === 'complete' ? 'MARK AS COMPLETED' : mode === 'plan' ? 'SAVE PLAN' : editingTrip ? 'SAVE CHANGES' : 'SAVE TRIP'}
+                  icon={<TreeIcon color={colors.onPrimary} />}
+                  onPress={handleSave}
+                  loading={saving}
+                />
+              </View>
+            )}
+          </View>
         </View>
       )}
+
+      <TripSheets
+        sheet={sheet}
+        onClose={() => setSheet(null)}
+        parks={parks}
+        parkId={selectedParkId}
+        onPickPark={pickPark}
+        planning={mode === 'plan'}
+        today={today}
+        startDate={startDate}
+        endDate={endDate}
+        onDates={(s, e) => {
+          setStartDate(s);
+          setEndDate(e);
+        }}
+      />
 
       <PhotoCaptionSheet
         visible={captionIndex !== null}
@@ -1812,73 +1868,40 @@ export default function LogTripScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  scroll: { paddingBottom: spacing['5xl'] },
+  flexFill: { flex: 1 },
+  details: { paddingHorizontal: spacing.xl, paddingTop: spacing.xs, paddingBottom: spacing.lg, gap: spacing.lg },
+  rows: { backgroundColor: colors.surface, borderRadius: radius.lg, ...shadows.md },
+  detailRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
+  detailRule: { borderTopWidth: 1, borderTopColor: colors.divider },
+  detailText: { flex: 1 },
+  detailLabel: { ...typography.caption, color: colors.textSecondary },
+  detailValue: { ...typography.labelSemiBold, color: colors.textPrimary },
+  detailEmpty: { color: colors.textMuted },
+  detailMark: { ...typography.h4, color: colors.textMuted },
+  journalInput: { ...typography.body, color: colors.textPrimary, lineHeight: JOURNAL_LINE, minHeight: JOURNAL_LINE * 3, textAlignVertical: 'top', padding: 0 },
+  rateCard: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, ...shadows.md },
+  photoCard: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.md, marginTop: spacing.sm, ...shadows.md },
+  photoHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  photosLeft: { ...typography.labelSmall, color: colors.orange },
+  photoHint: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
+  photoFrame: { height: 90, borderRadius: radius.md, borderWidth: 2, borderStyle: 'dashed', borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  photoAddText: { ...typography.labelSmall, color: colors.textSecondary },
+  needed: { ...typography.caption, color: colors.textSecondary, textAlign: 'center' },
 
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: spacing.xl, paddingTop: spacing['2xl'] },
   backBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.sm },
   headerSpacer: { width: 36, height: 36 },
   screenTitle: { ...typography.h3, color: colors.textPrimary },
 
-  heroArea: { height: 190, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.md },
-  heroImage: { width: 220, height: 190 },
-
-  accordionCard: {
-    marginHorizontal: spacing.xl,
-    marginBottom: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-    ...shadows.sm,
-  },
-  accordionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: spacing.lg,
-    gap: spacing.md,
-  },
-  accordionHeaderText: { flex: 1 },
-  accordionTitle: { ...typography.labelBold, color: colors.textPrimary },
-  accordionSummary: { ...typography.bodySmall, color: colors.textSecondary, marginTop: 2 },
-  accordionBody: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
-  chevronExpanded: { transform: [{ rotate: '180deg' }] },
-
-  sublabel: { ...typography.labelBold, color: colors.textPrimary, marginBottom: spacing.sm },
-  sublabelSpaced: { marginTop: spacing.md },
-
-  selector: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, ...shadows.sm },
-  selectorText: { ...typography.body, color: colors.textPrimary },
-  selectorIcon: { fontSize: 16, color: colors.textSecondary },
-
-  dropdown: { backgroundColor: colors.surface, borderRadius: radius.lg, marginTop: spacing.xs, ...shadows.md, overflow: 'hidden' },
-  parkSearchInput: {
-    ...typography.body,
-    color: colors.textPrimary,
-    margin: spacing.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.full,
-    backgroundColor: colors.surfaceWarm,
-  },
-  dropdownEmpty: { ...typography.bodySmall, color: colors.textMuted, padding: spacing.md },
-  dropdownItem: { padding: spacing.md, borderBottomWidth: 1, borderBottomColor: colors.divider },
-  dropdownText: { ...typography.body, color: colors.textPrimary },
-  dropdownTextActive: { color: colors.primary, fontFamily: typography.labelBold.fontFamily },
 
 
-  activityGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  activityChip: { width: '22.5%', alignItems: 'center', gap: 2, backgroundColor: colors.surface, borderRadius: radius.md, borderWidth: 1.5, borderColor: colors.border, paddingVertical: spacing.sm, paddingHorizontal: 2 },
-  activityChipActive: { borderColor: colors.primary, backgroundColor: colors.primary },
-  activityLabel: { ...typography.caption, color: colors.textSecondary, textAlign: 'center' },
-  activityLabelActive: { color: colors.textInverse },
+
+
+
+
 
   trailList: { gap: spacing.sm },
-  trailChip: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.border, padding: spacing.md, ...shadows.sm },
-  trailChipActive: { borderColor: colors.primary, backgroundColor: colors.primary },
-  trailChipName: { ...typography.labelSemiBold, color: colors.textPrimary },
-  trailChipNameActive: { color: colors.textInverse },
   trailChipMeta: { ...typography.caption, color: colors.textSecondary, marginTop: 2 },
-  trailChipMetaActive: { color: colors.textInverse },
 
   customTrailRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
   customTrailNameInput: { width: '100%' },
@@ -1892,36 +1915,18 @@ const styles = StyleSheet.create({
   trailSummaryMeta: { ...typography.caption, color: colors.textSecondary, marginTop: 2 },
   trailSummaryEdit: { ...typography.labelSmall, color: colors.sage },
 
-  animalChip: { backgroundColor: colors.surface, borderRadius: radius.full, borderWidth: 1.5, borderColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
-  animalChipActive: { borderColor: colors.primary, backgroundColor: colors.primary },
-  animalChipText: { ...typography.labelSmall, color: colors.textSecondary },
-  animalChipTextActive: { color: colors.textInverse },
   bloomDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.rose },
-  bloomDotActive: { backgroundColor: colors.textInverse },
   discoveryStack: { gap: spacing.md },
-  daySectionStack: { gap: spacing.sm, marginTop: spacing.lg },
-  daySection: { borderRadius: radius.lg, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface },
-  daySectionOpen: { borderColor: colors.sage },
-  daySectionHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
-  daySectionIcon: { width: 36, height: 36, borderRadius: radius.md, backgroundColor: colors.surfaceWarm, alignItems: 'center', justifyContent: 'center' },
-  daySectionText: { flex: 1 },
-  daySectionTitle: { ...typography.labelBold, color: colors.textPrimary },
-  daySectionSummary: { ...typography.bodySmall, color: colors.textMuted, marginTop: 1 },
-  daySectionSummaryFilled: { color: colors.primary },
-  daySectionBody: { paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.md },
   customTrailBox: { gap: spacing.sm },
   yourTrailsLabel: { marginTop: spacing.xs },
-  discoveryPanel: { backgroundColor: colors.surfaceWarm, borderRadius: radius.lg, padding: spacing.md, gap: spacing.sm },
+  discoveryPanel: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.md, gap: spacing.sm },
   discoveryHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   discoveryTitle: { ...typography.labelBold, color: colors.textPrimary },
   discoveryCount: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 6, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
-  discoveryCountText: { ...typography.caption, fontFamily: typography.labelBold.fontFamily, color: colors.textInverse },
+  discoveryCountText: { ...typography.caption, fontFamily: typography.labelBold.fontFamily, color: colors.onPrimary },
   discoveryLegend: { flexDirection: 'row', alignItems: 'center', gap: 5, marginLeft: 'auto' },
   discoveryLegendText: { ...typography.caption, color: colors.textSecondary },
   discoveryChipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  discoveryChip: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  customTag: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, backgroundColor: colors.primary, borderRadius: radius.full, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
-  customTagText: { ...typography.labelSmall, color: colors.textInverse },
   discoveryAddLink: { ...typography.labelSmall, color: colors.primary, paddingVertical: 2 },
   discoveryInput: { padding: spacing.sm, shadowOpacity: 0, elevation: 0 },
   discoveryAddBtn: { width: 38, height: 38 },
@@ -1929,19 +1934,13 @@ const styles = StyleSheet.create({
   wildlifeInputRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   wildlifeInput: { flex: 1, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, ...typography.body, color: colors.textPrimary, ...shadows.sm },
   wildlifeAddBtn: { width: 44, height: 44, borderRadius: radius.lg, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', ...shadows.sm },
-  wildlifeAddBtnText: { fontSize: 22, lineHeight: 24, color: colors.textInverse },
+  wildlifeAddBtnText: { fontSize: 22, lineHeight: 24, color: colors.onPrimary },
 
-  notesBox: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, ...shadows.sm },
-  notesInput: { ...typography.body, color: colors.textPrimary, minHeight: 80, textAlignVertical: 'top' },
-  charCount: { ...typography.caption, color: colors.textMuted, textAlign: 'right', marginTop: spacing.xs },
 
-  photoRow: { flexDirection: 'row', gap: spacing.md },
-  photoItem: { width: 72, gap: spacing.xs },
+  photoRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  photoItem: { width: '30%', gap: spacing.xs },
   photoCaptionText: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
-  photoThumbWrap: { width: 72, height: 72 },
-  photoThumb: { width: 72, height: 72, borderRadius: radius.md, backgroundColor: colors.surfaceWarm },
-  photoAdd: { alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.border, borderStyle: 'dashed' },
-  photoAddIcon: { fontSize: 24, color: colors.textMuted },
+  photoThumb: { width: '100%', height: 90, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.border },
   photoRemoveBadge: {
     position: 'absolute',
     top: -6,
@@ -1955,7 +1954,6 @@ const styles = StyleSheet.create({
     ...shadows.sm,
   },
 
-  saveBtn: { marginHorizontal: spacing.xl },
 
   viewpointList: { gap: spacing.md, marginTop: spacing.md },
   viewpointRow: { gap: spacing.xs },
@@ -1975,7 +1973,7 @@ const styles = StyleSheet.create({
   },
   weatherChipActive: { borderColor: colors.primary, backgroundColor: colors.primary },
   weatherChipLabel: { ...typography.labelSmall, color: colors.textSecondary },
-  weatherChipLabelActive: { color: colors.textInverse },
+  weatherChipLabelActive: { color: colors.onPrimary },
 
   ratingRow: { flexDirection: 'row', gap: spacing.sm },
 
@@ -2002,22 +2000,39 @@ const styles = StyleSheet.create({
   },
   editDetailsLink: { ...typography.labelSmall, color: colors.sage },
 
-  dayTabsScroll: { flexGrow: 0, marginBottom: spacing.md },
-  dayTabs: { paddingHorizontal: spacing.xl, gap: spacing.sm },
-  dayTab: {
-    width: DAY_TAB_WIDTH,
-    alignItems: 'center',
-    paddingVertical: spacing.xs,
-    borderRadius: radius.md,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  dayTabActive: { borderColor: colors.primary, backgroundColor: colors.primary },
-  dayTabLabel: { ...typography.labelSmall, color: colors.textPrimary },
-  dayTabDate: { ...typography.caption, color: colors.textSecondary },
-  dayTabTextActive: { color: colors.textInverse },
+  modeSwitch: { paddingHorizontal: spacing.xl, marginBottom: spacing.sm },
+  dayNav: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.xl, marginBottom: spacing.sm },
+  dayNavText: { flex: 1, alignItems: 'center' },
+  dayNavTitle: { ...typography.h4, color: colors.textPrimary },
+  dayArrow: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.md },
+  dayArrowOff: { opacity: 0.35 },
+  dayArrowText: { fontSize: 22, lineHeight: 24, color: colors.textPrimary },
+  footer: { flexDirection: 'row', gap: spacing.md, paddingHorizontal: spacing.xl, paddingBottom: spacing.md },
+  footerButton: { flex: 1 },
 
+  partTabs: { flexDirection: 'row', gap: 6, padding: spacing.sm, paddingBottom: 0 },
+  partTab: { flex: 1, alignItems: 'center', gap: 2, paddingVertical: spacing.sm, borderRadius: radius.md, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.border },
+  partTabOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  partTabText: { ...typography.caption, color: colors.textSecondary },
+  partTabTextOn: { color: colors.onPrimary },
+
+  trailCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.sm, ...shadows.sm },
+  trailThumb: { width: 56, height: 56, borderRadius: radius.md },
+  trailCardText: { flex: 1 },
+  trailCardName: { ...typography.h5, color: colors.textPrimary },
+  pickDot: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  pickDotOn: { backgroundColor: colors.primary },
+  pickPlus: { ...typography.labelBold, color: colors.primary },
+
+  artGrid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md },
+  artCell: { width: '25%', alignItems: 'center', gap: 4 },
+  artRing: { padding: 2, borderRadius: 36, borderWidth: 3, borderColor: 'transparent' },
+  artRingOn: { borderColor: colors.primary },
+  art: { width: 58, height: 58, borderRadius: 29 },
+  artMissing: { backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  artBloom: { position: 'absolute', top: 2, right: 2 },
+  artName: { ...typography.caption, color: colors.textSecondary, textAlign: 'center' },
+  artNameOn: { color: colors.textPrimary, fontFamily: typography.labelBold.fontFamily },
   dayPager: { flex: 1, width: PAGE_WIDTH, alignSelf: 'center' },
   dayPage: {
     flex: 1,

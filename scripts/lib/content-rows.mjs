@@ -115,6 +115,8 @@ export function buildContentRows() {
       miles: t.miles,
       elevation_gain_ft: t.elevationGainFt,
       difficulty: t.difficulty,
+      miles_source: t.milesSource ?? null,
+      climb_source: t.climbSource ?? null,
     })),
     animals: animals.map((a) => ({
       id: a.id,

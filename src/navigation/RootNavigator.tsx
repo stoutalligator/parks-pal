@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react';
-import { View, ActivityIndicator } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
 import * as SplashScreen from 'expo-splash-screen';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useApp } from '@/context/AppContext';
@@ -7,7 +6,7 @@ import { RootStackParamList } from './types';
 import WelcomeScreen from '@/screens/Welcome/WelcomeScreen';
 import AuthScreen from '@/screens/Auth/AuthScreen';
 import TabNavigator from './TabNavigator';
-import { colors } from '@/theme';
+import LoadingScreen, { LOADING_MIN_MS } from '@/components/LoadingScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -18,22 +17,23 @@ export default function RootNavigator() {
   const { session, isGuest, authLoading, dataLoading } = useApp();
   const ready = !authLoading && !dataLoading;
 
-  useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => {});
-  }, [ready]);
+  const [minShown, setMinShown] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), SPLASH_MAX_MS);
-    return () => clearTimeout(timer);
+  // The native splash makes way as soon as the loading scene is on screen.
+  const hideSplash = useCallback(() => {
+    SplashScreen.hideAsync().catch(() => {});
   }, []);
 
-  if (!ready) {
-    return (
-      <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator color={colors.primary} />
-      </View>
-    );
-  }
+  useEffect(() => {
+    const shown = setTimeout(() => setMinShown(true), LOADING_MIN_MS);
+    const stuck = setTimeout(hideSplash, SPLASH_MAX_MS);
+    return () => {
+      clearTimeout(shown);
+      clearTimeout(stuck);
+    };
+  }, [hideSplash]);
+
+  if (!ready || !minShown) return <LoadingScreen onShown={hideSplash} />;
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, animation: 'fade' }}>

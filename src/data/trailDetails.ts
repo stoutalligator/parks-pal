@@ -4857,46 +4857,6 @@ export const TRAIL_DETAILS: Record<string, TrailDetail> = {
       }
     ]
   },
-  "biscayne-jetty": {
-    "id": "biscayne-jetty",
-    "estimatedTime": "15-20 min",
-    "bestSeason": "Year-round",
-    "tags": [
-      "Paved",
-      "Family-Friendly"
-    ],
-    "trailTip": "A short, flat, paved path from the visitor center to a rock jetty with open bay views — a good easy option for visitors without a boat.",
-    "didYouKnow": "This is one of the only trails in the park accessible without a boat, since over 95% of Biscayne National Park is open water.",
-    "elevationProfile": [
-      {
-        "mile": 0,
-        "elevationFt": 0,
-        "label": "Visitor Center"
-      },
-      {
-        "mile": 0.15,
-        "elevationFt": 5
-      },
-      {
-        "mile": 0.25,
-        "elevationFt": 10,
-        "label": "Jetty overlook (turnaround)"
-      },
-      {
-        "mile": 0.3,
-        "elevationFt": 10
-      },
-      {
-        "mile": 0.4,
-        "elevationFt": 5
-      },
-      {
-        "mile": 0.5,
-        "elevationFt": 0,
-        "label": "Return to Visitor Center"
-      }
-    ]
-  },
   "biscayne-convoy-point": {
     "id": "biscayne-convoy-point",
     "estimatedTime": "10 min",

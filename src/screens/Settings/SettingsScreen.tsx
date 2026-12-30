@@ -5,25 +5,28 @@ import { useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
 import ScreenHeader from '@/components/ScreenHeader';
 import { useApp } from '@/context/AppContext';
+import Paper from '@/components/Paper';
+import PressableScale from '@/components/PressableScale';
+import { ACTIVITY_PATCHES } from '@/data/patches';
+import { AVATAR_BY_KEY } from '@/screens/Profile/ProfileScreen';
+import appConfig from '../../../app.json';
 
 const SETTINGS_ROWS = [
   {
     section: 'Account',
-    items: [
-      { label: 'Profile', sub: 'Name, avatar, explorer style', icon: require('@/assets/icons/icon-profile.png'), screen: 'EditProfile' },
-      { label: 'My Goal', sub: 'Update your park goal', icon: require('@/assets/icons/icon-achievements.png'), screen: 'EditGoal' },
-    ],
+    items: [{ label: 'My Goal', sub: 'Update your park goal', icon: ACTIVITY_PATCHES.Viewpoint!, screen: 'EditGoal' }],
   },
   {
     section: 'App',
     items: [
-      { label: 'Units', sub: 'Miles / Kilometers', icon: require('@/assets/icons/icon-explore.png'), screen: 'Units' },
+      { label: 'Appearance', sub: 'App colors', icon: ACTIVITY_PATCHES.Sunset!, screen: 'Appearance' },
+      { label: 'Units', sub: 'Miles / Kilometers', icon: ACTIVITY_PATCHES['Scenic Drive']!, screen: 'Units' },
     ],
   },
   {
     section: 'About',
     items: [
-      { label: 'About Parks Pal', sub: 'v1.0.0', icon: require('@/assets/icons/icon-parks.png'), screen: 'About' },
+      { label: 'About Parks Pal', sub: `v${appConfig.expo.version}`, icon: require('@/assets/icons/icon-parks.png'), screen: 'About' },
       { label: 'Privacy Policy', sub: '', icon: require('@/assets/icons/icon-safety.png'), url: 'https://parks-pal.com/privacy' },
       { label: 'Terms of Service', sub: '', icon: require('@/assets/icons/icon-journal.png'), url: 'https://parks-pal.com/terms' },
     ],
@@ -32,7 +35,7 @@ const SETTINGS_ROWS = [
 
 export default function SettingsScreen() {
   const navigation = useNavigation<any>();
-  const { session, signOut, deleteAccount } = useApp();
+  const { session, signOut, deleteAccount, userProfile } = useApp();
 
   const confirmSignOut = () => {
     // Alert.alert is a no-op on react-native-web, so fall back to
@@ -71,11 +74,23 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
+      <Paper />
       <ScreenHeader title="Settings" onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        <PressableScale onPress={() => navigation.navigate('EditProfile')} style={styles.me} accessibilityLabel="Edit your name and explorer style">
+          <View style={styles.pal}>
+            <Image source={AVATAR_BY_KEY[userProfile.avatar] ?? AVATAR_BY_KEY.hiking} style={styles.palArt} resizeMode="contain" />
+          </View>
+          <View style={styles.rowText}>
+            <Text style={styles.myName}>{userProfile.name}</Text>
+            <Text style={styles.rowSub}>Name and explorer style</Text>
+          </View>
+          <Text style={styles.chevron}>{'›'}</Text>
+        </PressableScale>
+
         {SETTINGS_ROWS.map(({ section, items }) => (
           <View key={section} style={styles.section}>
-            <Text style={styles.sectionLabel}>{section.toUpperCase()}</Text>
+            <Text style={styles.sectionLabel}>{section}</Text>
             <View style={styles.group}>
               {items.map(({ label, sub, icon, screen, url }, i) => (
                 <TouchableOpacity
@@ -123,13 +138,17 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  scroll: { paddingHorizontal: spacing.xl, paddingBottom: spacing['5xl'], gap: spacing.xl },
+  scroll: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing['5xl'], gap: spacing.xl },
   section: { gap: spacing.sm },
-  sectionLabel: { ...typography.caption, color: colors.textMuted, letterSpacing: 1.5, paddingLeft: spacing.xs },
-  group: { backgroundColor: colors.surface, borderRadius: radius.xl, overflow: 'hidden', ...shadows.sm },
+  sectionLabel: { ...typography.h5, color: colors.textPrimary },
+  me: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, backgroundColor: colors.surface, borderRadius: radius.lg, ...shadows.md },
+  pal: { width: 64, height: 64, borderRadius: radius.full, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.md },
+  palArt: { width: 48, height: 50 },
+  myName: { ...typography.h4, color: colors.textPrimary },
+  group: { backgroundColor: colors.surface, borderRadius: radius.lg, ...shadows.md },
   row: { flexDirection: 'row', alignItems: 'center', padding: spacing.lg, gap: spacing.md },
   rowBorder: { borderBottomWidth: 1, borderBottomColor: colors.divider },
-  rowIcon: { width: 22, height: 22 },
+  rowIcon: { width: 32, height: 32, borderRadius: radius.full },
   rowText: { flex: 1, gap: 2 },
   rowLabel: { ...typography.labelSemiBold, color: colors.textPrimary },
   rowSub: { ...typography.caption, color: colors.textSecondary },

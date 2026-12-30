@@ -25,7 +25,6 @@ export type LogTripFormParams = {
 } | undefined;
 
 export type LogTripStackParamList = {
-  TripChooser: undefined;
   LogTripForm: LogTripFormParams;
 };
 
@@ -41,6 +40,7 @@ export type HomeStackParamList = {
   ParkTrails: { parkId: string };
   FieldGuide: { parkId: string; tab?: FieldGuideTab };
   TrailDetail: { trailId: string };
+  TrailMap: { trailId: string };
   AnimalDetail: { animalId: string };
   PlantDetail: { plantId: string };
   TripDetail: { tripId: string };
@@ -53,6 +53,7 @@ export type ParksStackParamList = {
   ParkTrails: { parkId: string };
   FieldGuide: { parkId: string; tab?: FieldGuideTab };
   TrailDetail: { trailId: string };
+  TrailMap: { trailId: string };
   AnimalDetail: { animalId: string };
   PlantDetail: { plantId: string };
   TripDetail: { tripId: string };
@@ -60,6 +61,9 @@ export type ParksStackParamList = {
 };
 
 export type TripsStackParamList = {
+  TrailDetail: { trailId: string };
+  TrailMap: { trailId: string };
+  AnimalDetail: { animalId: string };
   Trips: undefined;
   TripDetail: { tripId: string };
   TripPhotoAlbum: { tripId: string };
@@ -68,22 +72,25 @@ export type TripsStackParamList = {
 
 export type ProfileStackParamList = {
   Profile: undefined;
-  Postcards: undefined;
+  Scrapbook: undefined;
+  /** No trip = the pinned book of every trip. */
+  ScrapbookBook: { tripId?: string };
   Collection: undefined;
   Stats: undefined;
   Wishlist: undefined;
-  PhotoAlbum: undefined;
   TripPhotoAlbum: { tripId: string };
   TripDetail: { tripId: string };
   ParkDetail: { parkId: string };
   ParkTrails: { parkId: string };
   FieldGuide: { parkId: string; tab?: FieldGuideTab };
   TrailDetail: { trailId: string };
+  TrailMap: { trailId: string };
   AnimalDetail: { animalId: string };
   PlantDetail: { plantId: string };
   Settings: undefined;
   EditProfile: undefined;
   EditGoal: undefined;
   Units: undefined;
+  Appearance: undefined;
   About: undefined;
 };

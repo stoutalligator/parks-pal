@@ -1,6 +1,10 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, ViewStyle } from 'react-native';
+import { Animated, Pressable, Text, StyleSheet, ViewStyle } from 'react-native';
 import { colors, radius, spacing, typography } from '@/theme';
+import { tapHaptic } from '@/utils/haptics';
+import { usePressScale } from '@/utils/usePressScale';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 interface Props {
   label: string;
@@ -9,10 +13,20 @@ interface Props {
 }
 
 export default function SecondaryButton({ label, onPress, style }: Props) {
+  const { scale, onPressIn, onPressOut } = usePressScale();
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.75} style={[styles.button, style]}>
+    <AnimatedPressable
+      onPress={() => {
+        tapHaptic();
+        onPress();
+      }}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      accessibilityRole="button"
+      style={[styles.button, style, { transform: [{ scale }] }]}
+    >
       <Text style={styles.label}>{label}</Text>
-    </TouchableOpacity>
+    </AnimatedPressable>
   );
 }
 

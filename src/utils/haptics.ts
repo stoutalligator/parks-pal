@@ -11,6 +11,9 @@ const run = (fn: () => Promise<void>) => {
 /** A light tap: hearts, checkmarks, toggles. */
 export const tapHaptic = () => run(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
 
+/** A firmer press: the main action buttons. */
+export const mediumHaptic = () => run(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium));
+
 /** Moving between options: filters, switches. */
 export const selectHaptic = () => run(() => Haptics.selectionAsync());
 

@@ -1,130 +1,40 @@
-import React from 'react';
-import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, Linking } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, Pressable, Linking } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Polyline, Polygon, Path, Circle } from 'react-native-svg';
+import Svg, { Polyline, Path } from 'react-native-svg';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ParksStackParamList } from '@/navigation/types';
 import { useApp } from '@/context/AppContext';
-import { colors, spacing, radius, shadows, typography } from '@/theme';
+import { colors, spacing, radius, shadows, typography, fontFamilies } from '@/theme';
 import { getParkScene } from '@/data/parkImages';
+import ParkIcon from '@/screens/Scrapbook/ParkIcon';
 import { getParkGuide } from '@/data/parkGuides';
 import { alertsForPark } from '@/data/npsAlerts';
 import NpsAlertsCard from '@/components/NpsAlertsCard';
 import StatusBadge from '@/components/StatusBadge';
-import TripCard from '@/components/TripCard';
-import PrimaryButton from '@/components/PrimaryButton';
-import SecondaryButton from '@/components/SecondaryButton';
-import { tapHaptic } from '@/utils/haptics';
-import { FieldGuideIcon, FlowerIcon, PawIcon as SmallPawIcon } from '@/components/FieldGuideIcons';
-import { MONTH_ABBR, currentMonth, isInBloom } from '@/utils/bloom';
-import { FieldGuideTab } from '@/navigation/types';
+import { FlowerIcon, PawIcon, TrailSignIcon } from '@/components/FieldGuideIcons';
+import SpeciesCard from '@/components/park/SpeciesCard';
+import { ANIMAL_ART } from '@/data/animalArt';
+import { PLANT_ART } from '@/data/plantArt';
+import PaintedCard from '@/components/park/PaintedCard';
+import PressableScale from '@/components/PressableScale';
+import { bloomRange, isInBloom } from '@/utils/bloom';
+import { formatDistance, formatElevation } from '@/utils/units';
+import { formatDateRange } from '@/utils/dates';
+import StampButton from '@/components/StampButton';
+import { activeTheme } from '@/theme/themeStore';
+import Paper from '@/components/Paper';
 
 type Props = NativeStackScreenProps<ParksStackParamList, 'ParkDetail'>;
 
-function TrailIcon({ size = 24 }: { size?: number }) {
+function SectionHead({ title, note, onPress }: { title: string; note: string; onPress?: () => void }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Path d="M2 20 8 8l3 6 2-3 9 9" fill="none" stroke={colors.sage} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
-      <Circle cx="20" cy="5" r="2.2" fill={colors.orange} />
-    </Svg>
-  );
-}
-
-function PawIcon({ size = 24 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Circle cx="12" cy="16" r="5" fill={colors.orange} />
-      <Circle cx="5" cy="9" r="2.6" fill={colors.orange} />
-      <Circle cx="11" cy="5" r="2.6" fill={colors.orange} />
-      <Circle cx="17.5" cy="6.5" r="2.6" fill={colors.orange} />
-      <Circle cx="21.5" cy="12" r="2.4" fill={colors.orange} />
-    </Svg>
-  );
-}
-
-function SummaryCard({
-  icon,
-  title,
-  subtitle,
-  onPress,
-}: {
-  icon: React.ReactElement;
-  title: string;
-  subtitle: string;
-  onPress: () => void;
-}) {
-  return (
-    <TouchableOpacity style={styles.summaryCard} onPress={onPress} activeOpacity={0.85}>
-      <View style={styles.summaryIconBox}>{icon}</View>
-      <View style={styles.summaryContent}>
-        <Text style={styles.summaryTitle}>{title}</Text>
-        <Text style={styles.summarySubtitle}>{subtitle}</Text>
-      </View>
-      <Text style={styles.chevron}>{'›'}</Text>
-    </TouchableOpacity>
-  );
-}
-
-function FieldGuideCard({
-  faunaFound,
-  faunaTotal,
-  floraFound,
-  floraTotal,
-  blooming,
-  onOpen,
-}: {
-  faunaFound: number;
-  faunaTotal: number;
-  floraFound: number;
-  floraTotal: number;
-  blooming: string[];
-  onOpen: (tab?: FieldGuideTab) => void;
-}) {
-  const month = MONTH_ABBR[currentMonth() - 1];
-  const halves: { tab: FieldGuideTab; label: string; found: number; total: number; verb: string; fill: string }[] = [
-    { tab: 'fauna', label: 'Fauna', found: faunaFound, total: faunaTotal, verb: 'spotted', fill: colors.sage },
-    { tab: 'flora', label: 'Flora', found: floraFound, total: floraTotal, verb: 'found', fill: colors.rose },
-  ];
-  return (
-    <TouchableOpacity style={[styles.summaryCard, styles.guideCard]} onPress={() => onOpen()} activeOpacity={0.85}>
-      <View style={styles.guideTop}>
-        <View style={styles.summaryIconBox}>
-          <FieldGuideIcon />
-        </View>
-        <View style={styles.summaryContent}>
-          <Text style={styles.summaryTitle}>Field Guide</Text>
-          <Text style={styles.summarySubtitle}>
-            {faunaFound + floraFound} of {faunaTotal + floraTotal} discovered
-          </Text>
-        </View>
-        <Text style={styles.chevron}>{'›'}</Text>
-      </View>
-      <View style={styles.guideSplit}>
-        {halves.map((h) => (
-          <TouchableOpacity key={h.tab} style={styles.guideHalf} onPress={() => onOpen(h.tab)} activeOpacity={0.8}>
-            <View style={styles.guideHalfLabel}>
-              {h.tab === 'fauna' ? <SmallPawIcon size={11} /> : <FlowerIcon size={11} />}
-              <Text style={styles.guideHalfLabelText}>{h.label}</Text>
-            </View>
-            <Text style={styles.guideHalfCount}>
-              {h.found} <Text style={styles.guideHalfOf}>of {h.total} {h.verb}</Text>
-            </Text>
-            <View style={styles.guideBar}>
-              <View style={[styles.guideBarFill, { width: `${h.total ? (h.found / h.total) * 100 : 0}%`, backgroundColor: h.fill }]} />
-            </View>
-          </TouchableOpacity>
-        ))}
-      </View>
-      {blooming.length > 0 && (
-        <View style={styles.guideBloom}>
-          <FlowerIcon size={13} />
-          <Text style={styles.guideBloomText} numberOfLines={2}>
-            {blooming.length} blooming in {month}: {blooming.slice(0, 2).join(', ')}
-            {blooming.length > 2 ? ` +${blooming.length - 2}` : ''}
-          </Text>
-        </View>
-      )}
-    </TouchableOpacity>
+    <View style={styles.sectionHead}>
+      <Text style={styles.sectionTitle}>{title}</Text>
+      <Pressable onPress={onPress} disabled={!onPress} hitSlop={10} accessibilityRole={onPress ? 'button' : undefined}>
+        <Text style={styles.sectionNote}>{note}{onPress ? ' ›' : ''}</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -160,17 +70,92 @@ function MoonStarIcon() {
   );
 }
 
-function TreeIcon({ size = 20 }: { size?: number }) {
+// 2,219,791 reads better as 2.2M on a small tile.
+function shortAcres(acres: number): string {
+  if (acres >= 1_000_000) return `${(acres / 1_000_000).toFixed(1)}M`;
+  if (acres >= 10_000) return `${Math.round(acres / 1000)}K`;
+  return acres.toLocaleString();
+}
+
+const STOP_WIDTH = 232;
+const TRAIL_CARDS = 6;
+// Species card colors run easy to hard the same way the difficulty inks do.
+const DIFFICULTY_TONE = { Easy: 'Common', Moderate: 'Uncommon', Hard: 'Rare' } as const;
+
+// The one-day plan as cards you swipe through, with a dot for each stop.
+function DayPlan({ stops }: { stops: { when: string; text: string }[] }) {
+  const [at, setAt] = useState(0);
+  const step = STOP_WIDTH + spacing.sm;
   return (
-    <Svg width={size} height={size} viewBox="0 0 20 20">
-      <Polygon points="10,2 4,10 7,10 3,15 8,15 8,18 12,18 12,15 17,15 13,10 16,10" fill={colors.sage} />
-    </Svg>
+    <View>
+      <View style={styles.dayPlanHeader}>
+        <Image source={require('@/assets/mascot/mascot-tip.png')} style={styles.dayPlanMascot} resizeMode="contain" />
+        <Text style={styles.sectionTitle}>Only have a day?</Text>
+      </View>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.strip}
+        contentContainerStyle={styles.stripContent}
+        snapToInterval={step}
+        decelerationRate="fast"
+        scrollEventThrottle={32}
+        onScroll={({ nativeEvent: { contentOffset, contentSize, layoutMeasurement } }) => {
+          // The last card can't reach the left edge, so the end counts as it.
+          const atEnd = contentOffset.x >= contentSize.width - layoutMeasurement.width - 8;
+          setAt(atEnd ? stops.length - 1 : Math.round(contentOffset.x / step));
+        }}
+      >
+        {stops.map((stop, i) => (
+          <View key={stop.when} style={styles.dayPlanStop}>
+            <Text style={styles.dayPlanWhen}>{i + 1} · {stop.when}</Text>
+            <Text style={styles.dayPlanText}>{stop.text}</Text>
+          </View>
+        ))}
+      </ScrollView>
+      <View style={styles.dots}>
+        {stops.map((stop, i) => (
+          <View key={stop.when} style={[styles.dot, i === at && styles.dotOn]} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+// One line that stays visible, with the rest of the small print a tap away.
+function SourceNote({ npsCode }: { npsCode?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={styles.sourceNote}>
+      <Text style={styles.sourceText}>Not affiliated with the National Park Service. Check conditions before you go.</Text>
+      <Pressable onPress={() => setOpen(!open)} hitSlop={8} accessibilityRole="button" accessibilityState={{ expanded: open }}>
+        <Text style={styles.sourceLink}>{open ? 'Show less' : 'More about this info'}</Text>
+      </Pressable>
+      {open && (
+        <>
+          <Text style={styles.sourceText}>
+            Parks Pal is an independent app and isn't affiliated with or endorsed by the National Park
+            Service. Park info is gathered from NPS.gov and other public sources and written in our own
+            words, and suggestions come from our own trips plus those of fellow users and pals. Cards marked
+            NPS Alerts are the exception: they come live from the National Park Service, word for word. Hours,
+            roads, permits, and conditions change, so check the official NPS site before you go.
+          </Text>
+          <Pressable
+            onPress={() => Linking.openURL(npsCode ? `https://www.nps.gov/${npsCode}` : 'https://www.nps.gov')}
+            hitSlop={8}
+            accessibilityRole="link"
+          >
+            <Text style={styles.sourceLink}>{npsCode ? `Visit nps.gov/${npsCode}` : 'Visit nps.gov'} ›</Text>
+          </Pressable>
+        </>
+      )}
+    </View>
   );
 }
 
 export default function ParkDetailScreen({ route, navigation }: Props) {
   const { parkId } = route.params;
-  const { parks, trips, trails, animals, plants, toggleFavorite, updateParkStatus, isTrailCompleted, isAnimalSpotted, isPlantFound, parkAlerts, alertsSyncedAt, requireAccount } = useApp();
+  const { parks, trips, trails, animals, plants, userProfile, toggleFavorite, updateParkStatus, isTrailCompleted, isAnimalSpotted, isPlantFound, isTripPending, parkAlerts, alertsSyncedAt, requireAccount } = useApp();
   const insets = useSafeAreaInsets();
   const park = parks.find((p) => p.id === parkId);
   const parkTrips = trips.filter((t) => t.parkId === parkId);
@@ -180,11 +165,16 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
   const animalsSpottedCount = parkAnimals.filter((a) => isAnimalSpotted(a.id)).length;
   const parkPlants = plants.filter((p) => p.parkId === parkId);
   const plantsFoundCount = parkPlants.filter((p) => isPlantFound(p.id)).length;
-  const bloomingNames = parkPlants.filter((p) => isInBloom(p)).map((p) => p.name);
   const guide = getParkGuide(parkId);
   const alerts = alertsForPark(parkAlerts, parkId);
 
   if (!park) return null;
+
+  const units = userProfile.units;
+  const go = navigation as any;
+  const addTrip = (tripType: 'logged' | 'planned') =>
+    requireAccount({ type: 'tripForm', parkId: park.id, tripType }) &&
+    go.navigate('LogTripForm', { parkId: park.id, initialTripType: tripType });
 
   return (
     <View style={styles.container}>
@@ -196,37 +186,55 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
             <BackArrowIcon />
           </TouchableOpacity>
           <View style={[styles.heroActions, { top: insets.top + 16 }]}>
-            <TouchableOpacity
-              style={[styles.heroActionBtn, park.status === 'visited' && styles.heroActionBtnVisitedActive]}
-              onPress={() => {
-                tapHaptic();
-                updateParkStatus(park.id, park.status === 'visited' ? 'notVisited' : 'visited');
-              }}
-            >
-              <CheckIcon color={park.status === 'visited' ? colors.textInverse : colors.textSecondary} />
-            </TouchableOpacity>
-            <TouchableOpacity
+            <Pressable style={[styles.pill, styles.pillSolid]} onPress={() => addTrip('logged')} accessibilityRole="button" accessibilityLabel="Log a trip">
+              <View style={styles.pillInk} />
+              <Text style={[styles.pillText, styles.pillTextSolid]}>+ Log trip</Text>
+            </Pressable>
+            <Pressable style={styles.pill} onPress={() => addTrip('planned')} accessibilityRole="button" accessibilityLabel="Plan a trip">
+              <Text style={styles.pillText}>Plan trip</Text>
+            </Pressable>
+            <StampButton
+              active={park.status === 'visited'}
+              onPress={() => updateParkStatus(park.id, park.status === 'visited' ? 'notVisited' : 'visited')}
+              size={36}
               style={styles.heroActionBtn}
-              onPress={() => {
-                tapHaptic();
-                toggleFavorite(park.id);
-              }}
+              accessibilityLabel="Visited"
+            >
+              {park.status === 'visited' && <CheckIcon color={colors.textInverse} />}
+            </StampButton>
+            <StampButton
+              active={!!park.isFavorite}
+              onPress={() => toggleFavorite(park.id)}
+              size={36}
+              variant="ring"
+              style={styles.heroActionBtn}
+              accessibilityLabel="Favorite"
             >
               <Image
                 source={require('@/assets/icons/icon-favorites.png')}
                 style={[styles.heartIcon, !park.isFavorite && styles.heartIconInactive]}
                 resizeMode="contain"
               />
-            </TouchableOpacity>
+            </StampButton>
           </View>
         </View>
 
         {/* Info */}
         <View style={styles.content}>
+          <Paper />
           <View style={styles.titleRow}>
+            <View style={styles.medal}>
+              <ParkIcon parkId={park.id} size={64} />
+            </View>
             <View style={styles.titleBlock}>
               <Text style={styles.parkName}>{park.name}</Text>
-              <Text style={styles.parkType}>National Park</Text>
+              <Text style={styles.parkType}>National Park · {park.state}</Text>
+            </View>
+          </View>
+
+          {(park.darkSkyPark || park.status === 'planned') && (
+            <View style={styles.chips}>
+              {park.status === 'planned' && <StatusBadge status={park.status} />}
               {park.darkSkyPark && (
                 <View style={styles.darkSkyChip}>
                   <MoonStarIcon />
@@ -234,237 +242,237 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
                 </View>
               )}
             </View>
-            <StatusBadge status={park.status} detail />
-          </View>
+          )}
 
           <NpsAlertsCard alerts={alerts} syncedAt={alertsSyncedAt} npsCode={guide?.npsCode} />
 
+          <View style={styles.facts}>
+            {[
+              { value: String(park.establishedYear), label: 'established' },
+              { value: shortAcres(park.acres), label: 'acres' },
+              { value: park.region, label: 'region' },
+            ].map((fact) => (
+              <View key={fact.label} style={styles.fact}>
+                <Text style={styles.factValue} numberOfLines={1} adjustsFontSizeToFit>{fact.value}</Text>
+                <Text style={styles.factLabel}>{fact.label}</Text>
+              </View>
+            ))}
+          </View>
+
           <Text style={styles.description}>{park.description}</Text>
 
-          {/* Facts */}
-          <View style={styles.factsRow}>
-            <View style={styles.fact}>
-              <Image source={require('@/assets/icons/icon-calendar.png')} style={styles.factIcon} resizeMode="contain" />
-              <Text style={styles.factLabel}>Est. {park.establishedYear}</Text>
-            </View>
-            <View style={styles.factDivider} />
-            <View style={styles.fact}>
-              <Image source={require('@/assets/icons/icon-map.png')} style={styles.factIcon} resizeMode="contain" />
-              <Text style={styles.factLabel}>{park.state}</Text>
-            </View>
-            <View style={styles.factDivider} />
-            <View style={styles.fact}>
-              <TreeIcon size={26} />
-              <Text style={styles.factLabel}>{park.acres.toLocaleString()} Acres</Text>
-            </View>
-          </View>
-
-          {/* Trails & Field Guide summary cards */}
-          {(parkTrails.length > 0 || parkAnimals.length > 0) && (
-            <View style={styles.section}>
-              {parkTrails.length > 0 && (
-                <SummaryCard
-                  icon={<TrailIcon />}
-                  title="Trails"
-                  subtitle={`${trailsCompletedCount} of ${parkTrails.length} completed`}
-                  onPress={() => navigation.navigate('ParkTrails', { parkId: park.id })}
-                />
-              )}
-              {parkPlants.length > 0 ? (
-                <FieldGuideCard
-                  faunaFound={animalsSpottedCount}
-                  faunaTotal={parkAnimals.length}
-                  floraFound={plantsFoundCount}
-                  floraTotal={parkPlants.length}
-                  blooming={bloomingNames}
-                  onOpen={(tab) => navigation.navigate('FieldGuide', { parkId: park.id, tab })}
-                />
-              ) : parkAnimals.length > 0 ? (
-                <SummaryCard
-                  icon={<PawIcon />}
-                  title="Field Guide"
-                  subtitle={`${animalsSpottedCount} of ${parkAnimals.length} animals spotted`}
-                  onPress={() => navigation.navigate('FieldGuide', { parkId: park.id })}
-                />
-              ) : null}
+          {parkAnimals.length > 0 && (
+            <View>
+              <SectionHead
+                title="Wildlife"
+                note={`${animalsSpottedCount} of ${parkAnimals.length} spotted`}
+                onPress={() => go.navigate('FieldGuide', { parkId: park.id, tab: 'fauna' })}
+              />
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.strip} contentContainerStyle={styles.stripContent}>
+                {parkAnimals.map((animal) => (
+                  <SpeciesCard
+                    key={animal.id}
+                    icon={<PawIcon size={24} color="#FFFFFF" />}
+                    art={ANIMAL_ART[animal.name]}
+                    tone={animal.rarity}
+                    name={animal.name}
+                    tag={animal.rarity}
+                    found={isAnimalSpotted(animal.id)}
+                    onPress={() => go.navigate('AnimalDetail', { animalId: animal.id })}
+                  />
+                ))}
+              </ScrollView>
             </View>
           )}
 
-          {guide && (
-            <View style={styles.dayPlanCard}>
-              <View style={styles.dayPlanHeader}>
-                <Image source={require('@/assets/mascot/mascot-tip.png')} style={styles.dayPlanMascot} resizeMode="contain" />
-                <View style={styles.dayPlanHeaderText}>
-                  <Text style={styles.sectionTitle}>Only Have a Day?</Text>
-                  <Text style={styles.dayPlanSubtitle}>Try this out</Text>
-                </View>
-              </View>
-              {guide.oneDay.map((stop, i) => (
-                <View key={stop.when} style={styles.dayPlanStop}>
-                  <View style={styles.dayPlanRail}>
-                    <View style={styles.dayPlanDot} />
-                    {i < guide.oneDay.length - 1 && <View style={styles.dayPlanLine} />}
-                  </View>
-                  <View style={styles.dayPlanStopBody}>
-                    <Text style={styles.dayPlanWhen}>{stop.when}</Text>
-                    <Text style={styles.dayPlanText}>{stop.text}</Text>
-                  </View>
-                </View>
-              ))}
+          {parkPlants.length > 0 && (
+            <View>
+              <SectionHead
+                title="Plants"
+                note={`${plantsFoundCount} of ${parkPlants.length} found`}
+                onPress={() => go.navigate('FieldGuide', { parkId: park.id, tab: 'flora' })}
+              />
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.strip} contentContainerStyle={styles.stripContent}>
+                {parkPlants.map((plant) => {
+                  const blooms = bloomRange(plant);
+                  return (
+                    <SpeciesCard
+                      key={plant.id}
+                      icon={blooms ? <FlowerIcon size={26} color="#FFFFFF" /> : <TrailSignIcon size={24} color="#FFFFFF" />}
+                      art={PLANT_ART[plant.name]}
+                      tone={plant.rarity}
+                      name={plant.name}
+                      detail={isInBloom(plant) ? 'In bloom now' : blooms ? `Blooms ${blooms}` : undefined}
+                      tag={plant.rarity}
+                      found={isPlantFound(plant.id)}
+                      onPress={() => go.navigate('PlantDetail', { plantId: plant.id })}
+                    />
+                  );
+                })}
+              </ScrollView>
             </View>
           )}
 
-          {/* Memories */}
+          {parkTrails.length > 0 && (
+            <View>
+              <SectionHead
+                title="Trails to know"
+                note={`${trailsCompletedCount} of ${parkTrails.length} done`}
+                onPress={() => go.navigate('ParkTrails', { parkId: park.id })}
+              />
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.strip} contentContainerStyle={styles.stripContent}>
+                {parkTrails.slice(0, TRAIL_CARDS).map((trail) => {
+                  const distance = formatDistance(trail.miles, units);
+                  const gain = formatElevation(trail.elevationGainFt, units);
+                  const done = isTrailCompleted(trail.id);
+                  return (
+                    <SpeciesCard
+                      key={trail.id}
+                      icon={<TrailSignIcon size={24} color="#FFFFFF" />}
+                      tone={DIFFICULTY_TONE[trail.difficulty]}
+                      name={trail.name}
+                      detail={`${distance} · ${gain}`}
+                      tag={trail.difficulty}
+                      found={done}
+                      accessibilityLabel={`${trail.name}, ${distance}, ${gain} gain, ${trail.difficulty}${done ? ', done' : ''}`}
+                      onPress={() => go.navigate('TrailDetail', { trailId: trail.id })}
+                    />
+                  );
+                })}
+                {parkTrails.length > TRAIL_CARDS && (
+                  <PressableScale
+                    onPress={() => go.navigate('ParkTrails', { parkId: park.id })}
+                    style={styles.moreCard}
+                    accessibilityLabel={`View all ${parkTrails.length} trails`}
+                  >
+                    <View style={styles.moreIcon}>
+                      <Text style={styles.moreArrow}>›</Text>
+                    </View>
+                    <Text style={styles.moreText}>View all {parkTrails.length} trails</Text>
+                  </PressableScale>
+                )}
+              </ScrollView>
+            </View>
+          )}
+
+          {guide && <DayPlan stops={guide.oneDay} />}
+
           {parkTrips.length > 0 && (
-            <View style={styles.section}>
-              <View style={styles.sectionHeader}>
-                <Text style={styles.sectionTitle}>Your Memories</Text>
-                <Text style={styles.viewAll}>View All</Text>
-              </View>
+            <View style={styles.visits}>
+              <SectionHead title="Your visits" note={`${parkTrips.length} ${parkTrips.length === 1 ? 'trip' : 'trips'}`} />
               {parkTrips.map((trip) => (
-                <TripCard
+                <PaintedCard
                   key={trip.id}
-                  trip={trip}
-                  onPress={() =>
-                    (navigation as any).navigate('TripDetail', { tripId: trip.id })
-                  }
-                />
+                  image={getParkScene(park.id)}
+                  onPress={() => go.navigate('TripDetail', { tripId: trip.id })}
+                  accessibilityLabel={formatDateRange(trip.startDate, trip.endDate)}
+                >
+                  <View style={styles.visitText}>
+                    <Text style={styles.trailName}>{formatDateRange(trip.startDate, trip.endDate)}</Text>
+                    <Text style={styles.trailMeta} numberOfLines={2}>
+                      {isTripPending(trip.id) ? 'Not synced yet' : trip.notes || (trip.tripType === 'planned' ? 'Planned' : 'Visited')}
+                    </Text>
+                  </View>
+                </PaintedCard>
               ))}
             </View>
           )}
 
-          <View style={styles.sourceNote}>
-            <Text style={styles.sourceTitle}>About this info</Text>
-            <Text style={styles.sourceText}>
-              Parks Pal is an independent app and isn't affiliated with or endorsed by the National Park
-              Service. Park info is gathered from NPS.gov and other public sources and written in our own
-              words, and suggestions come from our own trips plus those of fellow users and pals. Cards marked
-              NPS Alerts are the exception: they come live from the National Park Service, word for word. Hours,
-              roads, permits, and conditions change, so check the official NPS site before you go.
-            </Text>
-            <TouchableOpacity
-              onPress={() => Linking.openURL(guide ? `https://www.nps.gov/${guide.npsCode}` : 'https://www.nps.gov')}
-              hitSlop={8}
-            >
-              <Text style={styles.sourceLink}>
-                {guide ? `Visit nps.gov/${guide.npsCode}` : 'Visit nps.gov'} {'›'}
-              </Text>
-            </TouchableOpacity>
-          </View>
+          <SourceNote npsCode={guide?.npsCode} />
         </View>
       </ScrollView>
 
-      {/* Bottom CTA */}
-      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.xl }]}>
-        <PrimaryButton
-          label={park.status === 'visited' ? 'LOG ANOTHER TRIP' : 'LOG A TRIP'}
-          onPress={() =>
-            requireAccount({ type: 'tripForm', parkId: park.id, tripType: 'logged' }) &&
-            (navigation as any).navigate('LogTripForm', { parkId: park.id, initialTripType: 'logged' })
-          }
-          style={styles.ctaBtn}
-        />
-        <SecondaryButton
-          label="PLAN A TRIP"
-          onPress={() =>
-            requireAccount({ type: 'tripForm', parkId: park.id, tripType: 'planned' }) &&
-            (navigation as any).navigate('LogTripForm', { parkId: park.id, initialTripType: 'planned' })
-          }
-          style={styles.ctaBtn}
-        />
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  scroll: { paddingBottom: 160 },
+  scroll: { paddingBottom: spacing['5xl'] },
 
   hero: { height: 320, position: 'relative', backgroundColor: colors.surfaceWarm },
   heroImage: { width: '100%', height: '100%' },
   backBtn: { position: 'absolute', top: 16, left: 16, width: 36, height: 36, borderRadius: 18, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', ...shadows.md },
-  heroActions: { position: 'absolute', top: 16, right: 16, flexDirection: 'row', gap: spacing.sm },
-  heroActionBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', ...shadows.md },
-  heroActionBtnVisitedActive: { backgroundColor: colors.visited },
+  heroActions: { position: 'absolute', top: 16, right: 16, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  pill: { height: 36, justifyContent: 'center', paddingHorizontal: 13, borderRadius: 11, borderWidth: 2, borderColor: colors.primary, backgroundColor: colors.background, ...shadows.md },
+  pillSolid: { backgroundColor: colors.primary },
+  pillInk: { position: 'absolute', top: 2, left: 2, right: 2, bottom: 2, borderRadius: 7, borderWidth: 1.5, borderColor: colors.onPrimary, opacity: 0.8 },
+  pillText: { fontFamily: fontFamilies.heading, fontSize: 14, color: colors.primary },
+  pillTextSolid: { color: colors.onPrimary },
+  heroActionBtn: { backgroundColor: colors.background, ...shadows.md },
   heartIcon: { width: 18, height: 18 },
-  heartIconInactive: { opacity: 0.3 },
+  heartIconInactive: { opacity: activeTheme().dark ? 0.6 : 0.3 },
 
   content: {
-    padding: spacing.xl,
+    padding: spacing.lg,
     gap: spacing.xl,
     marginTop: -28,
     backgroundColor: colors.background,
     borderTopLeftRadius: radius['2xl'],
     borderTopRightRadius: radius['2xl'],
   },
-  titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  titleBlock: { flex: 1, gap: 4 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  medal: {
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    marginTop: -36,
+    backgroundColor: colors.surface,
+    borderWidth: 2,
+    borderColor: colors.tan,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...shadows.md,
+  },
+  titleBlock: { flex: 1 },
   parkName: { ...typography.h2, color: colors.textPrimary },
-  parkType: { ...typography.body, color: colors.textSecondary },
+  parkType: { ...typography.bodySmall, color: colors.textSecondary },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   darkSkyChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-start',
     gap: 6,
     backgroundColor: colors.skyTint,
     borderRadius: radius.full,
     paddingVertical: 4,
     paddingHorizontal: spacing.md,
-    marginTop: 2,
   },
   darkSkyText: { ...typography.labelBold, fontSize: 12, color: colors.skyDark },
 
-  description: { ...typography.body, color: colors.textSecondary, lineHeight: 22 },
+  facts: { flexDirection: 'row', gap: spacing.sm },
+  fact: { flex: 1, alignItems: 'center', backgroundColor: colors.surface, borderRadius: radius.lg, paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, ...shadows.md },
+  factValue: { ...typography.h4, color: colors.textPrimary },
+  factLabel: { ...typography.caption, color: colors.textSecondary },
+  description: { ...typography.body, fontSize: 16, color: colors.textPrimary, lineHeight: 24 },
 
-  factsRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  fact: { gap: 6, alignItems: 'center', paddingHorizontal: spacing.lg },
-  factDivider: { width: 1, height: 34, backgroundColor: colors.divider },
-  factIcon: { width: 26, height: 26 },
-  factLabel: { ...typography.caption, color: colors.textSecondary, textAlign: 'center' },
+  sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: spacing.sm },
+  sectionTitle: { ...typography.h4, color: colors.textPrimary },
+  sectionNote: { ...typography.labelSmall, color: colors.textSecondary },
+  // Runs to the screen edges so cards scroll out of view, not into a margin.
+  strip: { marginHorizontal: -spacing.lg },
+  stripContent: { paddingHorizontal: spacing.lg, paddingVertical: spacing.xs, gap: spacing.sm },
 
-  section: { gap: spacing.sm },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between' },
-  sectionTitle: { ...typography.h5, color: colors.textPrimary },
-  viewAll: { ...typography.labelSmall, color: colors.sage },
+  // Same footprint as the species cards beside it.
+  moreCard: { width: 132, height: 220, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, backgroundColor: colors.surfaceWarm, borderRadius: 18, padding: 10, ...shadows.md },
+  moreIcon: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
+  moreArrow: { fontFamily: fontFamilies.heading, fontSize: 28, lineHeight: 32, color: colors.onPrimary },
+  moreText: { ...typography.h5, fontSize: 15, lineHeight: 18, color: colors.textPrimary, textAlign: 'center' },
+  trailName: { ...typography.h5, fontSize: 16, color: colors.textPrimary },
+  trailMeta: { ...typography.bodySmall, color: colors.textSecondary },
 
-  summaryCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, marginBottom: spacing.md, gap: spacing.md, ...shadows.sm },
-  summaryIconBox: { width: 44, height: 44, borderRadius: radius.md, backgroundColor: colors.surfaceWarm, alignItems: 'center', justifyContent: 'center' },
-  summaryContent: { flex: 1, gap: 2 },
-  summaryTitle: { ...typography.labelBold, color: colors.textPrimary },
-  summarySubtitle: { ...typography.bodySmall, color: colors.textSecondary },
-  chevron: { fontSize: 22, color: colors.textMuted },
-  guideCard: { flexDirection: 'column', alignItems: 'stretch', gap: spacing.sm, borderWidth: 1.5, borderColor: colors.cream },
-  guideTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  guideSplit: { flexDirection: 'row', gap: spacing.sm },
-  guideHalf: { flex: 1, backgroundColor: colors.surfaceWarm, borderRadius: radius.md, padding: spacing.sm, gap: 4 },
-  guideHalfLabel: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  guideHalfLabelText: { ...typography.labelSmall, fontSize: 10, letterSpacing: 0.6, color: colors.textSecondary, textTransform: 'uppercase' },
-  guideHalfCount: { ...typography.h4, fontSize: 18, color: colors.textPrimary },
-  guideHalfOf: { ...typography.caption, color: colors.textMuted },
-  guideBar: { height: 6, borderRadius: radius.full, backgroundColor: colors.divider, overflow: 'hidden' },
-  guideBarFill: { height: '100%', borderRadius: radius.full },
-  guideBloom: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, backgroundColor: colors.roseTint, borderRadius: radius.md, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
-  guideBloomText: { ...typography.labelSmall, color: colors.brownDark, flex: 1 },
-
-  dayPlanCard: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm, ...shadows.sm },
-  dayPlanHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.xs },
-  dayPlanMascot: { width: 48, height: 48 },
-  dayPlanHeaderText: { flex: 1 },
-  dayPlanSubtitle: { ...typography.bodySmall, color: colors.textSecondary },
-  dayPlanStop: { flexDirection: 'row', gap: spacing.md },
-  dayPlanRail: { width: 12, alignItems: 'center', paddingTop: 5 },
-  dayPlanDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.sage },
-  dayPlanLine: { flex: 1, width: 2, backgroundColor: colors.divider, marginTop: 4 },
-  dayPlanStopBody: { flex: 1, paddingBottom: spacing.sm, gap: 2 },
-  dayPlanWhen: { ...typography.labelBold, color: colors.primary },
+  dayPlanHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xs },
+  dayPlanMascot: { width: 40, height: 40 },
+  dayPlanStop: { width: STOP_WIDTH, backgroundColor: colors.surfaceWarm, borderRadius: radius.lg, padding: spacing.md, gap: 4, ...shadows.sm },
+  dayPlanWhen: { ...typography.h5, fontSize: 15, color: colors.primary },
   dayPlanText: { ...typography.bodySmall, color: colors.textSecondary, lineHeight: 20 },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: spacing.xs },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },
+  dotOn: { backgroundColor: colors.primary },
 
-  sourceNote: { backgroundColor: colors.surfaceWarm, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.xs },
-  sourceTitle: { ...typography.labelBold, color: colors.textPrimary },
-  sourceText: { ...typography.caption, color: colors.textSecondary, lineHeight: 18 },
-  sourceLink: { ...typography.labelSemiBold, color: colors.primary, marginTop: spacing.xs },
+  visits: { gap: spacing.sm },
+  visitText: { flex: 1, maxWidth: '68%' },
 
-  footer: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: spacing.xl, gap: spacing.sm, backgroundColor: colors.background },
-  ctaBtn: { width: '100%' },
+  sourceNote: { alignItems: 'center', gap: spacing.xs },
+  sourceText: { ...typography.caption, color: colors.textSecondary, lineHeight: 18, textAlign: 'center' },
+  sourceLink: { ...typography.labelSemiBold, color: colors.primary },
 });

@@ -9,14 +9,10 @@ import { getParkById } from '@/data/parks';
 import { formatDateRange } from '@/utils/dates';
 import ScreenHeader from '@/components/ScreenHeader';
 import Polaroid, { tapeColorForIndex } from '@/components/Polaroid';
+import Paper from '@/components/Paper';
 
 type Props = NativeStackScreenProps<ProfileStackParamList, 'TripPhotoAlbum'>;
 
-// A trip can never have more than 3 photos (schema caps trip_photos at slot
-// 0-2), so rather than a swipeable pager sized off the screen width — which
-// is exactly what made centering fragile — this is just three fixed,
-// always-centered slots. Each one only renders if that slot has a photo.
-const MAX_SLOTS = 3;
 const SLOT_ROTATIONS = [-2, 3, -3];
 
 export default function TripPhotoAlbumScreen({ route, navigation }: Props) {
@@ -32,6 +28,7 @@ export default function TripPhotoAlbumScreen({ route, navigation }: Props) {
   if (!trip || photos.length === 0) {
     return (
       <SafeAreaView edges={['top']} style={styles.container}>
+        <Paper />
         <ScreenHeader title="Photo Album" onBack={() => navigation.goBack()} />
         <Text style={styles.notFound}>No photos to show.</Text>
       </SafeAreaView>
@@ -40,25 +37,22 @@ export default function TripPhotoAlbumScreen({ route, navigation }: Props) {
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
+      <Paper />
       <ScreenHeader title={park?.name ?? 'Trip Photos'} onBack={() => navigation.goBack()} />
       <Text style={styles.dateLabel}>{formatDateRange(trip.startDate, trip.endDate)}</Text>
 
       <ScrollView contentContainerStyle={styles.slots} showsVerticalScrollIndicator={false}>
-        {Array.from({ length: MAX_SLOTS }, (_, slot) => {
-          const uri = photos[slot];
-          if (!uri) return null;
-          return (
-            <Polaroid
-              key={slot}
-              uri={uri}
-              size={photoSize}
-              variant="page"
-              tapeColor={tapeColorForIndex(slot)}
-              rotate={SLOT_ROTATIONS[slot]}
-              caption={trip.photoCaptions?.[slot]}
-            />
-          );
-        })}
+        {photos.map((uri, slot) => (
+          <Polaroid
+            key={uri}
+            uri={uri}
+            size={photoSize}
+            variant="page"
+            tapeColor={tapeColorForIndex(slot)}
+            rotate={SLOT_ROTATIONS[slot % SLOT_ROTATIONS.length]}
+            caption={trip.photoCaptions?.[slot]}
+          />
+        ))}
       </ScrollView>
 
       <TouchableOpacity

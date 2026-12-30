@@ -1,8 +1,10 @@
+// Classic Forest values. A saved theme overwrites these in place at startup
+// (see themeStore.ts), before any screen has read them.
 export const colors = {
   // Backgrounds
   background: '#FFFFFF',
   surface: '#FFFFFF',
-  surfaceWarm: '#FAF7F2',
+  surfaceWarm: '#F6F7F6',
   cream: '#EAD9B7',
 
   // Brand / Primary
@@ -31,12 +33,21 @@ export const colors = {
   textSecondary: '#5A6B4E',
   textMuted: '#9BA88D',
   textInverse: '#FFFFFF',
+  // Text and icons on a `primary` fill; some themes need them dark.
+  onPrimary: '#FFFFFF',
+  // Highlight color: stamped checks and favorites.
+  accent: '#D4845A',
 
-  // Status
-  visited: '#2D5016',
-  bucketList: '#D4845A',
-  planned: '#A8C5D4',
+  // Status: the badges on the Home map's pins, and the filter icons that explain them.
+  // Strong, unlike hues so they read on the felt map; every light theme shares them.
+  visited: '#1E7B34',
+  bucketList: '#E4561B',
+  planned: '#1F6FD1',
   notVisited: '#C9A96E',
+  // The hairline around every pin, then the rim and symbol of a status badge.
+  pinEdge: '#1C2B13',
+  pinRim: '#FFFFFF',
+  pinIcon: '#FFFFFF',
 
   // UI
   border: '#E2DAD0',
@@ -54,6 +65,6 @@ export const colors = {
   tabActive: '#2D5016',
   tabInactive: '#9BA88D',
   tabBackground: '#FFFFFF',
-} as const;
+};
 
 export type ColorKey = keyof typeof colors;

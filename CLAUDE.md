@@ -103,17 +103,18 @@ brown:    '#8B6340'  // earthy brown — mascot details, outlined icons
 
 ### Typography
 
-- **Headings**: `Fredoka_700Bold` — chunky, friendly, slightly whimsical
-- **Body / UI**: `Nunito_400Regular`, `Nunito_600SemiBold`, `Nunito_700Bold`
+- **Headings**: `ZillaSlab_700Bold` — a sturdy slab, like a field journal
+- **Body / UI**: `SourceSans3_400Regular`, `SourceSans3_600SemiBold`, `SourceSans3_700Bold` (files in `src/assets/fonts/`, loaded in `App.tsx`)
 
 ### UI Rules (match the reference exactly)
 
-- Screen backgrounds: always white `#FFFFFF` (`colors.background`)
+- Screen backgrounds: always `colors.background` (white in the default Classic Forest theme; no cream), with `<Paper />` (faint contour lines) first inside each screen's container
 - Buttons: pill-shaped (`borderRadius: 999`), forest green fill for primary, outlined for secondary
-- Cards: `borderRadius: 16`, white fill, soft shadow (`elevation: 3` / iOS shadow) — since cards and background are both white, shadow is what separates them
-- Tab bar: white background, forest green active icon + label, unselected in tan/gray
+- Cards: `borderRadius: 16`, white fill, a deep shadow from `shadows` so they read as raised — since cards and background are both white, shadow is what separates them
+- Tab bar: white, line icons; the active tab gets a double-ring postmark with its own color and arrival motion (`src/components/PostmarkTab.tsx`)
 - Center FAB (`+`): forest green circle, larger than tabs, slight elevation
-- Map pins: circular park photo thumbnails with a checkmark badge overlay for visited parks
+- Home: full-bleed felt-and-thread map (`UsMap.tsx`: zoom, pan, rubber band, four hidden secrets past the edges) under a faded top; filter tray on top, trip ticket, event and passport at the bottom (`src/components/home/`)
+- Stitching on the Home screen: only the active filter and the park art cards and ticket stub
 - Badges: sticker-style, circular or shield-shaped, illustrated
 - Moose ranger mascot: appears on welcome, profile hero, log-trip header, and empty states (art in `src/assets/mascot/`; the reference images still show an older bear — use the moose)
 
@@ -121,7 +122,9 @@ brown:    '#8B6340'  // earthy brown — mascot details, outlined icons
 
 ## Working in This Codebase
 
-All color and typography values must come from `src/theme/` — never hardcode hex values or font names inline. Every screen uses the white background (`colors.background`); deviating from this will break the visual cohesion. The illustrated moose ranger mascot is a first-class UI element, not an afterthought — if a screen feels empty without it, add it.
+All color and typography values must come from `src/theme/` — never hardcode hex values or font names inline. Every screen uses `colors.background`. The illustrated moose ranger mascot is a first-class UI element, not an afterthought — if a screen feels empty without it, add it.
+
+**Color themes:** users pick one of seven sets in Settings > Appearance (`src/theme/themes.ts`; Night Sky is dark). The saved set is copied into `colors` before the app's modules load (`index.ts`), and changing it reloads the app. So: use `colors.onPrimary` for text/icons on a `primary` fill (`textInverse` is for fills over photos, art or status colors), check new UI in Night Sky, and keep fixed light artwork screens on `themes[0].colors` (see WelcomeScreen).
 
 **User photos are checked for safety** ([docs/photo-safety.md](docs/photo-safety.md)): every trip photo is run through OpenAI moderation by the `check-trip-photo` Edge Function, and flagged photos are deleted. Photos are shrunk and converted to JPEG on the phone (`src/lib/photos.ts`) and uploaded through the `upload-trip-photo` Edge Function (`src/lib/photoUpload.ts`), never straight to Storage. Any new place users can upload or share images must go through the same check, and nothing should make trip photos visible to other users until PhotoDNA (known-CSAM matching) and a "Report photo" button are in place.
 

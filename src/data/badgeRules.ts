@@ -1,3 +1,4 @@
+import { hasJournal } from './tripRules';
 import { Park, Trip } from '@/types';
 
 interface BadgeContext {
@@ -5,6 +6,8 @@ interface BadgeContext {
   trips: Trip[];
   completedTrailIds: string[];
   spottedAnimalIds: string[];
+  /** Easter eggs found on the Home map (this device). */
+  mapSecrets: string[];
 }
 
 // Parks that touch an ocean coastline, for the Coastal Explorer badge —
@@ -89,7 +92,7 @@ export const BADGE_PROGRESS: Record<string, (ctx: BadgeContext) => number> = {
   'utah-five': ({ parks }) => parks.filter((p) => p.state === 'Utah' && p.status === 'visited').length,
   coastal: ({ parks }) =>
     parks.filter((p) => COASTAL_PARK_IDS.includes(p.id) && p.status === 'visited').length,
-  'memory-keeper': ({ trips }) => trips.filter((t) => t.notes.trim().length > 0).length,
+  'memory-keeper': ({ trips }) => trips.filter(hasJournal).length,
   'adventure-awaits': ({ parks }) => parks.filter((p) => p.isFavorite).length,
 
   'miles-25': ({ trips }) => totalMilesHiked(trips),
@@ -133,6 +136,49 @@ export const BADGE_PROGRESS: Record<string, (ctx: BadgeContext) => number> = {
     const visitedRegions = new Set(parks.filter((p) => p.status === 'visited').map((p) => p.region));
     return visitedRegions.has('Alaska') && visitedRegions.has('Hawaii') ? 1 : 0;
   },
+  'off-the-map': ({ mapSecrets }) => mapSecrets.length,
   'perfect-trip': ({ trips }) =>
-    trips.some((t) => t.rating === 5 && t.notes.trim().length > 0 && t.photos.length > 0) ? 1 : 0,
+    trips.some((t) => t.rating === 5 && hasJournal(t) && t.photos.length > 0) ? 1 : 0,
 };
+
+/**
+ * The trip a badge was earned on: the first one, oldest first, at which its goal was met. Undefined when
+ * it was earned outside a trip, meaning what was marked by hand (or found on the map) is enough by itself.
+ */
+export function badgeTrip(
+  badgeId: string,
+  goal: number,
+  data: {
+    parks: Park[];
+    /** Logged trips only. */
+    trips: Trip[];
+    trails: { trail_id: string | null; trip_id: string | null }[];
+    animals: { animal_id: string | null; trip_id: string | null }[];
+    mapSecrets: string[];
+  }
+): string | undefined {
+  const progress = BADGE_PROGRESS[badgeId];
+  if (!progress) return undefined;
+  const ordered = [...data.trips].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const everOnATrip = new Set(ordered.map((t) => t.parkId));
+  const metAfter = (count: number) => {
+    const soFar = ordered.slice(0, count);
+    const tripIds = new Set(soFar.map((t) => t.id));
+    const tripParks = new Set(soFar.map((t) => t.parkId));
+    const counts = <T extends { trip_id: string | null }>(row: T) => !row.trip_id || tripIds.has(row.trip_id);
+    return (
+      progress({
+        // A park marked visited with no trip behind it counts from the start.
+        parks: data.parks.map((p) =>
+          p.status === 'visited' && everOnATrip.has(p.id) && !tripParks.has(p.id) ? { ...p, status: 'notVisited' } : p
+        ),
+        trips: soFar,
+        completedTrailIds: data.trails.filter(counts).map((row) => row.trail_id).filter((id): id is string => !!id),
+        spottedAnimalIds: data.animals.filter(counts).map((row) => row.animal_id).filter((id): id is string => !!id),
+        mapSecrets: data.mapSecrets,
+      }) >= goal
+    );
+  };
+  if (metAfter(0)) return undefined;
+  return ordered.find((_, i) => metAfter(i + 1))?.id;
+}

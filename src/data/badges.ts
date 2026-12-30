@@ -52,5 +52,6 @@ export const ALL_BADGES: Badge[] = [
   { id: 'night-owl', name: 'Night Owl', description: 'Camp and stargaze on the same trip.', category: 'secret', earned: false, progress: 0, goal: 1, secret: true },
   { id: 'globe-trotter', name: 'Globe Trotter', description: 'Visit a park in Alaska and a park in Hawaii.', category: 'secret', earned: false, progress: 0, goal: 1, secret: true },
   { id: 'capitol-reef-apples', name: 'Bobbing for Apples', description: 'Go apple picking in the Fruita orchards at Capitol Reef.', category: 'secret', earned: false, progress: 0, goal: 1, secret: true },
+  { id: 'off-the-map', name: 'Off the Map', description: 'Find all four secrets hiding past the edges of the Home map.', category: 'secret', earned: false, progress: 0, goal: 4, secret: true },
   { id: 'perfect-trip', name: 'Perfect Trip', description: 'Log a 5-star trip with both notes and photos.', category: 'secret', earned: false, progress: 0, goal: 1, secret: true },
 ];

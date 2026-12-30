@@ -1,8 +1,8 @@
 export const fontFamilies = {
-  heading: 'FredokaOne_400Regular',
-  bodyRegular: 'Nunito_400Regular',
-  bodySemiBold: 'Nunito_600SemiBold',
-  bodyBold: 'Nunito_700Bold',
+  heading: 'ZillaSlab_700Bold',
+  bodyRegular: 'SourceSans3_400Regular',
+  bodySemiBold: 'SourceSans3_600SemiBold',
+  bodyBold: 'SourceSans3_700Bold',
 } as const;
 
 export const fontSizes = {

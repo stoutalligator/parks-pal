@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { InkPill } from '@/components/Pills';
 import { View, Text, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 import Svg, { Path, Circle, Line } from 'react-native-svg';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
@@ -13,12 +14,8 @@ interface Props {
   title?: string;
 }
 
-const CATEGORY_STYLE: Record<string, { bg: string; text: string }> = {
-  Danger: { bg: colors.rose, text: colors.textInverse },
-  'Park Closure': { bg: colors.orange, text: colors.textInverse },
-  Caution: { bg: colors.tan, text: colors.brownDark },
-  Information: { bg: colors.sky, text: colors.textPrimary },
-};
+const categoryInk = (category: string) =>
+  ({ Danger: colors.roseDark, 'Park Closure': colors.orangeDark, Caution: colors.brown }[category] ?? colors.skyDark);
 
 // Short labels for the collapsed count bubbles, most severe first.
 const BUBBLE_ORDER: { category: string; label: string }[] = [
@@ -58,7 +55,7 @@ export default function NpsAlertsCard({ alerts, syncedAt, npsCode, title = 'NPS 
   const accent = alertSeverity(alerts[0].category) <= 1 ? colors.orange : colors.tan;
   const counts = BUBBLE_ORDER.map((b) => ({
     ...b,
-    count: alerts.filter((a) => (CATEGORY_STYLE[a.category] ? a.category : 'Information') === b.category).length,
+    count: alerts.filter((a) => (BUBBLE_ORDER.some((o) => o.category === a.category) ? a.category : 'Information') === b.category).length,
   })).filter((b) => b.count > 0);
 
   return (
@@ -74,11 +71,7 @@ export default function NpsAlertsCard({ alerts, syncedAt, npsCode, title = 'NPS 
           </Text>
           <View style={styles.bubbles}>
             {counts.map((b) => (
-              <View key={b.category} style={[styles.pill, { backgroundColor: CATEGORY_STYLE[b.category].bg }]}>
-                <Text style={[styles.pillText, { color: CATEGORY_STYLE[b.category].text }]}>
-                  {b.count} {b.label}
-                </Text>
-              </View>
+              <InkPill key={b.category} label={`${b.count} ${b.label}`} color={categoryInk(b.category)} />
             ))}
           </View>
         </View>
@@ -86,7 +79,6 @@ export default function NpsAlertsCard({ alerts, syncedAt, npsCode, title = 'NPS 
       </TouchableOpacity>
 
       {open && alerts.map((alert) => {
-        const style = CATEGORY_STYLE[alert.category] ?? CATEGORY_STYLE.Information;
         const full = expanded === alert.id;
         return (
           <TouchableOpacity
@@ -95,9 +87,7 @@ export default function NpsAlertsCard({ alerts, syncedAt, npsCode, title = 'NPS 
             onPress={() => setExpanded(full ? null : alert.id)}
             activeOpacity={0.8}
           >
-            <View style={[styles.pill, { backgroundColor: style.bg }]}>
-              <Text style={[styles.pillText, { color: style.text }]}>{alert.category}</Text>
-            </View>
+            <InkPill label={alert.category} color={categoryInk(alert.category)} upper />
             <Text style={styles.alertTitle}>{alert.title}</Text>
             {alert.description ? (
               <Text style={styles.alertBody} numberOfLines={full ? undefined : 2}>
@@ -138,8 +128,6 @@ const styles = StyleSheet.create({
   source: { ...typography.caption, color: colors.textMuted },
   sourceStale: { color: colors.orange },
   alert: { gap: 4, paddingTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.divider },
-  pill: { alignSelf: 'flex-start', borderRadius: radius.full, paddingHorizontal: spacing.sm, paddingVertical: 2 },
-  pillText: { ...typography.labelSmall, fontSize: 11 },
   alertTitle: { ...typography.labelSemiBold, color: colors.textPrimary },
   alertBody: { ...typography.bodySmall, color: colors.textSecondary, lineHeight: 19 },
   link: { ...typography.labelSemiBold, color: colors.primary, marginTop: 2 },

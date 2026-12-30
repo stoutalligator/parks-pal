@@ -26,8 +26,8 @@ export function showToast(message: string, variant: ToastVariant = 'error') {
 function CheckCircleIcon() {
   return (
     <Svg width={18} height={18} viewBox="0 0 18 18">
-      <Circle cx={9} cy={9} r={8} fill="none" stroke={colors.textInverse} strokeWidth={1.6} />
-      <Path d="M5.5 9.2 7.8 11.5 12.5 6.5" fill="none" stroke={colors.textInverse} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+      <Circle cx={9} cy={9} r={8} fill="none" stroke={colors.onPrimary} strokeWidth={1.6} />
+      <Path d="M5.5 9.2 7.8 11.5 12.5 6.5" fill="none" stroke={colors.onPrimary} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
     </Svg>
   );
 }
@@ -92,7 +92,7 @@ export function ToastHost() {
         style={[styles.toast, { backgroundColor: isError ? colors.rose : colors.primary }]}
       >
         {isError ? <AlertIcon /> : <CheckCircleIcon />}
-        <Text style={styles.message} numberOfLines={2}>{toast.message}</Text>
+        <Text style={[styles.message, !isError && styles.messageOnPrimary]} numberOfLines={2}>{toast.message}</Text>
       </TouchableOpacity>
     </Animated.View>
   );
@@ -120,5 +120,8 @@ const styles = StyleSheet.create({
     ...typography.labelSemiBold,
     color: colors.textInverse,
     flex: 1,
+  },
+  messageOnPrimary: {
+    color: colors.onPrimary,
   },
 });

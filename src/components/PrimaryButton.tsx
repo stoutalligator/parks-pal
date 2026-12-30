@@ -1,6 +1,11 @@
 import React from 'react';
-import { TouchableOpacity, Text, Image, ImageSourcePropType, StyleSheet, ViewStyle, ActivityIndicator } from 'react-native';
+import { Animated, Pressable, Text, Image, ImageSourcePropType, StyleSheet, ViewStyle, ActivityIndicator } from 'react-native';
 import { colors, radius, spacing, typography } from '@/theme';
+import { mediumHaptic } from '@/utils/haptics';
+import { usePressScale } from '@/utils/usePressScale';
+import Stitching from './Stitching';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 interface Props {
   label: string;
@@ -13,15 +18,22 @@ interface Props {
 
 export default function PrimaryButton({ label, onPress, icon, style, disabled, loading }: Props) {
   const inactive = disabled || loading;
+  const { scale, onPressIn, onPressOut } = usePressScale();
   return (
-    <TouchableOpacity
-      onPress={onPress}
+    <AnimatedPressable
+      onPress={() => {
+        mediumHaptic();
+        onPress();
+      }}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
       disabled={inactive}
-      activeOpacity={0.82}
-      style={[styles.button, disabled && styles.disabled, loading && styles.loading, style]}
+      accessibilityRole="button"
+      style={[styles.button, disabled && styles.disabled, loading && styles.loading, style, { transform: [{ scale }] }]}
     >
+      <Stitching color={colors.onPrimary} />
       {loading ? (
-        <ActivityIndicator size="small" color={colors.textInverse} />
+        <ActivityIndicator size="small" color={colors.onPrimary} />
       ) : typeof icon === 'string' ? (
         <Text style={styles.icon}>{icon}</Text>
       ) : React.isValidElement(icon) ? (
@@ -30,7 +42,7 @@ export default function PrimaryButton({ label, onPress, icon, style, disabled, l
         <Image source={icon as ImageSourcePropType} style={styles.iconImage} resizeMode="contain" />
       ) : null}
       <Text style={styles.label}>{label}</Text>
-    </TouchableOpacity>
+    </AnimatedPressable>
   );
 }
 
@@ -60,7 +72,7 @@ const styles = StyleSheet.create({
   },
   label: {
     ...typography.labelBold,
-    color: colors.textInverse,
+    color: colors.onPrimary,
     letterSpacing: 0.3,
   },
 });

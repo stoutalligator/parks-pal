@@ -8,6 +8,7 @@ import { colors, spacing, radius, shadows, typography } from '@/theme';
 import { getParkImage } from '@/data/parkImages';
 import EmptyState from '@/components/EmptyState';
 import ScreenHeader from '@/components/ScreenHeader';
+import Paper from '@/components/Paper';
 
 function CheckIcon() {
   return (
@@ -29,6 +30,7 @@ export default function WishlistScreen() {
   if (wishlist.length === 0) {
     return (
       <SafeAreaView edges={['top']} style={styles.container}>
+        <Paper />
         <ScreenHeader title="Bucket List" onBack={() => navigation.goBack()} />
         <EmptyState title="Dream up your next adventure." subtitle="Add parks to your bucket list from the Parks tab." />
       </SafeAreaView>
@@ -37,6 +39,7 @@ export default function WishlistScreen() {
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
+      <Paper />
       <ScreenHeader title="Bucket List" onBack={() => navigation.goBack()} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         {wishlist.map((park) => (

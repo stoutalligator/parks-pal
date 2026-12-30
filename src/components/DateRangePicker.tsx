@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   dayCellEnd: { backgroundColor: colors.primary, borderRadius: radius.full },
   dayText: { ...typography.bodySmall, color: colors.textPrimary },
   dayTextDisabled: { color: colors.border },
-  dayTextSelected: { color: colors.textInverse, fontFamily: typography.labelBold.fontFamily },
+  dayTextSelected: { color: colors.onPrimary, fontFamily: typography.labelBold.fontFamily },
 
   monthGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   monthCell: {
@@ -230,5 +230,5 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
   },
   monthCellText: { ...typography.bodySmall, color: colors.textPrimary },
-  monthCellTextActive: { color: colors.textInverse, fontFamily: typography.labelBold.fontFamily },
+  monthCellTextActive: { color: colors.onPrimary, fontFamily: typography.labelBold.fontFamily },
 });

@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, ActivityIndicator, Platform, StyleSheet } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as SplashScreen from 'expo-splash-screen';
-import { useFonts, FredokaOne_400Regular } from '@expo-google-fonts/fredoka-one';
-import { Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold } from '@expo-google-fonts/nunito';
+import { useFonts } from 'expo-font';
 import { AppProvider } from '@/context/AppContext';
 import RootNavigator from '@/navigation/RootNavigator';
 import ErrorBoundary from '@/components/ErrorBoundary';
@@ -16,8 +16,9 @@ import { VisitStampHost } from '@/components/VisitStamp';
 import { navigationRef } from '@/navigation/navigationRef';
 import { colors, radius, shadows } from '@/theme';
 import { initSentry } from '@/lib/sentry';
+import { activeTheme } from '@/theme/themeStore';
 
-// Keep the native splash (splash-icon.png) up until fonts, the session and
+// Keep the native splash (a plain color) up until fonts, the session and
 // the user's data are ready — RootNavigator hides it — instead of it
 // auto-hiding on JS bundle load and flashing a blank frame and then a
 // spinner. SplashScreen.hideAsync() is a no-op on web.
@@ -26,10 +27,10 @@ initSentry();
 
 export default function App() {
   const [fontsLoaded] = useFonts({
-    FredokaOne_400Regular,
-    Nunito_400Regular,
-    Nunito_600SemiBold,
-    Nunito_700Bold,
+    ZillaSlab_700Bold: require('./src/assets/fonts/ZillaSlab_700Bold.ttf'),
+    SourceSans3_400Regular: require('./src/assets/fonts/SourceSans3_400Regular.ttf'),
+    SourceSans3_600SemiBold: require('./src/assets/fonts/SourceSans3_600SemiBold.ttf'),
+    SourceSans3_700Bold: require('./src/assets/fonts/SourceSans3_700Bold.ttf'),
   });
 
   if (!fontsLoaded) {
@@ -40,12 +41,20 @@ export default function App() {
     );
   }
 
+  const { dark } = activeTheme();
+  const base = dark ? DarkTheme : DefaultTheme;
+  const navTheme = {
+    ...base,
+    colors: { ...base.colors, primary: colors.primary, background: colors.background, card: colors.surface, text: colors.textPrimary, border: colors.border },
+  };
+
   const app = (
     <GestureHandlerRootView style={styles.flex}>
       <SafeAreaProvider>
         <ErrorBoundary>
           <AppProvider>
-            <NavigationContainer ref={navigationRef}>
+            <StatusBar style={dark ? 'light' : 'dark'} />
+            <NavigationContainer ref={navigationRef} theme={navTheme}>
               <RootNavigator />
             </NavigationContainer>
             <SyncBanner />
@@ -86,7 +95,8 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.textPrimary,
+    // Always dark, including in a dark theme where textPrimary is light.
+    backgroundColor: colors.overlay,
   },
   webFrame: {
     width: '100%',

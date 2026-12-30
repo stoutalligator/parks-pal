@@ -77,6 +77,8 @@ export interface TripTrailEntry {
   miles: number;
   elevationGainFt: number;
   dayNumber?: number;
+  /** True once the hiker changes a listed trail's miles or climb, so figure updates leave it alone. */
+  edited?: boolean;
 }
 
 export type TripType = 'planned' | 'logged';
@@ -111,6 +113,8 @@ export interface TripDayEntry {
   /** Optional so trips saved before the Field Guide existed still load. */
   floraSightings?: string[];
   weather?: WeatherType;
+  journal?: string;
+  rating?: number;
 }
 
 export interface Trip {
@@ -125,6 +129,8 @@ export interface Trip {
   /** Optional caption per photo, index-aligned with `photos` (missing or
    * empty = no caption). */
   photoCaptions?: string[];
+  /** The day each photo belongs to, index-aligned with `photos`; null = the trip as a whole. */
+  photoDays?: (number | null)[];
   weather?: string;
   favoriteTrail?: string;
   wildlifeSightings?: string[];
@@ -178,7 +184,12 @@ export interface Trail {
   miles: number;
   elevationGainFt: number;
   difficulty: TrailDifficulty;
+  /** Where the figure came from. */
+  milesSource?: TrailFigureSource;
+  climbSource?: TrailFigureSource;
 }
+
+export type TrailFigureSource = 'nps' | 'nps-trail-data' | 'usgs' | 'osm' | 'guide' | 'original';
 
 export type AnimalRarity = 'Common' | 'Uncommon' | 'Rare';
 
@@ -203,15 +214,26 @@ export interface ElevationPoint {
  * compendium-research skill) rather than merged into it, so list screens that
  * only need the base shape are unaffected.
  */
-/** Bundled map data for a trail, keyed by Trail.id. Coordinates are in the map image's 720x600 space. */
+/**
+ * Bundled map data for a trail, keyed by Trail.id. Coordinates are in map space: the 720x600 card around the
+ * route. It holds no mileage or climb totals; those are the Trail's.
+ */
 export interface TrailRoute {
   map: number;
-  type: 'outAndBack' | 'loop' | 'oneWay';
+  /** Where the terrain image sits in map space (left, top, width, height); it reaches past the card. */
+  art: [number, number, number, number];
+  /** mapOnly: terrain around the spot, with no line or profile. */
+  type: 'outAndBack' | 'loop' | 'oneWay' | 'mapOnly';
+  /** Where the line came from when it isn't USGS. */
+  source?: 'nps' | 'osm';
   trailhead: { name: string; lat: number; lng: number };
   path: string;
   otherTrails: string;
   rivers: string;
-  /** The whole hike (out and back again where that applies); elevation is relative to the trailhead. */
+  /**
+   * The whole hike (out and back again where that applies); elevation is relative to the trailhead. Miles
+   * are as measured along the line: see withTrailMiles.
+   */
   profile: (ElevationPoint & { x: number; y: number })[];
 }
 
@@ -281,6 +303,8 @@ export interface Badge {
   category: BadgeCategory;
   earned: boolean;
   earnedDate?: string;
+  /** The logged trip it was earned on; missing when it was earned outside a trip. */
+  earnedTripId?: string;
   progress?: number;
   goal?: number;
   /** Secret badges show as "???" in the Collection screen until earned. */
@@ -323,7 +347,8 @@ export type ProfileBackground =
   | 'mountain-gate'
   | 'night-camping'
   | 'angels-landing'
-  | 'half-dome';
+  | 'half-dome'
+  | `park:${string}`;
 
 export type ProfileAvatar =
   | 'hiking'
@@ -373,6 +398,7 @@ export interface TrailCompletionRow {
   miles: number;
   elevation_gain_ft: number;
   day_number?: number | null;
+  edited?: boolean | null;
 }
 
 export interface AnimalSightingRow {
@@ -381,6 +407,8 @@ export interface AnimalSightingRow {
   park_id: string;
   name: string;
   day_number?: number | null;
+  /** When a mark made outside a trip happened. Trip rows take the trip's date instead. */
+  spotted_at?: string;
 }
 
 export interface PlantSightingRow {
@@ -389,6 +417,8 @@ export interface PlantSightingRow {
   park_id: string;
   name: string;
   day_number?: number | null;
+  /** When a mark made outside a trip happened. Trip rows take the trip's date instead. */
+  spotted_at?: string;
 }
 
 export interface ContentReportInput {

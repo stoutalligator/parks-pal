@@ -138,5 +138,6 @@ test('describeOp gives every queued change a readable title and detail', () => {
   assert.deepEqual(d({ type: 'trail.uncomplete', trailId: 'x' }), { title: 'Unmark trail', detail: 'Trail x' });
   assert.deepEqual(d({ type: 'park.status', parkId: 'zion', status: 'visited', isFavorite: true }), { title: 'Park update', detail: 'Zion · Visited · Bucket list' });
   assert.deepEqual(d({ type: 'badge.earn', badges: [{ badgeId: 'a', earnedAt: 'x', progress: 1 }, { badgeId: 'b', earnedAt: 'x', progress: 1 }] }), { title: 'Badge earned', detail: 'Badge a, Badge b' });
+  assert.deepEqual(d({ type: 'badge.remove', badgeIds: ['a'] }), { title: 'Badge removed', detail: 'Badge a' });
   assert.equal(d({ type: 'profile.patch', patch: { avatar: 'camping', units: 'km' } }).detail, 'avatar, units');
 });

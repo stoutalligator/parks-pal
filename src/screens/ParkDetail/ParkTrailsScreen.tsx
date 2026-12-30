@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { InkPill, difficultyInk } from '@/components/Pills';
+import SegmentedToggle from '@/components/SegmentedToggle';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Polyline } from 'react-native-svg';
@@ -10,33 +12,23 @@ import { Trail, TrailDifficulty, Units } from '@/types';
 import ScreenHeader from '@/components/ScreenHeader';
 import { alertsForTrail } from '@/data/npsAlerts';
 import { convertMiles, convertFeet, distanceLabel, elevationLabel } from '@/utils/units';
-import { tapHaptic } from '@/utils/haptics';
+import StampButton from '@/components/StampButton';
+import Paper from '@/components/Paper';
 
 type Props = NativeStackScreenProps<ParksStackParamList, 'ParkTrails'>;
-
-const DIFFICULTY_COLOR: Record<TrailDifficulty, string> = {
-  Easy: colors.sage,
-  Moderate: colors.orange,
-  Hard: colors.rose,
-};
 
 const DIFFICULTY_FILTERS: ('All' | TrailDifficulty)[] = ['All', 'Easy', 'Moderate', 'Hard'];
 const DIFFICULTY_RANK: Record<TrailDifficulty, number> = { Easy: 0, Moderate: 1, Hard: 2 };
 
 function CompletionToggle({ completed, onToggle }: { completed: boolean; onToggle: () => void }) {
   return (
-    <TouchableOpacity
-      onPress={onToggle}
-      hitSlop={10}
-      activeOpacity={0.7}
-      style={[styles.checkBadge, completed && styles.checkBadgeCompleted]}
-    >
+    <StampButton active={completed} onPress={onToggle} size={22} style={styles.checkBadge} accessibilityLabel="Hiked">
       {completed && (
         <Svg width={10} height={10} viewBox="0 0 12 12">
           <Polyline points="2,6 5,9 10,3" fill="none" stroke={colors.textInverse} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
         </Svg>
       )}
-    </TouchableOpacity>
+    </StampButton>
   );
 }
 
@@ -51,13 +43,9 @@ function TrailListCard({ trail, completed, units, hasAlert, onToggleCompleted, o
       <View style={styles.itemMetaRow}>
         <Text style={styles.itemMeta}>{convertMiles(trail.miles, units).toFixed(1)} {distanceLabel(units)}</Text>
         <Text style={styles.itemMeta}>{Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)} gain</Text>
-        <View style={[styles.pill, { backgroundColor: DIFFICULTY_COLOR[trail.difficulty] }]}>
-          <Text style={styles.pillText}>{trail.difficulty}</Text>
-        </View>
+        <InkPill label={trail.difficulty} color={difficultyInk()[trail.difficulty]} upper />
         {hasAlert && (
-          <View style={styles.alertTag}>
-            <Text style={styles.alertTagText}>NPS alert</Text>
-          </View>
+          <InkPill label="NPS alert" color={colors.orangeDark} upper />
         )}
       </View>
     </TouchableOpacity>
@@ -85,6 +73,7 @@ export default function ParkTrailsScreen({ route, navigation }: Props) {
 
   return (
     <SafeAreaView edges={['top']} style={styles.container}>
+      <Paper />
       <ScreenHeader title={park ? `${park.name} Trails` : 'Trails'} onBack={() => navigation.goBack()} />
       <View style={styles.searchWrap}>
         <TextInput
@@ -96,19 +85,7 @@ export default function ParkTrailsScreen({ route, navigation }: Props) {
         />
       </View>
       <View style={styles.filterRow}>
-        {DIFFICULTY_FILTERS.map((d) => {
-          const active = difficultyFilter === d;
-          return (
-            <TouchableOpacity
-              key={d}
-              style={[styles.filterChip, active && styles.filterChipActive]}
-              onPress={() => setDifficultyFilter(d)}
-              activeOpacity={0.8}
-            >
-              <Text style={[styles.filterChipText, active && styles.filterChipTextActive]}>{d}</Text>
-            </TouchableOpacity>
-          );
-        })}
+        <SegmentedToggle compact options={DIFFICULTY_FILTERS} value={difficultyFilter} onChange={setDifficultyFilter} />
       </View>
       <Text style={styles.progressText}>{completedCount} of {allTrails.length} completed</Text>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -120,7 +97,6 @@ export default function ParkTrailsScreen({ route, navigation }: Props) {
             units={units}
             hasAlert={alertsForTrail(parkAlerts, trail, trailDetails[trail.id]?.alertKeywords).length > 0}
             onToggleCompleted={() => {
-              tapHaptic();
               if (isTrailCompleted(trail.id)) unmarkTrailCompleted(trail.id);
               else markTrailCompleted(trail.id, trail.parkId, trail.name);
             }}
@@ -140,10 +116,6 @@ const styles = StyleSheet.create({
   searchInput: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, ...typography.body, color: colors.textPrimary, ...shadows.sm },
 
   filterRow: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.xl, marginBottom: spacing.md },
-  filterChip: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.full, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.border },
-  filterChipActive: { borderColor: colors.primary, backgroundColor: colors.primary },
-  filterChipText: { ...typography.labelSmall, color: colors.textSecondary },
-  filterChipTextActive: { color: colors.textInverse },
 
   progressText: { ...typography.labelSemiBold, color: colors.textSecondary, paddingHorizontal: spacing.xl, marginBottom: spacing.md },
 
@@ -154,10 +126,5 @@ const styles = StyleSheet.create({
   itemDescription: { ...typography.bodySmall, color: colors.textSecondary },
   itemMetaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: 2 },
   itemMeta: { ...typography.caption, color: colors.textMuted },
-  pill: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full },
-  pillText: { ...typography.labelSmall, fontSize: 10, color: colors.textInverse },
-  alertTag: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, borderWidth: 1, borderColor: colors.orange },
-  alertTagText: { ...typography.labelSmall, fontSize: 10, color: colors.orange },
-  checkBadge: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.surfaceWarm, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
-  checkBadgeCompleted: { backgroundColor: colors.primary, borderColor: colors.primary },
+  checkBadge: { backgroundColor: colors.surfaceWarm, borderWidth: 2, borderColor: colors.border },
 });

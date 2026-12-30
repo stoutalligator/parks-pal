@@ -1,53 +1,285 @@
-// Every badge now has its own illustration under src/assets/badges/ — the
-// hash-based fallback below is kept only as a defensive default in case a
-// new badge id is added to src/data/badges.ts before its art is ready.
-const BADGE_IMAGES: Record<string, number> = {
-  'first-park': require('@/assets/badges/badge-first-park.png'),
-  'parks-5': require('@/assets/badges/badge-parks-5.png'),
-  'parks-10': require('@/assets/badges/badge-parks-10.png'),
-  'parks-25': require('@/assets/badges/badge-parks-25.png'),
-  'parks-50': require('@/assets/badges/badge-parks-50.png'),
-  'parks-all': require('@/assets/badges/badge-parks-all.png'),
-  hiker: require('@/assets/badges/badge-hiker.png'),
-  camper: require('@/assets/badges/badge-camper.png'),
-  wildlife: require('@/assets/badges/badge-wildlife.png'),
-  photographer: require('@/assets/badges/badge-photographer.png'),
-  sunrise: require('@/assets/badges/badge-sunrise.png'),
-  'road-tripper': require('@/assets/badges/badge-road-tripper.png'),
-  'mountain-region': require('@/assets/badges/badge-mountain-region.png'),
-  'northeast-region': require('@/assets/badges/badge-northeast-region.png'),
-  'utah-five': require('@/assets/badges/badge-utah-five.png'),
-  coastal: require('@/assets/badges/badge-coastal.png'),
-  'memory-keeper': require('@/assets/badges/badge-memory-keeper.png'),
-  'adventure-awaits': require('@/assets/badges/badge-adventure-awaits.png'),
-  'miles-25': require('@/assets/badges/badge-miles-25.png'),
-  'miles-100': require('@/assets/badges/badge-miles-100.png'),
-  'miles-250': require('@/assets/badges/badge-miles-250.png'),
-  'miles-500': require('@/assets/badges/badge-miles-500.png'),
-  'miles-1000': require('@/assets/badges/badge-miles-1000.png'),
-  'elevation-1000': require('@/assets/badges/badge-elevation-1000.png'),
-  'elevation-5000': require('@/assets/badges/badge-elevation-5000.png'),
-  'elevation-15000': require('@/assets/badges/badge-elevation-15000.png'),
-  'elevation-30000': require('@/assets/badges/badge-elevation-30000.png'),
-  'elevation-60000': require('@/assets/badges/badge-elevation-60000.png'),
-  'channel-islands-fox': require('@/assets/badges/badge-channel-islands-fox.png'),
-  'acadia-puffin': require('@/assets/badges/badge-acadia-puffin.png'),
-  'yellowstone-wolf': require('@/assets/badges/badge-yellowstone-wolf.png'),
-  'pinnacles-condor': require('@/assets/badges/badge-pinnacles-condor.png'),
-  'everglades-manatee': require('@/assets/badges/badge-everglades-manatee.png'),
-  'half-dome': require('@/assets/badges/badge-half-dome.png'),
-  'near-death': require('@/assets/badges/badge-near-death.png'),
-  'canyonlands-needles': require('@/assets/badges/badge-canyonlands-needles.png'),
-  'capitol-reef-apples': require('@/assets/badges/badge-capitol-reef-apples.png'),
-  'delicate-arch': require('@/assets/badges/badge-delicate-arch.png'),
-  'hoodoo-queen': require('@/assets/badges/badge-hoodoo-queen.png'),
-  'grand-canyon-both-rims': require('@/assets/badges/badge-grand-canyon-both-rims.png'),
-  'night-owl': require('@/assets/badges/badge-night-owl.png'),
-  'globe-trotter': require('@/assets/badges/badge-globe-trotter.png'),
-  'perfect-trip': require('@/assets/badges/badge-perfect-trip.png'),
+import { activeTheme } from '@/theme/themeStore';
+
+// Felt patch art, rendered to images by the scripts in docs/mocks/badges-src.
+// `large` has stitching and numbers; `small` is the simpler cut for slots
+// under about 80pt; the locked pair is unsewn felt for light and dark themes.
+export type BadgeVariant = 'large' | 'small' | 'locked';
+
+interface BadgeArt {
+  large: number;
+  small: number;
+  locked: number;
+  lockedDark: number;
+}
+
+const BADGE_IMAGES: Record<string, BadgeArt> = {
+  'first-park': {
+    large: require('@/assets/badges/badge-first-park.webp'),
+    small: require('@/assets/badges/badge-first-park-sm.webp'),
+    locked: require('@/assets/badges/badge-first-park-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-first-park-locked-dark.webp'),
+  },
+  'parks-5': {
+    large: require('@/assets/badges/badge-parks-5.webp'),
+    small: require('@/assets/badges/badge-parks-5-sm.webp'),
+    locked: require('@/assets/badges/badge-parks-5-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-parks-5-locked-dark.webp'),
+  },
+  'parks-10': {
+    large: require('@/assets/badges/badge-parks-10.webp'),
+    small: require('@/assets/badges/badge-parks-10-sm.webp'),
+    locked: require('@/assets/badges/badge-parks-10-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-parks-10-locked-dark.webp'),
+  },
+  'parks-25': {
+    large: require('@/assets/badges/badge-parks-25.webp'),
+    small: require('@/assets/badges/badge-parks-25-sm.webp'),
+    locked: require('@/assets/badges/badge-parks-25-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-parks-25-locked-dark.webp'),
+  },
+  'parks-50': {
+    large: require('@/assets/badges/badge-parks-50.webp'),
+    small: require('@/assets/badges/badge-parks-50-sm.webp'),
+    locked: require('@/assets/badges/badge-parks-50-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-parks-50-locked-dark.webp'),
+  },
+  'parks-all': {
+    large: require('@/assets/badges/badge-parks-all.webp'),
+    small: require('@/assets/badges/badge-parks-all-sm.webp'),
+    locked: require('@/assets/badges/badge-parks-all-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-parks-all-locked-dark.webp'),
+  },
+  hiker: {
+    large: require('@/assets/badges/badge-hiker.webp'),
+    small: require('@/assets/badges/badge-hiker-sm.webp'),
+    locked: require('@/assets/badges/badge-hiker-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-hiker-locked-dark.webp'),
+  },
+  camper: {
+    large: require('@/assets/badges/badge-camper.webp'),
+    small: require('@/assets/badges/badge-camper-sm.webp'),
+    locked: require('@/assets/badges/badge-camper-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-camper-locked-dark.webp'),
+  },
+  wildlife: {
+    large: require('@/assets/badges/badge-wildlife.webp'),
+    small: require('@/assets/badges/badge-wildlife-sm.webp'),
+    locked: require('@/assets/badges/badge-wildlife-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-wildlife-locked-dark.webp'),
+  },
+  photographer: {
+    large: require('@/assets/badges/badge-photographer.webp'),
+    small: require('@/assets/badges/badge-photographer-sm.webp'),
+    locked: require('@/assets/badges/badge-photographer-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-photographer-locked-dark.webp'),
+  },
+  sunrise: {
+    large: require('@/assets/badges/badge-sunrise.webp'),
+    small: require('@/assets/badges/badge-sunrise-sm.webp'),
+    locked: require('@/assets/badges/badge-sunrise-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-sunrise-locked-dark.webp'),
+  },
+  'road-tripper': {
+    large: require('@/assets/badges/badge-road-tripper.webp'),
+    small: require('@/assets/badges/badge-road-tripper-sm.webp'),
+    locked: require('@/assets/badges/badge-road-tripper-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-road-tripper-locked-dark.webp'),
+  },
+  'mountain-region': {
+    large: require('@/assets/badges/badge-mountain-region.webp'),
+    small: require('@/assets/badges/badge-mountain-region-sm.webp'),
+    locked: require('@/assets/badges/badge-mountain-region-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-mountain-region-locked-dark.webp'),
+  },
+  'northeast-region': {
+    large: require('@/assets/badges/badge-northeast-region.webp'),
+    small: require('@/assets/badges/badge-northeast-region-sm.webp'),
+    locked: require('@/assets/badges/badge-northeast-region-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-northeast-region-locked-dark.webp'),
+  },
+  'utah-five': {
+    large: require('@/assets/badges/badge-utah-five.webp'),
+    small: require('@/assets/badges/badge-utah-five-sm.webp'),
+    locked: require('@/assets/badges/badge-utah-five-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-utah-five-locked-dark.webp'),
+  },
+  coastal: {
+    large: require('@/assets/badges/badge-coastal.webp'),
+    small: require('@/assets/badges/badge-coastal-sm.webp'),
+    locked: require('@/assets/badges/badge-coastal-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-coastal-locked-dark.webp'),
+  },
+  'memory-keeper': {
+    large: require('@/assets/badges/badge-memory-keeper.webp'),
+    small: require('@/assets/badges/badge-memory-keeper-sm.webp'),
+    locked: require('@/assets/badges/badge-memory-keeper-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-memory-keeper-locked-dark.webp'),
+  },
+  'adventure-awaits': {
+    large: require('@/assets/badges/badge-adventure-awaits.webp'),
+    small: require('@/assets/badges/badge-adventure-awaits-sm.webp'),
+    locked: require('@/assets/badges/badge-adventure-awaits-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-adventure-awaits-locked-dark.webp'),
+  },
+  'miles-25': {
+    large: require('@/assets/badges/badge-miles-25.webp'),
+    small: require('@/assets/badges/badge-miles-25-sm.webp'),
+    locked: require('@/assets/badges/badge-miles-25-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-miles-25-locked-dark.webp'),
+  },
+  'miles-100': {
+    large: require('@/assets/badges/badge-miles-100.webp'),
+    small: require('@/assets/badges/badge-miles-100-sm.webp'),
+    locked: require('@/assets/badges/badge-miles-100-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-miles-100-locked-dark.webp'),
+  },
+  'miles-250': {
+    large: require('@/assets/badges/badge-miles-250.webp'),
+    small: require('@/assets/badges/badge-miles-250-sm.webp'),
+    locked: require('@/assets/badges/badge-miles-250-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-miles-250-locked-dark.webp'),
+  },
+  'miles-500': {
+    large: require('@/assets/badges/badge-miles-500.webp'),
+    small: require('@/assets/badges/badge-miles-500-sm.webp'),
+    locked: require('@/assets/badges/badge-miles-500-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-miles-500-locked-dark.webp'),
+  },
+  'miles-1000': {
+    large: require('@/assets/badges/badge-miles-1000.webp'),
+    small: require('@/assets/badges/badge-miles-1000-sm.webp'),
+    locked: require('@/assets/badges/badge-miles-1000-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-miles-1000-locked-dark.webp'),
+  },
+  'elevation-1000': {
+    large: require('@/assets/badges/badge-elevation-1000.webp'),
+    small: require('@/assets/badges/badge-elevation-1000-sm.webp'),
+    locked: require('@/assets/badges/badge-elevation-1000-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-elevation-1000-locked-dark.webp'),
+  },
+  'elevation-5000': {
+    large: require('@/assets/badges/badge-elevation-5000.webp'),
+    small: require('@/assets/badges/badge-elevation-5000-sm.webp'),
+    locked: require('@/assets/badges/badge-elevation-5000-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-elevation-5000-locked-dark.webp'),
+  },
+  'elevation-15000': {
+    large: require('@/assets/badges/badge-elevation-15000.webp'),
+    small: require('@/assets/badges/badge-elevation-15000-sm.webp'),
+    locked: require('@/assets/badges/badge-elevation-15000-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-elevation-15000-locked-dark.webp'),
+  },
+  'elevation-30000': {
+    large: require('@/assets/badges/badge-elevation-30000.webp'),
+    small: require('@/assets/badges/badge-elevation-30000-sm.webp'),
+    locked: require('@/assets/badges/badge-elevation-30000-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-elevation-30000-locked-dark.webp'),
+  },
+  'elevation-60000': {
+    large: require('@/assets/badges/badge-elevation-60000.webp'),
+    small: require('@/assets/badges/badge-elevation-60000-sm.webp'),
+    locked: require('@/assets/badges/badge-elevation-60000-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-elevation-60000-locked-dark.webp'),
+  },
+  'channel-islands-fox': {
+    large: require('@/assets/badges/badge-channel-islands-fox.webp'),
+    small: require('@/assets/badges/badge-channel-islands-fox-sm.webp'),
+    locked: require('@/assets/badges/badge-channel-islands-fox-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-channel-islands-fox-locked-dark.webp'),
+  },
+  'acadia-puffin': {
+    large: require('@/assets/badges/badge-acadia-puffin.webp'),
+    small: require('@/assets/badges/badge-acadia-puffin-sm.webp'),
+    locked: require('@/assets/badges/badge-acadia-puffin-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-acadia-puffin-locked-dark.webp'),
+  },
+  'yellowstone-wolf': {
+    large: require('@/assets/badges/badge-yellowstone-wolf.webp'),
+    small: require('@/assets/badges/badge-yellowstone-wolf-sm.webp'),
+    locked: require('@/assets/badges/badge-yellowstone-wolf-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-yellowstone-wolf-locked-dark.webp'),
+  },
+  'pinnacles-condor': {
+    large: require('@/assets/badges/badge-pinnacles-condor.webp'),
+    small: require('@/assets/badges/badge-pinnacles-condor-sm.webp'),
+    locked: require('@/assets/badges/badge-pinnacles-condor-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-pinnacles-condor-locked-dark.webp'),
+  },
+  'everglades-manatee': {
+    large: require('@/assets/badges/badge-everglades-manatee.webp'),
+    small: require('@/assets/badges/badge-everglades-manatee-sm.webp'),
+    locked: require('@/assets/badges/badge-everglades-manatee-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-everglades-manatee-locked-dark.webp'),
+  },
+  'half-dome': {
+    large: require('@/assets/badges/badge-half-dome.webp'),
+    small: require('@/assets/badges/badge-half-dome-sm.webp'),
+    locked: require('@/assets/badges/badge-half-dome-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-half-dome-locked-dark.webp'),
+  },
+  'near-death': {
+    large: require('@/assets/badges/badge-near-death.webp'),
+    small: require('@/assets/badges/badge-near-death-sm.webp'),
+    locked: require('@/assets/badges/badge-near-death-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-near-death-locked-dark.webp'),
+  },
+  'canyonlands-needles': {
+    large: require('@/assets/badges/badge-canyonlands-needles.webp'),
+    small: require('@/assets/badges/badge-canyonlands-needles-sm.webp'),
+    locked: require('@/assets/badges/badge-canyonlands-needles-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-canyonlands-needles-locked-dark.webp'),
+  },
+  'capitol-reef-apples': {
+    large: require('@/assets/badges/badge-capitol-reef-apples.webp'),
+    small: require('@/assets/badges/badge-capitol-reef-apples-sm.webp'),
+    locked: require('@/assets/badges/badge-capitol-reef-apples-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-capitol-reef-apples-locked-dark.webp'),
+  },
+  'delicate-arch': {
+    large: require('@/assets/badges/badge-delicate-arch.webp'),
+    small: require('@/assets/badges/badge-delicate-arch-sm.webp'),
+    locked: require('@/assets/badges/badge-delicate-arch-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-delicate-arch-locked-dark.webp'),
+  },
+  'hoodoo-queen': {
+    large: require('@/assets/badges/badge-hoodoo-queen.webp'),
+    small: require('@/assets/badges/badge-hoodoo-queen-sm.webp'),
+    locked: require('@/assets/badges/badge-hoodoo-queen-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-hoodoo-queen-locked-dark.webp'),
+  },
+  'grand-canyon-both-rims': {
+    large: require('@/assets/badges/badge-grand-canyon-both-rims.webp'),
+    small: require('@/assets/badges/badge-grand-canyon-both-rims-sm.webp'),
+    locked: require('@/assets/badges/badge-grand-canyon-both-rims-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-grand-canyon-both-rims-locked-dark.webp'),
+  },
+  'night-owl': {
+    large: require('@/assets/badges/badge-night-owl.webp'),
+    small: require('@/assets/badges/badge-night-owl-sm.webp'),
+    locked: require('@/assets/badges/badge-night-owl-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-night-owl-locked-dark.webp'),
+  },
+  'globe-trotter': {
+    large: require('@/assets/badges/badge-globe-trotter.webp'),
+    small: require('@/assets/badges/badge-globe-trotter-sm.webp'),
+    locked: require('@/assets/badges/badge-globe-trotter-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-globe-trotter-locked-dark.webp'),
+  },
+  'off-the-map': {
+    large: require('@/assets/badges/badge-off-the-map.webp'),
+    small: require('@/assets/badges/badge-off-the-map-sm.webp'),
+    locked: require('@/assets/badges/badge-off-the-map-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-off-the-map-locked-dark.webp'),
+  },
+  'perfect-trip': {
+    large: require('@/assets/badges/badge-perfect-trip.webp'),
+    small: require('@/assets/badges/badge-perfect-trip-sm.webp'),
+    locked: require('@/assets/badges/badge-perfect-trip-locked.webp'),
+    lockedDark: require('@/assets/badges/badge-perfect-trip-locked-dark.webp'),
+  },
 };
 
-const REAL_IMAGE_LIST = Object.values(BADGE_IMAGES);
+const ART_LIST = Object.values(BADGE_IMAGES);
 
 function hashString(value: string): number {
   let hash = 0;
@@ -60,7 +292,8 @@ function hashString(value: string): number {
 // Any badge id missing from BADGE_IMAGES (shouldn't happen once art is kept
 // in sync with src/data/badges.ts) borrows a stable, hashed pick from the
 // existing set rather than showing a single generic placeholder.
-export function getBadgeImage(badgeId: string): number {
-  if (BADGE_IMAGES[badgeId]) return BADGE_IMAGES[badgeId];
-  return REAL_IMAGE_LIST[hashString(badgeId) % REAL_IMAGE_LIST.length];
+export function getBadgeImage(badgeId: string, variant: BadgeVariant = 'large'): number {
+  const art = BADGE_IMAGES[badgeId] ?? ART_LIST[hashString(badgeId) % ART_LIST.length];
+  if (variant === 'locked' && activeTheme().dark) return art.lockedDark;
+  return art[variant];
 }

@@ -1,17 +1,16 @@
-import React, { useMemo, useState } from 'react';
-import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, Animated } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BlurView } from 'expo-blur';
 import Svg, { Path, Rect, Circle } from 'react-native-svg';
 import { useNavigation } from '@react-navigation/native';
 import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
-import TripCard from '@/components/TripCard';
 import { showToast } from '@/components/Toast';
 import { ProfileBackground, ProfileAvatar } from '@/types';
-import { getBadgeImage } from '@/data/badgeImages';
+import { getParkScene } from '@/data/parkImages';
 import { usePullToRefresh } from '@/components/PullToRefresh';
-import PressableScale from '@/components/PressableScale';
+import Paper from '@/components/Paper';
+import { BadgeSash, BucketRow, FieldNotesCard, NextUp, ProfileHeader, Shelf } from '@/screens/Profile/ProfileSections';
 
 function LockIcon() {
   return (
@@ -44,10 +43,14 @@ const BACKGROUND_OPTIONS: { key: ProfileBackground; label: string; source: numbe
   },
 ];
 
-const BACKGROUND_BY_KEY = Object.fromEntries(BACKGROUND_OPTIONS.map((o) => [o.key, o.source])) as Record<
-  ProfileBackground,
-  number
->;
+const BACKGROUND_BY_KEY: Partial<Record<ProfileBackground, number>> = Object.fromEntries(
+  BACKGROUND_OPTIONS.map((o) => [o.key, o.source])
+);
+
+function coverSource(key: ProfileBackground): number {
+  if (key.startsWith('park:')) return getParkScene(key.slice('park:'.length));
+  return BACKGROUND_BY_KEY[key] ?? BACKGROUND_OPTIONS[0].source;
+}
 
 const AVATAR_OPTIONS: { key: ProfileAvatar; label: string; source: number; unlockedByBadgeId?: string }[] = [
   { key: 'hiking', label: 'Hiking', source: require('@/assets/activities/pal-hiking.png') },
@@ -105,49 +108,17 @@ const AVATAR_OPTIONS: { key: ProfileAvatar; label: string; source: number; unloc
   },
 ];
 
-const AVATAR_BY_KEY = Object.fromEntries(AVATAR_OPTIONS.map((o) => [o.key, o.source])) as Record<
+export const AVATAR_BY_KEY = Object.fromEntries(AVATAR_OPTIONS.map((o) => [o.key, o.source])) as Record<
   ProfileAvatar,
   number
 >;
 
-const SHORTCUTS = [
-  { label: 'Postcards', screen: 'Postcards', icon: require('@/assets/icons/icon-passport.png') },
-  { label: 'Stats', screen: 'Stats', icon: require('@/assets/icons/icon-explore.png') },
-  { label: 'Bucket List', screen: 'Wishlist', icon: require('@/assets/icons/icon-favorites.png') },
-  { label: 'Photo Album', screen: 'PhotoAlbum', icon: require('@/assets/icons/icon-photos.png') },
-  { label: 'Settings', screen: 'Settings', icon: require('@/assets/icons/icon-settings.png') },
-];
-
-// Every scene option is a 1536x1024 (or equivalent 1.5:1) landscape — size
-// the hero to that same ratio so the image fills it exactly, no cropping
-// and no leftover letterbox space.
-const HERO_IMAGE_ASPECT = 1.5;
-const SCREEN_WIDTH = Dimensions.get('window').width;
-const HERO_HEIGHT = SCREEN_WIDTH / HERO_IMAGE_ASPECT;
-
-// A friendly placeholder for a Profile section with nothing in it yet.
-function EmptySectionCard({ text, onPress }: { text: string; onPress?: () => void }) {
-  const body = (
-    <>
-      <Image source={require('@/assets/mascot/mascot-thinking.png')} style={styles.emptyMascot} resizeMode="contain" />
-      <Text style={styles.emptyText}>{text}</Text>
-      {onPress && <Text style={styles.emptyChevron}>{'›'}</Text>}
-    </>
-  );
-  return onPress ? (
-    <PressableScale onPress={onPress} style={styles.emptyCard}>
-      {body}
-    </PressableScale>
-  ) : (
-    <View style={styles.emptyCard}>{body}</View>
-  );
-}
-
 export default function ProfileScreen() {
-  const { stats, trips, badges, userProfile, updateProfileBackground, updateProfileAvatar } = useApp();
+  const { stats, parks, trips, badges, userProfile, updateProfileBackground, updateProfileAvatar } = useApp();
   const refreshControl = usePullToRefresh();
   const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
+  const scrollY = useRef(new Animated.Value(0)).current;
   const [pickerVisible, setPickerVisible] = useState(false);
   const [avatarPickerVisible, setAvatarPickerVisible] = useState(false);
 
@@ -156,156 +127,66 @@ export default function ProfileScreen() {
     [badges]
   );
 
-  const recentTrips = trips
-    .filter((t) => t.tripType === 'logged')
-    .sort((a, b) => b.startDate.localeCompare(a.startDate))
-    .slice(0, 3);
-  const plannedTrips = trips
-    .filter((t) => t.tripType === 'planned')
-    .sort((a, b) => a.startDate.localeCompare(b.startDate))
-    .slice(0, 3);
-  const earnedBadges = badges.filter((b) => b.earned);
+  // Paintings of the parks they've been to, plus the current one so it stays selectable.
+  const coverOptions = useMemo(() => {
+    const ids = new Set(parks.filter((p) => p.status === 'visited').map((p) => p.id));
+    if (userProfile.profileBackground.startsWith('park:')) ids.add(userProfile.profileBackground.slice('park:'.length));
+    const paintings: typeof BACKGROUND_OPTIONS = parks
+      .filter((p) => ids.has(p.id))
+      .map((p) => ({ key: `park:${p.id}`, label: p.name, source: getParkScene(p.id) }));
+    return [...paintings, ...BACKGROUND_OPTIONS];
+  }, [parks, userProfile.profileBackground]);
 
-  const heroSource = BACKGROUND_BY_KEY[userProfile.profileBackground] ?? BACKGROUND_BY_KEY['mountain-lake'];
   const avatarSource = AVATAR_BY_KEY[userProfile.avatar] ?? AVATAR_BY_KEY['hiking'];
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} refreshControl={refreshControl}>
-        <View style={styles.hero}>
-          <Image source={heroSource} style={styles.heroImage} resizeMode="cover" />
-
-          <TouchableOpacity
-            style={[styles.editBackgroundBtn, { top: insets.top + spacing.lg }]}
-            onPress={() => setPickerVisible(true)}
-            hitSlop={10}
-            activeOpacity={0.85}
-          >
-            <Image source={require('@/assets/icons/icon-photos.png')} style={styles.editBackgroundIcon} />
-          </TouchableOpacity>
-
-          <View style={styles.heroContent} pointerEvents="box-none">
-            <TouchableOpacity
-              style={styles.avatarRing}
-              onPress={() => setAvatarPickerVisible(true)}
-              activeOpacity={0.85}
-            >
-              <Image source={avatarSource} style={styles.avatarImage} resizeMode="contain" />
-            </TouchableOpacity>
-            <View style={styles.blurStack}>
-              <BlurView intensity={12} tint="dark" style={[StyleSheet.absoluteFill, styles.blurLayer3]} />
-              <BlurView intensity={24} tint="dark" style={[StyleSheet.absoluteFill, styles.blurLayer2]} />
-              <BlurView intensity={40} tint="dark" style={[StyleSheet.absoluteFill, styles.blurLayer1]} />
-              <View style={styles.textContent}>
-                <Text style={styles.greeting}>Hey, {userProfile.name}!</Text>
-                <Text style={styles.tagline}>Keep exploring. The outdoors is calling.</Text>
-              </View>
-            </View>
-          </View>
+      <Paper />
+      <Animated.ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={refreshControl}
+        scrollEventThrottle={16}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}
+      >
+        <ProfileHeader
+          topInset={insets.top}
+          onSettings={() => navigation.navigate('Settings')}
+          name={userProfile.name}
+          cover={coverSource(userProfile.profileBackground)}
+          avatar={avatarSource}
+          trips={trips}
+          parks={parks}
+          explorerStyle={userProfile.explorerStyle}
+          goal={userProfile.goal}
+          onStyle={() => navigation.navigate('EditProfile')}
+          onGoal={() => navigation.navigate('EditGoal')}
+          onCover={() => setPickerVisible(true)}
+          onAvatar={() => setAvatarPickerVisible(true)}
+        />
+        <View style={styles.body}>
+        <NextUp
+          trips={trips}
+          onOpen={(tripId) => navigation.navigate('TripDetail', { tripId })}
+          onPlan={() => navigation.navigate('LogTrip', { screen: 'LogTripForm', params: { initialTripType: 'planned' } })}
+        />
+        <Shelf
+          trips={trips}
+          onAll={() => navigation.navigate('Scrapbook')}
+          onBook={(tripId) => navigation.navigate('ScrapbookBook', { tripId })}
+          onLog={() => navigation.navigate('LogTrip', { screen: 'LogTripForm', params: { initialTripType: 'logged' } })}
+        />
+        <BadgeSash badges={badges} trips={trips} onPress={() => navigation.navigate('Collection')} />
+        <FieldNotesCard trips={trips} stats={stats} units={userProfile.units} onPress={() => navigation.navigate('Stats')} />
+        <BucketRow parks={parks} onPress={() => navigation.navigate('Wishlist')} />
         </View>
+      </Animated.ScrollView>
 
-        {/* Stats row */}
-        <View style={styles.statsRow}>
-          <View style={styles.statCard}>
-            <Text style={styles.statNum}>{stats.totalVisited}</Text>
-            <Text style={styles.statLabel}>Visited</Text>
-          </View>
-          <View style={[styles.statCard, styles.statCardMid]}>
-            <Text style={styles.statNum}>{stats.totalRemaining}</Text>
-            <Text style={styles.statLabel}>To Go</Text>
-          </View>
-          <View style={styles.statCard}>
-            <Text style={styles.statNum}>{stats.bucketListCount}</Text>
-            <Text style={styles.statLabel}>Bucket List</Text>
-          </View>
-        </View>
-
-        {/* Recent Trips */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Recent Trips</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('TripsTab')}>
-              <Text style={styles.viewAll}>View All</Text>
-            </TouchableOpacity>
-          </View>
-          {recentTrips.length > 0 ? (
-            recentTrips.map((trip) => (
-              <TripCard
-                key={trip.id}
-                trip={trip}
-                onPress={() => navigation.navigate('TripDetail', { tripId: trip.id })}
-              />
-            ))
-          ) : (
-            <EmptySectionCard
-              text="No trips logged yet. Log your first adventure!"
-              onPress={() => navigation.navigate('LogTrip', { screen: 'LogTripForm', params: { initialTripType: 'logged' } })}
-            />
-          )}
-        </View>
-
-        {/* Planned Trips */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Planned Trips</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('TripsTab')}>
-              <Text style={styles.viewAll}>View All</Text>
-            </TouchableOpacity>
-          </View>
-          {plannedTrips.length > 0 ? (
-            plannedTrips.map((trip) => (
-              <TripCard
-                key={trip.id}
-                trip={trip}
-                onPress={() => navigation.navigate('TripDetail', { tripId: trip.id })}
-              />
-            ))
-          ) : (
-            <EmptySectionCard
-              text="Nothing planned yet. Where to next?"
-              onPress={() => navigation.navigate('LogTrip', { screen: 'LogTripForm', params: { initialTripType: 'planned' } })}
-            />
-          )}
-        </View>
-
-        {/* Collection preview */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Your Collection</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Collection')}>
-              <Text style={styles.viewAll}>View All</Text>
-            </TouchableOpacity>
-          </View>
-          {earnedBadges.length > 0 ? (
-            <View style={styles.badgeRow}>
-              {earnedBadges.slice(0, 4).map((b) => (
-                <View key={b.id} style={styles.badgeBubble}>
-                  <Image
-                    source={getBadgeImage(b.id)}
-                    style={styles.badgeImage}
-                    resizeMode="contain"
-                  />
-                </View>
-              ))}
-            </View>
-          ) : (
-            <EmptySectionCard text="No badges yet. Visit a park or log a trip to earn your first!" />
-          )}
-        </View>
-
-        {/* Shortcut links */}
-        <View style={styles.section}>
-          {SHORTCUTS.map(({ label, screen, icon }) => (
-            <TouchableOpacity key={screen} style={styles.linkRow} onPress={() => navigation.navigate(screen as any)}>
-              <View style={styles.linkLeft}>
-                <Image source={icon} style={styles.linkIcon} resizeMode="contain" />
-                <Text style={styles.linkLabel}>{label}</Text>
-              </View>
-              <Text style={styles.linkChevron}>{'›'}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-      </ScrollView>
+      {/* Keeps the clock readable once the painting has scrolled away. */}
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.statusBack, { height: insets.top, opacity: scrollY.interpolate({ inputRange: [130, 190], outputRange: [0, 1], extrapolate: 'clamp' }) }]}
+      />
 
       {avatarPickerVisible && (
         <View style={styles.modalOverlay}>
@@ -371,9 +252,9 @@ export default function ProfileScreen() {
             onPress={() => setPickerVisible(false)}
           />
           <View style={styles.modalSheet}>
-            <Text style={styles.modalTitle}>Choose a Background</Text>
+            <Text style={styles.modalTitle}>Choose a Cover</Text>
             <ScrollView contentContainerStyle={styles.modalGrid} showsVerticalScrollIndicator={false}>
-              {BACKGROUND_OPTIONS.map((option) => {
+              {coverOptions.map((option) => {
                 const selected = option.key === userProfile.profileBackground;
                 const requiredBadgeId = option.unlockedByBadgeId;
                 const locked = !!requiredBadgeId && !earnedBadgeIds.has(requiredBadgeId);
@@ -385,7 +266,7 @@ export default function ProfileScreen() {
                     onPress={() => {
                       if (locked) {
                         const badgeName = badges.find((b) => b.id === requiredBadgeId)?.name ?? 'a hidden badge';
-                        showToast(`Earn "${badgeName}" to unlock this background`);
+                        showToast(`Earn "${badgeName}" to unlock this cover`);
                         return;
                       }
                       updateProfileBackground(option.key);
@@ -419,130 +300,9 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  scroll: { paddingBottom: spacing['5xl'] },
-
-  hero: {
-    height: HERO_HEIGHT,
-    backgroundColor: colors.primary,
-    position: 'relative',
-    overflow: 'hidden',
-    borderBottomLeftRadius: radius['2xl'],
-    borderBottomRightRadius: radius['2xl'],
-  },
-  heroImage: {
-    width: SCREEN_WIDTH,
-    height: HERO_HEIGHT,
-  },
-  editBackgroundBtn: {
-    position: 'absolute',
-    top: spacing.lg,
-    right: spacing.xl,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...shadows.sm,
-  },
-  editBackgroundIcon: { width: 18, height: 18 },
-  heroContent: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.lg,
-  },
-  avatarRing: {
-    width: 84,
-    height: 84,
-    borderRadius: 42,
-    backgroundColor: colors.background,
-    borderWidth: 3,
-    borderColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 2,
-    ...shadows.md,
-  },
-  avatarImage: { width: 64, height: 64 },
-  blurStack: { position: 'relative', zIndex: 1 },
-  // The main panel (blurLayer1) matches the original single-blur size; two
-  // faint, slightly larger layers behind it soften just the boundary so it
-  // doesn't end in a hard edge, without spreading into a big diffuse halo.
-  blurLayer1: { margin: 0, borderRadius: radius.lg, overflow: 'hidden' },
-  blurLayer2: { margin: -8, borderRadius: radius.lg + 8, overflow: 'hidden' },
-  blurLayer3: { margin: -16, borderRadius: radius.lg + 16, overflow: 'hidden' },
-  textContent: {
-    alignItems: 'center',
-    gap: spacing.xs,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.md,
-  },
-  greeting: { ...typography.h3, color: colors.textInverse },
-  tagline: { ...typography.bodySmall, color: colors.textInverse, textAlign: 'center', opacity: 0.9 },
-
-  statsRow: {
-    flexDirection: 'row',
-    marginHorizontal: spacing.xl,
-    marginTop: -40,
-    backgroundColor: colors.surface,
-    borderRadius: radius.xl,
-    overflow: 'hidden',
-    ...shadows.md,
-    marginBottom: spacing.xl,
-  },
-  statCard: { flex: 1, padding: spacing.lg, alignItems: 'center' },
-  statCardMid: { borderLeftWidth: 1, borderRightWidth: 1, borderColor: colors.divider },
-  statNum: { ...typography.h3, color: colors.textPrimary },
-  statLabel: { ...typography.caption, color: colors.textSecondary, marginTop: 2 },
-
-  section: { paddingHorizontal: spacing.xl, marginBottom: spacing.xl, gap: spacing.sm },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sectionTitle: { ...typography.h5, color: colors.textPrimary },
-  viewAll: { ...typography.labelSmall, color: colors.sage },
-  emptyCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    padding: spacing.md,
-    ...shadows.sm,
-  },
-  emptyMascot: { width: 40, height: 40 },
-  emptyText: { ...typography.body, color: colors.textSecondary, flex: 1 },
-  emptyChevron: { ...typography.h4, color: colors.textSecondary },
-
-  badgeRow: { flexDirection: 'row', gap: spacing.md },
-  badgeBubble: {
-    width: 78,
-    height: 88,
-    borderRadius: radius.md,
-    backgroundColor: colors.surfaceWarm,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...shadows.sm,
-  },
-  badgeImage: { width: 66, height: 76 },
-
-  linkRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    ...shadows.sm,
-    marginBottom: spacing.sm,
-  },
-  linkLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  linkIcon: { width: 22, height: 22 },
-  linkLabel: { ...typography.labelSemiBold, color: colors.textPrimary },
-  linkChevron: { fontSize: 20, color: colors.textMuted },
+  scroll: { paddingBottom: spacing['5xl'], gap: spacing.xl },
+  body: { paddingHorizontal: spacing.xl, gap: spacing.xl },
+  statusBack: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: colors.background },
 
   modalOverlay: {
     position: 'absolute',

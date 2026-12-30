@@ -1,36 +1,33 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { View, Text, Image, StyleSheet, TouchableOpacity, Animated } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path, Circle } from 'react-native-svg';
 import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
-import ProgressRing from '@/components/ProgressRing';
 import UsMap from '@/components/UsMap';
-import SegmentedToggle from '@/components/SegmentedToggle';
-import EventNoticeCard from '@/components/EventNoticeCard';
 import HomeCustomizeSheet, { HomeCardOption } from '@/components/HomeCustomizeSheet';
-import PressableScale from '@/components/PressableScale';
-import PrimaryButton from '@/components/PrimaryButton';
-import { getParkImage } from '@/data/parkImages';
+import HomeFilters, { HomeFilter } from '@/components/home/HomeFilters';
+import TripTicket from '@/components/home/TripTicket';
+import NoticeTile from '@/components/home/NoticeTile';
+import Passport from '@/components/home/Passport';
+import { getParkScene } from '@/data/parkImages';
 import { daysUntil, dayCountBetween, formatDateRange } from '@/utils/dates';
-import { ParkStatus } from '@/types';
+import { Park } from '@/types';
 
-type Filter = 'All Parks' | 'Visited' | 'Bucket List' | 'Planned';
-
-const FILTERS: Filter[] = ['All Parks', 'Visited', 'Bucket List', 'Planned'];
-
-// Bucket List filters on the independent `isFavorite` flag, not `status`.
-const STATUS_MAP: Partial<Record<Filter, ParkStatus>> = {
-  Visited: 'visited',
-  Planned: 'planned',
+// Which parks each filter keeps. Bucket list is the independent `isFavorite` flag, not a status.
+const MATCHES: Record<Exclude<HomeFilter, 'All'>, (p: Park) => boolean> = {
+  Visited: (p) => p.status === 'visited',
+  Bucket: (p) => p.isFavorite,
+  Planned: (p) => p.status === 'planned',
 };
 
-const EMPTY_FILTER_COPY: Record<Filter, { title: string; text: string }> = {
-  'All Parks': { title: 'No parks to show', text: 'Check your connection and try again.' },
+const EMPTY_FILTER_COPY: Record<HomeFilter, { title: string; text: string }> = {
+  All: { title: 'No parks to show', text: 'Check your connection and try again.' },
   Visited: { title: 'No visited parks yet', text: 'Tap a pin and check it off, or log a trip to stamp your first park.' },
-  'Bucket List': { title: 'Your bucket list is empty', text: 'Tap the heart on any park to save it for later.' },
+  Bucket: { title: 'Your bucket list is empty', text: 'Tap the heart on any park to save it for later.' },
   Planned: { title: 'No trips planned', text: 'Plan a trip from any park and it shows up here.' },
 };
 
@@ -50,11 +47,19 @@ function SlidersIcon() {
 }
 
 export default function HomeScreen() {
-  const { parks, stats, trips, isGuest, eventNotice, liveEventNotice, setEventNoticeHidden } = useApp();
+  const { parks, stats, trips, isGuest, eventNotice, liveEventNotice, setEventNoticeHidden, requireAccount, findMapSecrets } = useApp();
   const navigation = useNavigation<any>();
-  const [filter, setFilter] = useState<Filter>('All Parks');
+  const insets = useSafeAreaInsets();
+  const [filter, setFilter] = useState<HomeFilter>('All');
   const [customizing, setCustomizing] = useState(false);
   const [hiddenCards, setHiddenCards] = useState<HideableCard[]>([]);
+  const [moving, setMoving] = useState(false);
+  const chrome = useRef(new Animated.Value(1)).current;
+
+  // The cards step aside while the map is being dragged.
+  useEffect(() => {
+    Animated.timing(chrome, { toValue: moving ? 0 : 1, duration: 200, useNativeDriver: true }).start();
+  }, [moving, chrome]);
 
   useEffect(() => {
     AsyncStorage.getItem(HIDDEN_CARDS_KEY)
@@ -75,25 +80,81 @@ export default function HomeScreen() {
   const showTrip = !hiddenCards.includes('trip');
   const showProgress = !hiddenCards.includes('progress');
 
-  // The soonest planned trip that hasn't started yet (today counts).
+  // The soonest planned trip that isn't over yet, including one under way.
   const nextTrip = useMemo(
     () =>
       trips
-        .filter((t) => t.tripType === 'planned' && daysUntil(t.startDate) >= 0)
+        .filter((t) => t.tripType === 'planned' && daysUntil(t.endDate || t.startDate) >= 0)
         .sort((a, b) => a.startDate.localeCompare(b.startDate))[0],
     [trips]
   );
   const nextTripPark = nextTrip && parks.find((p) => p.id === nextTrip.parkId);
-  const nextTripDays = nextTrip ? daysUntil(nextTrip.startDate) : 0;
+  const suggestion = parks.find((p) => p.isFavorite && p.status === 'notVisited');
 
-  const filteredParks = useMemo(() => {
-    if (filter === 'Bucket List') return parks.filter((p) => p.isFavorite);
-    const status = STATUS_MAP[filter];
-    return status ? parks.filter((p) => p.status === status) : parks;
-  }, [parks, filter]);
+  const highlight = useMemo(
+    () => (filter === 'All' ? undefined : new Set(parks.filter(MATCHES[filter]).map((p) => p.id))),
+    [parks, filter]
+  );
+  const nothingToShow = highlight ? highlight.size === 0 : parks.length === 0;
 
-  const goToPark = (parkId: string) => {
-    navigation.navigate('ParkDetail', { parkId });
+  const goToPark = useCallback((parkId: string) => navigation.navigate('ParkDetail', { parkId }), [navigation]);
+  const planTrip = (parkId: string) => {
+    if (requireAccount({ type: 'tripForm', parkId, tripType: 'planned' })) {
+      navigation.navigate('LogTripForm', { parkId, initialTripType: 'planned' });
+    }
+  };
+
+  const renderTicket = () => {
+    if (isGuest) {
+      if (!showProgress) return null;
+      const signUp = () => navigation.navigate('Auth', { mode: 'Sign Up' });
+      return (
+        <TripTicket
+          image={getParkScene('yosemite')}
+          eyebrow="WELCOME"
+          title="Start your passport"
+          subtitle="Track parks, plan trips, earn badges"
+          stub={{ big: '+', below: 'Sign up free', accent: true }}
+          onPress={signUp}
+        />
+      );
+    }
+    if (!showTrip) return null;
+    if (nextTrip && nextTripPark) {
+      const away = daysUntil(nextTrip.startDate);
+      const length = dayCountBetween(nextTrip.startDate, nextTrip.endDate);
+      const underWay = away <= 0;
+      return (
+        <TripTicket
+          image={getParkScene(nextTripPark.id)}
+          eyebrow={underWay ? 'HAPPENING NOW' : 'NEXT TRIP'}
+          title={nextTripPark.name}
+          subtitle={`${formatDateRange(nextTrip.startDate, nextTrip.endDate)} · ${length} ${length === 1 ? 'day' : 'days'}`}
+          stub={
+            underWay
+              ? { above: 'Day', big: String(1 - away), below: `of ${length}` }
+              : { big: String(away), below: away === 1 ? 'day to go' : 'days to go' }
+          }
+          onPress={() => navigation.navigate('TripDetail', { tripId: nextTrip.id })}
+        />
+      );
+    }
+    const open = () => (suggestion ? goToPark(suggestion.id) : navigation.navigate('ParksTab'));
+    return (
+      <TripTicket
+        image={getParkScene(suggestion?.id ?? 'yosemite')}
+        eyebrow="WHERE NEXT?"
+        title={suggestion?.name ?? 'Pick a park'}
+        subtitle={suggestion ? 'On your bucket list' : 'Browse all the parks'}
+        stub={{
+          big: '+',
+          below: 'Plan a trip',
+          accent: true,
+          onPress: suggestion ? () => planTrip(suggestion.id) : open,
+        }}
+        onPress={open}
+      />
+    );
   };
 
   const cardOptions: HomeCardOption[] = [
@@ -118,199 +179,125 @@ export default function HomeScreen() {
     {
       key: 'progress',
       label: isGuest ? 'Sign-up card' : 'Your progress',
-      description: isGuest ? 'Create a free account to start tracking' : 'Parks visited and your progress ring',
+      description: isGuest ? 'Create a free account to start tracking' : 'Parks visited so far',
       shown: showProgress,
       onChange: (shown: boolean) => setCardShown('progress', shown),
     },
   ];
 
+  const passport = !isGuest && showProgress;
+  const fade = { opacity: chrome };
+
   return (
-    <SafeAreaView edges={['top']} style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Explore</Text>
-        <TouchableOpacity
-          style={styles.customizeBtn}
-          onPress={() => setCustomizing(true)}
-          hitSlop={8}
-          accessibilityLabel="Customize Home"
-        >
-          <SlidersIcon />
-        </TouchableOpacity>
-      </View>
+    <View style={styles.container}>
+      <UsMap
+        parks={parks}
+        highlight={highlight}
+        onPressPark={goToPark}
+        onMovingChange={setMoving}
+        onSecretsSeen={findMapSecrets}
+        topInset={insets.top}
+      />
 
-      {eventNotice && (
-        <View style={styles.noticeRow}>
-          <EventNoticeCard
-            notice={eventNotice}
-            onOpenPark={goToPark}
-            onDismiss={() => setEventNoticeHidden(eventNotice.id, true)}
-          />
-        </View>
-      )}
+      {/* Thins out during a drag so it doesn't hide what's past the top edge. */}
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.fade, { height: insets.top + 170, opacity: chrome.interpolate({ inputRange: [0, 1], outputRange: [0.2, 1] }) }]}
+      >
+        <LinearGradient
+          colors={[colors.background, `${colors.background}D0`, `${colors.background}00`]}
+          locations={[0.15, 0.5, 1]}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
 
-      <View style={styles.toggleRow}>
-        <SegmentedToggle options={FILTERS} value={filter} onChange={setFilter} />
-      </View>
-
-      <View style={styles.mapArea}>
-        <UsMap parks={filteredParks} onPressPark={goToPark} />
-        {filteredParks.length === 0 && (
-          <View style={styles.mapEmpty} pointerEvents="none">
-            <Image source={require('@/assets/mascot/mascot-thinking.png')} style={styles.mapEmptyMascot} resizeMode="contain" />
-            <Text style={styles.mapEmptyTitle}>{EMPTY_FILTER_COPY[filter].title}</Text>
-            <Text style={styles.mapEmptyText}>{EMPTY_FILTER_COPY[filter].text}</Text>
-          </View>
-        )}
-      </View>
-
-      {showTrip && nextTrip && nextTripPark && (
-        <PressableScale
-          style={styles.countdownCard}
-          onPress={() => navigation.navigate('TripDetail', { tripId: nextTrip.id })}
-        >
-          <Image source={getParkImage(nextTripPark.id)} style={styles.countdownIcon} />
-          <View style={styles.countdownText}>
-            <Text style={styles.countdownTitle} numberOfLines={1}>
-              {nextTripDays === 0 ? (
-                <>Your <Text style={styles.countdownDays}>{nextTripPark.name}</Text> trip starts today</>
-              ) : (
-                <>
-                  <Text style={styles.countdownDays}>
-                    {nextTripDays === 1 ? '1 day' : `${nextTripDays} days`}
-                  </Text>
-                  {' '}until {nextTripPark.name}
-                </>
-              )}
-            </Text>
-            <Text style={styles.countdownSub} numberOfLines={1}>
-              {formatDateRange(nextTrip.startDate, nextTrip.endDate)} · {dayCountBetween(nextTrip.startDate, nextTrip.endDate)}-day trip planned
-            </Text>
-          </View>
-          <Text style={styles.chevron}>{'›'}</Text>
-        </PressableScale>
-      )}
-
-      {showProgress && (isGuest ? (
-        <View style={[styles.progressCard, styles.nudgeCard]}>
-          <View style={styles.nudgeText}>
-            <Text style={styles.nudgeTitle}>Start your park passport</Text>
-            <Text style={styles.nudgeBody}>
-              Create a free account to check off all {stats.totalParks} parks, plan trips, and earn badges.
-            </Text>
-          </View>
-          <PrimaryButton label="Create Free Account" onPress={() => navigation.navigate('Auth', { mode: 'Sign Up' })} />
-          <TouchableOpacity onPress={() => navigation.navigate('Auth', { mode: 'Log In' })} hitSlop={8}>
-            <Text style={styles.nudgeLogin}>Already have one? Log in</Text>
+      <Animated.View style={[styles.top, { paddingTop: insets.top + spacing.md }, fade]} pointerEvents={moving ? 'none' : 'box-none'}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Explore</Text>
+          <TouchableOpacity
+            style={styles.customizeBtn}
+            onPress={() => setCustomizing(true)}
+            hitSlop={8}
+            accessibilityLabel="Customize Home"
+          >
+            <SlidersIcon />
           </TouchableOpacity>
-          <Image source={require('@/assets/mascot/mascot-happy.png')} style={styles.mascotPeek} resizeMode="contain" />
         </View>
-      ) : (
-        <View style={styles.progressCard}>
-          <View style={styles.progressLeft}>
-            <Text style={styles.progressTitle}>Your Progress</Text>
-            <Text style={styles.progressCount}>
-              {stats.totalVisited} / {stats.totalParks}
-            </Text>
-            <Text style={styles.progressSub}>National Parks Visited</Text>
+        <HomeFilters value={filter} onChange={setFilter} />
+      </Animated.View>
+
+      {nothingToShow && (
+        <View style={styles.mapEmpty} pointerEvents="none">
+          <Image source={require('@/assets/mascot/mascot-thinking.png')} style={styles.mapEmptyMascot} resizeMode="contain" />
+          <Text style={styles.mapEmptyTitle}>{EMPTY_FILTER_COPY[filter].title}</Text>
+          <Text style={styles.mapEmptyText}>{EMPTY_FILTER_COPY[filter].text}</Text>
+        </View>
+      )}
+
+      <Animated.View style={[styles.bottom, fade]} pointerEvents={moving ? 'none' : 'box-none'}>
+        {renderTicket()}
+        {eventNotice ? (
+          <View style={styles.tiles}>
+            <NoticeTile notice={eventNotice} onOpenPark={goToPark} onDismiss={() => setEventNoticeHidden(eventNotice.id, true)} />
+            {passport && (
+              <Passport compact visited={stats.totalVisited} total={stats.totalParks} onPress={() => navigation.navigate('ProfileTab')} />
+            )}
           </View>
-          <ProgressRing percentage={stats.completionPercentage} size={64} />
-          <Image
-            source={require('@/assets/mascot/mascot-excited.png')}
-            style={[styles.mascotPeek, styles.mascotBesideRing]}
-            resizeMode="contain"
-          />
-        </View>
-      ))}
+        ) : (
+          passport && (
+            <Passport compact={false} visited={stats.totalVisited} total={stats.totalParks} onPress={() => navigation.navigate('ProfileTab')} />
+          )
+        )}
+        {isGuest && showProgress && (
+          <TouchableOpacity style={styles.login} onPress={() => navigation.navigate('Auth', { mode: 'Log In' })} hitSlop={8}>
+            <Text style={styles.loginText}>Already have an account? Log in</Text>
+          </TouchableOpacity>
+        )}
+      </Animated.View>
 
       <HomeCustomizeSheet visible={customizing} options={cardOptions} onClose={() => setCustomizing(false)} />
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
 
+  fade: { position: 'absolute', top: 0, left: 0, right: 0 },
+  top: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: spacing.lg, gap: spacing.md },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing['2xl'],
-    paddingBottom: spacing.md,
+    paddingHorizontal: spacing.xs,
   },
   customizeBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceWarm,
     alignItems: 'center',
     justifyContent: 'center',
     ...shadows.sm,
   },
   title: { ...typography.h3, color: colors.textPrimary },
 
-  noticeRow: { paddingHorizontal: spacing.xl, marginBottom: spacing.md },
-
-  toggleRow: { paddingHorizontal: spacing.xl, marginBottom: spacing.lg },
-
-  countdownCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    paddingVertical: spacing.sm,
-    paddingLeft: spacing.sm,
-    paddingRight: spacing.lg,
-    marginHorizontal: spacing.xl,
-    marginTop: spacing.md,
-    marginBottom: spacing.xl,
-    ...shadows.sm,
+  bottom: { position: 'absolute', left: spacing.md, right: spacing.md, bottom: spacing.md, gap: spacing.sm },
+  tiles: { flexDirection: 'row', gap: spacing.sm },
+  login: {
+    alignSelf: 'center',
+    backgroundColor: colors.surfaceWarm,
+    borderRadius: radius.full,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.xs,
   },
-  countdownIcon: { width: 44, height: 44, borderRadius: 22 },
-  countdownText: { flex: 1 },
-  countdownTitle: { ...typography.h5, color: colors.textPrimary },
-  countdownDays: { color: colors.primary },
-  countdownSub: { ...typography.bodySmall, color: colors.textSecondary },
-  chevron: { ...typography.h4, color: colors.textSecondary },
+  loginText: { ...typography.labelBold, fontSize: 13, color: colors.primary },
 
-  nudgeCard: { flexDirection: 'column', alignItems: 'stretch', gap: spacing.md },
-  nudgeText: { gap: spacing.xs, paddingRight: 56 },
-  nudgeTitle: { ...typography.h4, color: colors.textPrimary },
-  nudgeBody: { ...typography.bodySmall, color: colors.textSecondary, lineHeight: 20 },
-  nudgeLogin: { ...typography.labelBold, fontSize: 13, color: colors.primary, textAlign: 'center' },
-
-  progressCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    padding: spacing.xl,
-    marginHorizontal: spacing.xl,
-    marginBottom: spacing.lg,
-    ...shadows.sm,
-  },
-  progressLeft: { gap: spacing.xs, flex: 1 },
-  progressTitle: { ...typography.labelBold, color: colors.textPrimary },
-  progressCount: { ...typography.h3, color: colors.textPrimary },
-  progressSub: { ...typography.bodySmall, color: colors.textSecondary },
-  mascotPeek: {
-    position: 'absolute',
-    width: 56,
-    height: 56,
-    right: spacing.md,
-    top: -28,
-  },
-  // Just left of the 64px progress ring so it peeks over the card without covering it.
-  mascotBesideRing: { right: spacing.xl + 64 + spacing.sm },
-
-  mapArea: { flex: 1 },
   mapEmpty: {
     position: 'absolute',
     left: spacing['3xl'],
     right: spacing['3xl'],
-    top: '30%',
+    top: '34%',
     alignItems: 'center',
     gap: spacing.xs,
     backgroundColor: colors.surface,

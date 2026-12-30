@@ -96,14 +96,16 @@ create table public.trips (
   created_at timestamptz not null default now()
 );
 
--- Photos are capped at 3 per trip *structurally*: slot only accepts 0-2 and
--- (trip_id, slot) is unique, so a 4th photo has nowhere valid to insert.
+-- The app allows 3 photos per trip, or one per day when logged day by day;
+-- slot 0-59 with unique (trip_id, slot) is the structural ceiling.
 create table public.trip_photos (
   id uuid primary key default gen_random_uuid(),
   trip_id uuid not null references public.trips(id) on delete cascade,
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   storage_path text not null,
-  slot smallint not null check (slot between 0 and 2),
+  slot smallint not null check (slot between 0 and 59),
+  -- null = a photo of the trip as a whole.
+  day_number smallint check (day_number >= 1),
   -- Optional short line written under the photo in the album (empty = null).
   caption text check (char_length(caption) <= 80),
   created_at timestamptz not null default now(),
@@ -116,6 +118,8 @@ create table public.user_badges (
   earned boolean not null default false,
   earned_date timestamptz,
   progress int not null default 0,
+  -- The trip it was earned on; null = outside a trip.
+  trip_id text,
   primary key (user_id, badge_id)
 );
 
@@ -215,7 +219,9 @@ create table public.user_trail_completions (
   -- Which day of the trip this happened on (1-indexed from trip.start_date).
   -- Nullable so older rows, logged before per-day tracking existed, stay valid.
   day_number smallint,
-  completed_at timestamptz not null default now()
+  completed_at timestamptz not null default now(),
+  -- True if the hiker changed a listed trail's miles or climb; null if unknown.
+  edited boolean
 );
 
 create table public.user_animal_sightings (
@@ -405,6 +411,22 @@ create policy "users manage their own trip day activities" on public.trip_day_ac
 
 create policy "users manage their own trip day weather" on public.trip_day_weather
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+
+create table public.trip_day_journal (
+  trip_id uuid not null references public.trips(id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  day_number smallint not null check (day_number >= 1),
+  journal text check (char_length(journal) <= 2000),
+  rating smallint check (rating between 1 and 5),
+  primary key (trip_id, day_number)
+);
+alter table public.trip_day_journal enable row level security;
+drop policy if exists "users manage their own trip day journal" on public.trip_day_journal;
+create policy "users manage their own trip day journal" on public.trip_day_journal
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.trip_day_journal to authenticated;
+grant all on public.trip_day_journal to service_role;
 
 -- Insert-only: no select/update/delete policy, so reports can't be read back by users.
 create policy "users can submit content reports" on public.content_reports

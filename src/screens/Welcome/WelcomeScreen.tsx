@@ -3,10 +3,16 @@ import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/navigation/types';
-import { colors, spacing, radius, typography, shadows } from '@/theme';
+import { StatusBar } from 'expo-status-bar';
+import { spacing, radius, typography, shadows } from '@/theme';
+import { themes } from '@/theme/themes';
 import { preloadAssets } from '@/utils/preloadAssets';
 import PrimaryButton from '@/components/PrimaryButton';
 import { useApp } from '@/context/AppContext';
+
+// This screen sits on light painted art, so it keeps the Classic Forest text
+// colors whatever theme is chosen.
+const art = themes[0].colors;
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
 
@@ -29,6 +35,7 @@ export default function WelcomeScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
+      <StatusBar style="dark" />
       <Image
         source={require('@/assets/mascot/moose-title-scene.png')}
         style={styles.backgroundImage}
@@ -78,7 +85,7 @@ export default function WelcomeScreen({ navigation }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: art.background,
   },
   backgroundImage: {
     position: 'absolute',
@@ -101,25 +108,25 @@ const styles = StyleSheet.create({
   },
   wordmark: {
     ...typography.labelBold,
-    color: colors.brownDark,
+    color: art.brownDark,
     letterSpacing: 3,
     marginBottom: spacing.sm,
   },
   eyebrow: {
     ...typography.h5,
-    color: colors.brownDark,
+    color: art.brownDark,
     letterSpacing: 2,
     marginBottom: 2,
   },
   title: {
     ...typography.h1,
-    color: colors.brownDark,
+    color: art.brownDark,
     letterSpacing: 1,
     marginBottom: spacing.sm,
   },
   subtitle: {
     ...typography.bodyLarge,
-    color: colors.brown,
+    color: art.brown,
     textAlign: 'center',
     lineHeight: 24,
   },
@@ -136,7 +143,7 @@ const styles = StyleSheet.create({
   primaryBtn: {
     width: '85%',
     borderWidth: 2,
-    borderColor: colors.brownDark,
+    borderColor: art.brownDark,
     ...shadows.lg,
   },
   guestLink: {
@@ -145,13 +152,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     borderRadius: radius.full,
     borderWidth: 2,
-    borderColor: colors.brownDark,
-    backgroundColor: colors.surface,
+    borderColor: art.brownDark,
+    backgroundColor: art.surface,
     ...shadows.lg,
   },
   guestLinkText: {
     ...typography.labelBold,
-    color: colors.brownDark,
+    color: art.brownDark,
   },
   loadingBlock: {
     width: '85%',
@@ -162,19 +169,19 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 8,
     borderRadius: 4,
-    backgroundColor: colors.cream,
+    backgroundColor: art.cream,
     borderWidth: 2,
-    borderColor: colors.brownDark,
+    borderColor: art.brownDark,
     overflow: 'hidden',
     ...shadows.lg,
   },
   progressFill: {
     height: '100%',
-    backgroundColor: colors.primary,
+    backgroundColor: art.primary,
     borderRadius: 2,
   },
   loadingText: {
     ...typography.labelSemiBold,
-    color: colors.brownDark,
+    color: art.brownDark,
   },
 });
