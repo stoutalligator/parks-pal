@@ -10,8 +10,9 @@ UNIT = 'MEVE'
 TRAILS = {
     'balcony-house': dict(type='outAndBack', head='Balcony House parking (Cliff Palace Loop)', miles=0.3,
         legs=[(['Balcony House Trail'], [(-108.464001, 37.160853), (-108.46486, 37.162552), (-108.465234, 37.162543)])]),
-    'cliff-palace': dict(type='outAndBack', head='Cliff Palace Overlook', miles=0.12,
-        legs=[(['Cliff Palace Trail'], [(-108.472141, 37.166254), (-108.473496, 37.166879), (-108.473289, 37.167514), (-108.473171, 37.167766)])]),
+    # down through the dwelling to the exit; the walk back along the rim is not mapped
+    'cliff-palace': dict(type='loop', head='Cliff Palace Overlook', miles=0.25,
+        legs=[(['Cliff Palace Trail'], [(-108.472141, 37.166254), (-108.473496, 37.166879), (-108.473171, 37.167766)])]),
     'knife-edge': dict(type='outAndBack', head='Morefield Campground', miles=1.0,
         legs=[(['Knife Edge Trail'], [(-108.425367, 37.30427), (-108.427593, 37.305412), (-108.430256, 37.30555), (-108.432476, 37.306643), (-108.435117, 37.30706), (-108.437532, 37.306153), (-108.440138, 37.305661), (-108.441295, 37.304773)])]),
     'petroglyph-point': dict(type='loop', head='Chapin Mesa Museum', miles=2.4,

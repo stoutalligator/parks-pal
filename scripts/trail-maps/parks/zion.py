@@ -3,6 +3,8 @@
 BBOX = (-113.25, 37.13, -112.85, 37.52)
 RIVERS = ['North Fork Virgin River', 'La Verkin Creek', 'Pine Creek', 'Virgin River', 'Timber Creek']
 CLIP = False
+# OpenStreetMap has the whole Watchman walk from the visitor center.
+OSM = True
 
 GROTTO = (-112.9513, 37.2592)
 GROTTO_STOP = 'The Grotto (shuttle stop 6)'
@@ -28,8 +30,10 @@ TRAILS = {
         (['West Rim Trail', 'Footbridge Trail', 'Access to Grotto Trail'], [GROTTO, (-113.0188, 37.3790)])]),
     'observation-point': dict(type='outAndBack', head='East Mesa Trailhead', miles=3.4, legs=[
         (['East Mesa Trail', 'Observation Point Trail'], [(-112.9013, 37.2963), (-112.9403, 37.2782)])]),
-    'watchman-trail': dict(type='outAndBack', head='Zion Canyon Visitor Center', miles=1.65, loop=('Watchman Trail', .5), legs=[
-        (['Watchman Trail'], [(-112.9864, 37.2014), (-112.9766, 37.1995)])]),
+    # From the visitor center out to the overlook, counterclockwise round the top loop, and back.
+    'watchman-trail': dict(type='loop', head='Zion Canyon Visitor Center', miles=3.3, src='osm',
+        legs=[(['Watchman Trail', 'Virgin River Nature Trail', ''], [(-112.986934, 37.200969), (-112.986093, 37.201308), (-112.976482, 37.199492), (-112.978289, 37.200094),
+                      (-112.976178, 37.198652), (-112.976482, 37.199492), (-112.986093, 37.201308), (-112.986934, 37.200969)])]),
     'kolob-arch': dict(type='outAndBack', head='Lee Pass Trailhead', miles=7.0, legs=[
         (['La Verkin Creek Trail', 'Kolob Arch Trail'], [(-113.1913, 37.4521), (-113.1524, 37.4229)])]),
 }

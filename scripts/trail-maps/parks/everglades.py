@@ -1,6 +1,6 @@
 # type, trailhead, miles = the app figure from trailhead to turnaround (or whole loop / one way), used only as a check.
 # legs = (trail names in the source, waypoints as (lng, lat)) joined end to end. mapOnly = terrain and a dot, no line.
-BOXES = [(-80.71, 25.351, -80.576, 25.455), (-81.07, 25.102, -80.919, 25.172), (-80.881, 25.183, -80.821, 25.244), (-80.864, 25.293, -80.802, 25.354), (-80.814, 25.411, -80.753, 25.471)]
+BOXES = [(-80.71, 25.351, -80.576, 25.455), (-81.07, 25.102, -80.919, 25.172), (-80.881, 25.183, -80.821, 25.244), (-80.864, 25.293, -80.802, 25.354), (-80.814, 25.411, -80.753, 25.471), (-80.80, 25.64, -80.74, 25.77)]
 RIVERS = []
 LAKES = True
 ROADS = False
@@ -19,12 +19,13 @@ TRAILS = {
         legs=[(['Pinelands Trail'], [(-80.679615, 25.423203), (-80.680413, 25.424948), (-80.679441, 25.424468), (-80.679615, 25.423203)])]),
     'west-lake': dict(type='loop', head='West Lake parking', miles=0.5,
         legs=[(['FLWL West Lake Boardwalk'], [(-80.850746, 25.214317), (-80.851458, 25.212694), (-80.850632, 25.213632), (-80.850746, 25.214317)])]),
-    'long-pine-key': dict(type='outAndBack', head='Long Pine Key Campground', miles=1.75, src='osm',
-        legs=[(['Long Pine Key Nature Trail'], [(-80.654577, 25.403514), (-80.656787, 25.403449), (-80.660087, 25.403308), (-80.662998, 25.401682), (-80.665192, 25.40099), (-80.66765, 25.401347), (-80.669469, 25.401382), (-80.672265, 25.402274), (-80.673061, 25.402891), (-80.676255, 25.404508), (-80.679145, 25.404079), (-80.679697, 25.4039)])]),
+    'long-pine-key': dict(type='outAndBack', head='Long Pine Key Campground', miles=6.3, src='osm',
+        legs=[(['Long Pine Key Nature Trail', 'osm:'], [(-80.654577, 25.403514), (-80.656787, 25.403449), (-80.660087, 25.403308), (-80.662998, 25.401682), (-80.665192, 25.40099), (-80.66765, 25.401347), (-80.669469, 25.401382), (-80.672265, 25.402274), (-80.673061, 25.402891), (-80.676255, 25.404508), (-80.679145, 25.404079), (-80.679697, 25.4039), (-80.69182, 25.401884), (-80.720764, 25.427386), (-80.72377, 25.427587)])]),
     'mahogany-hammock': dict(type='loop', head='Mahogany Hammock parking', miles=0.4, src='osm',
         legs=[(['Mahogany Hammock Boardwalk Trail'], [(-80.832025, 25.323637), (-80.833776, 25.323273), (-80.832649, 25.322531), (-80.832025, 25.323637)])]),
     'pa-hay-okee': dict(type='loop', head='Pa-hay-okee parking', miles=0.2, src='osm',
         legs=[(['Pa-hay-okee Trail'], [(-80.78361, 25.440864), (-80.783357, 25.440939), (-80.78361, 25.440864)])]),
-    # paved tram road, not in the trail layers
-    'shark-valley': dict(type='mapOnly', head='Shark Valley', pin=(-80.7665, 25.7566)),
+    # the paved tram road loop, clockwise from the visitor center: west leg to the tower, east leg back
+    'shark-valley': dict(type='loop', head='Shark Valley Visitor Center', miles=15.0,
+        legs=[(['NWST RTE 224 Shark Valley Loop Road'], [(-80.764213, 25.756764), (-80.765655, 25.756636), (-80.766912, 25.748589), (-80.766403, 25.657745), (-80.763132, 25.678257), (-80.764213, 25.756764)])]),
 }

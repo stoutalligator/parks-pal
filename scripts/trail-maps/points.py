@@ -104,7 +104,11 @@ def describe(spec, path, spots):
 def main():
     parks = sys.argv[1:] or sorted(p.name for p in pathlib.Path('.').iterdir() if (p / 'data.json').exists())
     result = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
+    if not sys.argv[1:]:  # carry on where an earlier run stopped
+        parks = [p for p in parks if not any(k.startswith(f'{p}-{t}') for t in config(p).TRAILS for k in result)]
     for park in parks:
+        if all(t['type'] == 'mapOnly' for t in config(park).TRAILS.values()):
+            continue
         cfg, build = config(park), router(park)
         try:
             spots = places(park, cfg)

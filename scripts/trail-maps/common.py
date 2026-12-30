@@ -51,8 +51,15 @@ def graph(lines, bridges=None):
         for a, b in zip(l, l[1:]):
             add(a, b)
     ns = list(G)
+    # Points by .002-degree cell, so a dead end is only compared with its neighbourhood.
+    cell = lambda n: (math.floor(n[0] / .002), math.floor(n[1] / .002))
+    near = {}
+    for i, n in enumerate(ns):
+        near.setdefault(cell(n), []).append((i, n))
     for a in [n for n in ns if len(G[n]) == 1]:
-        c = [n for n in ns if n != a and n not in G[a] and abs(n[0] - a[0]) < .002 and abs(n[1] - a[1]) < .002]
+        x, y = cell(a)
+        around = sorted(q for i in (-1, 0, 1) for j in (-1, 0, 1) for q in near.get((x + i, y + j), []))
+        c = [n for _, n in around if n != a and n not in G[a] and abs(n[0] - a[0]) < .002 and abs(n[1] - a[1]) < .002]
         if c:
             b = min(c, key=lambda n: hv(a, n))
             if hv(a, b) < .04:

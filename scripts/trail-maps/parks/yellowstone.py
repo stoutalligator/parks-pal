@@ -17,8 +17,9 @@ TRAILS = {
 UNIT = 'YELL'
 OSM = True
 TRAILS.update({
-    'bunsen-peak': dict(type='outAndBack', head='Bunsen Peak Trailhead (south of Mammoth)', miles=2.1,
-        legs=[(['Bunsen Peak Trail'], [(-110.727731, 44.932121), (-110.726266, 44.933083), (-110.723629, 44.933903), (-110.720278, 44.933577), (-110.717446, 44.933665), (-110.715125, 44.933385), (-110.711171, 44.934608), (-110.709359, 44.935067), (-110.707646, 44.934338), (-110.707472, 44.933203)])]),
+    # OpenStreetMap has the switchbacks the USGS line cuts across.
+    'bunsen-peak': dict(type='outAndBack', head='Bunsen Peak Trailhead (south of Mammoth)', miles=2.3, src='osm',
+        legs=[(['Bunsen Peak Trail'], [(-110.7275, 44.931967), (-110.706661, 44.931554)])]),
     'grand-prismatic-overlook': dict(type='outAndBack', head='Fairy Falls Trailhead', miles=0.6,
         legs=[(['osm:Fountain Flats Drive', 'osm:Fairy Falls Trail', 'osm:Grand Prismatic Overlook Trail'], [(-110.8325, 44.51543), (-110.83703, 44.52274), (-110.84036, 44.52348)])]),
     'uncle-toms': dict(type='outAndBack', head="Uncle Tom's Point parking (South Rim Drive)", miles=0.3, src='osm',

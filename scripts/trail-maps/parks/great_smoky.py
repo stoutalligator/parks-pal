@@ -25,6 +25,6 @@ TRAILS = {
 # ---- Added from the all-parks pass ----
 UNIT = 'GRSM'
 TRAILS.update({
-    'clingmans-dome': dict(type='outAndBack', head='Forney Ridge parking (Kuwohi)', miles=0.5,
-        legs=[(['Kuwohi Trail'], [(-83.497508, 35.557842), (-83.496268, 35.556975), (-83.496094, 35.558741), (-83.49734, 35.560569), (-83.49933, 35.562022), (-83.498375, 35.562857)])]),
+    'clingmans-dome': dict(type='outAndBack', head='Kuwohi parking area (tower trail)', miles=0.5, src='osm',
+        legs=[(['Kuwohi Trail', 'Clingmans Dome lookout tower access'], [(-83.496276, 35.556905), (-83.499576, 35.562705), (-83.499983, 35.562659)])]),
 })
