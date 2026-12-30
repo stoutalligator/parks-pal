@@ -42,7 +42,7 @@
       <li><strong>App update checks</strong> — when the app starts, it asks Expo's update service whether a newer version of the app is available. The request includes a random ID for that installation, your platform, the app's version details, and, if the app recently crashed while loading an update, a short error log. It does not include your name, email, or trip data.</li>
       <li><strong>Kept on your device</strong> — your color theme, app icon, Home screen choices, and hidden map discoveries stay on your phone. The app also keeps a copy of your trips and profile there so it works without a signal.</li>
     </ul>
-    <p>Beyond those technical diagnostics, we don't collect location data, contacts, or anything from your device beyond what you enter into the app yourself.</p>
+    <p>We don't collect your location or contacts. Beyond what you enter or add yourself, the only other things collected from your device are technical details described on this page, such as crash and performance diagnostics and app update checks.</p>
   </section>
 
   <section>
@@ -89,7 +89,7 @@
           <tr><td>Photo check records</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Problem reports</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Crash &amp; performance diagnostics</td><td>Sentry</td><td>Deleted automatically after Sentry's retention period</td></tr>
-          <tr><td>Offline copy on your phone</td><td>Your device</td><td>Until you sign out, delete your account, or remove the app</td></tr>
+          <tr><td>Offline copy on your phone</td><td>Your device</td><td>Until you sign out, delete your account, or remove the app. Trips and other changes still waiting to sync are kept after you sign out; deleting your account in the app removes them.</td></tr>
         </tbody>
       </table>
     </div>
