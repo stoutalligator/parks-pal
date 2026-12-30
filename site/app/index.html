@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parks Pal – National Park Tracker for iPhone</title>
-<meta name="description" content="Track every U.S. national park you visit. Watch your map fill in, plan with park and trail guides, and keep your trips as postcards, photos and badges. Free on the App Store.">
+<meta name="description" content="Track every U.S. national park you visit. Watch your map fill in, plan with park and trail guides, and keep your trips in scrapbooks with photos and badges. Free on the App Store.">
 <link rel="canonical" href="https://parks-pal.com/app">
 <meta name="apple-itunes-app" content="app-id=6812453198">
 <meta name="theme-color" content="#A8C5D4">
@@ -27,9 +27,7 @@
 <link rel="icon" type="image/png" href="/app/img/favicon.png">
 <link rel="apple-touch-icon" href="/app/img/apple-touch-icon.png">
 <link rel="preload" as="image" href="/app/img/moose-scene-720.webp" imagesrcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" imagesizes="(min-width: 960px) 420px, 100vw">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 
 <script>
   (function () {
@@ -43,429 +41,185 @@
 </script>
 
 <style>
-  :root {
-    --primary: #2D5016;
-    --primary-light: #3D6B20;
-    --primary-tint: #EEF3E8;
-    --sage: #6B8C5A;
-    --sky: #A8C5D4;
-    --sky-tint: #EEF4F7;
-    --cream: #EAD9B7;
-    --tan: #C9A96E;
-    --orange: #D4845A;
-    --orange-dark: #A35A33;
-    --rose: #C4847A;
-    --brown: #8B6340;
-    --brown-dark: #5C4028;
-    --bg: #FFFFFF;
-    --surface: #FFFFFF;
-    --surface-warm: #FAF7F2;
-    --text-primary: #1C2B13;
-    --text-secondary: #5A6B4E;
-    --text-muted: #9BA88D;
-    --text-inverse: #FFFFFF;
-    --border: #E2DAD0;
-    --divider: #EDE8E0;
-    --accent: #2D5016;
-    --sky-ink: #2F5A6E;
-    --rose-tint: #F7ECE9;
-    --rose-ink: #8E4F45;
-    --shadow-md: 0 2px 8px rgba(28, 43, 19, 0.10);
-    --shadow-lg: 0 4px 16px rgba(28, 43, 19, 0.12);
-    --font-heading: 'Fredoka One', 'Fredoka', system-ui, sans-serif;
-    --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #1B1811; --surface: #242019; --surface-warm: #2A251B;
-      --text-primary: #F3EEE2; --text-secondary: #C7BFAB; --text-muted: #8E8672;
-      --border: #38321F; --divider: #2F2A1E; --primary-tint: #26301C; --sky-tint: #1F2A2E;
-      --accent: #9FC17E; --brown-dark: #D9C29A; --sky-ink: #A8C5D4; --rose-tint: #3A2622; --rose-ink: #E0A89E;
-      --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35); --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #1B1811; --surface: #242019; --surface-warm: #2A251B;
-    --text-primary: #F3EEE2; --text-secondary: #C7BFAB; --text-muted: #8E8672;
-    --border: #38321F; --divider: #2F2A1E; --primary-tint: #26301C; --sky-tint: #1F2A2E;
-    --accent: #9FC17E; --brown-dark: #D9C29A; --sky-ink: #A8C5D4; --rose-tint: #3A2622; --rose-ink: #E0A89E;
-    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35); --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text-primary);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
+  body { padding: 0; font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; }
-  h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; margin: 0; line-height: 1.15; }
-  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { margin: 0; line-height: 1.15; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 
   /* ---------- Hero (mirrors the app's welcome screen) ---------- */
-  .hero {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
-    max-height: 940px;
-    overflow: hidden;
-    background: var(--sky);
-    color: #5C4028;
-  }
+  header.hero { display: block; }
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; max-height: 940px; overflow: hidden; background: #A8C5D4; color: #5C4028; }
   .hero-scene { position: absolute; inset: 0; }
   .hero-scene img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-  .hero-scene::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(238, 244, 247, 0.55) 0%, rgba(238, 244, 247, 0) 38%, rgba(28, 43, 19, 0) 72%, rgba(28, 43, 19, 0.28) 100%);
-  }
-  .hero-inner {
-    position: relative;
-    min-height: inherit;
-    max-height: inherit;
-    height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: calc(40px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
-    text-align: center;
-  }
+  .hero-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(238, 244, 247, 0.55) 0%, rgba(238, 244, 247, 0) 38%, rgba(28, 43, 19, 0) 72%, rgba(28, 43, 19, 0.28) 100%); }
+  .hero-inner { position: relative; min-height: inherit; max-height: inherit; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(40px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); text-align: center; }
   .hero-copy, .hero-cta { position: relative; }
   .hero-copy { display: flex; flex-direction: column; align-items: center; }
-  .wordmark { font-weight: 700; font-size: 15px; letter-spacing: 3px; margin: 0 0 8px; }
-  .eyebrow { font-family: var(--font-heading); font-size: 19px; letter-spacing: 2px; line-height: 1.1; }
-  .title { font-family: var(--font-heading); font-size: 50px; letter-spacing: 1px; line-height: 1.05; }
-  .title-group { margin: 0 0 8px; }
+  .hero .wordmark { color: #5C4028; font-family: var(--font-body); font-weight: 700; font-size: 15px; letter-spacing: 3px; margin: 0 0 8px; }
+  .eyebrow { font-family: var(--font-heading); font-size: 21px; letter-spacing: 2px; line-height: 1.1; }
+  .title { font-family: var(--font-heading); font-size: 56px; letter-spacing: 1px; line-height: 1.05; }
+  .hero h1 { font-size: inherit; margin: 0 0 8px; }
   .title-group span { display: block; }
-  .subtitle { font-size: 18px; color: #8B6340; font-weight: 600; margin: 0; line-height: 1.4; }
+  .subtitle { font-size: 20px; color: #5C4028; font-weight: 600; margin: 0; line-height: 1.35; }
   .heart { width: 22px; height: auto; margin-top: 8px; }
   .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .cta-note {
-    margin: 0;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    color: #FFFFFF;
-    text-shadow: 0 1px 3px rgba(28, 43, 19, 0.6);
-  }
+  .cta-note { margin: 0; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; color: #FFFFFF; text-shadow: 0 1px 3px rgba(28, 43, 19, 0.6); }
 
-  /* App Store button: the app's primary pill button */
-  .store-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 340px;
-    min-height: 64px;
-    padding: 10px 28px;
-    border-radius: 999px;
-    border: 2px solid #5C4028;
-    background: #2D5016;
-    color: #FFFFFF;
-    text-decoration: none;
-    box-shadow: 0 4px 16px rgba(28, 43, 19, 0.25);
-    transition: transform 0.12s ease, background 0.12s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .store-btn:hover { background: #3D6B20; }
+  .store-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 340px; min-height: 64px; padding: 10px 28px; border-radius: 999px; background: var(--primary); color: #FFFFFF; text-decoration: none; box-shadow: 0 5px 16px rgba(28, 43, 19, 0.3); transition: transform 0.12s ease, background 0.12s ease; -webkit-tap-highlight-color: transparent; }
+  .store-btn:hover { background: var(--primary-light); }
   .store-btn:active { transform: scale(0.97); }
   .store-btn:focus-visible { outline: 3px solid #A8C5D4; outline-offset: 3px; }
   .store-btn svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
   .store-btn .lines { display: flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.1; }
-  .store-btn small { font-size: 12px; font-weight: 600; letter-spacing: 0.3px; opacity: 0.9; }
-  .store-btn strong { font-family: var(--font-heading); font-weight: 400; font-size: 23px; letter-spacing: 0.3px; }
+  .store-btn small { font-size: 13px; font-weight: 600; opacity: 0.9; }
+  .store-btn strong { font-family: var(--font-heading); font-size: 24px; }
 
-  /* Android notice */
-  .android-note {
-    display: none;
-    width: 100%;
-    max-width: 340px;
-    padding: 14px 20px;
-    border-radius: 20px;
-    border: 2px solid #5C4028;
-    background: #FAF7F2;
-    color: #5C4028;
-    box-shadow: 0 4px 16px rgba(28, 43, 19, 0.2);
-    align-items: center;
-    gap: 12px;
-    text-align: left;
-  }
+  .android-note { display: none; width: 100%; max-width: 340px; padding: 14px 20px; border-radius: 20px; background: #FFFFFF; color: var(--text-primary); box-shadow: var(--shadow); align-items: center; gap: 12px; text-align: left; }
   .android-note img { width: 48px; height: auto; flex: none; }
-  .android-note strong { display: block; font-family: var(--font-heading); font-weight: 400; font-size: 20px; line-height: 1.15; }
-  .android-note span { font-size: 14px; color: #8B6340; }
-  .iphone-link {
-    display: none;
-    font-weight: 700;
-    font-size: 14px;
-    color: #FFFFFF;
-    text-shadow: 0 1px 3px rgba(28, 43, 19, 0.6);
-  }
+  .android-note strong { display: block; font-family: var(--font-heading); font-size: 20px; line-height: 1.15; }
+  .android-note span { font-size: 15px; color: var(--text-secondary); }
+  .iphone-link { display: none; font-weight: 700; font-size: 14px; color: #FFFFFF; text-shadow: 0 1px 3px rgba(28, 43, 19, 0.6); }
   [data-platform="android"] .android-note { display: flex; }
   [data-platform="android"] .iphone-link { display: inline-block; }
-  [data-platform="android"] .hero .store-btn,
-  [data-platform="android"] .hero .cta-note { display: none; }
+  [data-platform="android"] .hero .store-btn, [data-platform="android"] .hero .cta-note { display: none; }
 
-  /* Desktop: scan-to-phone card */
-  .phone-card {
-    display: none;
-    align-items: center;
-    gap: 16px;
-    padding: 16px;
-    border-radius: 20px;
-    background: #FFFFFF;
-    color: #1C2B13;
-    border: 2px solid #5C4028;
-    box-shadow: 0 4px 16px rgba(28, 43, 19, 0.15);
-    text-align: left;
-    max-width: 380px;
-  }
-  .phone-card .qr { width: 104px; height: 104px; flex: none; color: #1C2B13; background: #FFFFFF; }
-  .phone-card strong { display: block; font-family: var(--font-heading); font-weight: 400; font-size: 20px; color: #2D5016; line-height: 1.15; margin-bottom: 4px; }
-  .phone-card p { margin: 0; font-size: 14px; color: #5A6B4E; }
+  .phone-card { display: none; align-items: center; gap: 16px; padding: 16px; border-radius: 20px; background: #FFFFFF; color: var(--text-primary); box-shadow: var(--shadow); text-align: left; max-width: 380px; }
+  .phone-card .qr { width: 104px; height: 104px; flex: none; color: var(--text-primary); }
+  .phone-card strong { display: block; font-family: var(--font-heading); font-size: 20px; color: var(--primary); line-height: 1.15; margin-bottom: 4px; }
+  .phone-card p { margin: 0; font-size: 15px; color: var(--text-secondary); }
   [data-platform="desktop"] .phone-card { display: flex; }
 
   /* ---------- Trust strip ---------- */
-  .trust {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 20px;
-    margin: 0;
-    padding: 16px;
-    list-style: none;
-    background: var(--surface-warm);
-    border-bottom: 1px solid var(--divider);
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--text-secondary);
-  }
-  .trust li { display: inline-flex; align-items: center; gap: 6px; }
-  .trust svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 0; padding: 16px; list-style: none; background: var(--bg); border-bottom: 1px solid var(--divider); box-shadow: 0 3px 10px rgba(28, 43, 19, 0.06); font-weight: 700; font-size: 15px; color: var(--text-secondary); }
+  .trust li { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 0; }
+  .trust li::before { display: none; }
+  .trust svg { width: 18px; height: 18px; stroke: var(--primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   /* ---------- Features ---------- */
-  .features { padding: 48px 0 16px; }
-  .section-head { text-align: center; max-width: 520px; margin: 0 auto 32px; }
+  .features { padding: 52px 0 8px; }
+  .section-head { text-align: center; max-width: 660px; margin: 0 auto 44px; }
   .motto { font-weight: 700; font-size: 13px; letter-spacing: 2.5px; color: var(--sage); margin: 0 0 8px; }
-  .section-head h2 { font-size: 30px; color: var(--accent); }
-  .feature-list { display: grid; gap: 24px; }
-  .feature {
-    background: var(--surface);
-    border-radius: 24px;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--divider);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .feature-art { position: relative; background: var(--surface-warm); }
-  .feature-body { padding: 20px 20px 24px; }
-  .tag {
-    display: inline-block;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-  .tag-collect { background: var(--primary-tint); color: var(--accent); }
-  .tag-explore { background: var(--sky-tint); color: var(--sky-ink); }
-  .tag-remember { background: var(--rose-tint); color: var(--rose-ink); }
-  .feature h3 { font-size: 24px; margin-bottom: 8px; }
-  .feature p { margin: 0 0 12px; color: var(--text-secondary); }
-  .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .ticks li { position: relative; padding-left: 28px; font-weight: 600; }
-  .ticks li::before {
-    content: '';
-    position: absolute; left: 0; top: 3px;
-    width: 18px; height: 18px; border-radius: 50%;
-    background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
-  }
+  .section-head h2 { font-size: clamp(30px, 6vw, 40px); }
+  .feature { display: grid; gap: 22px; margin-bottom: 64px; align-items: center; }
+  .feature > * { min-width: 0; }
+  .feature-art { width: 100%; max-width: 480px; margin: 0 auto; }
+  .kicker { display: inline-block; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-dark); margin: 0 0 6px; }
+  .feature h3 { font-size: clamp(26px, 4.5vw, 32px); margin-bottom: 8px; text-wrap: balance; }
+  .feature p { margin: 0 0 14px; color: var(--text-secondary); font-size: 18px; }
+  .ticks { margin: 0; display: grid; gap: 8px; }
+  .ticks li { padding-left: 30px; margin: 0; font-weight: 600; }
+  .ticks li::before { top: 3px; width: 19px; height: 19px; background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
 
-  /* Collect art: map + pins + postcard */
-  .map-art { aspect-ratio: 720 / 703; background: #F3EBD9; }
-  .map-art > img.map { width: 100%; height: 100%; object-fit: cover; }
-  .pin { position: absolute; width: 13%; transform: translate(-50%, -50%); }
-  .pin img { width: 100%; border-radius: 50%; border: 2px solid #FFFFFF; box-shadow: 0 2px 6px rgba(28, 43, 19, 0.3); }
-  .pin.todo img { filter: grayscale(1) opacity(0.7); }
-  .pin.done::after {
-    content: '';
-    position: absolute; right: -6%; bottom: -6%;
-    width: 42%; aspect-ratio: 1; border-radius: 50%;
-    border: 2px solid #FFFFFF;
-    background: #2D5016 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 70% no-repeat;
-  }
-  .progress-chip {
-    position: absolute; right: 12px; top: 12px;
-    background: #FFFFFF; color: #2D5016;
-    border-radius: 999px; padding: 6px 12px;
-    font-weight: 700; font-size: 13px;
-    box-shadow: 0 2px 8px rgba(28, 43, 19, 0.15);
-  }
-  .postcard {
-    position: absolute; right: 10px; bottom: 10px;
-    width: 46%;
-    padding: 8px;
-    background: #FAF7F2;
-    border: 1px solid #EAD9B7;
-    border-radius: 8px;
-    box-shadow: 0 4px 14px rgba(28, 43, 19, 0.25);
-    transform: rotate(-4deg);
-    color: #5C4028;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .postcard img { width: 44%; border-radius: 6px; }
-  .postcard div { font-size: 11px; line-height: 1.25; font-weight: 600; }
-  .postcard b { display: block; font-family: var(--font-heading); font-weight: 400; font-size: 15px; color: #2D5016; }
+  .panel { background: var(--bg); border: 1px solid var(--divider); border-radius: 18px; box-shadow: var(--shadow); }
+  .stitched { position: relative; }
+  .stitched::after { content: ''; position: absolute; inset: 6px; border: 1.5px dashed rgba(255, 255, 255, 0.85); border-radius: 12px; pointer-events: none; }
 
-  /* Explore art: guide card mock */
-  .explore-art {
-    padding: 20px;
-    background: linear-gradient(160deg, #EEF4F7 0%, #EEF3E8 100%);
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .mini-card {
-    background: #FFFFFF;
-    border-radius: 16px;
-    box-shadow: 0 2px 8px rgba(28, 43, 19, 0.12);
-    padding: 12px 14px;
-    color: #1C2B13;
-  }
-  .guide-head { display: flex; align-items: center; gap: 12px; }
-  .guide-head img { width: 48px; border-radius: 50%; }
-  .guide-head b { display: block; font-family: var(--font-heading); font-weight: 400; font-size: 18px; color: #2D5016; line-height: 1.1; }
-  .guide-head span { font-size: 13px; color: #5A6B4E; }
-  .day-plan { display: grid; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 600; color: #5A6B4E; }
-  .day-plan div { display: flex; gap: 8px; align-items: center; }
-  .day-plan i { font-style: normal; font-weight: 700; font-size: 11px; color: #A35A33; background: #FBEFE8; border-radius: 999px; padding: 2px 8px; min-width: 72px; text-align: center; }
-  .elev-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #5A6B4E; margin-bottom: 4px; }
-  .elev { width: 100%; height: 64px; display: block; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EEF3E8; color: #2D5016; }
-  .chip.sky { background: #EEF4F7; color: #2F5A6E; }
-  .chip.orange { background: #FBEFE8; color: #A35A33; }
+  /* Map and passport */
+  .map-frame { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+  .map-frame img { width: 100%; }
+  .passport { position: relative; margin: 12px 0 0; padding: 14px 16px; }
+  .passport .row { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .passport .row span:last-child { color: var(--text-secondary); font-weight: 600; }
+  .dots { display: grid; grid-template-columns: repeat(32, 1fr); gap: 4px 0; justify-items: center; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+  .dots i.on { background: var(--primary); }
 
-  /* Remember art: badge stickers */
-  .badge-art {
-    padding: 24px 16px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    justify-items: center;
-    background: var(--surface-warm);
-  }
-  .badge-art img { width: 100%; max-width: 76px; filter: drop-shadow(0 2px 3px rgba(28, 43, 19, 0.2)); }
-  .badge-art img:nth-child(odd) { transform: rotate(-5deg); }
-  .badge-art img:nth-child(even) { transform: rotate(4deg); }
-  .secret-badge {
-    width: 100%; max-width: 76px; aspect-ratio: 1;
-    border-radius: 50%;
-    border: 3px dashed var(--tan);
-    display: grid; place-items: center;
-    font-family: var(--font-heading); font-size: 30px; color: var(--tan);
-  }
-  .recap {
-    grid-column: 1 / -1;
-    width: 100%;
-    display: flex; align-items: center; gap: 12px;
-    background: #FFFFFF;
-    color: #1C2B13;
-    border-radius: 16px;
-    padding: 10px 14px;
-    box-shadow: 0 2px 8px rgba(28, 43, 19, 0.12);
-    font-size: 13px; font-weight: 600;
-  }
-  .recap img { width: 44px; transform: none !important; filter: none; }
-  .recap b { display: block; font-family: var(--font-heading); font-weight: 400; font-size: 16px; color: #2D5016; }
-  .recap span { color: #5A6B4E; }
+  /* Trip ticket */
+  .ticket { display: flex; gap: 2px; border-radius: 16px; overflow: hidden; filter: drop-shadow(0 6px 10px rgba(28, 43, 19, 0.2)); }
+  .ticket .art { flex: 1; min-width: 0; min-height: 168px; background: #000 url(/app/img/scene-glacier.webp) center / cover; display: flex; align-items: flex-end; color: #FFFFFF; }
+  .ticket .art > div { width: 100%; padding: 16px 18px; background: linear-gradient(90deg, rgba(0,0,0,0.7), rgba(0,0,0,0.05)); }
+  .ticket .art b { display: block; font-family: var(--font-heading); font-size: 26px; line-height: 1.15; }
+  .ticket .art span { font-weight: 700; font-size: 14px; }
+  .stub { width: 92px; flex: none; background: var(--primary); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+  .stub b { font-family: var(--font-heading); font-size: 40px; line-height: 1; }
+  .stub span { font-weight: 700; font-size: 13px; }
+  .stub::before, .stub::after { content: ''; position: absolute; left: -10px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; }
+  .stub::before { top: -9px; }
+  .stub::after { bottom: -9px; }
+  .day-card { margin: 16px 12px 0; padding: 14px 16px; }
+  .day-card b { font-size: 15px; }
+  .day-card .patches { display: flex; gap: 18px; margin-top: 10px; }
+  .day-card figure { margin: 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .day-card figure img { width: 58px; margin: 0 auto 2px; }
+
+  /* Trail map and field guide */
+  .trail { overflow: hidden; }
+  .trail > img { width: 100%; }
+  .trail-body { padding: 14px 16px 16px; }
+  .trail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .trail-head b { font-family: var(--font-heading); font-size: 22px; }
+  .trail-head span { font-weight: 700; font-size: 14px; color: var(--text-secondary); }
+  .elev { display: block; width: 100%; height: 66px; margin-top: 8px; }
+  .species { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+  .species img { width: 100%; filter: drop-shadow(0 3px 3px rgba(28, 43, 19, 0.2)); }
+
+  /* Scrapbooks */
+  .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .book { position: relative; aspect-ratio: 3 / 4; border-radius: 4px 12px 12px 4px; overflow: hidden; box-shadow: var(--shadow); background: center / cover; }
+  .book::before { content: ''; position: absolute; inset: 0; background: url(/app/img/leather.png) repeat; background-size: 128px; mix-blend-mode: multiply; opacity: 0.35; }
+  .book::after { content: ''; position: absolute; top: 6px; bottom: 6px; left: 16px; right: 6px; border: 1.5px dashed #EAD9B7; border-radius: 6px; }
+  .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: rgba(28, 43, 19, 0.45); }
+  .book .label { position: absolute; z-index: 1; left: 18px; right: 10px; bottom: 12px; background: #FFFFFF; border-radius: 6px; padding: 5px 6px; text-align: center; line-height: 1.2; }
+  .book .label b { display: block; font-family: var(--font-heading); font-size: 15px; }
+  .book .label span { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+  .page { position: relative; margin: 20px 8px 0; padding: 22px 18px 18px; display: flex; gap: 14px; align-items: center; transform: rotate(-1.2deg); }
+  .page .tape { position: absolute; top: -10px; left: 50%; width: 90px; margin-left: -45px; transform: rotate(2deg); }
+  .page q { display: block; font-weight: 600; font-size: 16px; quotes: none; }
+  .page .stars { color: #D4845A; letter-spacing: 3px; }
+  .page img.doodle { width: 92px; flex: none; }
+
+  /* Patch board */
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; padding: 20px 16px; }
+  .board img, .board .empty { width: 100%; max-width: 96px; margin: 0 auto; filter: drop-shadow(0 3px 3px rgba(28, 43, 19, 0.22)); }
+  .board .empty { aspect-ratio: 1; border-radius: 50%; border: 2.5px dashed var(--tan); display: grid; place-items: center; font-family: var(--font-heading); font-size: 30px; color: var(--tan); filter: none; }
+
+  /* Themes and icons */
+  .themes { padding: 18px 16px; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--text-secondary); }
+  .swatches i { display: block; width: 44px; height: 44px; margin: 0 auto 6px; border-radius: 50%; border: 3px solid #FFFFFF; box-shadow: 0 2px 7px rgba(28, 43, 19, 0.25); }
+  .app-icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 2px dashed var(--border); }
+  .app-icons img { width: 100%; max-width: 76px; margin: 0 auto; border-radius: 22%; box-shadow: 0 3px 8px rgba(28, 43, 19, 0.25); }
 
   /* ---------- Closing CTA ---------- */
-  .closer { padding: 40px 0 48px; }
-  .closer-card {
-    position: relative;
-    background: var(--primary-tint);
-    border-radius: 24px;
-    padding: 28px 20px;
-    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
-    overflow: hidden;
-  }
+  .closer { padding: 0 0 52px; }
+  .closer-card { border-radius: 24px; padding: 30px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
   .closer-card img.mascot { width: 120px; height: auto; }
-  .closer-card h2 { font-size: 28px; color: var(--accent); }
+  .closer-card h2 { font-size: 30px; }
   .closer-card p { margin: 0; color: var(--text-secondary); }
-  .closer-card .android-note { margin-top: 4px; }
   [data-platform="android"] .closer-card .store-btn { display: none; }
 
   /* ---------- Footer ---------- */
-  footer {
-    border-top: 1px solid var(--divider);
-    padding: 28px 16px calc(32px + env(safe-area-inset-bottom));
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 14px;
-  }
-  .foot-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text-primary); font-family: var(--font-heading); font-size: 20px; margin-bottom: 8px; }
-  .foot-brand img { width: 36px; border-radius: 9px; }
+  .foot { border-top: 1px solid var(--divider); background: var(--bg); padding: 28px 16px calc(32px + env(safe-area-inset-bottom)); text-align: center; color: var(--text-secondary); font-size: 15px; }
+  .foot-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text-primary); font-family: var(--font-heading); font-size: 21px; margin-bottom: 8px; }
+  .foot-brand img { width: 40px; border-radius: 10px; }
   .foot-links { display: flex; justify-content: center; gap: 4px; margin: 12px 0; flex-wrap: wrap; }
   .foot-links a { color: var(--text-secondary); font-weight: 700; text-decoration: none; padding: 8px 12px; border-radius: 999px; }
-  .foot-links a:hover { background: var(--surface-warm); color: var(--accent); }
-  footer p { margin: 0; }
+  .foot-links a:hover { background: var(--surface-warm); color: var(--primary); }
+  .foot p { margin: 0; }
 
-  /* ---------- Wider screens ---------- */
-  @media (min-width: 640px) {
-    .feature-list { grid-template-columns: 1fr 1fr; }
-    .feature:first-child { grid-column: 1 / -1; flex-direction: row; }
-    .feature:first-child .feature-art { flex: 1.1; }
-    .feature:first-child .feature-body { flex: 1; align-self: center; padding: 28px; }
+  @media (min-width: 820px) {
+    .feature { grid-template-columns: 1fr 1fr; gap: 64px; margin-bottom: 96px; }
+    .feature:nth-of-type(even) .feature-art { order: 2; }
   }
   @media (min-width: 960px) {
-    .hero { min-height: 0; max-height: none; background: linear-gradient(180deg, #EEF4F7 0%, #FAF7F2 100%); }
+    .hero { min-height: 0; max-height: none; background: transparent; }
     .hero-scene::after { display: none; }
-    .hero-inner {
-      height: auto;
-      max-width: 1080px; margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 420px;
-      align-items: center;
-      gap: 48px;
-      padding: 56px 16px;
-      text-align: left;
-    }
-    .hero-scene {
-      position: relative; inset: auto;
-      grid-column: 2; grid-row: 1 / span 2;
-      border-radius: 32px; overflow: hidden;
-      aspect-ratio: 1024 / 1300;
-      border: 3px solid #5C4028;
-      box-shadow: 0 12px 40px rgba(28, 43, 19, 0.2);
-    }
+    .hero-inner { height: auto; max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 420px; align-items: center; column-gap: 48px; padding: 48px 16px; text-align: left; }
+    .hero-scene { position: relative; inset: auto; grid-column: 2; grid-row: 1 / span 2; border-radius: 24px; overflow: hidden; aspect-ratio: 1024 / 1300; box-shadow: 0 14px 40px rgba(28, 43, 19, 0.22); }
     .hero-copy { grid-column: 1; grid-row: 1; align-items: flex-start; align-self: end; }
-    .hero-cta { grid-column: 1; grid-row: 2; align-items: flex-start; align-self: start; }
-    .title { font-size: 72px; }
-    .eyebrow { font-size: 26px; }
-    .subtitle { font-size: 22px; }
-    .cta-note, .iphone-link { color: #5A6B4E; text-shadow: none; }
-    .closer-card { flex-direction: row; text-align: left; padding: 32px 40px; }
-    .closer-card > div { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-    .feature-list { grid-template-columns: repeat(3, 1fr); }
-    .feature:first-child { grid-column: auto; flex-direction: column; }
-    .feature:first-child .feature-art { flex: none; }
-    .feature:first-child .feature-body { padding: 20px 20px 24px; align-self: auto; }
+    .hero-cta { grid-column: 1; grid-row: 2; align-items: flex-start; align-self: start; margin-top: 28px; }
+    .title { font-size: 80px; }
+    .eyebrow { font-size: 30px; }
+    .subtitle { font-size: 23px; }
+    .cta-note, .iphone-link { color: var(--text-secondary); text-shadow: none; }
+    .closer-card { flex-direction: row; text-align: left; padding: 34px 44px; }
+    .closer-card > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   }
   @media (max-height: 640px) and (max-width: 959px) {
     .hero-inner { padding-top: calc(24px + env(safe-area-inset-top)); padding-bottom: 20px; }
-    .title { font-size: 42px; }
+    .title { font-size: 44px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .store-btn { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .store-btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -525,102 +279,170 @@
         <h2 id="features-title">Every park adventure, in your pocket</h2>
       </div>
 
-      <div class="feature-list">
-        <article class="feature">
-          <div class="feature-art map-art">
-            <img class="map" src="/app/img/us-map.webp" width="720" height="703" loading="lazy" alt="An illustrated map of the United States with park stamps filling in as they are visited.">
-            <span class="progress-chip">5 parks visited</span>
-            <span class="pin done" style="left:34%;top:41%"><img src="/app/img/park-yellowstone.webp" width="112" height="112" loading="lazy" alt=""></span>
-            <span class="pin done" style="left:28%;top:55%"><img src="/app/img/park-zion.webp" width="112" height="112" loading="lazy" alt=""></span>
-            <span class="pin done" style="left:23%;top:65%"><img src="/app/img/park-grand-canyon.webp" width="112" height="112" loading="lazy" alt=""></span>
-            <span class="pin done" style="left:93%;top:35%"><img src="/app/img/park-acadia.webp" width="112" height="112" loading="lazy" alt=""></span>
-            <span class="pin done" style="left:76%;top:58%"><img src="/app/img/park-great-smoky.webp" width="112" height="112" loading="lazy" alt=""></span>
-            <span class="pin todo" style="left:13%;top:52%"><img src="/app/img/park-yosemite.webp" width="112" height="112" loading="lazy" alt=""></span>
-            <span class="pin todo" style="left:17%;top:13%"><img src="/app/img/park-denali.webp" width="112" height="112" loading="lazy" alt=""></span>
-            <div class="postcard" aria-hidden="true">
-              <img src="/app/img/park-zion.webp" width="112" height="112" loading="lazy" alt="">
-              <div><b>Zion</b>Greetings from the canyon!</div>
-            </div>
+      <article class="feature">
+        <div class="feature-art">
+          <div class="map-frame"><img src="/app/img/us-map.webp" width="1080" height="869" loading="lazy" alt="The app's felt map of the United States with park pins, some checked off as visited."></div>
+          <div class="passport panel" aria-hidden="true">
+            <div class="row"><span>Park passport</span><span>8 of 64 parks</span></div>
+            <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
-          <div class="feature-body">
-            <span class="tag tag-collect">Collect</span>
-            <h3>Watch your map fill in</h3>
-            <p>Every park you visit gets stamped on an illustrated map of the U.S., from Acadia to Denali.</p>
-            <ul class="ticks">
-              <li>Track visited parks and your bucket list</li>
-              <li>Every trip you log becomes a collectible postcard</li>
-            </ul>
-          </div>
-        </article>
+        </div>
+        <div>
+          <span class="kicker">Collect</span>
+          <h3>Watch your map fill in</h3>
+          <p>Check off each park you visit on a felt-and-thread map of the whole country.</p>
+          <ul class="ticks">
+            <li>Visited, planned and bucket list at a glance</li>
+            <li>A passport stamp every time you check off a park</li>
+            <li>Stats for your miles, climbing and parks, year by year</li>
+          </ul>
+        </div>
+      </article>
 
-        <article class="feature">
-          <div class="feature-art explore-art" aria-hidden="true">
-            <div class="mini-card">
-              <div class="guide-head">
-                <img src="/app/img/park-yosemite.webp" width="112" height="112" loading="lazy" alt="">
-                <div><b>Yosemite</b><span>Park guide</span></div>
-              </div>
-              <div class="day-plan">
-                <div><i>Only a day?</i>Your plan, start to finish</div>
-                <div><i>Wildlife</i>What to look for, and where</div>
-              </div>
+      <article class="feature">
+        <div class="feature-art" aria-hidden="true">
+          <div class="ticket">
+            <div class="art stitched"><div><b>Glacier</b><span>Jun 14 – Jun 18 · 5 days</span></div></div>
+            <div class="stub"><b>12</b><span>days</span></div>
+          </div>
+          <div class="day-card panel">
+            <b>Day 1</b>
+            <div class="patches">
+              <figure><img src="/app/img/patch-hiking.webp" width="140" height="140" loading="lazy" alt="">Hiking</figure>
+              <figure><img src="/app/img/patch-camping.webp" width="140" height="140" loading="lazy" alt="">Camping</figure>
+              <figure><img src="/app/img/patch-stargazing.webp" width="140" height="140" loading="lazy" alt="">Stargazing</figure>
             </div>
-            <div class="mini-card">
-              <div class="elev-label"><span>Trail guide</span><span>Elevation</span></div>
-              <svg class="elev" viewBox="0 0 300 64" preserveAspectRatio="none">
-                <defs><linearGradient id="elevfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B8C5A" stop-opacity="0.45"/><stop offset="1" stop-color="#6B8C5A" stop-opacity="0.05"/></linearGradient></defs>
-                <path d="M0 58 C30 56 45 50 70 44 S110 30 130 26 S160 12 185 8 S215 16 235 28 S275 50 300 54 L300 64 L0 64Z" fill="url(#elevfill)"/>
-                <path d="M0 58 C30 56 45 50 70 44 S110 30 130 26 S160 12 185 8 S215 16 235 28 S275 50 300 54" fill="none" stroke="#2D5016" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="185" cy="8" r="4" fill="#D4845A"/>
+          </div>
+        </div>
+        <div>
+          <span class="kicker">Plan</span>
+          <h3>Your next trip, on a ticket</h3>
+          <p>Save the dates and count down the days until you're there.</p>
+          <ul class="ticks">
+            <li>Plan day by day, or the whole trip at once</li>
+            <li>Line up activities, trails and notes ahead of time</li>
+            <li>Park Service alerts for the park you're heading to</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-art">
+          <div class="trail panel">
+            <img src="/app/img/trail-map.webp" width="720" height="500" loading="lazy" alt="Trail map of Angels Landing in Zion, with the route drawn over layered terrain.">
+            <div class="trail-body">
+              <div class="trail-head"><b>Angels Landing</b><span>5.4 mi · 1,488 ft</span></div>
+              <svg class="elev" viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Elevation profile">
+                <path d="M0.0 60.0 L1.9 60.0 L3.8 60.0 L5.6 59.9 L7.5 59.8 L9.4 59.7 L11.2 59.7 L13.1 59.6 L15.0 59.7 L16.9 59.6 L18.8 59.5 L20.6 59.4 L22.5 59.2 L24.4 59.0 L26.2 58.5 L28.1 58.0 L30.0 57.5 L31.9 57.0 L33.8 56.5 L35.6 56.0 L37.5 55.4 L39.4 54.8 L41.2 54.2 L43.1 53.6 L45.0 53.2 L46.9 52.8 L48.8 52.5 L50.6 52.1 L52.5 51.7 L54.4 51.1 L56.2 50.4 L58.1 49.6 L60.0 48.8 L61.9 47.8 L63.8 46.9 L65.6 46.0 L67.5 45.1 L69.4 44.3 L71.2 43.3 L73.1 42.3 L75.0 41.1 L76.9 40.1 L78.8 39.4 L80.6 38.9 L82.5 38.7 L84.4 38.4 L86.2 38.2 L88.1 37.6 L90.0 37.4 L91.9 36.4 L93.8 35.6 L95.6 34.4 L97.5 34.5 L99.4 35.2 L101.2 35.3 L103.1 35.8 L105.0 35.8 L106.9 34.6 L108.8 32.4 L110.6 29.2 L112.5 26.4 L114.4 24.8 L116.2 24.4 L118.1 24.1 L120.0 23.6 L121.9 22.8 L123.8 21.8 L125.6 21.2 L127.5 21.3 L129.4 21.7 L131.2 22.0 L133.1 21.3 L135.0 19.9 L136.9 17.8 L138.8 15.6 L140.6 13.3 L142.5 11.2 L144.4 9.8 L146.2 8.8 L148.1 8.3 L150.0 8.0 L151.9 8.3 L153.8 8.8 L155.6 9.8 L157.5 11.2 L159.4 13.3 L161.2 15.6 L163.1 17.8 L165.0 19.9 L166.9 21.3 L168.8 22.0 L170.6 21.7 L172.5 21.3 L174.4 21.2 L176.2 21.8 L178.1 22.8 L180.0 23.6 L181.9 24.1 L183.8 24.4 L185.6 24.8 L187.5 26.4 L189.4 29.2 L191.2 32.4 L193.1 34.6 L195.0 35.8 L196.9 35.8 L198.8 35.3 L200.6 35.2 L202.5 34.5 L204.4 34.4 L206.2 35.6 L208.1 36.4 L210.0 37.4 L211.9 37.6 L213.8 38.2 L215.6 38.4 L217.5 38.7 L219.4 38.9 L221.2 39.4 L223.1 40.1 L225.0 41.1 L226.9 42.3 L228.8 43.3 L230.6 44.3 L232.5 45.1 L234.4 46.0 L236.2 46.9 L238.1 47.8 L240.0 48.8 L241.9 49.6 L243.8 50.4 L245.6 51.1 L247.5 51.7 L249.4 52.1 L251.2 52.5 L253.1 52.8 L255.0 53.2 L256.9 53.6 L258.8 54.2 L260.6 54.8 L262.5 55.4 L264.4 56.0 L266.2 56.5 L268.1 57.0 L270.0 57.5 L271.9 58.0 L273.8 58.5 L275.6 59.0 L277.5 59.2 L279.4 59.4 L281.2 59.5 L283.1 59.6 L285.0 59.7 L286.9 59.6 L288.8 59.7 L290.6 59.7 L292.5 59.8 L294.4 59.9 L296.2 60.0 L298.1 60.0 L300.0 60.0 L300 64 L0 64Z" fill="#6B8C5A" fill-opacity="0.2"/>
+                <path d="M0.0 60.0 L1.9 60.0 L3.8 60.0 L5.6 59.9 L7.5 59.8 L9.4 59.7 L11.2 59.7 L13.1 59.6 L15.0 59.7 L16.9 59.6 L18.8 59.5 L20.6 59.4 L22.5 59.2 L24.4 59.0 L26.2 58.5 L28.1 58.0 L30.0 57.5 L31.9 57.0 L33.8 56.5 L35.6 56.0 L37.5 55.4 L39.4 54.8 L41.2 54.2 L43.1 53.6 L45.0 53.2 L46.9 52.8 L48.8 52.5 L50.6 52.1 L52.5 51.7 L54.4 51.1 L56.2 50.4 L58.1 49.6 L60.0 48.8 L61.9 47.8 L63.8 46.9 L65.6 46.0 L67.5 45.1 L69.4 44.3 L71.2 43.3 L73.1 42.3 L75.0 41.1 L76.9 40.1 L78.8 39.4 L80.6 38.9 L82.5 38.7 L84.4 38.4 L86.2 38.2 L88.1 37.6 L90.0 37.4 L91.9 36.4 L93.8 35.6 L95.6 34.4 L97.5 34.5 L99.4 35.2 L101.2 35.3 L103.1 35.8 L105.0 35.8 L106.9 34.6 L108.8 32.4 L110.6 29.2 L112.5 26.4 L114.4 24.8 L116.2 24.4 L118.1 24.1 L120.0 23.6 L121.9 22.8 L123.8 21.8 L125.6 21.2 L127.5 21.3 L129.4 21.7 L131.2 22.0 L133.1 21.3 L135.0 19.9 L136.9 17.8 L138.8 15.6 L140.6 13.3 L142.5 11.2 L144.4 9.8 L146.2 8.8 L148.1 8.3 L150.0 8.0 L151.9 8.3 L153.8 8.8 L155.6 9.8 L157.5 11.2 L159.4 13.3 L161.2 15.6 L163.1 17.8 L165.0 19.9 L166.9 21.3 L168.8 22.0 L170.6 21.7 L172.5 21.3 L174.4 21.2 L176.2 21.8 L178.1 22.8 L180.0 23.6 L181.9 24.1 L183.8 24.4 L185.6 24.8 L187.5 26.4 L189.4 29.2 L191.2 32.4 L193.1 34.6 L195.0 35.8 L196.9 35.8 L198.8 35.3 L200.6 35.2 L202.5 34.5 L204.4 34.4 L206.2 35.6 L208.1 36.4 L210.0 37.4 L211.9 37.6 L213.8 38.2 L215.6 38.4 L217.5 38.7 L219.4 38.9 L221.2 39.4 L223.1 40.1 L225.0 41.1 L226.9 42.3 L228.8 43.3 L230.6 44.3 L232.5 45.1 L234.4 46.0 L236.2 46.9 L238.1 47.8 L240.0 48.8 L241.9 49.6 L243.8 50.4 L245.6 51.1 L247.5 51.7 L249.4 52.1 L251.2 52.5 L253.1 52.8 L255.0 53.2 L256.9 53.6 L258.8 54.2 L260.6 54.8 L262.5 55.4 L264.4 56.0 L266.2 56.5 L268.1 57.0 L270.0 57.5 L271.9 58.0 L273.8 58.5 L275.6 59.0 L277.5 59.2 L279.4 59.4 L281.2 59.5 L283.1 59.6 L285.0 59.7 L286.9 59.6 L288.8 59.7 L290.6 59.7 L292.5 59.8 L294.4 59.9 L296.2 60.0 L298.1 60.0 L300.0 60.0" fill="none" stroke="#2D5016" stroke-width="2" vector-effect="non-scaling-stroke"/>
               </svg>
-              <div class="chips"><span class="chip">Hiking</span><span class="chip sky">Waterfalls</span><span class="chip orange">Views</span></div>
             </div>
           </div>
-          <div class="feature-body">
-            <span class="tag tag-explore">Explore</span>
-            <h3>Plan your next adventure</h3>
-            <p>A friendly guide for every park, so you know what to see before you go.</p>
-            <ul class="ticks">
-              <li>Park guides and “Only Have a Day?” plans</li>
-              <li>Trail guides with elevation charts</li>
-              <li>A wildlife guide for each park</li>
-            </ul>
+          <div class="species" aria-hidden="true">
+            <img src="/app/img/animal-bison.webp" width="180" height="180" loading="lazy" alt="">
+            <img src="/app/img/animal-atlantic-puffin.webp" width="180" height="180" loading="lazy" alt="">
+            <img src="/app/img/animal-wolf.webp" width="180" height="180" loading="lazy" alt="">
+            <img src="/app/img/plant-cactus.webp" width="180" height="180" loading="lazy" alt="">
+            <img src="/app/img/plant-flower-pink.webp" width="180" height="180" loading="lazy" alt="">
           </div>
-        </article>
+        </div>
+        <div>
+          <span class="kicker">Explore</span>
+          <h3>Know the park before you go</h3>
+          <p>A friendly guide to every park, from the trailheads to the wildflowers.</p>
+          <ul class="ticks">
+            <li>Trail maps with elevation profiles and directions</li>
+            <li>A field guide to animals and plants you might spot</li>
+            <li>“Only Have a Day?” plans for a short visit</li>
+          </ul>
+        </div>
+      </article>
 
-        <article class="feature">
-          <div class="feature-art badge-art">
-            <img src="/app/img/badge-first-park.webp" width="160" height="160" loading="lazy" alt="First Steps badge">
-            <img src="/app/img/badge-half-dome.webp" width="160" height="160" loading="lazy" alt="Cable Climber badge">
-            <img src="/app/img/badge-acadia-puffin.webp" width="160" height="160" loading="lazy" alt="Puffin Pal badge">
-            <img src="/app/img/badge-utah-five.webp" width="160" height="160" loading="lazy" alt="Mighty Five badge">
-            <img src="/app/img/badge-wildlife.webp" width="160" height="160" loading="lazy" alt="Wildlife Spotter badge">
-            <img src="/app/img/badge-parks-10.webp" width="160" height="160" loading="lazy" alt="Trail Seeker badge">
-            <span class="secret-badge" role="img" aria-label="A secret badge">?</span>
-            <span class="secret-badge" role="img" aria-label="A secret badge">?</span>
-            <div class="recap" aria-hidden="true">
-              <img src="/app/img/mascot-happy.webp" width="94" height="114" alt="">
-              <div><b>Day 2 · Grand Canyon</b><span>Sunrise at Mather Point, then down the trail.</span></div>
+      <article class="feature">
+        <div class="feature-art" aria-hidden="true">
+          <div class="shelf">
+            <div class="book" style="background-image:url(/app/img/scene-zion.webp)"><span class="spine"></span><div class="label"><b>Zion</b><span>May 2026</span></div></div>
+            <div class="book" style="background-image:url(/app/img/scene-yellowstone.webp)"><span class="spine"></span><div class="label"><b>Yellowstone</b><span>Sep 2026</span></div></div>
+            <div class="book" style="background-image:url(/app/img/scene-acadia.webp)"><span class="spine"></span><div class="label"><b>Acadia</b><span>Jul 2025</span></div></div>
+          </div>
+          <div class="page panel">
+            <img class="tape" src="/app/img/tape.webp" width="180" height="50" loading="lazy" alt="">
+            <div>
+              <q>Lamar Valley at dawn. Two wolves, one very patient bison.</q>
+              <span class="stars">★★★★★</span>
             </div>
+            <img class="doodle" src="/app/img/doodle-pines.webp" width="200" height="200" loading="lazy" alt="">
           </div>
-          <div class="feature-body">
-            <span class="tag tag-remember">Remember</span>
-            <h3>Keep every trip</h3>
-            <p>Your adventure journal, written one day at a time.</p>
-            <ul class="ticks">
-              <li>Day-by-day trip logs with photos</li>
-              <li>Shareable trip recaps</li>
-              <li>Badges to earn, and a few secret ones to discover</li>
-            </ul>
+        </div>
+        <div>
+          <span class="kicker">Remember</span>
+          <h3>A scrapbook for every trip</h3>
+          <p>Each trip you log gets a book of its own, with pages you can turn.</p>
+          <ul class="ticks">
+            <li>Photos, journal notes and a star rating</li>
+            <li>Trails, places and patches from the trip</li>
+            <li>Share a recap with friends and family</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-art board panel">
+          <img src="/app/img/badge-first-park.webp" width="200" height="200" loading="lazy" alt="First Steps badge">
+          <img src="/app/img/badge-half-dome.webp" width="200" height="200" loading="lazy" alt="Cable Climber badge">
+          <img src="/app/img/badge-acadia-puffin.webp" width="200" height="200" loading="lazy" alt="Puffin Pal badge">
+          <img src="/app/img/badge-utah-five.webp" width="200" height="200" loading="lazy" alt="Mighty Five badge">
+          <img src="/app/img/badge-wildlife.webp" width="200" height="200" loading="lazy" alt="Wildlife Spotter badge">
+          <img src="/app/img/badge-sunrise.webp" width="200" height="200" loading="lazy" alt="Sunrise Chaser badge">
+          <img src="/app/img/badge-parks-10.webp" width="200" height="200" loading="lazy" alt="Trail Seeker badge">
+          <span class="empty" role="img" aria-label="A secret badge">?</span>
+        </div>
+        <div>
+          <span class="kicker">Earn</span>
+          <h3>Stitch up your patch board</h3>
+          <p>Felt badges for the things you actually do out there.</p>
+          <ul class="ticks">
+            <li>Milestones for parks, miles and climbing</li>
+            <li>A few secret ones to discover</li>
+            <li>Some unlock new animal pals for your profile</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-art themes panel" aria-hidden="true">
+          <div class="swatches">
+            <div><i style="background:#2D5016"></i>Classic Forest</div>
+            <div><i style="background:#B8482E"></i>Canyon Sunset</div>
+            <div><i style="background:#12607A"></i>Glacier Lake</div>
+            <div><i style="background:#121A33"></i>Night Sky</div>
+            <div><i style="background:#C33D32"></i>Park Poster</div>
+            <div><i style="background:#6A3FA0"></i>Wildflower</div>
+            <div><i style="background:#1F242C"></i>Granite</div>
           </div>
-        </article>
-      </div>
+          <div class="app-icons">
+            <img src="/app/img/icon-evening-trail.webp" width="160" height="160" loading="lazy" alt="">
+            <img src="/app/img/icon-day-trail.webp" width="160" height="160" loading="lazy" alt="">
+            <img src="/app/img/icon-forest.webp" width="160" height="160" loading="lazy" alt="">
+            <img src="/app/img/icon-night-camp.webp" width="160" height="160" loading="lazy" alt="">
+          </div>
+        </div>
+        <div>
+          <span class="kicker">Make it yours</span>
+          <h3>Pick your colors</h3>
+          <p>Seven color themes and four felt app icons, all starring your moose ranger.</p>
+          <ul class="ticks">
+            <li>Includes a dark Night Sky theme</li>
+            <li>Choose miles or kilometers</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="closer" aria-labelledby="closer-title">
     <div class="wrap">
-      <div class="closer-card">
+      <div class="closer-card panel">
         <img class="mascot" src="/app/img/mascot-ranger.webp" width="240" height="413" loading="lazy" alt="The Parks Pal moose ranger waving hello.">
         <div>
           <h2 id="closer-title">Ready for your next park?</h2>
@@ -639,7 +461,7 @@
   </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="foot-brand"><img src="/app/img/app-icon.webp" width="192" height="192" loading="lazy" alt="">Parks Pal</div>
   <nav class="foot-links" aria-label="Legal and help">
     <a href="/support">Support</a>
@@ -647,6 +469,7 @@
     <a href="/terms">Terms</a>
   </nav>
   <p>© 2026 Parks Pal · Collect. Explore. Remember.</p>
+  <p>An independent app, not affiliated with the National Park Service.</p>
 </footer>
 
 </body>
