@@ -1,0 +1,7 @@
+{
+ "name": "Yellowstone",
+ "bbox": [-110.72, 44.718, -110.69, 44.74],
+ "trails": [
+  {"id": "norris-back-basin", "name": "Norris Back Basin", "shape": "loop", "points": [[-110.7038, 44.7264], [-110.70645, 44.72624], [-110.70841, 44.72246], [-110.7038, 44.7264]], "published": {"miles": 1.5, "source": "nps", "url": "https://www.nps.gov/yell/planyourvisit/norrisplan.htm"}, "accepted": {"why": "Length sits among NPS 1.5, AllTrails about 1.8 and USGS 1.96; use the measured one.", "miles": "measured"}}
+ ]
+}

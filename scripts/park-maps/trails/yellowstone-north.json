@@ -1,0 +1,7 @@
+{
+ "name": "Yellowstone",
+ "bbox": [-110.74, 44.95, -110.68, 45.01],
+ "trails": [
+  {"id": "beaver-ponds", "name": "Beaver Ponds Loop", "shape": "loop", "points": [[-110.70384, 44.97345], [-110.71403, 44.97522], [-110.71666, 44.98813], [-110.72275, 44.99744], [-110.71652, 44.99786], [-110.70141, 44.9774], [-110.70384, 44.97345]], "published": {"miles": 5.0, "climb": 350, "source": "nps", "url": "https://www.nps.gov/thingstodo/yell-trail-beaver-ponds.htm", "note": "Gains at least 350 ft"}, "accepted": {"why": "The named Beaver Ponds path alone is 4.9 mi and our start at Liberty Cap adds the rest, so keep NPS length; the profile runs from about 6,250 to 6,750 ft, more than the NPS at-least figure. Line follows the mapped trail of the same name; the two maps trace it differently.", "miles": "published", "climb": "measured", "line": "checked"}}
+ ]
+}

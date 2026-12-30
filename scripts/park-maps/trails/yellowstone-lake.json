@@ -1,0 +1,7 @@
+{
+ "name": "Yellowstone",
+ "bbox": [-110.35, 44.535, -110.29, 44.57],
+ "trails": [
+  {"id": "storm-point", "name": "Storm Point", "shape": "loop", "points": ["Storm Point Trailhead", [-110.32842, 44.55648], [-110.33011, 44.55435], [-110.33631, 44.54875], [-110.33159, 44.55582], [-110.32842, 44.55648], "Storm Point Trailhead"], "published": {"miles": 2.3, "source": "nps", "url": "https://www.nps.gov/thingstodo/yell-trail-storm-point.htm"}, "closure": "Often closed in late spring and early summer for bears", "accepted": {"why": "Both maps give about 2.5 to 2.6 mi against NPS 2.3; use the measured length.", "miles": "measured"}}
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "name": "Olympic: Lake Crescent",
+ "bbox": [-123.87, 48.03, -123.75, 48.11],
+ "trails": [
+  {"id": "marymere-falls", "name": "Marymere Falls", "shape": "outAndBack", "points": [[-123.79884, 48.05754], [-123.78855, 48.05038]], "published": {"miles": 1.8, "climb": 500, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "0.9 mi one way; climb from WTA.", "climbSource": "guide", "climbUrl": "https://www.wta.org/go-hiking/hikes/marymere-falls"}, "accepted": {"why": "Heights rise steadily 315 ft from the ranger station to the falls, less than the guide 500 ft. Line follows the mapped trail of the same name; the two maps trace it differently.", "climb": "measured", "line": "checked"}},
+  {"id": "mount-storm-king", "name": "Mount Storm King", "shape": "outAndBack", "points": [[-123.79884, 48.05754], [-123.77362, 48.05541]], "published": {"miles": 4.2, "climb": 2100, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "NPS 2.1 mi one way and 2,100 ft."}, "closure": "Maintained trail ends below the summit; the ropes beyond are not maintained.", "accepted": {"line": "checked", "why": "Line follows the mapped trail of the same name; the two maps trace it differently."}},
+  {"id": "spruce-railroad", "name": "Spruce Railroad Trail", "shape": "outAndBack", "points": [[-123.80243, 48.09289], [-123.82579, 48.06785]], "published": {"miles": 8.0, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/wilderness-trail-conditions.htm", "note": "4.0 mi one way from East Beach Road to Camp David Jr. Road. No climb for the full out and back found."}}
+ ]
+}

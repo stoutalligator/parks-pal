@@ -1,0 +1,4 @@
+{"name": "Glacier", "bbox": [-113.84, 48.65, -113.77, 48.7], "trails": [
+  {"id": "avalanche-lake", "name": "Avalanche Lake", "shape": "outAndBack", "points": [[-113.814344, 48.676491], [-113.78394, 48.65172]], "published": {"miles": 4.6, "climb": 500, "source": "nps", "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm", "note": "2.3 mi one way"}, "accepted": {"why": "NPS 500 ft is a one-way gain; the out and back also counts about 90 ft of uphill on the return.", "climb": "measured"}},
+  {"id": "trail-of-the-cedars", "name": "Trail of the Cedars", "shape": "loop", "points": [[-113.81378, 48.67665], [-113.81889, 48.68066], [-113.81953, 48.67947], [-113.8182, 48.6792], [-113.81378, 48.67665]], "published": {"miles": 0.9, "climb": 83, "source": "nps", "url": "https://www.nps.gov/places/trail-of-the-cedars.htm", "note": "Other NPS pages give 0.7 mi"}}
+]}

@@ -1,0 +1,7 @@
+{
+ "name": "Great Smoky Mountains: Greenbrier",
+ "bbox": [-83.4, 35.675, -83.28, 35.725],
+ "trails": [
+  {"id": "ramsey-cascades", "name": "Ramsey Cascades", "shape": "outAndBack", "points": [[-83.35751, 35.70266], [-83.30002, 35.70846]], "published": {"miles": 8.0, "climb": 2190, "source": "nps", "url": "https://www.nps.gov/thingstodo/hike-ramsey-cascades.htm", "note": "Climb from Hiking in the Smokys.", "climbSource": "guide", "climbUrl": "https://www.hikinginthesmokys.com/ramsay.htm"}}
+ ]
+}

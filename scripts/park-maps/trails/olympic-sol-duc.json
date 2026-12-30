@@ -1,0 +1,7 @@
+{
+ "name": "Olympic: Sol Duc",
+ "bbox": [-123.9, 47.88, -123.75, 47.97],
+ "trails": [
+  {"id": "sol-duc-falls", "name": "Sol Duc Falls", "shape": "outAndBack", "points": [[-123.83487, 47.95487], [-123.81986, 47.95176]], "published": {"miles": 1.6, "climb": 200, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "0.8 mi one way; climb from WTA.", "climbSource": "guide", "climbUrl": "https://www.wta.org/go-hiking/hikes/sol-duc-falls"}, "closure": "Sol Duc Road is closed for the winter season."}
+ ]
+}

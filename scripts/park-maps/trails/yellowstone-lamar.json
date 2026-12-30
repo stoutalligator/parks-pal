@@ -1,0 +1,7 @@
+{
+ "name": "Yellowstone",
+ "bbox": [-110.15, 44.89, -110.11, 44.915],
+ "trails": [
+  {"id": "trout-lake", "name": "Trout Lake", "shape": "loop", "points": ["Trout Lake Trailhead", [-110.12813, 44.89962], [-110.13028, 44.90205], [-110.12785, 44.90018], [-110.12813, 44.89962], "Trout Lake Trailhead"], "published": {"miles": 1.2, "climb": 150, "source": "nps", "url": "https://www.nps.gov/thingstodo/yell-trail-trout-lake.htm"}, "accepted": {"why": "Counts every rise of 5 ft or more, so it is above the published climb; close enough.", "climb": "measured"}}
+ ]
+}

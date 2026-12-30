@@ -1,0 +1,3 @@
+{"name": "Glacier", "bbox": [-114.07, 48.49, -113.97, 48.55], "trails": [
+  {"id": "apgar-lookout", "name": "Apgar Lookout", "shape": "outAndBack", "points": [[-114.020818, 48.504338], [-114.02063, 48.51814]], "published": {"miles": 7.2, "climb": 1850, "source": "nps", "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm", "note": "3.6 mi one way"}}
+]}

@@ -1,0 +1,4 @@
+{"name": "Glacier", "bbox": [-113.4, 48.46, -113.32, 48.51], "trails": [
+  {"id": "scenic-point", "name": "Scenic Point", "shape": "outAndBack", "points": [[-113.36149, 48.48516], [-113.322387, 48.484944]], "published": {"miles": 7.8, "climb": 2350, "source": "nps", "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm", "note": "3.9 mi one way"}},
+  {"id": "running-eagle-falls", "name": "Running Eagle Falls", "shape": "outAndBack", "points": [[-113.348105, 48.496125], [-113.351083, 48.498254]], "published": {"miles": 0.6, "source": "nps", "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm", "note": "0.3 mi one way"}}
+]}

@@ -1,0 +1,7 @@
+{
+ "name": "Great Smoky Mountains: Cades Cove",
+ "bbox": [-83.9, 35.575, -83.83, 35.625],
+ "trails": [
+  {"id": "abrams-falls", "name": "Abrams Falls", "shape": "outAndBack", "points": [[-83.85286, 35.59133], [-83.87981, 35.60896]], "published": {"miles": 5.0, "climb": 675, "source": "nps", "url": "https://www.nps.gov/thingstodo/hike-to-abrams-falls.htm", "note": "Climb from Hiking in the Smokys (5.2 mi).", "climbSource": "guide", "climbUrl": "https://www.hikinginthesmokys.com/abrams.htm"}}
+ ]
+}

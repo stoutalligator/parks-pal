@@ -1,0 +1,8 @@
+{
+ "name": "Olympic: Mora and La Push",
+ "bbox": [-124.66, 47.885, -124.6, 47.945],
+ "trails": [
+  {"id": "hole-in-the-wall", "name": "Rialto Beach to Hole-in-the-Wall", "shape": "outAndBack", "points": [[-124.63797, 47.9205], [-124.65043, 47.94174]], "published": {"miles": 3.0, "climb": 286, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "1.5 mi one way; climb from WTA (3.3 mi).", "climbSource": "guide", "climbUrl": "https://www.wta.org/go-hiking/hikes/hole-in-the-wall"}, "closure": "Mora Road is temporarily closed past Mora Campground; the passage depends on the tide.", "accepted": {"why": "A level beach walk: heights stay between 5 and 18 ft, so the guide 286 ft does not show up. Line follows the mapped trail of the same name; the two maps trace it differently.", "climb": "measured", "line": "checked"}},
+  {"id": "second-beach", "name": "Second Beach", "shape": "outAndBack", "points": [[-124.62403, 47.89818], [-124.62765, 47.89101]], "published": {"miles": 1.4, "climb": 200, "source": "nps", "url": "https://www.nps.gov/places/000/second-beach-trailhead.htm", "note": "0.7 mi one way, descending 200 ft to the beach."}}
+ ]
+}

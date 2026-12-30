@@ -1,0 +1,3 @@
+{"name": "Rocky Mountain", "bbox": [-105.775, 40.425, -105.735, 40.46], "trails": [
+  {"id": "alpine-ridge", "name": "Alpine Ridge Trail", "shape": "outAndBack", "points": [[-105.75398, 40.44149], [-105.75014, 40.44464]], "published": {"miles": 0.6, "climb": 209, "source": "nps", "url": "https://www.nps.gov/romo/planyourvisit/upload/Alpine-Trail-Guide-2019-digital.pdf", "note": "0.3 mi one way"}, "permit": "Park timed entry reservation in season (2026 rules; 2027 not yet announced)", "closure": "Trail Ridge Road is closed in winter"}
+]}
