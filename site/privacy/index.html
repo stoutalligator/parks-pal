@@ -21,7 +21,7 @@
   </header>
 
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective <strong>December 1, 2026</strong> &middot; Applies to the Parks Pal mobile app (iOS &amp; Android)</p>
+  <p class="meta">Effective <strong>December 30, 2026</strong> &middot; Applies to the Parks Pal mobile app (iOS)</p>
 
   <p class="lede">
     Parks Pal is a national park tracker — it tracks the parks you've visited, the trips you log or plan,
@@ -33,12 +33,14 @@
     <h2><span class="h2-num">01</span> What We Collect</h2>
     <ul>
       <li><strong>Account info</strong> — the email address you sign up with, used only to authenticate you.</li>
-      <li><strong>Park &amp; trip data</strong> — parks you mark visited, wishlisted, or planned; trip dates, activities, trail and wildlife entries, and any notes you write.</li>
-      <li><strong>Photos</strong> — images you choose to attach to a trip log, uploaded only when you add them.
+      <li><strong>Park &amp; trip data</strong> — parks you mark visited, wishlisted, or planned; trip dates, activities, viewpoints and weather; trail, wildlife, and plant entries (including names, distances, and climbs you enter yourself, and the date of a sighting); your notes, journal entries, and star ratings, for a whole trip or day by day; and the badges you earn, when you earned them, and on which trip.</li>
+      <li><strong>Photos</strong> — images you choose to attach to a trip log, with any caption you write and the trip day they belong to, uploaded only when you add them.
         Each one is checked automatically for content that breaks our <a href="/terms">Terms</a> (see below).</li>
-      <li><strong>Profile details</strong> — your display name, explorer style, avatar, park goal, and unit preference (miles/kilometers).</li>
-      <li><strong>Problem reports</strong> — if you flag a trail or animal as wrong, the entry you flagged, the reason, and any note you add, linked to your account so we can review and fix it.</li>
-      <li><strong>Crash &amp; performance diagnostics</strong> — when the app crashes or hits an error, and for a sample of app sessions, technical details like device model, operating system, app version, the error, and how long screens took to load. These are <em>not</em> linked to your email or account.</li>
+      <li><strong>Profile details</strong> — your display name, explorer style, avatar, cover picture, park goal, and unit preference (miles/kilometers).</li>
+      <li><strong>Problem reports</strong> — if you flag a trail, animal, or plant as wrong, the entry you flagged, the reason, any note you add, and whether you use iOS or Android, linked to your account so we can review and fix it.</li>
+      <li><strong>Crash &amp; performance diagnostics</strong> — when the app crashes or hits an error, and for a sample of app sessions, technical details like device model, operating system, app version, the error, and how long screens took to load. We don't attach your name or email to them, though technical details such as the web addresses the app requested can include an internal account ID.</li>
+      <li><strong>App update checks</strong> — when the app starts, it asks Expo's update service whether a newer version of the app is available. The request includes a random ID for that installation, your platform, the app's version details, and, if the app recently crashed while loading an update, a short error log. It does not include your name, email, or trip data.</li>
+      <li><strong>Kept on your device</strong> — your color theme, app icon, Home screen choices, and hidden map discoveries stay on your phone. The app also keeps a copy of your trips and profile there so it works without a signal.</li>
     </ul>
     <p>Beyond those technical diagnostics, we don't collect location data, contacts, or anything from your device beyond what you enter into the app yourself.</p>
   </section>
@@ -46,16 +48,17 @@
   <section>
     <h2><span class="h2-num">02</span> How We Use It</h2>
     <p>
-      Solely to power your Parks Pal experience: tracking your progress toward every national park, showing your trip
-      history and stats, calculating badges, and syncing your data across your own devices. We do not sell
+      To power your Parks Pal experience: tracking your progress toward every national park, showing your trip
+      history and stats, calculating badges, and syncing your data across your own devices. We also add up usage across accounts — for example, how many trips were logged or which badges were earned — to see which features people use and decide what to improve. We do not sell
       your data, and we do not use it for advertising.
     </p>
     <p>
       <strong>Photo safety checks.</strong> To keep illegal and explicit images off our servers, each photo you
       upload is sent to <strong>OpenAI's moderation service</strong> for an automated check (sexual content,
-      violence, self-harm). OpenAI doesn't use these photos to train its models. If a photo is flagged, we
-      delete it and keep a record of the check (the categories and scores, not the photo); accounts with
-      repeated flags can no longer upload photos. We report illegal content to the authorities.
+      violence, self-harm). OpenAI doesn't use these photos to train its models. A flagged photo is not kept. We keep a record of each check, whether the photo passed or not (the categories and scores, not the photo); accounts with repeated flags can no longer upload photos. We report illegal content to the authorities.
+    </p>
+    <p>
+      <strong>Sharing.</strong> When you share a trip recap, the picture is made on your phone and goes only where you send it. Links in the app to nps.gov open in your browser.
     </p>
   </section>
 
@@ -64,12 +67,14 @@
     <p>
       Your data is stored with <strong>Supabase</strong>, our database and file-storage provider, inside a
       project only Parks Pal's backend can access. Every row is scoped to your account with row-level security,
-      and trip photos are served through short-lived private links only you can generate — no one else, signed
-      in or not, can read your trips, photos, or profile.
+      and trip photos are served through private links, created when you view them, that expire after a week. Other people using Parks Pal can't read your trips, photos, or profile. We can access stored data when needed to run, secure, and fix the app.
     </p>
     <p>
       Crash and performance diagnostics go to <strong>Sentry</strong>, our crash-reporting provider, and are used
       only to find and fix bugs.
+    </p>
+    <p>
+      Expo provides app updates, as described above. Like any online service, Supabase, Sentry, Expo, and OpenAI receive the network information, such as an IP address, needed to handle a request.
     </p>
     <div class="table-scroll">
       <table>
@@ -78,11 +83,13 @@
         </thead>
         <tbody>
           <tr><td>Account &amp; profile</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
-          <tr><td>Trips, trails, wildlife logs</td><td>Supabase (Postgres)</td><td>Until you delete the trip or account</td></tr>
+          <tr><td>Trips, trails, wildlife &amp; plant logs, journals, ratings, captions</td><td>Supabase (Postgres)</td><td>Until you delete the trip or account</td></tr>
+          <tr><td>Badges earned</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Trip photos</td><td>Supabase Storage (private)</td><td>Until you delete the photo, trip, or account</td></tr>
           <tr><td>Photo check records</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Problem reports</td><td>Supabase (Postgres)</td><td>Until you delete your account</td></tr>
           <tr><td>Crash &amp; performance diagnostics</td><td>Sentry</td><td>Deleted automatically after Sentry's retention period</td></tr>
+          <tr><td>Offline copy on your phone</td><td>Your device</td><td>Until you sign out, delete your account, or remove the app</td></tr>
         </tbody>
       </table>
     </div>
@@ -109,8 +116,7 @@
   <section>
     <h2><span class="h2-num">06</span> Changes to This Policy</h2>
     <p>
-      If this policy changes in a meaningful way, we'll update the effective date above and the in-app copy
-      under Settings → Privacy Policy.
+      If this policy changes in a meaningful way, we'll update the effective date above. Settings → Privacy Policy in the app opens this page.
     </p>
   </section>
 
