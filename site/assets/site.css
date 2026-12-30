@@ -115,13 +115,10 @@ button:disabled { opacity: 0.55; cursor: default; }
 .msg.success { background: var(--primary-tint); color: var(--primary); }
 
 /* Home links */
-.tag { font-size: 13px; font-weight: 700; letter-spacing: 2.5px; color: var(--sage); text-transform: uppercase; margin-bottom: 24px; }
 .links { display: flex; flex-direction: column; gap: 12px; }
 a.linkcard { display: block; padding: 15px 20px; border-radius: 16px; border: 1px solid var(--divider); background: var(--bg); box-shadow: var(--shadow); color: var(--text-primary); text-decoration: none; font-weight: 700; font-size: 17px; }
 a.linkcard:hover { border-color: var(--primary); }
 a.linkcard span.sub { display: block; font-weight: 400; font-size: 15px; margin: 2px 0 0; }
-a.linkcard.primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
-a.linkcard.primary span.sub { color: rgba(255, 255, 255, 0.85); }
 
 @media (max-width: 460px) {
   .wrap { padding-block: 20px 56px; }
