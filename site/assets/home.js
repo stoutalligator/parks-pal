@@ -81,6 +81,71 @@
   window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
   mark();
 
+  // ---------- Park paintings ----------
+  (function () {
+    var slides = $$('.slide'), dots = $$('.dot'), play = $('.play'), caption = $('.caption');
+    var at = 0, wanted = 0, timer = null, running = !still, visible = true;
+    function load(i) {
+      var img = $('img', slides[i]);
+      if (img.dataset.src) {
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+      return img;
+    }
+    // Swap only once the next painting has arrived, so a slow connection never fades to nothing.
+    function show(i) {
+      wanted = (i + slides.length) % slides.length;
+      var target = wanted, img = load(target);
+      var swap = function () {
+        if (target !== wanted) return;
+        at = target;
+        slides.forEach(function (s, n) {
+          s.classList.toggle('on', n === at);
+          s.setAttribute('aria-hidden', String(n !== at));
+        });
+        dots.forEach(function (d, n) {
+          if (n === at) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
+        caption.textContent = slides[at].dataset.park;
+        schedule();
+      };
+      if (img.complete && img.naturalWidth) swap();
+      else img.addEventListener('load', swap, { once: true });
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (running && visible && !document.hidden) timer = setTimeout(function () { show(at + 1); }, 6500);
+    }
+    function setRunning(on) {
+      running = on;
+      play.classList.toggle('paused', !on);
+      play.setAttribute('aria-label', on ? 'Pause the slideshow' : 'Play the slideshow');
+      schedule();
+    }
+    // Any choice by the visitor stops the timer; the play button starts it again.
+    function choose(i) { setRunning(false); show(i); }
+    $$('.step').forEach(function (b) { b.addEventListener('click', function () { choose(at + Number(b.dataset.step)); }); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { choose(Number(d.dataset.slide)); }); });
+    play.addEventListener('click', function () { setRunning(!running); });
+    var hero = $('.splash'), from = null;
+    hero.addEventListener('pointerdown', function (e) {
+      from = e.pointerType === 'mouse' || e.target.closest('a, button') ? null : [e.clientX, e.clientY];
+    });
+    hero.addEventListener('pointerup', function (e) {
+      if (!from) return;
+      var dx = e.clientX - from[0], dy = e.clientY - from[1];
+      from = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) choose(at + (dx < 0 ? 1 : -1));
+    });
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; schedule(); }, { threshold: 0.3 }).observe(hero);
+    }
+    setRunning(running);
+  })();
+
   // ---------- Badges ----------
   var detail = $('.detail'), art = $('.detail-art'), artImg = $('img', art), mystery = $('.mystery', art);
   var badges = $$('.pin-badge');

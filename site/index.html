@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parks Pal – National Park Tracker for iPhone</title>
-<meta name="description" content="Track every U.S. national park you visit. Earn felt badges, keep trip scrapbooks, see your year outside, and get to know every national park before you go. Free on the App Store.">
+<title>Parks Pal – National Park Tracker App for iPhone</title>
+<meta name="description" content="Parks Pal is a free national park tracker app for iPhone. Check off parks on your map, keep a trip journal, earn badges and get to know all 64 parks.">
 <link rel="canonical" href="https://parks-pal.com/">
 <meta name="apple-itunes-app" content="app-id=6812453198">
 <meta name="theme-color" content="#FFFFFF">
@@ -12,20 +12,21 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Parks Pal">
 <meta property="og:url" content="https://parks-pal.com/">
-<meta property="og:title" content="Parks Pal – National Park Tracker">
-<meta property="og:description" content="Collect memories. Explore more. Track every national park you visit, free on iPhone.">
+<meta property="og:title" content="Parks Pal – National Park Tracker App for iPhone">
+<meta property="og:description" content="Parks Pal is a free national park tracker app for iPhone. Check off parks on your map, keep a trip journal, earn badges and get to know all 64 parks.">
 <meta property="og:image" content="https://parks-pal.com/app/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Parks Pal moose ranger reading a trail map beside a mountain lake.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Parks Pal – National Park Tracker">
-<meta name="twitter:description" content="Collect memories. Explore more. Track every national park you visit, free on iPhone.">
+<meta name="twitter:title" content="Parks Pal – National Park Tracker App for iPhone">
+<meta name="twitter:description" content="Parks Pal is a free national park tracker app for iPhone. Check off parks on your map, keep a trip journal, earn badges and get to know all 64 parks.">
 <meta name="twitter:image" content="https://parks-pal.com/app/img/og.jpg">
 <meta name="twitter:image:alt" content="The Parks Pal moose ranger reading a trail map beside a mountain lake.">
 
 <link rel="icon" type="image/png" href="/app/img/favicon.png">
 <link rel="apple-touch-icon" href="/app/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="/app/img/hero-yosemite-1536.webp" imagesrcset="/app/img/hero-yosemite-960.webp 960w, /app/img/hero-yosemite-1536.webp 1536w" imagesizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw">
 <link rel="preload" as="image" href="/app/img/moose-scene-720.webp" imagesrcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" imagesizes="(min-aspect-ratio: 1/1) 460px, 78vw">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
@@ -41,6 +42,42 @@
   })();
 </script>
 <script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://parks-pal.com/#website",
+   "url": "https://parks-pal.com/",
+   "name": "Parks Pal",
+   "alternateName": "ParksPal"
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://parks-pal.com/#app",
+   "name": "Parks Pal",
+   "alternateName": [
+    "ParksPal",
+    "Parks Pal - Park Tracker"
+   ],
+   "description": "Parks Pal is a free national park tracker app for iPhone. Check off parks on your map, keep a trip journal, earn badges and get to know all 64 parks.",
+   "url": "https://parks-pal.com/",
+   "installUrl": "https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198",
+   "downloadUrl": "https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198",
+   "sameAs": "https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198",
+   "operatingSystem": "iOS 15.1 or later",
+   "applicationCategory": "TravelApplication",
+   "image": "https://parks-pal.com/app/img/app-icon.webp",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -56,6 +93,14 @@
 </header>
 
 <section class="splash">
+  <div class="backdrop">
+    <figure class="slide on" data-park="Yosemite"><img src="/app/img/hero-yosemite-1536.webp" srcset="/app/img/hero-yosemite-960.webp 960w, /app/img/hero-yosemite-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Yosemite National Park from the Parks Pal app." fetchpriority="high"></figure>
+    <figure class="slide" data-park="Denali" aria-hidden="true"><img data-src="/app/img/hero-denali-1536.webp" data-srcset="/app/img/hero-denali-960.webp 960w, /app/img/hero-denali-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Denali National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Arches" aria-hidden="true"><img data-src="/app/img/hero-arches-1536.webp" data-srcset="/app/img/hero-arches-960.webp 960w, /app/img/hero-arches-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Arches National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Redwood" aria-hidden="true"><img data-src="/app/img/hero-redwood-1536.webp" data-srcset="/app/img/hero-redwood-960.webp 960w, /app/img/hero-redwood-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Redwood National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Yellowstone" aria-hidden="true"><img data-src="/app/img/hero-yellowstone-1536.webp" data-srcset="/app/img/hero-yellowstone-960.webp 960w, /app/img/hero-yellowstone-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Yellowstone National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Acadia" aria-hidden="true"><img data-src="/app/img/hero-acadia-1536.webp" data-srcset="/app/img/hero-acadia-960.webp 960w, /app/img/hero-acadia-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Acadia National Park from the Parks Pal app." decoding="async"></figure>
+  </div>
   <div class="splash-inner">
     <div class="splash-copy">
       <h1><span class="splash-name">Parks Pal</span> <span class="splash-sub">National Park Tracker</span></h1>
@@ -70,6 +115,13 @@
         <img class="patch p5" src="/app/img/badge-yellowstone-wolf.webp" width="220" height="220" alt="">
         <img class="patch p6" src="/app/img/badge-delicate-arch.webp" width="220" height="220" alt="">
       </div>
+    </div>
+    <div class="carousel-bar" role="group" aria-label="Park paintings">
+      <p class="caption">Yosemite</p>
+      <button type="button" class="step" data-step="-1" aria-label="Previous painting">‹</button>
+      <span class="dots-row"><button type="button" class="dot" data-slide="0" aria-label="Show Yosemite" aria-current="true"></button><button type="button" class="dot" data-slide="1" aria-label="Show Denali"></button><button type="button" class="dot" data-slide="2" aria-label="Show Arches"></button><button type="button" class="dot" data-slide="3" aria-label="Show Redwood"></button><button type="button" class="dot" data-slide="4" aria-label="Show Yellowstone"></button><button type="button" class="dot" data-slide="5" aria-label="Show Acadia"></button></span>
+      <button type="button" class="step" data-step="1" aria-label="Next painting">›</button>
+      <button type="button" class="play" aria-label="Pause the slideshow"></button>
     </div>
     <div class="splash-cta">
       <a class="store-btn" href="https://apps.apple.com/us/app/parks-pal-park-tracker/id6812453198">
@@ -104,8 +156,8 @@
       <div><dt><b class="count" data-to="1000" data-dec="0">1,000</b>+</dt><dd>field guide entries</dd></div>
       <div><dt><b class="count" data-to="44" data-dec="0">44</b></dt><dd>badges to earn</dd></div>
     </dl>
-    <h2 class="rv">Your park adventures, all in one place</h2>
-    <p class="lead rv">A field journal for America’s national parks. Get to know them, plan the trip, and keep every memory.</p>
+    <h2 class="rv">Your national park tracker and trip journal</h2>
+    <p class="lead rv">A free app for tracking America’s national parks. Get to know them, plan the trip, and keep every memory.</p>
     <ul class="trust rv" aria-label="At a glance">
       <li>Free</li><li>Works offline</li><li>No ads or tracking</li>
     </ul>
@@ -164,7 +216,7 @@
     <div class="text rv">
       <span class="kicker">Track your progress</span>
       <h2 id="progress-h">Watch your map fill in</h2>
-      <p>Check off parks on a felt-and-thread map of the country. See where you’ve been, what’s planned and what’s still on your bucket list.</p>
+      <p>A national parks checklist you can watch fill in. Check off parks on a felt-and-thread map, and see what’s visited, planned or on your bucket list.</p>
       <div class="chips left" role="group" aria-label="Filter the map" data-filter="map">
         <button type="button" aria-pressed="true" data-value="all">All parks</button>
         <button type="button" aria-pressed="false" data-value="visited">Visited</button>
@@ -225,7 +277,7 @@
     <div class="text rv">
       <span class="kicker">Trip scrapbooks</span>
       <h2 id="book-h">Every trip gets a book of its own</h2>
-      <p>Your photos taped to the page, notes in the margin, patches for what you did and field notes at the back. Turn the pages whenever you miss the place.</p>
+      <p>A national park journal that looks like one: your photos taped to the page, notes in the margin, patches for what you did and field notes at the back. Turn the pages whenever you miss the place.</p>
       <ul class="ticks">
         <li>A page for each day, or one for the whole trip</li>
         <li>Journal notes, star ratings and photo captions</li>
@@ -285,7 +337,7 @@
   <div class="wrap split">
     <div class="text rv">
       <span class="kicker">Know the park before you go</span>
-      <h2 id="parks-h">A friendly guide to all 64</h2>
+      <h2 id="parks-h">A friendly guide to all 64 national parks</h2>
       <p>What makes each park special, who lives there, what’s in bloom and which trails are worth your morning. Short on time? Every park has an “Only have a day?” plan.</p>
       <ul class="ticks">
         <li>Park stories, facts and dark-sky parks</li>
@@ -366,7 +418,7 @@
     <div class="text rv">
       <span class="kicker">Plan your next trip</span>
       <h2 id="plan-h">Your next adventure, on a ticket</h2>
-      <p>Pick a park and your dates, then count down. Line up activities and trails for each day, and see park alerts before you leave.</p>
+      <p>Plan your next national park trip: pick a park and your dates, then count down. Line up activities and trails for each day, and see park alerts before you leave.</p>
       <div class="chips left days" role="group" aria-label="Day of the sample plan">
         <button type="button" aria-pressed="true" data-day="1">Day 1</button>
         <button type="button" aria-pressed="false" data-day="2">Day 2</button>

@@ -479,12 +479,67 @@ html:not(.js) .days { display: none; }
   .welcome { min-height: 210px; }
 }
 /* A phone on its side. */
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .cue span { display: none; } .cue { margin: 0 0 4px; } .cta-note { display: none; } }
+@media (min-width: 1600px) and (min-height: 900px) and (min-aspect-ratio: 1/1) { .splash .splash-name { font-size: 100px; } }
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
   .splash { height: calc(100svh - 96px); min-height: 250px; }
   .splash-inner { row-gap: 10px; }
   .splash .phone-card { display: none; }
   .welcome { min-height: 0; }
   .cue span { display: none; }
+}
+
+/* ---------- Park paintings behind the splash ----------
+   The paintings are 1536px wide, so they are never laid out wider than that. */
+.backdrop { position: absolute; left: 0; right: 0; top: 0; bottom: 0; max-width: 1536px; margin: 0 auto; overflow: hidden; touch-action: pan-y; }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity 1.6s var(--ease), visibility 0s 1.6s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity 1.6s var(--ease); }
+.slide img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.splash { touch-action: pan-y; }
+.splash-inner, .cue { position: relative; z-index: 1; }
+.splash-copy, .splash-cta { background: rgba(255, 255, 255, 0.93); box-shadow: 0 10px 28px rgba(28, 43, 19, 0.22); }
+.splash-copy { border-radius: 20px; padding: 10px 22px 12px; }
+.splash-cta { border-radius: 24px; width: auto; max-width: 100%; padding: 10px 14px; }
+.cue { background: rgba(255, 255, 255, 0.93); border-radius: 999px; margin: 6px 0 8px; padding: 3px 18px 2px; box-shadow: var(--shadow); }
+.carousel-bar { display: flex; align-items: center; gap: 2px; flex: none; padding: 2px 4px 2px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.93); box-shadow: var(--shadow); color: var(--text-primary); }
+html:not(.js) .carousel-bar { display: none; }
+.caption { min-width: 76px; margin-right: 4px; font-weight: 700; font-size: 13.5px; text-align: left; white-space: nowrap; }
+.step, .play { display: grid; place-items: center; width: 30px; height: 32px; border-radius: 999px; font-size: 22px; font-weight: 700; line-height: 1; color: var(--primary); }
+.step:hover, .play:hover { background: var(--primary-tint); }
+.dots-row { display: flex; }
+.dot { display: grid; place-items: center; width: 18px; height: 32px; }
+.dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); opacity: 0.3; transition: transform 0.4s var(--out), opacity 0.4s var(--ease); }
+.dot[aria-current]::before { opacity: 1; transform: scale(1.35); }
+.play::before { content: ''; width: 9px; height: 11px; border: solid currentColor; border-width: 0 3px; box-sizing: border-box; }
+.play.paused::before { width: 0; height: 0; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+@media (max-width: 359px) { .caption { display: none; } .carousel-bar { padding-left: 4px; } }
+/* Upright screens: the painting sits behind the top of the splash, which keeps it from being enlarged much. */
+@media (max-aspect-ratio: 1/1) {
+  .backdrop { bottom: auto; height: min(58%, 520px); -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .splash-inner { gap: 8px; padding-top: 10px; }
+  .splash-cta { gap: 4px; }
+  .splash-name { font-size: clamp(40px, 12vw, 80px); }
+}
+@media (min-aspect-ratio: 1/1) {
+  .splash-copy { grid-area: 2 / 1; justify-self: start; width: 100%; border-radius: 24px 24px 0 0; padding: 26px 30px 4px; box-shadow: none; }
+  .splash-cta { grid-area: 3 / 1; width: 100%; border-radius: 0 0 24px 24px; padding: 14px 30px 26px; margin-top: -20px; box-shadow: none; }
+  .splash-copy, .splash-cta { background: #FFFFFF; }
+  .splash .phone-card { box-shadow: none; padding: 12px 0 0; background: none; border-top: 1px solid var(--divider); border-radius: 0; }
+  .carousel-bar { position: absolute; left: 20px; bottom: 10px; z-index: 2; }
+  .splash .splash-name { white-space: nowrap; font-size: clamp(38px, 5.6vw, 80px); }
+}
+/* Past the paintings' own width, fade their edges into the page. */
+@media (min-width: 1537px) and (min-aspect-ratio: 1/1) {
+  .backdrop { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+}
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .cue span { display: none; } .cue { margin: 0 0 4px; } .cta-note { display: none; } }
+@media (min-width: 1600px) and (min-height: 900px) and (min-aspect-ratio: 1/1) { .splash .splash-name { font-size: 100px; } }
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .splash-copy { padding-top: 12px; }
+  .splash-cta { padding-bottom: 12px; }
+  .caption, .dots-row { display: none; }
+  .carousel-bar { left: auto; right: 12px; }
+  .carousel-bar { padding-left: 4px; }
 }
 
 /* ---------- Jump links: a row that sticks under the bar; a side rail on wide screens ---------- */
