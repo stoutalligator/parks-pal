@@ -18,11 +18,8 @@ TRAILS = {
     'tlingit': dict(type='outAndBack', head='Glacier Bay Lodge', miles=0.5,
         legs=[(['Tlingit Trail'], [(-135.873995, 58.454418), (-135.875321, 58.456312), (-135.879115, 58.455693), (-135.883238, 58.454996), (-135.88578, 58.454558)])]),
     # no matching line in any source
-    'bartlett-cove-loop': dict(type='mapOnly', head='Bartlett Cove Loop', pin=(-135.878, 58.4548)),
     # no matching line in any source
-    'rainforest-trail': dict(type='mapOnly', head='Rainforest Trail', pin=(-135.884, 58.455)),
     # no matching line in any source
-    'forest-loop-extension': dict(type='mapOnly', head='Bartlett River Beach Route', pin=(-135.848, 58.47)),
     # no matching line in any source
     'point-gustavus': dict(type='mapOnly', head='Point Gustavus Beach Walk', pin=(-135.918, 58.378)),
 }

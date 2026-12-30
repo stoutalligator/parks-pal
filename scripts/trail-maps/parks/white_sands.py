@@ -23,5 +23,4 @@ TRAILS = {
     # ranger-led walk with no set route
     'sunset-stroll': dict(type='mapOnly', head='Sunset Stroll meeting area (Dunes Drive)', pin=(-106.2645, 32.8105)),
     # no trail line in any source
-    'yucca-picnic': dict(type='mapOnly', head='Yucca Picnic Area', pin=(-106.258, 32.811)),
 }

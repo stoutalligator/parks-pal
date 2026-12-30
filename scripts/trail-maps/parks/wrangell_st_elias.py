@@ -23,5 +23,4 @@ TRAILS = {
     # no trail line
     'goat-trail': dict(type='mapOnly', head='Goat Trail', pin=(-142.1, 61.65)),
     # no trail line
-    'silk-stocking': dict(type='mapOnly', head='Silk Stocking Trail', pin=(-142.92, 61.433)),
 }

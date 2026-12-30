@@ -14,7 +14,7 @@ import { getParkGuide } from '@/data/parkGuides';
 import { getParkScene } from '@/data/parkImages';
 import { addDays } from '@/utils/dates';
 import { tapHaptic } from '@/utils/haptics';
-import { convertMiles, convertFeet, distanceLabel, elevationLabel } from '@/utils/units';
+import { formatDistance, formatElevation } from '@/utils/units';
 import TrailMap, { withTrailMiles } from '@/components/TrailMap';
 import ScreenHeader from '@/components/ScreenHeader';
 import ElevationProfileChart from '@/components/ElevationProfileChart';
@@ -63,7 +63,7 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
   const writtenMiles = written?.[written.length - 1]?.mile;
   const profile = trailRoute
     ? trailRoute.profile.length ? trailRoute.profile : undefined
-    : writtenMiles ? written?.map((p) => ({ ...p, mile: (p.mile / writtenMiles) * trail.miles })) : undefined;
+    : writtenMiles && trail.miles && trail.elevationGainFt ? written?.map((p) => ({ ...p, mile: (p.mile / writtenMiles) * trail.miles })) : undefined;
   const parkTrails = trails.filter((t) => t.parkId === trail.parkId);
   const parkTrips = trips
     .filter((t) => t.parkId === trail.parkId && t.tripType === 'logged' && t.days?.length)
@@ -101,9 +101,9 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
   };
 
   const stats: [string, string][] = [
-    [`${convertMiles(trail.miles, units).toFixed(1)} ${distanceLabel(units)}`, trailRoute ? ROUTE_LABEL[trailRoute.type] : 'Round trip'],
-    [`${Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} ${elevationLabel(units)}`, 'Climb'],
-    ...(detail ? [[detail.estimatedTime, 'Time'] as [string, string]] : []),
+    ...(trail.miles ? [[formatDistance(trail.miles, units), trailRoute ? ROUTE_LABEL[trailRoute.type] : 'Round trip'] as [string, string]] : []),
+    ...(trail.elevationGainFt ? [[formatElevation(trail.elevationGainFt, units), 'Climb'] as [string, string]] : []),
+    ...(detail && trail.miles ? [[detail.estimatedTime, 'Time'] as [string, string]] : []),
   ];
 
   return (
@@ -210,8 +210,7 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
                     >
                       <Text style={styles.miniName} numberOfLines={2}>{t.name}</Text>
                       <Text style={styles.miniMiles}>
-                        {convertMiles(t.miles, units).toFixed(1)} {distanceLabel(units)}
-                        {isTrailCompleted(t.id) ? ' · Hiked' : ''}
+                        {[t.miles ? formatDistance(t.miles, units) : '', isTrailCompleted(t.id) ? 'Hiked' : ''].filter(Boolean).join(' · ')}
                       </Text>
                       <InkPill label={t.difficulty} color={difficultyInk()[t.difficulty]} upper style={styles.miniPill} />
                     </Pressable>

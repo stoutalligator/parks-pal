@@ -22,7 +22,6 @@ TRAILS = {
         joins=[[(-87.20814, 41.62518), (-87.2082, 41.62266)]],
         legs=[(['osm:Dune Succession Trail', 'osm:'], [(-87.20786, 41.62275), (-87.20591, 41.62248), (-87.20471, 41.62467), (-87.20743, 41.62607), (-87.20814, 41.62518), (-87.2082, 41.62266), (-87.20786, 41.62275)])]),
     # no trail of this name
-    'inland-marsh': dict(type='mapOnly', head='Inland Marsh Trail', pin=(-87.11, 41.648)),
     # no trail line in any source searched
     'mount-baldy': dict(type='mapOnly', head='Mount Baldy Trail', pin=(-86.926, 41.708)),
 }

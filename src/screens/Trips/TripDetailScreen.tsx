@@ -9,7 +9,7 @@ import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
 import { getParkById } from '@/data/parks';
 import { getParkScene } from '@/data/parkImages';
-import { convertMiles, convertFeet, distanceLabel, elevationLabel } from '@/utils/units';
+import { convertMiles, convertFeet, distanceLabel, elevationLabel, trailFigures } from '@/utils/units';
 import { parseLocalDate, daysUntil, addDays, dayCountBetween, formatDateRange } from '@/utils/dates';
 import PrimaryButton from '@/components/PrimaryButton';
 import RecapPreview from '@/components/RecapPreview';
@@ -235,7 +235,7 @@ export default function TripDetailScreen({ route, navigation }: Props) {
         <View style={styles.trailText}>
           <Text style={styles.trailName}>{t.name}</Text>
           <Text style={styles.trailMeta}>
-            {convertMiles(t.miles, units).toFixed(1)} {distanceLabel(units)} · {Math.round(convertFeet(t.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)}
+            {trailFigures(t.miles, t.elevationGainFt, units)}
           </Text>
         </View>
         {listed ? <Text style={styles.chevron}>›</Text> : null}
@@ -403,7 +403,7 @@ export default function TripDetailScreen({ route, navigation }: Props) {
                       <View style={styles.trailText}>
                         <Text style={styles.trailName}>{t.name}</Text>
                         <Text style={styles.trailMeta}>
-                          {convertMiles(t.miles, units).toFixed(1)} {distanceLabel(units)} · {Math.round(convertFeet(t.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)} · {t.difficulty}
+                          {[trailFigures(t.miles, t.elevationGainFt, units), t.difficulty].filter(Boolean).join(' · ')}
                         </Text>
                       </View>
                       {inPlan(t.id) ? (

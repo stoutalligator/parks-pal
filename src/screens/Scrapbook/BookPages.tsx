@@ -7,7 +7,7 @@ import { ACTIVITY_PATCHES, WEATHER_PATCHES } from '@/data/patches';
 import { ANIMAL_ART } from '@/data/animalArt';
 import { PLANT_ART } from '@/data/plantArt';
 import { NOTE_LINE, NOTE_TOP, CAPTION_HEIGHT, FIELD_PADDING, FIELD_ROW, FieldRow, BookPatch, BookPhoto, Piece, Spread, Doodle } from '@/data/scrapbookPages';
-import { convertMiles, convertFeet, distanceLabel, elevationLabel } from '@/utils/units';
+import { convertMiles, convertFeet, distanceLabel, elevationLabel, formatDistance, formatElevation } from '@/utils/units';
 import { Stars } from '@/components/trips/TapedPage';
 import TrailThumb from '@/components/trips/TrailThumb';
 import { TripTrailEntry, Units, WeatherType } from '@/types';
@@ -111,7 +111,7 @@ export function Snapshot({ photo, n, captioned = true, style }: { photo: BookPho
   );
 }
 
-const distance = (t: TripTrailEntry, units: Units) => `${convertMiles(t.miles, units).toFixed(1)} ${distanceLabel(units)}`;
+const distance = (t: TripTrailEntry, units: Units) => (t.miles ? formatDistance(t.miles, units) : '');
 
 export interface Totals {
   days: number;
@@ -211,7 +211,7 @@ function PieceContent({ piece, parkId, seed, units, totals, onTrail }: PieceProp
       return (
         <View style={styles.scrawlWrap}>
           <Text {...fixed} style={styles.scrawl} numberOfLines={2}>
-            {distance(piece.trail, units)}, {Math.round(convertFeet(piece.trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)} up!
+            {[distance(piece.trail, units), piece.trail.elevationGainFt ? `${formatElevation(piece.trail.elevationGainFt, units)} up` : ''].filter(Boolean).join(', ') || 'We hiked it'}!
           </Text>
         </View>
       );

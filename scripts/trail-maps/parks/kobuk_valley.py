@@ -8,7 +8,6 @@ UNIT = 'KOVA'
 
 TRAILS = {
     # cross-country route with no trail
-    'baldwin-peninsula-route': dict(type='mapOnly', head='Baldwin Peninsula Overlook Route', pin=(-162.59, 66.898)),
     # cross-country route with no trail
     'great-dunes-route': dict(type='mapOnly', head='Great Kobuk Sand Dunes Route', pin=(-158.9, 67.05)),
     # cross-country route with no trail

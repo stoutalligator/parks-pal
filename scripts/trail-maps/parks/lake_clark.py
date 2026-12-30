@@ -20,7 +20,6 @@ TRAILS = {
     # no trail line
     'crescent-lake': dict(type='mapOnly', head='Crescent Lake Trail', pin=(-152.95, 60.39)),
     # no line in any source
-    'portage': dict(type='mapOnly', head='Portage Trail', pin=(-154.32, 60.2)),
     # beach walk with no line
     'silver-salmon-beach': dict(type='mapOnly', head='Beach Route (Silver Salmon Creek)', pin=(-152.66, 59.98)),
     # off-trail route

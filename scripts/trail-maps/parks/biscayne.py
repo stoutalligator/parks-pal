@@ -19,9 +19,7 @@ TRAILS = {
     # no trail line in any source
     'adams-key': dict(type='mapOnly', head='Adams Key Trail', pin=(-80.234, 25.398)),
     # no trail line in any source
-    'mangrove-nature': dict(type='mapOnly', head='Mangrove Nature Trail', pin=(-80.334, 25.464)),
     # no trail line in any source
-    'sands-key': dict(type='mapOnly', head='Sands Key Nature Walk', pin=(-80.185, 25.5)),
     # no trail line in any source
-    'totten-key': dict(type='mapOnly', head='Totten Key Trail', pin=(-80.255, 25.388)),
+    'elliott-key-loop': dict(type='mapOnly', head='Elliott Key campground', pin=(-80.1958, 25.4533)),
 }

@@ -34,3 +34,8 @@ export function formatDistance(miles: number, units: Units): string {
 export function formatElevation(feet: number, units: Units): string {
   return `${Math.round(convertFeet(feet, units)).toLocaleString()} ${elevationLabel(units)}`;
 }
+
+/** A trail's distance and climb, leaving out whichever has no published figure (stored as 0). */
+export function trailFigures(miles: number, feet: number, units: Units, climbWord = ''): string {
+  return [miles ? formatDistance(miles, units) : '', feet ? `${formatElevation(feet, units)}${climbWord}` : ''].filter(Boolean).join(' · ');
+}

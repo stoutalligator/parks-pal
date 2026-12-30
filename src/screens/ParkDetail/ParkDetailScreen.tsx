@@ -19,7 +19,7 @@ import { PLANT_ART } from '@/data/plantArt';
 import PaintedCard from '@/components/park/PaintedCard';
 import PressableScale from '@/components/PressableScale';
 import { bloomRange, isInBloom } from '@/utils/bloom';
-import { formatDistance, formatElevation } from '@/utils/units';
+import { trailFigures } from '@/utils/units';
 import { formatDateRange } from '@/utils/dates';
 import StampButton from '@/components/StampButton';
 import { activeTheme } from '@/theme/themeStore';
@@ -322,8 +322,7 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
               />
               <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.strip} contentContainerStyle={styles.stripContent}>
                 {parkTrails.slice(0, TRAIL_CARDS).map((trail) => {
-                  const distance = formatDistance(trail.miles, units);
-                  const gain = formatElevation(trail.elevationGainFt, units);
+                  const figures = trailFigures(trail.miles, trail.elevationGainFt, units);
                   const done = isTrailCompleted(trail.id);
                   return (
                     <SpeciesCard
@@ -331,10 +330,10 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
                       icon={<TrailSignIcon size={24} color="#FFFFFF" />}
                       tone={DIFFICULTY_TONE[trail.difficulty]}
                       name={trail.name}
-                      detail={`${distance} · ${gain}`}
+                      detail={figures}
                       tag={trail.difficulty}
                       found={done}
-                      accessibilityLabel={`${trail.name}, ${distance}, ${gain} gain, ${trail.difficulty}${done ? ', done' : ''}`}
+                      accessibilityLabel={`${trail.name}, ${figures}, ${trail.difficulty}${done ? ', done' : ''}`}
                       onPress={() => go.navigate('TrailDetail', { trailId: trail.id })}
                     />
                   );

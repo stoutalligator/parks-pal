@@ -10,9 +10,8 @@ UNIT = 'KEFJ'
 OSM = True
 
 TRAILS = {
-    'exit-glacier': dict(type='outAndBack', head='Exit Glacier Nature Center', miles=0.5,
-        joins=[[(-149.636978, 60.184689), (-149.637756, 60.183958)]],
-        legs=[(['Glacier View Trail', 'Edge of Glacier Trail', 'Exit Glacier Paved Trail'], [(-149.631323, 60.188285), (-149.63409, 60.186656), (-149.636784, 60.184986), (-149.638892, 60.18336), (-149.638418, 60.182235)])]),
+    'exit-glacier': dict(type='loop', head='Exit Glacier Nature Center', miles=1.2, src='osm',
+        legs=[(['Glacier View Loop Trail'], [(-149.631779, 60.188167), (-149.636915, 60.184717), (-149.633488, 60.184488), (-149.630972, 60.184392), (-149.628563, 60.184989), (-149.630126, 60.185912), (-149.631328, 60.187532), (-149.631779, 60.188167)])]),
     'exit-glacier-nature': dict(type='loop', head='Exit Glacier Nature Center', miles=0.5, src='osm',
         legs=[(['Glacier View Loop Trail'], [(-149.633203, 60.184474), (-149.629657, 60.184608), (-149.630219, 60.185996), (-149.631696, 60.188056)])]),
     'glacier-overlook': dict(type='outAndBack', head='Exit Glacier Nature Center', miles=1.0, src='osm',
@@ -28,5 +27,4 @@ TRAILS = {
     'coastal-tonsina': dict(type='outAndBack', head='Lowell Point Trailhead', miles=2.1,
         legs=[(['Caines Head'], [(-149.442632, 60.068141), (-149.443894, 60.064983), (-149.446095, 60.063235), (-149.446127, 60.061024), (-149.444981, 60.059026), (-149.445718, 60.056547), (-149.445234, 60.054246), (-149.445472, 60.052015), (-149.44547, 60.050787), (-149.44696, 60.050353), (-149.448734, 60.048679), (-149.445336, 60.046309), (-149.443928, 60.044653), (-149.443777, 60.044585)])]),
     # no trail line in any source searched
-    'saddle-trail': dict(type='mapOnly', head='Saddle Trail', pin=(-149.65, 60.188)),
 }

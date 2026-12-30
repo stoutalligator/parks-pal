@@ -11,6 +11,7 @@ TRAILS = {
     'storm-point': dict(type='loop', head='Storm Point Trailhead (Indian Pond)', miles=2.3, legs=[
         (['Storm Point Trail'], [(-110.32771, 44.559418), (-110.33126, 44.55413), (-110.33336, 44.54845),
                                  (-110.33727, 44.55290), (-110.33263, 44.55595), (-110.33126, 44.55413), (-110.32771, 44.559418)])]),
+    'trout-lake': dict(type='mapOnly', head='Trout Lake pullout', pin=(-110.1233, 44.9014)),
 }
 
 # ---- Added from the all-parks pass ----
@@ -29,5 +30,4 @@ TRAILS.update({
     # the boardwalks are unnamed in the source, so no single loop can be picked out
     'old-faithful': dict(type='mapOnly', head='Old Faithful', pin=(-110.8281, 44.4603)),
     # no single defined trail or destination
-    'lamar-valley': dict(type='mapOnly', head='Lamar Valley Trailhead', pin=(-110.165, 44.8675)),
 })

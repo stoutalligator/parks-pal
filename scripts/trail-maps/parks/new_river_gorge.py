@@ -21,10 +21,10 @@ TRAILS = {
     'long-point': dict(type='outAndBack', head='Long Point Trailhead (Newton Road)', miles=1.6,
         legs=[(['Long Point Trail'], [(-81.078143, 38.041732), (-81.076718, 38.043416), (-81.07571, 38.045318), (-81.074512, 38.046842), (-81.075976, 38.048657), (-81.0751, 38.050659), (-81.075538, 38.052476), (-81.077004, 38.053711), (-81.076257, 38.055673), (-81.076562, 38.05753), (-81.077318, 38.05948), (-81.077409, 38.059659)])]),
     # no trail line under this name
-    'fern-creek': dict(type='mapOnly', head='Fern Creek Trail', pin=(-81.07, 38.063)),
     # no matching hiking line
-    'cunard-arrowhead': dict(type='mapOnly', head='Cunard-Arrowhead Trail', pin=(-81.05, 38.0)),
     # renamed Rend Trail
     'thurmond-minden': dict(type='outAndBack', head='Minden Trailhead', miles=3.4,
         legs=[(['Rend Trail'], [(-81.108976, 37.975773), (-81.079396, 37.951726), (-81.087803, 37.94358)])]),
+    'craig-branch': dict(type='outAndBack', head='Craig Branch trailhead', miles=2.4,
+        legs=[(['Craig Branch Trail'], [(-81.041404, 38.045684), (-81.067556, 38.041577)])]),
 }

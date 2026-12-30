@@ -9,8 +9,8 @@ MOWICH = (-121.86329, 46.93376)
 TRAILS = {
     'skyline': dict(type='loop', head='Paradise', miles=5.5, legs=[
         (['Skyline', 'High Skyline', 'Skyline Spur'], [PARADISE, (-121.72899, 46.80245), (-121.72273, 46.79891), (-121.71941, 46.79017), PARADISE])]),
-    'tolmie-peak': dict(type='outAndBack', head='Mowich Lake', miles=3.25, legs=[
-        (['Mowich Access', 'Wonderland', 'Tolmie Peak'], [MOWICH, (-121.86818, 46.95064), (-121.88097, 46.95736)])]),
+    'tolmie-peak': dict(type='outAndBack', head='Mowich Lake', miles=3.25, src='osm', legs=[
+        (['*'], [MOWICH, (-121.86818, 46.95064), (-121.88097, 46.95736)])]),
     'comet-falls': dict(type='outAndBack', head='Comet Falls Trailhead', miles=1.9, legs=[
         (['Comet Falls-Van Trump'], [(-121.78346, 46.77873), (-121.77627, 46.79652)])]),
     'trail-of-shadows': dict(type='loop', head='Longmire', miles=0.7, legs=[

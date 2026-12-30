@@ -80,8 +80,8 @@ export default function TrailMapScreen({ route, navigation }: Props) {
         { label: 'To go', value: formatDistance(Math.max(0, miles - mile), userProfile.units) },
       ]
     : [
-        { label: 'Distance', value: formatDistance(miles, userProfile.units) },
-        { label: 'Climb', value: formatElevation(trail.elevationGainFt, userProfile.units) },
+        ...(miles ? [{ label: 'Distance', value: formatDistance(miles, userProfile.units) }] : []),
+        ...(trail.elevationGainFt ? [{ label: 'Climb', value: formatElevation(trail.elevationGainFt, userProfile.units) }] : []),
       ];
 
   return (

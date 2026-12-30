@@ -24,5 +24,4 @@ TRAILS = {
     'windigo-nature': dict(type='loop', head='Windigo dock', miles=1.2, src='nps',
         legs=[(['Windigo Nature Trail'], [(-89.157598, 47.911971), (-89.154989, 47.912923), (-89.153405, 47.913106), (-89.154126, 47.911367), (-89.153736, 47.909351), (-89.156698, 47.908724), (-89.159364, 47.908568), (-89.159739, 47.908815)])]),
     # no line of this name
-    'scoville-point': dict(type='mapOnly', head='Scoville Point Trail', pin=(-88.47, 48.153)),
 }

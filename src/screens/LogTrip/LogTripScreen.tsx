@@ -33,7 +33,7 @@ import PhotoCaptionSheet from '@/components/PhotoCaptionSheet';
 import { preparePhoto } from '@/lib/photos';
 import TripTicket, { TripSheets, PillSwitch } from './TripTicket';
 import { showToast } from '@/components/Toast';
-import { convertMiles, convertFeet, toMiles, toFeet, distanceLabel, elevationLabel } from '@/utils/units';
+import { convertMiles, convertFeet, toMiles, toFeet, distanceLabel, elevationLabel, trailFigures } from '@/utils/units';
 import { formatDateRange, addDays, dayCountBetween, parseLocalDate, todayDateString } from '@/utils/dates';
 import { successHaptic, selectHaptic } from '@/utils/haptics';
 import { MONTH_ABBR, isInBloom } from '@/utils/bloom';
@@ -930,7 +930,7 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
                       <View style={styles.trailCardText}>
                         <Text style={styles.trailCardName}>{trail.name}</Text>
                         <Text style={styles.trailChipMeta}>
-                          {convertMiles(trail.miles, units).toFixed(1)} {distanceLabel(units)} · {Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)}
+                          {trailFigures(trail.miles, trail.elevationGainFt, units)}
                         </Text>
                       </View>
                       <View style={[styles.pickDot, active && styles.pickDotOn]}>
@@ -1023,7 +1023,7 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
                             <View style={styles.trailSummaryText}>
                               <Text style={styles.trailSummaryName}>{entry.name}</Text>
                               <Text style={styles.trailSummaryMeta}>
-                                {convertMiles(entry.miles, units).toFixed(1)} {distanceLabel(units)} · {Math.round(convertFeet(entry.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)} gain
+                                {trailFigures(entry.miles, entry.elevationGainFt, units, ' gain')}
                               </Text>
                             </View>
                             <Text style={styles.trailSummaryEdit}>Edit</Text>

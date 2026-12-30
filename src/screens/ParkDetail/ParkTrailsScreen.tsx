@@ -11,7 +11,7 @@ import { colors, spacing, radius, shadows, typography } from '@/theme';
 import { Trail, TrailDifficulty, Units } from '@/types';
 import ScreenHeader from '@/components/ScreenHeader';
 import { alertsForTrail } from '@/data/npsAlerts';
-import { convertMiles, convertFeet, distanceLabel, elevationLabel } from '@/utils/units';
+import { formatDistance, formatElevation } from '@/utils/units';
 import StampButton from '@/components/StampButton';
 import Paper from '@/components/Paper';
 
@@ -41,8 +41,8 @@ function TrailListCard({ trail, completed, units, hasAlert, onToggleCompleted, o
       </View>
       <Text style={styles.itemDescription}>{trail.description}</Text>
       <View style={styles.itemMetaRow}>
-        <Text style={styles.itemMeta}>{convertMiles(trail.miles, units).toFixed(1)} {distanceLabel(units)}</Text>
-        <Text style={styles.itemMeta}>{Math.round(convertFeet(trail.elevationGainFt, units)).toLocaleString()} {elevationLabel(units)} gain</Text>
+        {!!trail.miles && <Text style={styles.itemMeta}>{formatDistance(trail.miles, units)}</Text>}
+        {!!trail.elevationGainFt && <Text style={styles.itemMeta}>{formatElevation(trail.elevationGainFt, units)} gain</Text>}
         <InkPill label={trail.difficulty} color={difficultyInk()[trail.difficulty]} upper />
         {hasAlert && (
           <InkPill label="NPS alert" color={colors.orangeDark} upper />
