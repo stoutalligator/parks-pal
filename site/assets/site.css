@@ -1,8 +1,8 @@
 /* Shared look for parks-pal.com: the app's Classic Forest theme. */
-@font-face { font-family: 'Zilla Slab'; font-weight: 700; font-display: swap; src: url('/assets/fonts/ZillaSlab_700Bold.ttf') format('truetype'); }
-@font-face { font-family: 'Source Sans 3'; font-weight: 400; font-display: swap; src: url('/assets/fonts/SourceSans3_400Regular.ttf') format('truetype'); }
-@font-face { font-family: 'Source Sans 3'; font-weight: 600; font-display: swap; src: url('/assets/fonts/SourceSans3_600SemiBold.ttf') format('truetype'); }
-@font-face { font-family: 'Source Sans 3'; font-weight: 700; font-display: swap; src: url('/assets/fonts/SourceSans3_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Zilla Slab'; font-weight: 700; font-display: swap; src: url('/assets/fonts/ZillaSlab_700Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; font-display: swap; src: url('/assets/fonts/SourceSans3_400Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 600; font-display: swap; src: url('/assets/fonts/SourceSans3_600SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 700; font-display: swap; src: url('/assets/fonts/SourceSans3_700Bold.woff2') format('woff2'); }
 
 :root {
   color-scheme: light;

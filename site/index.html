@@ -26,7 +26,7 @@
 
 <link rel="icon" type="image/png" href="/app/img/favicon.png">
 <link rel="apple-touch-icon" href="/app/img/apple-touch-icon.png">
-<link rel="preload" as="image" href="/app/img/hero-yosemite-1536.webp" imagesrcset="/app/img/hero-yosemite-960.webp 960w, /app/img/hero-yosemite-1536.webp 1536w" imagesizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw">
+<link rel="preload" as="image" href="/app/img/hero-yosemite-1536.webp" imagesrcset="/app/img/hero-yosemite-960.webp 960w, /app/img/hero-yosemite-1536.webp 1536w" imagesizes="(max-aspect-ratio: 1/1) 170vw, 100vw">
 <link rel="preload" as="image" href="/app/img/moose-scene-720.webp" imagesrcset="/app/img/moose-scene-720.webp 720w, /app/img/moose-scene-1024.webp 1024w" imagesizes="(min-aspect-ratio: 1/1) 460px, 78vw">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/home.css">
@@ -41,7 +41,7 @@
     document.documentElement.setAttribute('data-platform', p);
   })();
 </script>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js"); addEventListener("load", function () { document.documentElement.classList.add("loaded") })</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -94,12 +94,12 @@
 
 <section class="splash">
   <div class="backdrop">
-    <figure class="slide on" data-park="Yosemite"><img src="/app/img/hero-yosemite-1536.webp" srcset="/app/img/hero-yosemite-960.webp 960w, /app/img/hero-yosemite-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Yosemite National Park from the Parks Pal app." fetchpriority="high"></figure>
-    <figure class="slide" data-park="Denali" aria-hidden="true"><img data-src="/app/img/hero-denali-1536.webp" data-srcset="/app/img/hero-denali-960.webp 960w, /app/img/hero-denali-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Denali National Park from the Parks Pal app." decoding="async"></figure>
-    <figure class="slide" data-park="Arches" aria-hidden="true"><img data-src="/app/img/hero-arches-1536.webp" data-srcset="/app/img/hero-arches-960.webp 960w, /app/img/hero-arches-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Arches National Park from the Parks Pal app." decoding="async"></figure>
-    <figure class="slide" data-park="Redwood" aria-hidden="true"><img data-src="/app/img/hero-redwood-1536.webp" data-srcset="/app/img/hero-redwood-960.webp 960w, /app/img/hero-redwood-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Redwood National Park from the Parks Pal app." decoding="async"></figure>
-    <figure class="slide" data-park="Yellowstone" aria-hidden="true"><img data-src="/app/img/hero-yellowstone-1536.webp" data-srcset="/app/img/hero-yellowstone-960.webp 960w, /app/img/hero-yellowstone-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Yellowstone National Park from the Parks Pal app." decoding="async"></figure>
-    <figure class="slide" data-park="Acadia" aria-hidden="true"><img data-src="/app/img/hero-acadia-1536.webp" data-srcset="/app/img/hero-acadia-960.webp 960w, /app/img/hero-acadia-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, (min-width: 1536px) 1536px, 100vw" width="1536" height="1024" alt="A painting of Acadia National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide on" data-park="Yosemite"><img src="/app/img/hero-yosemite-1536.webp" style="--x:4%;--y:25%" srcset="/app/img/hero-yosemite-960.webp 960w, /app/img/hero-yosemite-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, 100vw" width="1536" height="1024" alt="A painting of Yosemite National Park from the Parks Pal app." fetchpriority="high"></figure>
+    <figure class="slide" data-park="Denali" aria-hidden="true"><img data-src="/app/img/hero-denali-1536.webp" style="--x:52%;--y:40%" data-srcset="/app/img/hero-denali-960.webp 960w, /app/img/hero-denali-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, 100vw" width="1536" height="1024" alt="A painting of Denali National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Arches" aria-hidden="true"><img data-src="/app/img/hero-arches-1536.webp" style="--x:8%;--y:30%" data-srcset="/app/img/hero-arches-960.webp 960w, /app/img/hero-arches-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, 100vw" width="1536" height="1024" alt="A painting of Arches National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Redwood" aria-hidden="true"><img data-src="/app/img/hero-redwood-1536.webp" style="--x:32%;--y:55%" data-srcset="/app/img/hero-redwood-960.webp 960w, /app/img/hero-redwood-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, 100vw" width="1536" height="1024" alt="A painting of Redwood National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Yellowstone" aria-hidden="true"><img data-src="/app/img/hero-yellowstone-1536.webp" style="--x:62%;--y:55%" data-srcset="/app/img/hero-yellowstone-960.webp 960w, /app/img/hero-yellowstone-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, 100vw" width="1536" height="1024" alt="A painting of Yellowstone National Park from the Parks Pal app." decoding="async"></figure>
+    <figure class="slide" data-park="Acadia" aria-hidden="true"><img data-src="/app/img/hero-acadia-1536.webp" style="--x:78%;--y:38%" data-srcset="/app/img/hero-acadia-960.webp 960w, /app/img/hero-acadia-1536.webp 1536w" sizes="(max-aspect-ratio: 1/1) 170vw, 100vw" width="1536" height="1024" alt="A painting of Acadia National Park from the Parks Pal app." decoding="async"></figure>
   </div>
   <div class="splash-inner">
     <div class="splash-copy">

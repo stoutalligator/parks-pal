@@ -143,7 +143,8 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; schedule(); }, { threshold: 0.3 }).observe(hero);
     }
-    setRunning(running);
+    if (document.readyState === 'complete') setRunning(running);
+    else window.addEventListener('load', function () { setRunning(running); });
   })();
 
   // ---------- Badges ----------
