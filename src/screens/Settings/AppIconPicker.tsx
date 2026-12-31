@@ -8,10 +8,10 @@ import PressableScale from '@/components/PressableScale';
 
 // Names match the alternate icons in app.json; null is the app's default icon.
 const ICONS: { name: string | null; label: string; source: number }[] = [
-  { name: null, label: 'Evening trail', source: require('@/assets/app-icons/evening-trail.png') },
-  { name: 'DayTrail', label: 'Day trail', source: require('@/assets/app-icons/day-trail.png') },
-  { name: 'Forest', label: 'Forest', source: require('@/assets/app-icons/forest.png') },
-  { name: 'NightCamp', label: 'Night camp', source: require('@/assets/app-icons/night-camp.png') },
+  { name: null, label: 'Mountain lake', source: require('@/assets/app-icons/evening-trail.png') },
+  { name: 'DayTrail', label: 'Red rock arch', source: require('@/assets/app-icons/day-trail.png') },
+  { name: 'Forest', label: 'Lake at night', source: require('@/assets/app-icons/forest.png') },
+  { name: 'NightCamp', label: 'Arch at night', source: require('@/assets/app-icons/night-camp.png') },
 ];
 
 export default function AppIconPicker() {
