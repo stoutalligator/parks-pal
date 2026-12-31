@@ -11,7 +11,7 @@ import { Trip, TrailLine, ContentReportReason } from '@/types';
 import ParkMap from '@/components/ParkMap';
 import ParkMapFull from '@/components/ParkMapFull';
 import { useParkMap } from '@/data/parkMaps';
-import { SHAPE_LABEL, fetchParkLines, formatMinutes } from '@/data/parkTrails';
+import { SHAPE_LABEL, fetchParkLines, formatMinutes, placeAt, useTrailProfile } from '@/data/parkTrails';
 import { alertsForTrail } from '@/data/npsAlerts';
 import { getParkGuide } from '@/data/parkGuides';
 import { getParkScene } from '@/data/parkImages';
@@ -57,6 +57,9 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
     };
   }, [lineParkId]);
   const map = useParkMap(lineParkId);
+  const measured = useTrailProfile(lineParkId, trailId);
+  // Where the finger is on the chart, shown as a dot on the map above it.
+  const [scrub, setScrub] = useState<{ trailId: string; mile: number }>();
 
   if (!trail) {
     return (
@@ -80,6 +83,11 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
     .sort((a, b) => b.startDate.localeCompare(a.startDate));
   const ink = difficultyInk()[trail.difficulty];
   const line = lines[trail.id];
+  const mile = scrub?.trailId === trail.id ? scrub.mile : undefined;
+  const openMap = () => {
+    setPicked(trail.id);
+    setFull(true);
+  };
   const onMap = parkTrails.find((t) => t.id === picked) ?? trail;
   const markToday = () => markTrailCompleted(trail.id, trail.parkId, trail.name);
 
@@ -136,20 +144,21 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
 
             {line && (
               <View style={styles.mapCard}>
-                <ParkMap lines={{ [trail.id]: line }} selectedId={trail.id} height={260} map={map} />
-                <Pressable
-                  style={styles.mapExpand}
-                  onPress={() => {
-                    setPicked(trail.id);
-                    setFull(true);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityLabel="Full screen map"
-                >
+                <ParkMap lines={{ [trail.id]: line }} selectedId={trail.id} height={260} map={map} inset={{ bottom: 40 }} marker={measured && mile !== undefined ? placeAt(measured, mile) : undefined} />
+                {/* The whole little map opens the big one. */}
+                <Pressable style={StyleSheet.absoluteFill} onPress={openMap} accessibilityRole="button" accessibilityLabel="Full screen map" />
+                <View style={styles.mapExpand} pointerEvents="none">
                   <Svg width={18} height={18} viewBox="0 0 24 24">
                     <Path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke={colors.textPrimary} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
                   </Svg>
-                </Pressable>
+                </View>
+              </View>
+            )}
+
+            {measured && (
+              <View style={styles.stretch}>
+                <ElevationProfileChart key={trail.id} profile={measured} units={units} mile={mile} onScrub={(at) => setScrub({ trailId: trail.id, mile: at })} />
+                {trail.shape === 'outAndBack' && <Text style={styles.wayOut}>The way out; you come back the same way.</Text>}
               </View>
             )}
 
@@ -182,7 +191,7 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
         </View>
 
         <View style={styles.below}>
-          {profile && <ElevationProfileChart key={trail.id} profile={profile} units={units} />}
+          {!measured && profile && <ElevationProfileChart key={trail.id} profile={profile} units={units} />}
 
           {!!trail.notice && (
             <View style={[styles.notes, styles.note]}>
@@ -267,6 +276,8 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
 
       <ParkMapFull
         visible={full}
+        parkId={trail.parkId}
+        units={units}
         onClose={() => setFull(false)}
         lines={lines}
         selectedId={onMap.id}
@@ -322,6 +333,7 @@ const styles = StyleSheet.create({
   round: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.md },
   flex: { flex: 1 },
   stretch: { alignSelf: 'stretch' },
+  wayOut: { ...typography.caption, color: colors.textMuted, textAlign: 'center', marginTop: 4 },
   mapCard: { alignSelf: 'stretch', borderRadius: radius.lg, overflow: 'hidden' },
   mapExpand: { position: 'absolute', right: spacing.sm, bottom: spacing.sm, width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.md },
 

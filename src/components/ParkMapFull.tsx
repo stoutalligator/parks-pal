@@ -1,15 +1,20 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import ParkMap from '@/components/ParkMap';
+import ElevationProfileChart from '@/components/ElevationProfileChart';
+import { placeAt, useTrailProfile } from '@/data/parkTrails';
+import { Units } from '@/types';
 import { colors, radius, shadows, spacing, typography } from '@/theme';
 
-type MapProps = Omit<React.ComponentProps<typeof ParkMap>, 'height' | 'zoomable' | 'inset' | 'controlsBottom' | 'labels'>;
+type MapProps = Omit<React.ComponentProps<typeof ParkMap>, 'height' | 'zoomable' | 'inset' | 'controlsBottom' | 'labels' | 'marker'>;
 
 interface Props extends MapProps {
   visible: boolean;
+  parkId: string;
+  units: Units;
   /** Which area button is lit. */
   area?: string | null;
   onClose: () => void;
@@ -20,13 +25,17 @@ interface Props extends MapProps {
   trail?: { name: string; meta: string; onOpen: () => void };
 }
 
-export default function ParkMapFull({ visible, onClose, area, areas, onArea, trail, ...map }: Props) {
+export default function ParkMapFull({ visible, parkId, units, onClose, area, areas, onArea, trail, ...map }: Props) {
   const insets = useSafeAreaInsets();
-  const sheet = trail ? 84 + insets.bottom : insets.bottom;
+  const profile = useTrailProfile(parkId, trail ? map.selectedId : undefined);
+  // Where the finger is on the chart; forgotten when another trail is picked.
+  const [mile, setMile] = useState<number>();
+  useEffect(() => setMile(undefined), [map.selectedId, visible]);
+  const sheet = trail ? (profile ? 214 : 84) + insets.bottom : insets.bottom;
   return (
     <Modal visible={visible} animationType="fade" onRequestClose={onClose}>
       <GestureHandlerRootView style={styles.flex}>
-        <ParkMap {...map} zoomable inset={{ top: insets.top + 100, bottom: sheet }} controlsBottom={sheet} />
+        <ParkMap {...map} marker={profile && mile !== undefined ? placeAt(profile, mile) : undefined} zoomable inset={{ top: insets.top + 100, bottom: sheet }} controlsBottom={sheet} />
         <Pressable style={[styles.close, { top: insets.top + spacing.sm }]} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close map">
           <Svg width={18} height={18} viewBox="0 0 24 24">
             <Path d="M5 5l14 14M19 5L5 19" stroke={colors.textPrimary} strokeWidth={2.6} strokeLinecap="round" />
@@ -46,6 +55,7 @@ export default function ParkMapFull({ visible, onClose, area, areas, onArea, tra
         )}
         {trail && (
           <View style={[styles.sheet, { bottom: insets.bottom + spacing.sm }]}>
+            <View style={styles.head}>
             <View style={styles.flex}>
               <Text style={styles.name} numberOfLines={1}>{trail.name}</Text>
               <Text style={styles.meta} numberOfLines={1}>{trail.meta}</Text>
@@ -53,6 +63,8 @@ export default function ParkMapFull({ visible, onClose, area, areas, onArea, tra
             <Pressable style={styles.open} onPress={trail.onOpen} accessibilityRole="button">
               <Text style={styles.openText}>Details</Text>
             </Pressable>
+            </View>
+            {profile && <ElevationProfileChart key={map.selectedId} profile={profile} units={units} mile={mile} onScrub={setMile} compact />}
           </View>
         )}
       </GestureHandlerRootView>
@@ -69,7 +81,8 @@ const styles = StyleSheet.create({
   areaOn: { backgroundColor: colors.primary },
   areaText: { ...typography.labelSemiBold, color: colors.textPrimary },
   areaTextOn: { color: colors.onPrimary },
-  sheet: { position: 'absolute', left: spacing.md, right: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, ...shadows.md },
+  head: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  sheet: { position: 'absolute', left: spacing.md, right: spacing.md, gap: spacing.sm, backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, ...shadows.md },
   name: { ...typography.labelBold, color: colors.textPrimary },
   meta: { ...typography.caption, color: colors.textSecondary },
   open: { backgroundColor: colors.primary, borderRadius: radius.full, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },

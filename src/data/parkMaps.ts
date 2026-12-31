@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import { supabaseUrl } from '@/lib/supabase';
-import { fetchParkLines, saveParkLines } from '@/data/parkTrails';
+import { fetchParkLines, saveParkLines, saveParkProfiles } from '@/data/parkTrails';
 
 /** A park's map as web map tiles in storage (scripts/nps-trails/tiles.py). */
 export interface ParkTiles {
@@ -91,6 +91,7 @@ async function download(map: ParkTiles, onProgress: (share: number) => void) {
   const lines = await fetchParkLines(map.parkId);
   if (!lines) throw new Error('No trail lines');
   await saveParkLines(map.parkId, lines);
+  await saveParkProfiles(map.parkId);
   // Written last: a download is only used once it is whole.
   const { have, folder: _, parkId, minZoom, maxZoom, ...manifest } = map;
   await FileSystem.writeAsStringAsync(`${folder}manifest.json`, JSON.stringify(manifest));

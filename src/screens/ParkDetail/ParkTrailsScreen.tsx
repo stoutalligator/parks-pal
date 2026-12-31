@@ -270,6 +270,8 @@ export default function ParkTrailsScreen({ route, navigation }: Props) {
       </TouchableOpacity>
       <ParkMapFull
         visible={full}
+        parkId={parkId}
+        units={units}
         onClose={() => {
           setFull(false);
           setSelectedId(undefined);

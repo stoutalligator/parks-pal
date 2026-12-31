@@ -221,6 +221,12 @@ export interface ElevationPoint {
   label?: string;
 }
 
+/** A height along a trail's mapped line, with where it is. */
+export interface TrailPoint extends ElevationPoint {
+  lon: number;
+  lat: number;
+}
+
 export interface TrailDetail {
   id: string;
   estimatedTime: string;

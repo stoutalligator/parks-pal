@@ -14,10 +14,13 @@ interface Props {
   mile?: number;
   /** Just the line, shaded as far as the handle, for a parent that shows the numbers itself. */
   bare?: boolean;
+  /** Shorter and without the hint, for a card over a map. */
+  compact?: boolean;
 }
 
 const CHART_HEIGHT = 140;
 const BARE_HEIGHT = 108;
+const COMPACT_HEIGHT = 84;
 const TOP_PAD = 16;
 const BOTTOM_PAD = 8;
 
@@ -39,10 +42,10 @@ export function interpolateElevation(profile: ElevationPoint[], mile: number): {
   return last;
 }
 
-export default function ElevationProfileChart({ profile, units, onScrub, mile, bare }: Props) {
-  const height = bare ? BARE_HEIGHT : CHART_HEIGHT;
-  // Room at both ends so the handle isn't cut off when there's no box around the chart.
-  const side = bare ? spacing.sm : 0;
+export default function ElevationProfileChart({ profile, units, onScrub, mile, bare, compact }: Props) {
+  const height = compact ? COMPACT_HEIGHT : bare ? BARE_HEIGHT : CHART_HEIGHT;
+  // Room at both ends so the handle isn't cut off.
+  const side = spacing.sm;
   const [width, setWidth] = useState(0);
   const [dragMile, setDragMile] = useState<number | null>(null);
   const widthRef = useRef(0);
@@ -55,8 +58,10 @@ export default function ElevationProfileChart({ profile, units, onScrub, mile, b
   maxMileRef.current = maxMile;
   const elevations = profile.map((p) => p.elevationFt);
   const maxElevation = Math.max(...elevations);
-  const minElevation = Math.min(...elevations, 0);
-  const elevationRange = Math.max(maxElevation - minElevation, 1);
+  const lowest = Math.min(...elevations);
+  // From the trail's own low point, not sea level; a near-level trail still looks level.
+  const elevationRange = Math.max((maxElevation - lowest) * 1.15, 120);
+  const minElevation = lowest - elevationRange * 0.1;
 
   const toX = (mile: number) => (width <= 0 ? 0 : side + (mile / maxMile) * (width - side * 2));
   const toY = (elevationFt: number) =>
@@ -73,6 +78,8 @@ export default function ElevationProfileChart({ profile, units, onScrub, mile, b
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
+      // A scrolling screen around the chart doesn't take the finger back mid-scrub.
+      onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (e) => updateFromTouch(e.nativeEvent.locationX),
       onPanResponderMove: (e) => updateFromTouch(e.nativeEvent.locationX),
       onPanResponderRelease: () => {},
@@ -129,7 +136,7 @@ export default function ElevationProfileChart({ profile, units, onScrub, mile, b
           </Svg>
         )}
       </View>
-      {bare ? null : <Text style={styles.dragHint}>Drag along the trail to explore elevation</Text>}
+      {bare || compact ? null : <Text style={styles.dragHint}>Drag along the trail to explore elevation</Text>}
     </View>
   );
 }

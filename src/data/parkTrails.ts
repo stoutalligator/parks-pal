@@ -1,7 +1,8 @@
+import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
-import { supabase } from '@/lib/supabase';
-import { Trail, TrailDifficulty, TrailLine, TrailShape } from '@/types';
+import { supabase, supabaseUrl } from '@/lib/supabase';
+import { Trail, TrailDifficulty, TrailLine, TrailPoint, TrailShape } from '@/types';
 
 interface ParkTrailRow {
   id: string;
@@ -72,6 +73,56 @@ export async function saveParkLines(parkId: string, lines: Record<string, TrailL
 async function savedParkLines(parkId: string): Promise<Record<string, TrailLine> | null> {
   if (Platform.OS === 'web') return null;
   return FileSystem.readAsStringAsync(linesFile(parkId)).then(JSON.parse, () => null);
+}
+
+/** Each trail's heights along its line, as stored: [mile, feet, longitude, latitude]. */
+type ParkProfiles = Record<string, [number, number, number, number][]>;
+
+const profileCache = new Map<string, ParkProfiles>();
+const profilesFile = (parkId: string) => `${FileSystem.documentDirectory}park-maps/${parkId}/profiles.json`;
+
+async function fetchParkProfiles(parkId: string): Promise<ParkProfiles | null> {
+  const cached = profileCache.get(parkId);
+  if (cached) return cached;
+  let found: ParkProfiles | null = null;
+  try {
+    // Made by scripts/nps-trails/profiles.py, stored beside the park's map squares.
+    const response = await fetch(`${supabaseUrl}/storage/v1/object/public/park-maps/${parkId}/profiles.json`);
+    if (response.ok) found = await response.json();
+  } catch {
+    if (Platform.OS !== 'web') found = await FileSystem.readAsStringAsync(profilesFile(parkId)).then(JSON.parse, () => null);
+  }
+  if (found) profileCache.set(parkId, found);
+  return found;
+}
+
+/** Kept with a downloaded park map. */
+export async function saveParkProfiles(parkId: string) {
+  const profiles = await fetchParkProfiles(parkId);
+  if (profiles) await FileSystem.writeAsStringAsync(profilesFile(parkId), JSON.stringify(profiles));
+}
+
+/** A trail's heights in walking order; an out-and-back covers the way out. */
+export function useTrailProfile(parkId: string | undefined, trailId: string | undefined): TrailPoint[] | undefined {
+  const [loaded, setLoaded] = useState<{ parkId: string; profiles: ParkProfiles }>();
+  useEffect(() => {
+    let cancelled = false;
+    if (parkId) fetchParkProfiles(parkId).then((profiles) => !cancelled && profiles && setLoaded({ parkId, profiles }));
+    return () => {
+      cancelled = true;
+    };
+  }, [parkId]);
+  const points = loaded && loaded.parkId === parkId && trailId ? loaded.profiles[trailId] : undefined;
+  return points?.map(([mile, elevationFt, lon, lat]) => ({ mile, elevationFt, lon, lat }));
+}
+
+/** Where on the ground a mile along the profile is. */
+export function placeAt(profile: TrailPoint[], mile: number): [number, number] {
+  const next = profile.findIndex((p) => p.mile >= mile);
+  const b = profile[next < 0 ? profile.length - 1 : next];
+  const a = profile[Math.max((next < 0 ? profile.length : next) - 1, 0)];
+  const t = b.mile === a.mile ? 1 : Math.min(Math.max((mile - a.mile) / (b.mile - a.mile), 0), 1);
+  return [a.lon + (b.lon - a.lon) * t, a.lat + (b.lat - a.lat) * t];
 }
 
 /** How many people have logged each trail. Empty when it can't be read; the default order then stands. */
