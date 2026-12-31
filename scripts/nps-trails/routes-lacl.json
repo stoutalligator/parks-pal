@@ -1,0 +1,98 @@
+[
+ {
+  "t": "Tanalian Falls",
+  "s": "out",
+  "via": [
+   [
+    60.1971,
+    -154.3127
+   ],
+   [
+    60.18408,
+    -154.268
+   ]
+  ],
+  "area": "Port Alsworth",
+  "also": [
+   "Connector trail",
+   "Kontrashibuna Lake trail",
+   "Trapper Turn",
+   "Visitor's Center - Tanalian Falls",
+   "Tanalian Mountain",
+   "Tanalian Falls"
+  ]
+ },
+ {
+  "t": "Kontrashibuna Lake",
+  "s": "out",
+  "via": [
+   [
+    60.1971,
+    -154.3127
+   ],
+   "end:Kontrashibuna Lake trail"
+  ],
+  "area": "Port Alsworth",
+  "also": [
+   "Connector trail",
+   "Kontrashibuna Lake trail",
+   "Trapper Turn",
+   "Visitor's Center - Tanalian Falls",
+   "Tanalian Mountain",
+   "Tanalian Falls"
+  ]
+ },
+ {
+  "t": "Tanalian Mountain",
+  "s": "out",
+  "via": [
+   [
+    60.1971,
+    -154.3127
+   ],
+   "end:Tanalian Mountain"
+  ],
+  "area": "Port Alsworth",
+  "also": [
+   "Connector trail",
+   "Kontrashibuna Lake trail",
+   "Trapper Turn",
+   "Visitor's Center - Tanalian Falls",
+   "Tanalian Mountain",
+   "Tanalian Falls"
+  ]
+ },
+ {
+  "t": "Beaver Pond Trail",
+  "s": "out",
+  "via": [
+   [
+    60.19706,
+    -154.31243
+   ],
+   [
+    60.18936,
+    -154.27347
+   ]
+  ],
+  "area": "Port Alsworth",
+  "also": [
+   "Beaver Pond Trail"
+  ],
+  "start": "Port Alsworth end of the Beaver Pond Trail",
+  "end": "junction with the Tanalian Falls Trail",
+  "source": "NPS Lake Clark day hikes page and the USGS Beaver Pond Trail line"
+ },
+ {
+  "t": "Portage Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Portage Creek"
+  ],
+  "area": "Port Alsworth",
+  "start": "Lake Clark shore by the Joe Thompson cabin",
+  "end": "tundra at the end of the maintained trail",
+  "source": "NPS Lake Clark day hikes page (3.25 mi from the shore); OSM path Portage Creek",
+  "npsOneWay": true
+ }
+]

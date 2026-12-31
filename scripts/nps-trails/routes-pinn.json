@@ -1,0 +1,338 @@
+[
+ {
+  "t": "Campground to Bear Gulch Day Use",
+  "s": "one",
+  "via": [
+   [
+    36.4877,
+    -121.1517
+   ],
+   [
+    36.4813,
+    -121.1814
+   ]
+  ],
+  "area": "East side",
+  "also": [
+   "Bench Trail",
+   "Bear Gulch Trail"
+  ],
+  "start": "Bench Trail end by Pinnacles Campground",
+  "end": "Bear Gulch Day Use Area",
+  "source": "NPS trails page: 2.3 miles one way along Bear and Chalone Creeks"
+ },
+ {
+  "t": "Campground to Balconies Cave",
+  "s": "out",
+  "via": [
+   [
+    36.4929,
+    -121.1447
+   ],
+   [
+    36.49997,
+    -121.20116
+   ]
+  ],
+  "area": "East side",
+  "also": [
+   "Balconies Caves Trail",
+   "Balconies Cliffs Trail",
+   "Balconies Trail",
+   "Bear Gulch Cave Trail",
+   "Bear Gulch Trail",
+   "Bench Trail",
+   "Blue Oak Trail",
+   "Chalone Peak Trail",
+   "Citadel Climber's Access Trail",
+   "Condor Gulch Trail",
+   "High Peaks Trail",
+   "Jawbone Trail",
+   "Juniper Canyon Trail",
+   "Moses Spring Trail",
+   "North Chalone Peak Trail",
+   "North Wilderness Trail",
+   "Old Pinnacles Trail",
+   "Rim Trail",
+   "South Chalone Peak Trail",
+   "South Wilderness Trail",
+   "State Route 146",
+   "Tunnel Trail"
+  ]
+ },
+ {
+  "t": "Moses Spring to Rim Trail Loop",
+  "s": "loop",
+  "via": [
+   [
+    36.4814,
+    -121.1814
+   ],
+   [
+    36.4785,
+    -121.1836
+   ],
+   [
+    36.4729,
+    -121.1869
+   ],
+   [
+    36.4772,
+    -121.1872
+   ],
+   [
+    36.4785,
+    -121.1836
+   ],
+   [
+    36.4814,
+    -121.1814
+   ]
+  ],
+  "area": "Bear Gulch",
+  "also": [
+   "Moses Spring Trail",
+   "Rim Trail",
+   "High Peaks Trail",
+   "Pinnacles Road"
+  ],
+  "start": "Bear Gulch Day Use Area",
+  "end": "Same place",
+  "source": "NPS trails page: from Bear Gulch Day Use Area"
+ },
+ {
+  "t": "Condor Gulch to High Peaks Loop",
+  "s": "loop",
+  "via": [
+   [
+    36.4814,
+    -121.1814
+   ],
+   [
+    36.4899,
+    -121.1913
+   ],
+   [
+    36.4815,
+    -121.1993
+   ],
+   [
+    36.4785,
+    -121.1836
+   ],
+   [
+    36.4814,
+    -121.1814
+   ]
+  ],
+  "area": "Bear Gulch",
+  "also": [
+   "Condor Gulch Trail",
+   "High Peaks Trail",
+   "Pinnacles Road",
+   "Moses Spring Trail"
+  ],
+  "start": "Bear Gulch Day Use Area",
+  "end": "Same place",
+  "source": "NPS thingstodo: Condor Gulch Trail to High Peaks Trail loop"
+ },
+ {
+  "t": "High Peaks to Bear Gulch Loop",
+  "s": "loop",
+  "via": [
+   [
+    36.4785,
+    -121.1836
+   ],
+   [
+    36.4815,
+    -121.1993
+   ],
+   [
+    36.4899,
+    -121.1913
+   ],
+   [
+    36.4906,
+    -121.172
+   ],
+   [
+    36.4843,
+    -121.1665
+   ],
+   [
+    36.4814,
+    -121.1814
+   ],
+   [
+    36.4785,
+    -121.1836
+   ]
+  ],
+  "area": "Bear Gulch",
+  "also": [
+   "High Peaks Trail",
+   "Blue Oak Trail",
+   "Bench Trail",
+   "Bear Gulch Trail",
+   "Pinnacles Road"
+  ],
+  "start": "Moses Spring trailhead",
+  "end": "Same place",
+  "source": "NPS thingstodo: High Peaks Trail to Blue Oak, returning on Sycamore Trail (mapped as Bear Gulch and Bench)"
+ },
+ {
+  "t": "Condor Gulch Trail",
+  "s": "out",
+  "via": [
+   "all:Condor Gulch Trail"
+  ],
+  "area": "Bear Gulch",
+  "npsOneWay": true
+ },
+ {
+  "t": "Chalone Peak Trail",
+  "s": "out",
+  "via": [
+   [
+    36.48073,
+    -121.18175
+   ],
+   [
+    36.44761,
+    -121.19567
+   ]
+  ],
+  "area": "Bear Gulch",
+  "also": [
+   "Balconies Caves Trail",
+   "Balconies Cliffs Trail",
+   "Balconies Trail",
+   "Bear Gulch Cave Trail",
+   "Bear Gulch Trail",
+   "Bench Trail",
+   "Blue Oak Trail",
+   "Chalone Peak Trail",
+   "Citadel Climber's Access Trail",
+   "Condor Gulch Trail",
+   "High Peaks Trail",
+   "Jawbone Trail",
+   "Juniper Canyon Trail",
+   "Moses Spring Trail",
+   "North Chalone Peak Trail",
+   "North Wilderness Trail",
+   "Old Pinnacles Trail",
+   "Rim Trail",
+   "South Chalone Peak Trail",
+   "South Wilderness Trail",
+   "State Route 146",
+   "Tunnel Trail"
+  ]
+ },
+ {
+  "t": "Old Pinnacles Trail to Balconies Cave",
+  "s": "out",
+  "via": [
+   [
+    36.4951,
+    -121.17311
+   ],
+   [
+    36.49997,
+    -121.20116
+   ]
+  ],
+  "area": "East side",
+  "also": [
+   "Balconies Caves Trail",
+   "Balconies Cliffs Trail",
+   "Balconies Trail",
+   "Bear Gulch Cave Trail",
+   "Bear Gulch Trail",
+   "Bench Trail",
+   "Blue Oak Trail",
+   "Chalone Peak Trail",
+   "Citadel Climber's Access Trail",
+   "Condor Gulch Trail",
+   "High Peaks Trail",
+   "Jawbone Trail",
+   "Juniper Canyon Trail",
+   "Moses Spring Trail",
+   "North Chalone Peak Trail",
+   "North Wilderness Trail",
+   "Old Pinnacles Trail",
+   "Rim Trail",
+   "South Chalone Peak Trail",
+   "South Wilderness Trail",
+   "State Route 146",
+   "Tunnel Trail"
+  ]
+ },
+ {
+  "t": "Prewett Point Trail",
+  "s": "loop",
+  "via": [
+   [
+    36.47772,
+    -121.22623
+   ],
+   [
+    36.48014,
+    -121.2234
+   ],
+   [
+    36.48135,
+    -121.2224
+   ],
+   [
+    36.48017,
+    -121.22172
+   ],
+   [
+    36.48014,
+    -121.2234
+   ],
+   [
+    36.47772,
+    -121.22623
+   ]
+  ],
+  "area": "West side",
+  "also": [
+   "",
+   "Jawbone Trail"
+  ],
+  "start": "West Pinnacles Visitor Contact Station",
+  "end": "same",
+  "source": "User 2026-12-31: east of Route 146, out to the junction, clockwise round the point and back",
+  "retrace": true
+ },
+ {
+  "t": "Jawbone Trail",
+  "s": "out",
+  "via": [
+   "all:Jawbone Trail"
+  ],
+  "area": "West side",
+  "npsOneWay": true
+ },
+ {
+  "t": "Bench Trail",
+  "s": "out",
+  "via": [
+   "all:Bench Trail"
+  ],
+  "area": "East side",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "North Wilderness Trail",
+  "s": "out",
+  "via": [
+   "all:North Wilderness Trail"
+  ],
+  "area": "East side",
+  "npsOneWay": true
+ }
+]

@@ -1,0 +1,457 @@
+{
+ "Apgar Bike Path": {
+  "miles": 1.5,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Apgar Lookout": {
+  "miles": 3.6,
+  "climb": 1850,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Avalanche Lake": {
+  "miles": 2.3,
+  "climb": 500,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Fish Creek Bike Path": {
+  "miles": 1.2,
+  "climb": 25,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Fish Lake": {
+  "miles": 2.7,
+  "climb": 1000,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Forest and Fire Nature Trail": {
+  "miles": 1.1,
+  "climb": 180,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Howe Lake": {
+  "miles": 1.6,
+  "climb": 240,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Huckleberry Lookout": {
+  "miles": 6.0,
+  "climb": 2725,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Johns Lake Loop": {
+  "miles": 3.0,
+  "climb": 160,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Lake McDonald West Shore": {
+  "miles": 7.4,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Lincoln Lake": {
+  "miles": 8.0,
+  "climb": 2250,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Mt. Brown Lookout": {
+  "miles": 5.2,
+  "climb": 4325,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Oxbow Trail": {
+  "miles": 1.5,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Rocky Point": {
+  "miles": 1.1,
+  "climb": 85,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Snyder Lakes": {
+  "miles": 4.3,
+  "climb": 2147,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Sperry Chalet": {
+  "miles": 6.3,
+  "climb": 3432,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Trail of the Cedars": {
+  "miles": 0.7,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Trout Lake": {
+  "miles": 4.0,
+  "climb": 2100,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikinglakemcdonald.htm",
+  "note": "NPS figures are one way."
+ },
+ "Apikuni Falls": {
+  "miles": 1.0,
+  "climb": 700,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Cracker Lake": {
+  "miles": 6.4,
+  "climb": 1400,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Grinnell Glacier Viewpoint": {
+  "miles": 5.3,
+  "climb": 1600,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Grinnell Lake": {
+  "miles": 3.4,
+  "climb": 60,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Iceberg Lake": {
+  "miles": 4.8,
+  "climb": 1200,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Piegan Pass": {
+  "miles": 4.5,
+  "climb": 1750,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Poia Lake": {
+  "miles": 6.4,
+  "climb": 2400,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Ptarmigan Falls": {
+  "miles": 2.7,
+  "climb": 700,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Ptarmigan Lake": {
+  "miles": 4.3,
+  "climb": 1700,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Ptarmigan Tunnel": {
+  "miles": 5.3,
+  "climb": 2300,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Redrock Falls": {
+  "miles": 1.8,
+  "climb": 100,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Swiftcurrent Nature Trail": {
+  "miles": 2.3,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Swiftcurrent Pass": {
+  "miles": 6.8,
+  "climb": 2300,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Granite Park Chalet": {
+  "miles": 7.6,
+  "climb": 800,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Hidden Lake Overlook": {
+  "miles": 1.4,
+  "climb": 460,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingmanyglacier.htm",
+  "note": "NPS figures are one way."
+ },
+ "Akokala Lake": {
+  "miles": 5.8,
+  "climb": 800,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Bowman Lake Head": {
+  "miles": 7.1,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Covey Meadow": {
+  "miles": 1.5,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Hidden Meadow": {
+  "miles": 1.2,
+  "climb": 250,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Kintla Lake Head": {
+  "miles": 6.6,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Logging Lake": {
+  "miles": 4.5,
+  "climb": 400,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Lower Quartz Lake": {
+  "miles": 3.0,
+  "climb": 1200,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Numa Lookout": {
+  "miles": 5.6,
+  "climb": 2930,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Quartz Lake": {
+  "miles": 6.0,
+  "climb": 1800,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Goat Haunt Overlook": {
+  "miles": 1.0,
+  "climb": 800,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Kootenai Lakes": {
+  "miles": 2.5,
+  "climb": 200,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Lake Francis": {
+  "miles": 6.2,
+  "climb": 1050,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Lake Janet": {
+  "miles": 3.3,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Rainbow Falls": {
+  "miles": 1.0,
+  "climb": 30,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "NPS figures are one way."
+ },
+ "Waterton Townsite": {
+  "miles": 8.5,
+  "climb": 200,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingnorthfork.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Baring Falls": {
+  "miles": 0.3,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "NPS figures are one way."
+ },
+ "Beaver Pond Loop": {
+  "miles": 3.3,
+  "climb": 150,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "NPS figures are one way."
+ },
+ "Otokomi Lake": {
+  "miles": 5.5,
+  "climb": 1900,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Red Eagle Lake": {
+  "miles": 8.1,
+  "climb": 200,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "NPS figures are one way."
+ },
+ "St. Mary Falls": {
+  "miles": 0.8,
+  "climb": 260,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "NPS figures are one way."
+ },
+ "Siyeh Pass": {
+  "miles": 4.6,
+  "climb": 2240,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "NPS figures are one way."
+ },
+ "Sun Point Nature Trail": {
+  "miles": 0.8,
+  "climb": 250,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "NPS figures are one way."
+ },
+ "Virginia Falls": {
+  "miles": 1.6,
+  "climb": 260,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingstmary.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Appistoki Falls": {
+  "miles": 0.6,
+  "climb": 260,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Aster Falls": {
+  "miles": 1.2,
+  "climb": 100,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Aster Park": {
+  "miles": 2.0,
+  "climb": 670,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Cobalt Lake": {
+  "miles": 5.8,
+  "climb": 1400,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Dawson Pass": {
+  "miles": 6.5,
+  "climb": 2450,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "No Name Lake": {
+  "miles": 4.9,
+  "climb": 800,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Oldman Lake": {
+  "miles": 6.4,
+  "climb": 1500,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Paradise Point": {
+  "miles": 0.7,
+  "climb": 100,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the destination on OpenStreetMap. NPS figures are one way."
+ },
+ "Pitamakan Pass": {
+  "miles": 7.6,
+  "climb": 2400,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Rockwell Falls": {
+  "miles": 3.5,
+  "climb": 375,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Running Eagle Falls": {
+  "miles": 0.3,
+  "climb": null,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Scenic Point": {
+  "miles": 3.9,
+  "climb": 2350,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Twin Falls": {
+  "miles": 3.5,
+  "climb": 75,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Upper Two Medicine Lake": {
+  "miles": 5.0,
+  "climb": 350,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "NPS figures are one way."
+ },
+ "Medicine Grizzly Lake": {
+  "miles": 6.0,
+  "climb": 475,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Morning Star Lake": {
+  "miles": 6.6,
+  "climb": 642,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Triple Divide Pass": {
+  "miles": 7.2,
+  "climb": 2380,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Firebrand Pass": {
+  "miles": 4.8,
+  "climb": 2210,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Scalplock Lookout": {
+  "miles": 4.7,
+  "climb": 3079,
+  "url": "https://www.nps.gov/glac/planyourvisit/hikingtwomedicine.htm",
+  "note": "Could not place the trailhead on OpenStreetMap. NPS figures are one way."
+ },
+ "Highline Trail": {
+  "miles": 11.8,
+  "climb": null,
+  "url": "https://www.nps.gov/places/highline-trailhead.htm"
+ }
+}

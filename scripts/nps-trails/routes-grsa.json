@@ -1,0 +1,51 @@
+[
+ {
+  "t": "High Dune on First Ridge",
+  "s": "out",
+  "via": [
+   "all:High Dune (no trail)"
+  ],
+  "area": "Dunefield"
+ },
+ {
+  "t": "Hidden Dune",
+  "s": "out",
+  "via": [
+   "all:Hidden Dune (no trail)"
+  ],
+  "area": "Dunefield"
+ },
+ {
+  "t": "Star Dune",
+  "s": "out",
+  "via": [
+   "all:Star Dune (no trail)"
+  ],
+  "area": "Dunefield"
+ },
+ {
+  "t": "Montville Nature Trail",
+  "s": "net",
+  "via": [
+   "Monteville Nature Loop Trail"
+  ],
+  "area": "Mosca Pass"
+ },
+ {
+  "t": "Mosca Pass Trail",
+  "s": "out",
+  "via": [
+   "all:Mosca Pass Trail"
+  ],
+  "area": "Mosca Pass"
+ },
+ {
+  "t": "Sand Ramp Trail",
+  "s": "out",
+  "via": [
+   "all:Sand Ramp Trail"
+  ],
+  "area": "Foothills",
+  "npsOneWay": true
+ }
+]

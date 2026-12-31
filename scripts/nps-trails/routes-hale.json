@@ -1,0 +1,130 @@
+[
+ {
+  "t": "Pā Kaʻoao",
+  "s": "out",
+  "via": [
+   "all:Pā Kaʻoao Trail"
+  ],
+  "area": "Summit"
+ },
+ {
+  "t": "Crater crossing: Sliding Sands to Halemauʻu",
+  "s": "one",
+  "via": [
+   [
+    20.71422,
+    -156.25095
+   ],
+   [
+    20.70704,
+    -156.21313
+   ],
+   [
+    20.71773,
+    -156.19999
+   ],
+   [
+    20.72118,
+    -156.19635
+   ],
+   [
+    20.75232,
+    -156.22848
+   ]
+  ],
+  "area": "Summit",
+  "also": [
+   "Keoneheʻeheʻe",
+   "Halemauʻu Trail",
+   ""
+  ],
+  "start": "Keoneheʻeheʻe (Sliding Sands) trailhead",
+  "end": "Halemauʻu trailhead",
+  "source": "NPS Haleakalā hiking page: starts at Keoneheʻeheʻe, crosses the valley floor, ends at Halemauʻu"
+ },
+ {
+  "t": "Leleiwi Overlook",
+  "s": "out",
+  "via": [
+   "all:Leleiwi Overlook Trail"
+  ],
+  "area": "Summit"
+ },
+ {
+  "t": "Halemauʻu to the first crater overlook",
+  "s": "out",
+  "via": [
+   [
+    20.75232,
+    -156.22848
+   ],
+   [
+    20.75612,
+    -156.21595
+   ]
+  ],
+  "area": "Summit",
+  "also": [
+   "Halemauʻu Trail"
+  ],
+  "start": "Halemauʻu trailhead",
+  "end": "first crater viewpoint",
+  "source": "NPS Haleakalā hiking page: 1.1 mi to a crater viewpoint. The viewpoint is not mapped, so it is placed 1.1 mi along the trail"
+ },
+ {
+  "t": "Supply Trail",
+  "s": "out",
+  "via": [
+   "all:Supply Trail"
+  ],
+  "area": "Summit",
+  "flip": true
+ },
+ {
+  "t": "Hosmer Grove",
+  "s": "net",
+  "via": [
+   "Hosmer Grove Loop Trail"
+  ],
+  "area": "Summit"
+ },
+ {
+  "t": "Pīpīwai Trail to Waimoku Falls",
+  "s": "out",
+  "via": [
+   [
+    20.66172,
+    -156.04454
+   ],
+   [
+    20.67802,
+    -156.05656
+   ]
+  ],
+  "area": "Kīpahulu",
+  "also": [
+   "Halemauʻu Trail",
+   "Hosmer Grove Loop Trail",
+   "Kaupō Trail",
+   "Kūloa Point Trail",
+   "Leleiwi Overlook Trail",
+   "Old Haleakala Bridle Trail",
+   "Pā Kaʻoao Trail",
+   "Pīpīwai Trail",
+   "Silversword Loop",
+   "Skyline Trail",
+   "Supply Trail",
+   "Upper Waiakoa Trail",
+   "Upper Waiohuli Trail",
+   "Waiakoa Loop Trail"
+  ]
+ },
+ {
+  "t": "Kūloa Point Trail",
+  "s": "net",
+  "via": [
+   "Kūloa Point Trail"
+  ],
+  "area": "Kīpahulu"
+ }
+]

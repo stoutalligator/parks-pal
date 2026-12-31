@@ -1,0 +1,8 @@
+{
+ "name": "Death Valley",
+ "bbox": [-117.19, 36.55, -117.08, 36.65],
+ "trails": [
+  {"id": "mosaic-canyon", "name": "Mosaic Canyon", "shape": "outAndBack", "points": [[-117.14424, 36.57184], [-117.12822, 36.55818]], "published": {"miles": 4.0, "climb": 1200, "source": "nps", "url": "https://www.nps.gov/deva/planyourvisit/mosaic-canyon.htm"}, "warning": {"text": "Do not hike in the valley or lower elevations when it is hot. Do not hike in canyons during an active rainstorm, or if there is a high chance of precipitation.", "url": "https://www.nps.gov/deva/planyourvisit/safety.htm"}, "accepted": {"why": "The mapped path stops at 1.6 mi of the NPS 2 mi one way. Keep the NPS length.", "miles": "published"}},
+  {"id": "mesquite-dunes", "name": "Mesquite Flat Sand Dunes", "shape": "outAndBack", "points": [[-117.11548, 36.60612], [-117.11115, 36.61663]], "published": {"miles": 2.0, "climb": 185, "source": "nps", "url": "https://www.nps.gov/deva/planyourvisit/hiking.htm", "note": "No formal trail; about 1 mi each way to the high dune"}, "warning": {"text": "Do not hike in the valley or lower elevations when it is hot.", "url": "https://www.nps.gov/deva/planyourvisit/safety.htm"}, "review": "There is no formal trail and our line may stop short of the high dune. Suggest showing NPS 2 mi with no drawn line."}
+ ]
+}

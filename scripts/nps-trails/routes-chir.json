@@ -1,0 +1,249 @@
+[
+ {
+  "t": "Massai Point Nature Trail",
+  "s": "net",
+  "via": [
+   "Massai Nature Trail"
+  ],
+  "area": "Chiricahua"
+ },
+ {
+  "t": "Bonita Creek Loop",
+  "s": "net",
+  "via": [
+   "Bonita Creek Trail"
+  ],
+  "area": "Chiricahua"
+ },
+ {
+  "t": "Silver Spur Meadow Trail",
+  "s": "one",
+  "via": [
+   "all:Silver Spur Meadow Trail"
+  ],
+  "area": "Chiricahua"
+ },
+ {
+  "t": "Echo Canyon Loop",
+  "s": "net",
+  "via": [
+   "Echo Canyon Trail",
+   "Hailstone Trail",
+   "Ed Riggs Trail"
+  ],
+  "area": "Chiricahua"
+ },
+ {
+  "t": "Echo Canyon Grottoes",
+  "s": "out",
+  "via": [
+   [
+    32.0119,
+    -109.3158
+   ],
+   [
+    32.0075,
+    -109.317
+   ]
+  ],
+  "area": "Chiricahua",
+  "also": [
+   "Beacon Trail",
+   "Big Balanced Rock Trail",
+   "Bonita Creek Trail",
+   "Cochise Head Trail",
+   "Echo Canyon Trail",
+   "Ed Riggs Trail",
+   "Hailstone Trail",
+   "Heart of Rocks Loop Trail",
+   "Horse Trail",
+   "Indian Creek Trail #253",
+   "Inspiration Point Trail",
+   "Lower Rhyolite Canyon Trail",
+   "Massai Nature Trail",
+   "Mushroom Rock Trail",
+   "Natural Bridge Trail",
+   "Sarah Deming Trail",
+   "Shaw Peak Trail #251",
+   "Silver Spur Meadow Trail",
+   "Sugarloaf Trail",
+   "Upper Rhyolite Canyon Trail",
+   "Whitetail Trail",
+   "Echo Canyon Trail"
+  ]
+ },
+ {
+  "t": "Echo Canyon to Visitor Center",
+  "s": "one",
+  "via": [
+   [
+    32.01186,
+    -109.31578
+   ],
+   [
+    32.00368,
+    -109.32662
+   ],
+   [
+    32.0014,
+    -109.33381
+   ],
+   [
+    32.00564,
+    -109.35598
+   ]
+  ],
+  "area": "Chiricahua",
+  "also": [
+   "Echo Canyon Trail",
+   "Upper Rhyolite Canyon Trail",
+   "Lower Rhyolite Canyon Trail"
+  ],
+  "start": "Echo Canyon Trailhead",
+  "end": "Visitor center (Rhyolite Canyon Trailhead)",
+  "source": "NPS: Echo Canyon, Upper Rhyolite and Lower Rhyolite Canyon trails, 4.2 mi one way"
+ },
+ {
+  "t": "Lower Rhyolite Canyon Trail",
+  "s": "out",
+  "via": [
+   "all:Lower Rhyolite Canyon Trail"
+  ],
+  "area": "Chiricahua",
+  "flip": true
+ },
+ {
+  "t": "Sugarloaf Mountain Trail",
+  "s": "out",
+  "via": [
+   "all:Sugarloaf Trail"
+  ],
+  "area": "Chiricahua",
+  "flip": true
+ },
+ {
+  "t": "Trail to Natural Bridge",
+  "s": "out",
+  "via": [
+   "all:Natural Bridge Trail"
+  ],
+  "area": "Chiricahua",
+  "flip": true
+ },
+ {
+  "t": "Inspiration Point Trail",
+  "s": "out",
+  "via": [
+   [
+    32.01186,
+    -109.31578
+   ],
+   [
+    32.01123,
+    -109.31503
+   ],
+   [
+    32.00268,
+    -109.31425
+   ],
+   [
+    31.99408,
+    -109.3095
+   ],
+   [
+    32.00009,
+    -109.31136
+   ]
+  ],
+  "area": "Chiricahua",
+  "also": [
+   "Echo Canyon Trail",
+   "Ed Riggs Trail",
+   "Mushroom Rock Trail",
+   "Inspiration Point Trail"
+  ],
+  "start": "Echo Canyon Trailhead",
+  "end": "Inspiration Point",
+  "source": "NPS: Ed Riggs, Mushroom Rock and Inspiration Point trails, 5.4 mi"
+ },
+ {
+  "t": "Heart of Rocks Loop",
+  "s": "loop",
+  "via": [
+   [
+    32.0119,
+    -109.3158
+   ],
+   [
+    32.0037,
+    -109.3266
+   ],
+   [
+    32.0014,
+    -109.3338
+   ],
+   [
+    31.9946,
+    -109.3226
+   ],
+   [
+    31.9941,
+    -109.3095
+   ],
+   [
+    32.0027,
+    -109.3143
+   ],
+   [
+    32.0119,
+    -109.3158
+   ]
+  ],
+  "area": "Chiricahua",
+  "also": [
+   "Beacon Trail",
+   "Big Balanced Rock Trail",
+   "Bonita Creek Trail",
+   "Cochise Head Trail",
+   "Echo Canyon Trail",
+   "Ed Riggs Trail",
+   "Hailstone Trail",
+   "Heart of Rocks Loop Trail",
+   "Horse Trail",
+   "Indian Creek Trail #253",
+   "Inspiration Point Trail",
+   "Lower Rhyolite Canyon Trail",
+   "Massai Nature Trail",
+   "Mushroom Rock Trail",
+   "Natural Bridge Trail",
+   "Sarah Deming Trail",
+   "Shaw Peak Trail #251",
+   "Silver Spur Meadow Trail",
+   "Sugarloaf Trail",
+   "Upper Rhyolite Canyon Trail",
+   "Whitetail Trail",
+   "Echo Canyon Trail",
+   "Upper Rhyolite Canyon Trail",
+   "Sarah Deming Trail",
+   "Heart of Rocks Loop Trail",
+   "Big Balanced Rock Trail",
+   "Mushroom Rock Trail",
+   "Ed Riggs Trail"
+  ]
+ },
+ {
+  "t": "The Big Loop",
+  "s": "net",
+  "via": [
+   "Echo Canyon Trail",
+   "Upper Rhyolite Canyon Trail",
+   "Sarah Deming Trail",
+   "Heart of Rocks Loop Trail",
+   "Big Balanced Rock Trail",
+   "Mushroom Rock Trail",
+   "Inspiration Point Trail",
+   "Ed Riggs Trail"
+  ],
+  "area": "Chiricahua"
+ }
+]

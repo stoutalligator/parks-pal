@@ -36,6 +36,7 @@ const REASON_LABEL = {
   not_found_here: 'Not found here',
   rarity: 'Rarity feels off',
   tip_wrong: 'Tip is unsafe or wrong',
+  description: 'Suggested description',
   other: 'Something else',
 };
 

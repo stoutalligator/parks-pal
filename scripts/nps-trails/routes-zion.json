@@ -1,0 +1,605 @@
+[
+ {
+  "t": "Pa'rus Trail",
+  "s": "one",
+  "via": [
+   "all:Pa'rus Trail"
+  ],
+  "area": "Zion Canyon"
+ },
+ {
+  "t": "Riverside Walk",
+  "s": "out",
+  "via": [
+   "all:Riverside Walk"
+  ],
+  "area": "Zion Canyon",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Grotto Trail",
+  "s": "out",
+  "via": [
+   "all:Grotto Trail"
+  ],
+  "area": "Zion Canyon",
+  "npsOneWay": true
+ },
+ {
+  "t": "Weeping Rock",
+  "s": "out",
+  "via": [
+   "all:Weeping Rock Trail"
+  ],
+  "area": "Zion Canyon"
+ },
+ {
+  "t": "Lower Emerald Pool Trail",
+  "s": "out",
+  "via": [
+   "all:Lower Emerald Pool Trail"
+  ],
+  "area": "Zion Canyon",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Middle Emerald Pools Trail",
+  "s": "out",
+  "via": [
+   [
+    37.251,
+    -112.9584
+   ],
+   [
+    37.25145,
+    -112.95913
+   ],
+   [
+    37.25005,
+    -112.95909
+   ],
+   [
+    37.25763,
+    -112.9628
+   ]
+  ],
+  "area": "Zion Canyon",
+  "also": [
+   "Lower Emerald Pool Trail",
+   "Middle Emerald Pools"
+  ],
+  "start": "Emerald Pools Trailhead across from Zion Lodge",
+  "end": "Middle Emerald Pool",
+  "source": "NPS Zion trail pages: Emerald Pools Trailhead across from Zion Lodge; OSM Middle Emerald Pools"
+ },
+ {
+  "t": "Upper Emerald Pools Trail",
+  "s": "out",
+  "via": [
+   [
+    37.251,
+    -112.9584
+   ],
+   [
+    37.2572,
+    -112.9602
+   ],
+   [
+    37.2576,
+    -112.9666
+   ]
+  ],
+  "area": "Zion Canyon",
+  "also": [
+   "ACEs High (East End) Trail",
+   "ACEs High Lower Trail",
+   "ACEs High Upper Trail",
+   "Angels Landing Trail",
+   "Archaeology Trail",
+   "Bay Ridge Access Trail",
+   "Bay Ridge Trail",
+   "Big Toe Trail",
+   "Cable Mountain Trail",
+   "Canyon Connection Trail",
+   "Canyon Overlook Trail",
+   "Cherboard View Trail",
+   "Deertrap Mountain Trail",
+   "East Mesa Trail",
+   "East Rim Trail",
+   "East Rim Trail - Closed Indefinitely",
+   "Englestead Trailhead Loop",
+   "Equestrain Downhill Trail",
+   "Escalante Path",
+   "Grotto Trail",
+   "Hop Valley Trail",
+   "Human History Museum Trail",
+   "Jolly's MTB Trail",
+   "Kayenta Trail",
+   "Kolob Arch Trail",
+   "La Verkin Creek Trail",
+   "Lollipop Access Trail",
+   "Loop A Road",
+   "Loop B Road",
+   "Lower Emerald Pool Trail",
+   "Menu Falls Foot Path",
+   "Middle Fork Taylor Creek Trail",
+   "Official River Access Trail",
+   "Pa'rus Trail",
+   "Parunuweap Multi-Use Trail",
+   "Pine Knoll Trail",
+   "Pine Valley Connector Trail",
+   "Riverside Walk",
+   "Roadrunner Trail",
+   "Sand Bench Trail",
+   "South Fork of Taylor Creek Trail",
+   "Stave Spring Trail",
+   "Taylor Creek Trail",
+   "Telephone Canyon Trail",
+   "Town Trail",
+   "Twin Knoll Trail",
+   "Virgin River Nature Trail",
+   "Watchman Campground Loop A",
+   "Watchman Campground Loop B",
+   "Watchman Campground Loop C",
+   "Watchman Campground Loop D",
+   "Watchman Campground Loop E",
+   "Watchman Campground Loop F",
+   "Watchman Trail",
+   "Weeping Rock Trail",
+   "West Rim Trail",
+   "Wile E. Coyote Trail",
+   "Wrangler Trail",
+   "Zion Canyon Scenic Drive",
+   "Walter's Wiggles",
+   "Middle Emerald Pools",
+   "Upper Emerald Pool",
+   "Zion–Mount Carmel Highway"
+  ]
+ },
+ {
+  "t": "Kayenta Trail",
+  "s": "out",
+  "via": [
+   "all:Kayenta Trail"
+  ],
+  "area": "Zion Canyon",
+  "npsOneWay": true
+ },
+ {
+  "t": "Sand Bench Trail",
+  "s": "net",
+  "via": [
+   "Sand Bench Trail"
+  ],
+  "area": "Zion Canyon"
+ },
+ {
+  "t": "Watchman Trail",
+  "s": "loop",
+  "via": [
+   [
+    37.20092,
+    -112.98698
+   ],
+   [
+    37.20184,
+    -112.98229
+   ],
+   [
+    37.19949,
+    -112.97648
+   ],
+   [
+    37.20009,
+    -112.97829
+   ],
+   [
+    37.19868,
+    -112.9763
+   ],
+   [
+    37.19949,
+    -112.97648
+   ],
+   [
+    37.20184,
+    -112.98229
+   ],
+   [
+    37.20092,
+    -112.98698
+   ]
+  ],
+  "area": "Zion Canyon",
+  "also": [
+   "Watchman Trail",
+   ""
+  ],
+  "start": "Watchman Trailhead by the Visitor Center",
+  "end": "Watchman Trailhead",
+  "source": "NPS Watchman Trail page: from the Visitor Center along the river to the viewpoint; OSM Watchman Trail"
+ },
+ {
+  "t": "West Rim to Scout Lookout",
+  "s": "out",
+  "via": [
+   [
+    37.25925,
+    -112.95134
+   ],
+   [
+    37.26,
+    -112.9515
+   ],
+   [
+    37.2748,
+    -112.9507
+   ]
+  ],
+  "area": "Zion Canyon",
+  "also": [
+   "ACEs High (East End) Trail",
+   "ACEs High Lower Trail",
+   "ACEs High Upper Trail",
+   "Angels Landing Trail",
+   "Archaeology Trail",
+   "Bay Ridge Access Trail",
+   "Bay Ridge Trail",
+   "Big Toe Trail",
+   "Cable Mountain Trail",
+   "Canyon Connection Trail",
+   "Canyon Overlook Trail",
+   "Cherboard View Trail",
+   "Deertrap Mountain Trail",
+   "East Mesa Trail",
+   "East Rim Trail",
+   "East Rim Trail - Closed Indefinitely",
+   "Englestead Trailhead Loop",
+   "Equestrain Downhill Trail",
+   "Escalante Path",
+   "Grotto Trail",
+   "Hop Valley Trail",
+   "Human History Museum Trail",
+   "Jolly's MTB Trail",
+   "Kayenta Trail",
+   "Kolob Arch Trail",
+   "La Verkin Creek Trail",
+   "Lollipop Access Trail",
+   "Loop A Road",
+   "Loop B Road",
+   "Lower Emerald Pool Trail",
+   "Menu Falls Foot Path",
+   "Middle Fork Taylor Creek Trail",
+   "Official River Access Trail",
+   "Pa'rus Trail",
+   "Parunuweap Multi-Use Trail",
+   "Pine Knoll Trail",
+   "Pine Valley Connector Trail",
+   "Riverside Walk",
+   "Roadrunner Trail",
+   "Sand Bench Trail",
+   "South Fork of Taylor Creek Trail",
+   "Stave Spring Trail",
+   "Taylor Creek Trail",
+   "Telephone Canyon Trail",
+   "Town Trail",
+   "Twin Knoll Trail",
+   "Virgin River Nature Trail",
+   "Watchman Campground Loop A",
+   "Watchman Campground Loop B",
+   "Watchman Campground Loop C",
+   "Watchman Campground Loop D",
+   "Watchman Campground Loop E",
+   "Watchman Campground Loop F",
+   "Watchman Trail",
+   "Weeping Rock Trail",
+   "West Rim Trail",
+   "Wile E. Coyote Trail",
+   "Wrangler Trail",
+   "Zion Canyon Scenic Drive",
+   "Walter's Wiggles",
+   "Middle Emerald Pools",
+   "Upper Emerald Pool",
+   "Zion–Mount Carmel Highway",
+   "West Rim Trail",
+   "Kayenta Trail",
+   "Grotto Trail"
+  ],
+  "start": "The Grotto",
+  "end": "Scout Lookout",
+  "source": "NPS Scout Lookout page: West Rim Trail from The Grotto across the river"
+ },
+ {
+  "t": "Angels Landing",
+  "s": "out",
+  "via": [
+   [
+    37.252,
+    -112.956
+   ],
+   [
+    37.26,
+    -112.9515
+   ],
+   [
+    37.2748,
+    -112.9507
+   ],
+   [
+    37.2693,
+    -112.948
+   ]
+  ],
+  "area": "Zion Canyon",
+  "also": [
+   "ACEs High (East End) Trail",
+   "ACEs High Lower Trail",
+   "ACEs High Upper Trail",
+   "Angels Landing Trail",
+   "Archaeology Trail",
+   "Bay Ridge Access Trail",
+   "Bay Ridge Trail",
+   "Big Toe Trail",
+   "Cable Mountain Trail",
+   "Canyon Connection Trail",
+   "Canyon Overlook Trail",
+   "Cherboard View Trail",
+   "Deertrap Mountain Trail",
+   "East Mesa Trail",
+   "East Rim Trail",
+   "East Rim Trail - Closed Indefinitely",
+   "Englestead Trailhead Loop",
+   "Equestrain Downhill Trail",
+   "Escalante Path",
+   "Grotto Trail",
+   "Hop Valley Trail",
+   "Human History Museum Trail",
+   "Jolly's MTB Trail",
+   "Kayenta Trail",
+   "Kolob Arch Trail",
+   "La Verkin Creek Trail",
+   "Lollipop Access Trail",
+   "Loop A Road",
+   "Loop B Road",
+   "Lower Emerald Pool Trail",
+   "Menu Falls Foot Path",
+   "Middle Fork Taylor Creek Trail",
+   "Official River Access Trail",
+   "Pa'rus Trail",
+   "Parunuweap Multi-Use Trail",
+   "Pine Knoll Trail",
+   "Pine Valley Connector Trail",
+   "Riverside Walk",
+   "Roadrunner Trail",
+   "Sand Bench Trail",
+   "South Fork of Taylor Creek Trail",
+   "Stave Spring Trail",
+   "Taylor Creek Trail",
+   "Telephone Canyon Trail",
+   "Town Trail",
+   "Twin Knoll Trail",
+   "Virgin River Nature Trail",
+   "Watchman Campground Loop A",
+   "Watchman Campground Loop B",
+   "Watchman Campground Loop C",
+   "Watchman Campground Loop D",
+   "Watchman Campground Loop E",
+   "Watchman Campground Loop F",
+   "Watchman Trail",
+   "Weeping Rock Trail",
+   "West Rim Trail",
+   "Wile E. Coyote Trail",
+   "Wrangler Trail",
+   "Zion Canyon Scenic Drive",
+   "Walter's Wiggles",
+   "Middle Emerald Pools",
+   "Upper Emerald Pool",
+   "Zion–Mount Carmel Highway",
+   "West Rim Trail",
+   "Kayenta Trail",
+   "Grotto Trail",
+   "Angels Landing Trail"
+  ]
+ },
+ {
+  "t": "The Narrows (bottom up)",
+  "s": "out",
+  "via": [
+   [
+    37.2853,
+    -112.9478
+   ],
+   [
+    37.2966,
+    -112.9482
+   ],
+   [
+    37.3312,
+    -112.957
+   ]
+  ],
+  "area": "Zion Canyon",
+  "also": [
+   "Riverside Walk",
+   "The Narrows Day Hike Section"
+  ],
+  "start": "Temple of Sinawava",
+  "end": "Big Spring",
+  "source": "NPS The Narrows page: begins with the Riverside Walk from the Temple of Sinawava; no permit needed up to Big Spring"
+ },
+ {
+  "t": "Canyon Overlook",
+  "s": "out",
+  "via": [
+   "all:Canyon Overlook Trail"
+  ],
+  "area": "East side"
+ },
+ {
+  "t": "Observation Point via East Mesa",
+  "s": "out",
+  "via": [
+   [
+    37.2964,
+    -112.9014
+   ],
+   [
+    37.281,
+    -112.9366
+   ],
+   [
+    37.2783,
+    -112.9404
+   ]
+  ],
+  "area": "East side",
+  "also": [
+   "ACEs High (East End) Trail",
+   "ACEs High Lower Trail",
+   "ACEs High Upper Trail",
+   "Angels Landing Trail",
+   "Archaeology Trail",
+   "Bay Ridge Access Trail",
+   "Bay Ridge Trail",
+   "Big Toe Trail",
+   "Cable Mountain Trail",
+   "Canyon Connection Trail",
+   "Canyon Overlook Trail",
+   "Cherboard View Trail",
+   "Deertrap Mountain Trail",
+   "East Mesa Trail",
+   "East Rim Trail",
+   "East Rim Trail - Closed Indefinitely",
+   "Englestead Trailhead Loop",
+   "Equestrain Downhill Trail",
+   "Escalante Path",
+   "Grotto Trail",
+   "Hop Valley Trail",
+   "Human History Museum Trail",
+   "Jolly's MTB Trail",
+   "Kayenta Trail",
+   "Kolob Arch Trail",
+   "La Verkin Creek Trail",
+   "Lollipop Access Trail",
+   "Loop A Road",
+   "Loop B Road",
+   "Lower Emerald Pool Trail",
+   "Menu Falls Foot Path",
+   "Middle Fork Taylor Creek Trail",
+   "Official River Access Trail",
+   "Pa'rus Trail",
+   "Parunuweap Multi-Use Trail",
+   "Pine Knoll Trail",
+   "Pine Valley Connector Trail",
+   "Riverside Walk",
+   "Roadrunner Trail",
+   "Sand Bench Trail",
+   "South Fork of Taylor Creek Trail",
+   "Stave Spring Trail",
+   "Taylor Creek Trail",
+   "Telephone Canyon Trail",
+   "Town Trail",
+   "Twin Knoll Trail",
+   "Virgin River Nature Trail",
+   "Watchman Campground Loop A",
+   "Watchman Campground Loop B",
+   "Watchman Campground Loop C",
+   "Watchman Campground Loop D",
+   "Watchman Campground Loop E",
+   "Watchman Campground Loop F",
+   "Watchman Trail",
+   "Weeping Rock Trail",
+   "West Rim Trail",
+   "Wile E. Coyote Trail",
+   "Wrangler Trail",
+   "East Mesa Trail",
+   "Observation Point"
+  ]
+ },
+ {
+  "t": "Taylor Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Taylor Creek Trail"
+  ],
+  "area": "Kolob Canyons"
+ },
+ {
+  "t": "La Verkin Creek and Kolob Arch",
+  "s": "out",
+  "via": [
+   [
+    37.4521,
+    -113.1914
+   ],
+   [
+    37.4159,
+    -113.1512
+   ]
+  ],
+  "area": "Kolob Canyons",
+  "also": [
+   "ACEs High (East End) Trail",
+   "ACEs High Lower Trail",
+   "ACEs High Upper Trail",
+   "Angels Landing Trail",
+   "Archaeology Trail",
+   "Bay Ridge Access Trail",
+   "Bay Ridge Trail",
+   "Big Toe Trail",
+   "Cable Mountain Trail",
+   "Canyon Connection Trail",
+   "Canyon Overlook Trail",
+   "Cherboard View Trail",
+   "Deertrap Mountain Trail",
+   "East Mesa Trail",
+   "East Rim Trail",
+   "East Rim Trail - Closed Indefinitely",
+   "Englestead Trailhead Loop",
+   "Equestrain Downhill Trail",
+   "Escalante Path",
+   "Grotto Trail",
+   "Hop Valley Trail",
+   "Human History Museum Trail",
+   "Jolly's MTB Trail",
+   "Kayenta Trail",
+   "Kolob Arch Trail",
+   "La Verkin Creek Trail",
+   "Lollipop Access Trail",
+   "Loop A Road",
+   "Loop B Road",
+   "Lower Emerald Pool Trail",
+   "Menu Falls Foot Path",
+   "Middle Fork Taylor Creek Trail",
+   "Official River Access Trail",
+   "Pa'rus Trail",
+   "Parunuweap Multi-Use Trail",
+   "Pine Knoll Trail",
+   "Pine Valley Connector Trail",
+   "Riverside Walk",
+   "Roadrunner Trail",
+   "Sand Bench Trail",
+   "South Fork of Taylor Creek Trail",
+   "Stave Spring Trail",
+   "Taylor Creek Trail",
+   "Telephone Canyon Trail",
+   "Town Trail",
+   "Twin Knoll Trail",
+   "Virgin River Nature Trail",
+   "Watchman Campground Loop A",
+   "Watchman Campground Loop B",
+   "Watchman Campground Loop C",
+   "Watchman Campground Loop D",
+   "Watchman Campground Loop E",
+   "Watchman Campground Loop F",
+   "Watchman Trail",
+   "Weeping Rock Trail",
+   "West Rim Trail",
+   "Wile E. Coyote Trail",
+   "Wrangler Trail",
+   "La Verkin Creek Trail"
+  ]
+ }
+]

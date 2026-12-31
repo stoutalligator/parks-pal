@@ -40,7 +40,6 @@ export type HomeStackParamList = {
   ParkTrails: { parkId: string };
   FieldGuide: { parkId: string; tab?: FieldGuideTab };
   TrailDetail: { trailId: string };
-  TrailMap: { trailId: string };
   AnimalDetail: { animalId: string };
   PlantDetail: { plantId: string };
   TripDetail: { tripId: string };
@@ -53,7 +52,6 @@ export type ParksStackParamList = {
   ParkTrails: { parkId: string };
   FieldGuide: { parkId: string; tab?: FieldGuideTab };
   TrailDetail: { trailId: string };
-  TrailMap: { trailId: string };
   AnimalDetail: { animalId: string };
   PlantDetail: { plantId: string };
   TripDetail: { tripId: string };
@@ -62,7 +60,6 @@ export type ParksStackParamList = {
 
 export type TripsStackParamList = {
   TrailDetail: { trailId: string };
-  TrailMap: { trailId: string };
   AnimalDetail: { animalId: string };
   Trips: undefined;
   TripDetail: { tripId: string };
@@ -84,7 +81,6 @@ export type ProfileStackParamList = {
   ParkTrails: { parkId: string };
   FieldGuide: { parkId: string; tab?: FieldGuideTab };
   TrailDetail: { trailId: string };
-  TrailMap: { trailId: string };
   AnimalDetail: { animalId: string };
   PlantDetail: { plantId: string };
   Settings: undefined;

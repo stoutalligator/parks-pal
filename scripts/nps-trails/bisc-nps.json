@@ -1,0 +1,29 @@
+{
+ "Elliott Key Loop": {
+  "miles": 1,
+  "climb": null,
+  "url": "https://www.nps.gov/bisc/planyourvisit/elliottkey.htm"
+ },
+ "Spite Highway": {
+  "miles": 6,
+  "climb": null,
+  "url": "https://www.nps.gov/bisc/planyourvisit/elliottkey.htm",
+  "note": "OpenStreetMap calls it Elliott Key Trail"
+ },
+ "Convoy Point Jetty Walk": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/bisc/planyourvisit/accessibility.htm",
+  "note": "Birding at Convoy Point is along the jetty"
+ },
+ "Adams Key Trail": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/bisc/planyourvisit/adamskey.htm"
+ },
+ "Boca Chita Trail": {
+  "miles": 0.5,
+  "climb": null,
+  "url": "https://www.nps.gov/bisc/planyourvisit/bocachita.htm"
+ }
+}

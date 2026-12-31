@@ -1,0 +1,465 @@
+[
+ {
+  "t": "Skyline Vista",
+  "s": "out",
+  "via": [
+   [
+    46.93512,
+    -103.53124
+   ],
+   [
+    46.93404,
+    -103.53273
+   ]
+  ],
+  "area": "South Unit",
+  "also": [],
+  "start": "Skyline Vista parking",
+  "end": "Skyline Vista viewpoint",
+  "source": "NPS: 0.1 mi paved trail",
+  "npsOneWay": true
+ },
+ {
+  "t": "Boicourt Overlook Trail",
+  "s": "net",
+  "via": [
+   "Boicourt Trail"
+  ],
+  "area": "South Unit"
+ },
+ {
+  "t": "Little Mo Trail",
+  "s": "net",
+  "via": [
+   "Little Missouri Nature Trail"
+  ],
+  "area": "North Unit"
+ },
+ {
+  "t": "Buck Hill",
+  "s": "net",
+  "via": [
+   "Buck Hill Trail"
+  ],
+  "area": "South Unit"
+ },
+ {
+  "t": "Wind Canyon Trail",
+  "s": "net",
+  "via": [
+   "Wind Canyon Trail"
+  ],
+  "area": "South Unit"
+ },
+ {
+  "t": "Ridgeline Trail",
+  "s": "net",
+  "via": [
+   "Ridgeline Nature Trail"
+  ],
+  "area": "South Unit"
+ },
+ {
+  "t": "Coal Vein Trail",
+  "s": "net",
+  "via": [
+   "Coal Vein Nature Trail"
+  ],
+  "area": "South Unit"
+ },
+ {
+  "t": "Painted Canyon Nature Trail",
+  "s": "net",
+  "via": [
+   "Painted Canyon Trail"
+  ],
+  "area": "South Unit"
+ },
+ {
+  "t": "Buckhorn",
+  "s": "net",
+  "via": [
+   "Buckhorn Trail"
+  ],
+  "area": "North Unit"
+ },
+ {
+  "t": "Caprock Coulee",
+  "s": "loop",
+  "via": [
+   [
+    47.61231,
+    -103.37975
+   ],
+   [
+    47.61153,
+    -103.35564
+   ],
+   [
+    47.60986,
+    -103.356
+   ],
+   [
+    47.60813,
+    -103.37074
+   ],
+   [
+    47.60976,
+    -103.37695
+   ],
+   [
+    47.61231,
+    -103.37975
+   ]
+  ],
+  "area": "North Unit",
+  "also": [
+   "Caprock Coulee Trail",
+   "North Achenbach Trail",
+   "Buckhorn Trail"
+  ],
+  "start": "Caprock Coulee Trailhead",
+  "end": "Caprock Coulee Trailhead",
+  "source": "NPS: 4.3 mi loop beginning with the Caprock Coulee Nature Trail"
+ },
+ {
+  "t": "Sperati Point via Achenbach Trail",
+  "s": "out",
+  "via": [
+   [
+    47.6028,
+    -103.4417
+   ],
+   [
+    47.5942,
+    -103.4482
+   ]
+  ],
+  "area": "North Unit",
+  "also": [
+   "Achenbach Spring Trail",
+   "Achenbach Trail",
+   "Bentonite Trail",
+   "Big Horn Loop",
+   "Big Plateau Trail",
+   "Bison Trail",
+   "Bobcat Path",
+   "Boicourt Trail",
+   "Buck Hill Trail",
+   "Buckhorn Access Trail",
+   "Buckhorn Trail",
+   "Buffalo Gap Trail",
+   "CCC Loop B",
+   "CCC Loop C",
+   "CCC Trail",
+   "Caprock Coulee Trail",
+   "Coal Vein Nature Trail",
+   "East Loop",
+   "Ekblom Trail",
+   "Gulch Loop",
+   "Homers Camp Trail",
+   "Jack Rabbit Route",
+   "Jones Creek Trail",
+   "Little Missouri Nature Trail",
+   "Lone Tree Spring Loop Trail",
+   "Lone Tree Trail",
+   "Long X Trail",
+   "Lower Paddock Creek Trail",
+   "Lower Talkington Trail",
+   "Maah Daah Hey Trail",
+   "Mike Auney Shortcut Trail",
+   "Mike Auney Trail",
+   "North Achenbach Trail",
+   "North Loop",
+   "Old East Entrance Station Trail",
+   "Oxbow Overlook Trail",
+   "Painted Canyon Trail",
+   "Petrified Forest Loop Trail",
+   "Red Trail Street",
+   "Ridgeline Nature Trail",
+   "Riverbend Overlook Trail",
+   "Roundup Trail",
+   "Scenic Loop Drive",
+   "South Loop",
+   "Spur trail",
+   "Talkington Trail",
+   "Talkington Trail Parking",
+   "Turkey Trail",
+   "Upper Paddock Creek Trail",
+   "Upper Talkington Trail",
+   "Wind Canyon Naturer Trail",
+   "Wind Canyon Trail",
+   "Wolf Trail",
+   "Scenic Loop Drive"
+  ],
+  "start": "Oxbow Overlook",
+  "end": "Sperati Point",
+  "source": "NPS: 1.5 mi, begins at Oxbow Overlook"
+ },
+ {
+  "t": "Petrified Forest Loop",
+  "s": "loop",
+  "via": [
+   [
+    46.99622,
+    -103.60478
+   ],
+   [
+    47.02188,
+    -103.55881
+   ],
+   [
+    46.98217,
+    -103.5377
+   ],
+   [
+    46.98741,
+    -103.55636
+   ],
+   [
+    46.99622,
+    -103.60478
+   ]
+  ],
+  "area": "South Unit",
+  "also": [
+   "Petrified Forest Loop Trail",
+   "Maah Daah Hey Trail"
+  ],
+  "start": "Petrified Forest Trailhead",
+  "end": "Petrified Forest Trailhead",
+  "source": "NPS: 10.3 mi loop of the North and South Petrified Forest trails and the Maah Daah Hey"
+ },
+ {
+  "t": "Lone Tree Loop",
+  "s": "loop",
+  "via": [
+   [
+    46.959,
+    -103.5042
+   ],
+   [
+    46.963,
+    -103.5295
+   ],
+   [
+    46.9656,
+    -103.5357
+   ],
+   [
+    46.9874,
+    -103.5564
+   ],
+   [
+    46.9822,
+    -103.5377
+   ],
+   [
+    46.9796,
+    -103.536
+   ],
+   [
+    46.9607,
+    -103.5075
+   ],
+   [
+    46.959,
+    -103.5042
+   ]
+  ],
+  "area": "South Unit",
+  "also": [
+   "Achenbach Spring Trail",
+   "Achenbach Trail",
+   "Bentonite Trail",
+   "Big Horn Loop",
+   "Big Plateau Trail",
+   "Bison Trail",
+   "Bobcat Path",
+   "Boicourt Trail",
+   "Buck Hill Trail",
+   "Buckhorn Access Trail",
+   "Buckhorn Trail",
+   "Buffalo Gap Trail",
+   "CCC Loop B",
+   "CCC Loop C",
+   "CCC Trail",
+   "Caprock Coulee Trail",
+   "Coal Vein Nature Trail",
+   "East Loop",
+   "Ekblom Trail",
+   "Gulch Loop",
+   "Homers Camp Trail",
+   "Jack Rabbit Route",
+   "Jones Creek Trail",
+   "Little Missouri Nature Trail",
+   "Lone Tree Spring Loop Trail",
+   "Lone Tree Trail",
+   "Long X Trail",
+   "Lower Paddock Creek Trail",
+   "Lower Talkington Trail",
+   "Maah Daah Hey Trail",
+   "Mike Auney Shortcut Trail",
+   "Mike Auney Trail",
+   "North Achenbach Trail",
+   "North Loop",
+   "Old East Entrance Station Trail",
+   "Oxbow Overlook Trail",
+   "Painted Canyon Trail",
+   "Petrified Forest Loop Trail",
+   "Red Trail Street",
+   "Ridgeline Nature Trail",
+   "Riverbend Overlook Trail",
+   "Roundup Trail",
+   "Scenic Loop Drive",
+   "South Loop",
+   "Spur trail",
+   "Talkington Trail",
+   "Talkington Trail Parking",
+   "Turkey Trail",
+   "Upper Paddock Creek Trail",
+   "Upper Talkington Trail",
+   "Wind Canyon Naturer Trail",
+   "Wind Canyon Trail",
+   "Wolf Trail",
+   "Scenic Loop Drive"
+  ]
+ },
+ {
+  "t": "Jones / Lower Talkington / Lower Paddock Loop",
+  "s": "loop",
+  "via": [
+   [
+    46.9661,
+    -103.4876
+   ],
+   [
+    46.9672,
+    -103.4386
+   ],
+   [
+    46.9496,
+    -103.4166
+   ],
+   [
+    46.933,
+    -103.4361
+   ],
+   [
+    46.9526,
+    -103.4949
+   ],
+   [
+    46.9661,
+    -103.4876
+   ]
+  ],
+  "area": "South Unit",
+  "also": [
+   "Achenbach Spring Trail",
+   "Achenbach Trail",
+   "Bentonite Trail",
+   "Big Horn Loop",
+   "Big Plateau Trail",
+   "Bison Trail",
+   "Bobcat Path",
+   "Boicourt Trail",
+   "Buck Hill Trail",
+   "Buckhorn Access Trail",
+   "Buckhorn Trail",
+   "Buffalo Gap Trail",
+   "CCC Loop B",
+   "CCC Loop C",
+   "CCC Trail",
+   "Caprock Coulee Trail",
+   "Coal Vein Nature Trail",
+   "East Loop",
+   "Ekblom Trail",
+   "Gulch Loop",
+   "Homers Camp Trail",
+   "Jack Rabbit Route",
+   "Jones Creek Trail",
+   "Little Missouri Nature Trail",
+   "Lone Tree Spring Loop Trail",
+   "Lone Tree Trail",
+   "Long X Trail",
+   "Lower Paddock Creek Trail",
+   "Lower Talkington Trail",
+   "Maah Daah Hey Trail",
+   "Mike Auney Shortcut Trail",
+   "Mike Auney Trail",
+   "North Achenbach Trail",
+   "North Loop",
+   "Old East Entrance Station Trail",
+   "Oxbow Overlook Trail",
+   "Painted Canyon Trail",
+   "Petrified Forest Loop Trail",
+   "Red Trail Street",
+   "Ridgeline Nature Trail",
+   "Riverbend Overlook Trail",
+   "Roundup Trail",
+   "Scenic Loop Drive",
+   "South Loop",
+   "Spur trail",
+   "Talkington Trail",
+   "Talkington Trail Parking",
+   "Turkey Trail",
+   "Upper Paddock Creek Trail",
+   "Upper Talkington Trail",
+   "Wind Canyon Naturer Trail",
+   "Wind Canyon Trail",
+   "Wolf Trail",
+   "Scenic Loop Drive"
+  ]
+ },
+ {
+  "t": "Upper Paddock / Talkington Loop",
+  "s": "loop",
+  "via": [
+   [
+    46.93197,
+    -103.4319
+   ],
+   [
+    46.91359,
+    -103.32155
+   ],
+   [
+    46.93908,
+    -103.38091
+   ],
+   [
+    46.94955,
+    -103.41658
+   ],
+   [
+    46.93303,
+    -103.4361
+   ],
+   [
+    46.93197,
+    -103.4319
+   ]
+  ],
+  "area": "South Unit",
+  "also": [
+   "Upper Paddock Creek Trail",
+   "Upper Talkington Trail",
+   "Lower Talkington Trail",
+   "Talkington Trail",
+   "Lower Paddock Creek Trail"
+  ],
+  "start": "Upper Paddock Creek trailhead on Scenic Loop Drive",
+  "end": "Upper Paddock Creek trailhead",
+  "source": "NPS: 15.4 mi loop of Lower Talkington, Upper Talkington and Upper Paddock Creek trails"
+ },
+ {
+  "t": "Achenbach",
+  "s": "net",
+  "via": [
+   "Achenbach Trail",
+   "North Achenbach Trail"
+  ],
+  "area": "North Unit"
+ }
+]

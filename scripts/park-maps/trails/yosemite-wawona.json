@@ -1,3 +1,7 @@
-{"name": "Yosemite", "bbox": [-119.66, 37.49, -119.57, 37.53], "trails": [
-  {"id": "grizzly-giant", "name": "Grizzly Giant Loop", "shape": "loop", "points": ["Mariposa Grove Trailhead", [-119.60031, 37.50423], [-119.60824, 37.50669], "Mariposa Grove Trailhead"], "published": {"miles": 2.0, "climb": 300, "source": "nps", "url": "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"}, "closure": "Mariposa Grove Road closes in winter"}
-]}
+{
+ "name": "Yosemite",
+ "bbox": [-119.66, 37.49, -119.57, 37.53],
+ "trails": [
+  {"id": "grizzly-giant", "name": "Grizzly Giant Loop", "shape": "loop", "points": ["Mariposa Grove Trailhead", [-119.60031, 37.50423], [-119.60824, 37.50669], "Mariposa Grove Trailhead"], "published": {"miles": 2.0, "climb": 300, "source": "nps", "url": "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"}}
+ ]
+}

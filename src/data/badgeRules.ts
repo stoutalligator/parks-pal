@@ -29,13 +29,26 @@ const COASTAL_PARK_IDS = [
   'national-park-samoa',
 ];
 
-// Our Canyonlands trails that start in the Needles District (the rest are
-// Island in the Sky).
+// Trail badges list both the ids of the measured set (nps-*) and the older ids,
+// so badges already earned and hikes not yet moved still count.
+
+// Canyonlands trails in the Needles District.
 const CANYONLANDS_NEEDLES_TRAIL_IDS = [
   'canyonlands-chesler-park',
   'canyonlands-druid-arch',
   'canyonlands-pothole-point',
   'canyonlands-slickrock',
+  'nps-canyonlands-pothole-point',
+  'nps-canyonlands-slickrock',
+  'nps-canyonlands-druid-arch',
+  'nps-canyonlands-chesler-park-viewpoint',
+  'nps-canyonlands-chesler-park-loop-and-joint-trail',
+  'nps-canyonlands-cave-spring',
+  'nps-canyonlands-confluence-overlook',
+  'nps-canyonlands-peekaboo',
+  'nps-canyonlands-big-spring-to-elephant-canyon-loop',
+  'nps-canyonlands-big-spring-to-wooden-shoe-loop',
+  'nps-canyonlands-wooden-shoe-to-lost-canyon-loop',
 ];
 
 const GRAND_CANYON_SOUTH_RIM_TRAIL_IDS = [
@@ -45,12 +58,57 @@ const GRAND_CANYON_SOUTH_RIM_TRAIL_IDS = [
   'grand-canyon-hermit-trail',
   'grand-canyon-shoshone-point',
   'grand-canyon-grandview-trail',
+  'nps-grand-canyon-rim-trail',
+  'nps-grand-canyon-bright-angel-1-5-mile-resthouse',
+  'nps-grand-canyon-bright-angel-3-mile-resthouse',
+  'nps-grand-canyon-bright-angel-havasupai-gardens',
+  'nps-grand-canyon-bright-angel-plateau-point',
+  'nps-grand-canyon-south-kaibab-ooh-aah-point',
+  'nps-grand-canyon-south-kaibab-cedar-ridge',
+  'nps-grand-canyon-south-kaibab-skeleton-point',
+  'nps-grand-canyon-grandview-coconino-saddle',
+  'nps-grand-canyon-grandview-horseshoe-mesa',
+  'nps-grand-canyon-hermit-santa-maria-spring',
+  'nps-grand-canyon-hermit-dripping-springs',
+  'nps-grand-canyon-tanner-trail',
 ];
 
 const GRAND_CANYON_NORTH_RIM_TRAIL_IDS = [
   'grand-canyon-north-kaibab',
   'grand-canyon-widforss',
   'grand-canyon-cape-final',
+  'nps-grand-canyon-cape-final',
+  'nps-grand-canyon-bright-angel-point-trail',
+  'nps-grand-canyon-north-kaibab-coconino-overlook',
+  'nps-grand-canyon-north-kaibab-supai-tunnel',
+  'nps-grand-canyon-north-kaibab-roaring-springs',
+  'nps-grand-canyon-widforss-trail',
+  'nps-grand-canyon-cape-royal-trail',
+  'nps-grand-canyon-cliff-spring-trail',
+  'nps-grand-canyon-roosevelt-point-trail',
+  'nps-grand-canyon-point-imperial-trail',
+  'nps-grand-canyon-uncle-jim-trail',
+  'nps-grand-canyon-transept-trail',
+  'nps-grand-canyon-bridle-trail',
+  'nps-grand-canyon-ken-patrick-trail',
+];
+
+const HALF_DOME_TRAIL_IDS = [
+  'yosemite-half-dome',
+  'nps-yosemite-half-dome',
+];
+const ANGELS_LANDING_TRAIL_IDS = [
+  'zion-angels-landing',
+  'nps-zion-angels-landing',
+];
+const DELICATE_ARCH_TRAIL_IDS = [
+  'arches-delicate-arch',
+  'nps-arches-delicate-arch',
+];
+const QUEENS_GARDEN_TRAIL_IDS = [
+  'bryce-canyon-queens-garden',
+  'nps-bryce-canyon-queens-garden',
+  'nps-bryce-canyon-queens-and-navajo-loop',
 ];
 
 function visitedCount(parks: Park[]): number {
@@ -67,6 +125,10 @@ function totalMilesHiked(trips: Trip[]): number {
 
 function totalElevationGain(trips: Trip[]): number {
   return trips.reduce((acc, t) => acc + (t.elevationGainFt ?? 0), 0);
+}
+
+function completedAny(completedTrailIds: string[], ids: string[]): number {
+  return ids.some((id) => completedTrailIds.includes(id)) ? 1 : 0;
 }
 
 // One progress-calculation function per badge id, each returning a raw count
@@ -116,18 +178,17 @@ export const BADGE_PROGRESS: Record<string, (ctx: BadgeContext) => number> = {
   'yellowstone-wolf': ({ spottedAnimalIds }) => (spottedAnimalIds.includes('yellowstone-gray-wolf') ? 1 : 0),
   'pinnacles-condor': ({ spottedAnimalIds }) => (spottedAnimalIds.includes('pinnacles-california-condor') ? 1 : 0),
   'everglades-manatee': ({ spottedAnimalIds }) => (spottedAnimalIds.includes('everglades-manatee') ? 1 : 0),
-  'half-dome': ({ completedTrailIds }) => (completedTrailIds.includes('yosemite-half-dome') ? 1 : 0),
-  'near-death': ({ completedTrailIds }) => (completedTrailIds.includes('zion-angels-landing') ? 1 : 0),
-  'canyonlands-needles': ({ completedTrailIds }) =>
-    CANYONLANDS_NEEDLES_TRAIL_IDS.some((id) => completedTrailIds.includes(id)) ? 1 : 0,
+  'half-dome': ({ completedTrailIds }) => completedAny(completedTrailIds, HALF_DOME_TRAIL_IDS),
+  'near-death': ({ completedTrailIds }) => completedAny(completedTrailIds, ANGELS_LANDING_TRAIL_IDS),
+  'canyonlands-needles': ({ completedTrailIds }) => completedAny(completedTrailIds, CANYONLANDS_NEEDLES_TRAIL_IDS),
   'capitol-reef-apples': ({ trips }) =>
     trips.some((t) => t.parkId === 'capitol-reef' && t.activities.includes('Apple Picking')) ? 1 : 0,
-  'delicate-arch': ({ completedTrailIds }) => (completedTrailIds.includes('arches-delicate-arch') ? 1 : 0),
-  'hoodoo-queen': ({ completedTrailIds }) => (completedTrailIds.includes('bryce-canyon-queens-garden') ? 1 : 0),
+  'delicate-arch': ({ completedTrailIds }) => completedAny(completedTrailIds, DELICATE_ARCH_TRAIL_IDS),
+  'hoodoo-queen': ({ completedTrailIds }) => completedAny(completedTrailIds, QUEENS_GARDEN_TRAIL_IDS),
   // One point per rim, so the badge shows 1/2 progress after the first.
   'grand-canyon-both-rims': ({ completedTrailIds }) =>
-    (GRAND_CANYON_SOUTH_RIM_TRAIL_IDS.some((id) => completedTrailIds.includes(id)) ? 1 : 0) +
-    (GRAND_CANYON_NORTH_RIM_TRAIL_IDS.some((id) => completedTrailIds.includes(id)) ? 1 : 0),
+    completedAny(completedTrailIds, GRAND_CANYON_SOUTH_RIM_TRAIL_IDS) +
+    completedAny(completedTrailIds, GRAND_CANYON_NORTH_RIM_TRAIL_IDS),
 
   // Secret badges
   'night-owl': ({ trips }) =>

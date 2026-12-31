@@ -1,0 +1,702 @@
+[
+ {
+  "t": "Agnes Gorge Trail",
+  "s": "out",
+  "via": [
+   "all:Agnes Gorge Trail"
+  ],
+  "area": "Stehekin"
+ },
+ {
+  "t": "Bridge Creek (Pacific Crest) Trail",
+  "s": "out",
+  "via": [
+   [
+    48.50394,
+    -120.71791
+   ],
+   [
+    48.46771,
+    -120.72291
+   ]
+  ],
+  "area": "Stehekin",
+  "also": [
+   "Pacific Crest Trail"
+  ],
+  "start": "State Route 20, milepost 159",
+  "end": "McAlester Lake Trail junction",
+  "source": "NPS: 7 mi round trip on the Pacific Crest Trail from milepost 159"
+ },
+ {
+  "t": "Cascade Pass Trail",
+  "s": "out",
+  "via": [
+   [
+    48.47549,
+    -121.07516
+   ],
+   [
+    48.46762,
+    -121.05908
+   ]
+  ],
+  "area": "Cascade River",
+  "also": [
+   "Agnes Creek Trail",
+   "Agnes Gorge Trail",
+   "Big Beaver Trail",
+   "Boston Basin Trail",
+   "Boulder Creek Trail",
+   "Buckner Access Trail",
+   "Buckner Canal Trail",
+   "Buckskin Ridge Trail",
+   "Cady Pass Trail",
+   "Canyon Creek Trail",
+   "Cascade Pass Trail",
+   "Cedar Creek Trail",
+   "Chancellor/Canyon Creek Trail",
+   "Chelan Summit Trail",
+   "Company Creek Trail",
+   "Copper Pass Trail",
+   "Cottonwood Access Trail",
+   "Crater Mountain Trail",
+   "Crater Ridge Trail",
+   "Crater Trail",
+   "Cutthroat Creek Trail",
+   "Cutthroat Creek Trail #483",
+   "Dagger Lake Group Access Trail",
+   "DaggerLake Stock Access Trail",
+   "Davis Peak Trail",
+   "Dee Dee Lakes Bootpath",
+   "Devore Creek Trail",
+   "Diablo Lake Trail",
+   "Diobsud Creek Trail",
+   "Doubtful Lake Trail",
+   "East Bank Trail",
+   "East Creek Trail",
+   "Easy Pass Trail",
+   "Eldorado Basin Trail",
+   "Enjar Lake Trail",
+   "Evacuation route",
+   "Fireweed Stock Access Trail",
+   "Fish Creek Trail",
+   "Fisher Creek Trail",
+   "Flat Creek Trail",
+   "Found Lake Alt Route",
+   "Found Lake Trail",
+   "Fourth of July Trail",
+   "Gilbert Trailhead Road",
+   "Goode Ridge Trail",
+   "Goodell Creek Trail",
+   "Green Point Camp Trail",
+   "Happy Creek Falls Trail",
+   "Happy Creek Forest Walk",
+   "Happy Panther Trail",
+   "Heaton Access Trail",
+   "Hidden Lake Trail",
+   "Hidden Meadows Access Trail",
+   "Hideaway Access Trail",
+   "High Camp Access Trail",
+   "Horseshoe Basin Trail",
+   "Imus Creek Trail",
+   "Jack Mountain Trail",
+   "Jackita Ridge Trail",
+   "Junction Stock Acess Trail",
+   "Ladder Creek Falls Trail",
+   "Lake Access Trail",
+   "Lakeshore (Chelan) Trail",
+   "Lakeshore Trail",
+   "Lookout Mountain Trail",
+   "Lookout/Monogram Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Louis Lake Trail",
+   "Lucky ridge boot trail",
+   "Maple Pass Trail",
+   "May Creek Access Trail",
+   "May Creek Boat Campground Access Trail",
+   "McAlester Lake Trail",
+   "McGregor Mountain Trail",
+   "Middle Fork Cascade River Trail",
+   "Mill Creek Trail (abandoned)",
+   "Monogram Lake Trail",
+   "Newhalem Creek Trail",
+   "North Creek Trail",
+   "North Fork Bridge Creek Trail",
+   "North Lake Trail",
+   "Pacific Crest Trail",
+   "Panther Access Trail",
+   "Panther Creek Trail",
+   "Park Creek Trail",
+   "Pelton Basin Access Trail",
+   "Purple Creek Trail",
+   "Pyramid Lake Trail",
+   "Rainbow Creek Trail",
+   "Rainbow Lake Access Trail",
+   "Rainbow Lake Trail",
+   "Rainbow Loop Trail",
+   "Rainbow Meadows Group Access Trail",
+   "Rainbow Meadows Hiker Access Trail",
+   "Rainbow Ridge Bootpath",
+   "Reynolds Creek Trail",
+   "River Loop Trail",
+   "Rock Shelter Trail",
+   "Ross Dam Trail",
+   "Roush Basin access trail",
+   "Ruby Creek Trail",
+   "Ruby Mountain Trail",
+   "Sahale Arm Trail",
+   "Silver Lake Trail",
+   "Six Mile Trail",
+   "Slate Pass Trail",
+   "Slide Lake Trail",
+   "Snowking Mountain Trail",
+   "Snowy Lakes Trail",
+   "Sourdough Creek Trail",
+   "Sourdough Mountain Trail",
+   "South Creek Trail",
+   "South Fork Agnes Creek Trail",
+   "South Fork Cascade River Trail",
+   "South Pass Trail",
+   "Splawn Trail",
+   "State Creek Bypass Trail",
+   "State Route 20",
+   "Stehekin River Trail",
+   "Stetattle Creek Trail",
+   "Stiletto Lake Trail",
+   "Stiletto Peak Trail",
+   "Stiletto Spur Trail",
+   "Stock Camp Trail",
+   "Swamp Creek Trail",
+   "Thornton Lakes Trail",
+   "Thunder Creek Trail",
+   "Thunder Knob Trail",
+   "To Know a Tree Trail",
+   "Toilet Access Trail",
+   "Trail of the Cedars",
+   "Trail of the Cedars Suspension Bridge",
+   "Trout Creek Trail",
+   "Twisp Pass Trail",
+   "Twisp River Trail",
+   "Upper Stehekin Valley Trail",
+   "War Creek Trail",
+   "Water Access Trail",
+   "West Fork Agnes Creek Trail",
+   "West Fork Methow River Trail",
+   "West Fork Pasayten Trail",
+   "Whistler Cutoff Trail"
+  ]
+ },
+ {
+  "t": "Company Creek Trail",
+  "s": "one",
+  "via": [
+   "all:Company Creek Trail"
+  ],
+  "area": "Stehekin"
+ },
+ {
+  "t": "Diablo Lake Trail",
+  "s": "out",
+  "via": [
+   "all:Diablo Lake Trail"
+  ],
+  "area": "Highway 20 and Ross Lake"
+ },
+ {
+  "t": "East Bank Trail",
+  "s": "one",
+  "via": [
+   "all:East Bank Trail"
+  ],
+  "area": "Highway 20 and Ross Lake"
+ },
+ {
+  "t": "Easy Pass Trail",
+  "s": "out",
+  "via": [
+   [
+    48.58817,
+    -120.80298
+   ],
+   [
+    48.57217,
+    -120.8439
+   ]
+  ],
+  "area": "Highway 20 and Ross Lake",
+  "also": [
+   "Agnes Creek Trail",
+   "Agnes Gorge Trail",
+   "Big Beaver Trail",
+   "Boston Basin Trail",
+   "Boulder Creek Trail",
+   "Buckner Access Trail",
+   "Buckner Canal Trail",
+   "Buckskin Ridge Trail",
+   "Cady Pass Trail",
+   "Canyon Creek Trail",
+   "Cascade Pass Trail",
+   "Cedar Creek Trail",
+   "Chancellor/Canyon Creek Trail",
+   "Chelan Summit Trail",
+   "Company Creek Trail",
+   "Copper Pass Trail",
+   "Cottonwood Access Trail",
+   "Crater Mountain Trail",
+   "Crater Ridge Trail",
+   "Crater Trail",
+   "Cutthroat Creek Trail",
+   "Cutthroat Creek Trail #483",
+   "Dagger Lake Group Access Trail",
+   "DaggerLake Stock Access Trail",
+   "Davis Peak Trail",
+   "Dee Dee Lakes Bootpath",
+   "Devore Creek Trail",
+   "Diablo Lake Trail",
+   "Diobsud Creek Trail",
+   "Doubtful Lake Trail",
+   "East Bank Trail",
+   "East Creek Trail",
+   "Easy Pass Trail",
+   "Eldorado Basin Trail",
+   "Enjar Lake Trail",
+   "Evacuation route",
+   "Fireweed Stock Access Trail",
+   "Fish Creek Trail",
+   "Fisher Creek Trail",
+   "Flat Creek Trail",
+   "Found Lake Alt Route",
+   "Found Lake Trail",
+   "Fourth of July Trail",
+   "Gilbert Trailhead Road",
+   "Goode Ridge Trail",
+   "Goodell Creek Trail",
+   "Green Point Camp Trail",
+   "Happy Creek Falls Trail",
+   "Happy Creek Forest Walk",
+   "Happy Panther Trail",
+   "Heaton Access Trail",
+   "Hidden Lake Trail",
+   "Hidden Meadows Access Trail",
+   "Hideaway Access Trail",
+   "High Camp Access Trail",
+   "Horseshoe Basin Trail",
+   "Imus Creek Trail",
+   "Jack Mountain Trail",
+   "Jackita Ridge Trail",
+   "Junction Stock Acess Trail",
+   "Ladder Creek Falls Trail",
+   "Lake Access Trail",
+   "Lakeshore (Chelan) Trail",
+   "Lakeshore Trail",
+   "Lookout Mountain Trail",
+   "Lookout/Monogram Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Louis Lake Trail",
+   "Lucky ridge boot trail",
+   "Maple Pass Trail",
+   "May Creek Access Trail",
+   "May Creek Boat Campground Access Trail",
+   "McAlester Lake Trail",
+   "McGregor Mountain Trail",
+   "Middle Fork Cascade River Trail",
+   "Mill Creek Trail (abandoned)",
+   "Monogram Lake Trail",
+   "Newhalem Creek Trail",
+   "North Creek Trail",
+   "North Fork Bridge Creek Trail",
+   "North Lake Trail",
+   "Pacific Crest Trail",
+   "Panther Access Trail",
+   "Panther Creek Trail",
+   "Park Creek Trail",
+   "Pelton Basin Access Trail",
+   "Purple Creek Trail",
+   "Pyramid Lake Trail",
+   "Rainbow Creek Trail",
+   "Rainbow Lake Access Trail",
+   "Rainbow Lake Trail",
+   "Rainbow Loop Trail",
+   "Rainbow Meadows Group Access Trail",
+   "Rainbow Meadows Hiker Access Trail",
+   "Rainbow Ridge Bootpath",
+   "Reynolds Creek Trail",
+   "River Loop Trail",
+   "Rock Shelter Trail",
+   "Ross Dam Trail",
+   "Roush Basin access trail",
+   "Ruby Creek Trail",
+   "Ruby Mountain Trail",
+   "Sahale Arm Trail",
+   "Silver Lake Trail",
+   "Six Mile Trail",
+   "Slate Pass Trail",
+   "Slide Lake Trail",
+   "Snowking Mountain Trail",
+   "Snowy Lakes Trail",
+   "Sourdough Creek Trail",
+   "Sourdough Mountain Trail",
+   "South Creek Trail",
+   "South Fork Agnes Creek Trail",
+   "South Fork Cascade River Trail",
+   "South Pass Trail",
+   "Splawn Trail",
+   "State Creek Bypass Trail",
+   "State Route 20",
+   "Stehekin River Trail",
+   "Stetattle Creek Trail",
+   "Stiletto Lake Trail",
+   "Stiletto Peak Trail",
+   "Stiletto Spur Trail",
+   "Stock Camp Trail",
+   "Swamp Creek Trail",
+   "Thornton Lakes Trail",
+   "Thunder Creek Trail",
+   "Thunder Knob Trail",
+   "To Know a Tree Trail",
+   "Toilet Access Trail",
+   "Trail of the Cedars",
+   "Trail of the Cedars Suspension Bridge",
+   "Trout Creek Trail",
+   "Twisp Pass Trail",
+   "Twisp River Trail",
+   "Upper Stehekin Valley Trail",
+   "War Creek Trail",
+   "Water Access Trail",
+   "West Fork Agnes Creek Trail",
+   "West Fork Methow River Trail",
+   "West Fork Pasayten Trail",
+   "Whistler Cutoff Trail"
+  ]
+ },
+ {
+  "t": "Fourth of July Pass Trail",
+  "s": "out",
+  "via": [
+   [
+    48.68539,
+    -121.09255
+   ],
+   [
+    48.67182,
+    -121.0672
+   ],
+   [
+    48.6611,
+    -121.04526
+   ]
+  ],
+  "area": "Highway 20 and Ross Lake",
+  "also": [
+   "Thunder Creek Trail",
+   "Fourth of July Trail"
+  ],
+  "start": "Colonial Creek Campground (Thunder Creek trailhead)",
+  "end": "Fourth of July Pass",
+  "source": "NPS: 10 mi round trip from Colonial Creek South Campground via Thunder Creek"
+ },
+ {
+  "t": "Happy Panther Trail",
+  "s": "out",
+  "via": [
+   "all:Happy Panther Trail"
+  ],
+  "area": "Highway 20 and Ross Lake"
+ },
+ {
+  "t": "Imus Creek Trail",
+  "s": "loop",
+  "via": [
+   [
+    48.30789,
+    -120.65575
+   ],
+   [
+    48.30995,
+    -120.6536
+   ],
+   [
+    48.31176,
+    -120.65479
+   ],
+   [
+    48.31343,
+    -120.65806
+   ],
+   [
+    48.30789,
+    -120.65575
+   ]
+  ],
+  "area": "Stehekin",
+  "also": [
+   "Imus Creek Trail",
+   "Purple Creek Trail",
+   "Stehekin Valley Road",
+   "Golden West Drive",
+   "Lakeshore Trail"
+  ],
+  "start": "Golden West Visitor Center, Stehekin",
+  "end": "Golden West Visitor Center",
+  "source": "NPS: 1.0 mi, returning by the road from Purple Point Campground"
+ },
+ {
+  "t": "Lakeshore Trail",
+  "s": "one",
+  "via": [
+   [
+    48.30789,
+    -120.65575
+   ],
+   [
+    48.27372,
+    -120.62611
+   ],
+   [
+    48.14875,
+    -120.49526
+   ]
+  ],
+  "area": "Stehekin",
+  "also": [
+   "Lakeshore Trail",
+   "Lakeshore (Chelan) Trail"
+  ],
+  "start": "Stehekin, south of Lakeview Campground",
+  "end": "Prince Creek",
+  "source": "NPS: 17.2 mi from Stehekin to Prince Creek"
+ },
+ {
+  "t": "McGregor Mountain Trail",
+  "s": "out",
+  "via": [
+   "all:McGregor Mountain Trail"
+  ],
+  "area": "Stehekin",
+  "npsOneWay": true
+ },
+ {
+  "t": "Purple Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Purple Creek Trail"
+  ],
+  "area": "Stehekin",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Pyramid Lake Trail",
+  "s": "out",
+  "via": [
+   "all:Pyramid Lake Trail"
+  ],
+  "area": "Highway 20 and Ross Lake",
+  "flip": true
+ },
+ {
+  "t": "Rainbow Loop Trail",
+  "s": "net",
+  "via": [
+   "Rainbow Loop Trail"
+  ],
+  "area": "Stehekin"
+ },
+ {
+  "t": "River Loop Trail",
+  "s": "loop",
+  "via": [
+   [
+    48.66644,
+    -121.26632
+   ],
+   [
+    48.6698,
+    -121.26382
+   ],
+   [
+    48.67146,
+    -121.26586
+   ],
+   [
+    48.6698,
+    -121.26382
+   ],
+   [
+    48.66644,
+    -121.26632
+   ]
+  ],
+  "area": "Stehekin",
+  "also": [
+   "River Loop Trail"
+  ],
+  "start": "North Cascades Visitor Center, Newhalem",
+  "end": "North Cascades Visitor Center",
+  "source": "NPS: 1.8 mi loop from the northeast corner of the Visitor Center"
+ },
+ {
+  "t": "Ross Dam Trail",
+  "s": "out",
+  "via": [
+   [
+    48.72783,
+    -121.06285
+   ],
+   [
+    48.73081,
+    -121.06557
+   ]
+  ],
+  "area": "Highway 20 and Ross Lake",
+  "also": [
+   "Ross Dam Trail"
+  ],
+  "start": "State Route 20, milepost 134",
+  "end": "Ross Dam",
+  "source": "NPS: 1.5 mi round trip from milepost 134"
+ },
+ {
+  "t": "Stehekin River Trail",
+  "s": "out",
+  "via": [
+   "all:Stehekin River Trail"
+  ],
+  "area": "Stehekin",
+  "npsOneWay": true
+ },
+ {
+  "t": "Thornton Lake Trail",
+  "s": "out",
+  "via": [
+   [
+    48.65336,
+    -121.3255
+   ],
+   [
+    48.65819,
+    -121.33141
+   ],
+   [
+    48.66366,
+    -121.33772
+   ],
+   [
+    48.66508,
+    -121.33413
+   ],
+   [
+    48.66214,
+    -121.32581
+   ],
+   [
+    48.66306,
+    -121.3236
+   ],
+   [
+    48.66705,
+    -121.32184
+   ],
+   [
+    48.67199,
+    -121.3184
+   ],
+   [
+    48.67634,
+    -121.32059
+   ],
+   [
+    48.6796,
+    -121.3225
+   ],
+   [
+    48.68111,
+    -121.32925
+   ],
+   [
+    48.68123,
+    -121.32964
+   ]
+  ],
+  "area": "Highway 20 and Ross Lake",
+  "shape": "out",
+  "only": "USGS: Thornton Lake Trail",
+  "also": [
+   "USGS: Thornton Lake Trail"
+  ],
+  "retrace": true,
+  "source": "; USGS line, which maps the switchbacks (2026-12-31)"
+ },
+ {
+  "t": "Thunder Creek Trail",
+  "s": "one",
+  "via": [
+   "all:Thunder Creek Trail"
+  ],
+  "area": "Highway 20 and Ross Lake",
+  "flip": true
+ },
+ {
+  "t": "Thunder Knob Trail",
+  "s": "out",
+  "via": [
+   "all:Thunder Knob Trail"
+  ],
+  "area": "Highway 20 and Ross Lake",
+  "flip": true
+ },
+ {
+  "t": "Cascade Pass to Sahale Arm",
+  "s": "out",
+  "via": [
+   "all:Sahale Arm Trail"
+  ],
+  "area": "Cascade River",
+  "npsOneWay": true
+ },
+ {
+  "t": "Maple Pass Loop",
+  "s": "net",
+  "via": [
+   "Maple Pass Trail"
+  ],
+  "area": "Highway 20 and Ross Lake"
+ },
+ {
+  "t": "Hidden Lake Lookout",
+  "s": "out",
+  "via": [
+   "all:Hidden Lake Trail"
+  ],
+  "area": "Cascade River"
+ },
+ {
+  "t": "Sourdough Mountain",
+  "s": "out",
+  "via": [
+   "all:Sourdough Mountain Trail"
+  ],
+  "area": "Highway 20 and Ross Lake"
+ },
+ {
+  "t": "Trail of the Cedars",
+  "s": "net",
+  "via": [
+   "Trail of the Cedars"
+  ],
+  "area": "Highway 20 and Ross Lake"
+ },
+ {
+  "t": "Ladder Creek Falls",
+  "s": "net",
+  "via": [
+   "Ladder Creek Falls Trail"
+  ],
+  "area": "Highway 20 and Ross Lake"
+ }
+]

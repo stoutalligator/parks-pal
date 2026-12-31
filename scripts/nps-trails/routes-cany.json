@@ -1,0 +1,463 @@
+[
+ {
+  "t": "Mesa Arch",
+  "s": "net",
+  "via": [
+   "Mesa Arch Loop Trail"
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Aztec Butte",
+  "s": "out",
+  "via": [
+   "all:Aztec Butte Trail"
+  ],
+  "area": "Island in the Sky",
+  "flip": true
+ },
+ {
+  "t": "Grand View Point",
+  "s": "out",
+  "via": [
+   "all:Grand View Point Trail"
+  ],
+  "area": "Island in the Sky",
+  "flip": true
+ },
+ {
+  "t": "White Rim Overlook",
+  "s": "out",
+  "via": [
+   "all:White Rim Overlook Trail"
+  ],
+  "area": "Island in the Sky",
+  "flip": true
+ },
+ {
+  "t": "Murphy Point",
+  "s": "out",
+  "via": [
+   "all:Murphy Point Trail"
+  ],
+  "area": "Island in the Sky",
+  "flip": true
+ },
+ {
+  "t": "Murphy Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.3549,
+    -109.864
+   ],
+   [
+    38.3404,
+    -109.8756
+   ],
+   [
+    38.3232,
+    -109.9076
+   ],
+   [
+    38.3192,
+    -109.8942
+   ],
+   [
+    38.3404,
+    -109.8756
+   ],
+   [
+    38.3549,
+    -109.864
+   ]
+  ],
+  "area": "Island in the Sky",
+  "also": [
+   "Murphy Point Trail",
+   "Murphy Hogback Trail",
+   "White Rim Road",
+   "Murphy Wash Trail"
+  ],
+  "start": "Murphy Point trailhead",
+  "end": "Same trailhead",
+  "source": "NPS Murphy Loop page: down the switchbacks, across Murphy Hogback, a mile of White Rim Road, back up the wash"
+ },
+ {
+  "t": "Gooseberry",
+  "s": "out",
+  "via": [
+   [
+    38.33516,
+    -109.8288
+   ],
+   [
+    38.33231,
+    -109.83433
+   ],
+   [
+    38.33045,
+    -109.83992
+   ],
+   [
+    38.32873,
+    -109.84582
+   ],
+   [
+    38.32537,
+    -109.84725
+   ],
+   [
+    38.323,
+    -109.84836
+   ]
+  ],
+  "area": "Island in the Sky",
+  "shape": "out",
+  "only": "USGS: Gooseberry",
+  "also": [
+   "USGS: Gooseberry"
+  ],
+  "retrace": true,
+  "source": "; USGS line, which maps the switchbacks (2026-12-31)"
+ },
+ {
+  "t": "Lathrop Trail to the White Rim",
+  "s": "out",
+  "via": [
+   "all:Lathrop Trail"
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Neck Spring",
+  "s": "net",
+  "via": [
+   "Neck Spring Trail"
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Alcove Spring",
+  "s": "out",
+  "via": [
+   "all:Alcove Spring Trail"
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Syncline Loop",
+  "s": "net",
+  "via": [
+   "Syncline Trail"
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Upheaval Dome first overlook",
+  "s": "out",
+  "via": [
+   [
+    38.4263,
+    -109.9261
+   ],
+   [
+    38.429,
+    -109.9292
+   ]
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Upheaval Dome second overlook",
+  "s": "out",
+  "via": [
+   [
+    38.4263,
+    -109.9261
+   ],
+   [
+    38.4297,
+    -109.9337
+   ]
+  ],
+  "area": "Island in the Sky",
+  "miles": 1.2
+ },
+ {
+  "t": "Whale Rock",
+  "s": "out",
+  "via": [
+   "all:Whale Rock Trail"
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Wilhite",
+  "s": "out",
+  "via": [
+   "all:Wilhite Trail"
+  ],
+  "area": "Island in the Sky"
+ },
+ {
+  "t": "Fort Bottom",
+  "s": "out",
+  "via": [
+   "all:Fort Bottom Ruin Trail"
+  ],
+  "area": "Island in the Sky",
+  "start": "Fort Bottom trailhead on the White Rim Road",
+  "end": "Fort Bottom ruin",
+  "source": "NPS Fort Bottom page; mapped as Fort Bottom Ruin Trail"
+ },
+ {
+  "t": "Gooseneck Overlook",
+  "s": "out",
+  "via": [
+   "all:Gooseneck Overlook Trail"
+  ],
+  "area": "Island in the Sky",
+  "flip": true
+ },
+ {
+  "t": "Cave Spring",
+  "s": "net",
+  "via": [
+   "Cave Spring Trail"
+  ],
+  "area": "Needles"
+ },
+ {
+  "t": "Pothole Point",
+  "s": "net",
+  "via": [
+   "Pothole Point Trail"
+  ],
+  "area": "Needles"
+ },
+ {
+  "t": "Slickrock",
+  "s": "net",
+  "via": [
+   "Slickrock Trail"
+  ],
+  "area": "Needles"
+ },
+ {
+  "t": "Confluence Overlook",
+  "s": "out",
+  "via": [
+   [
+    38.1782,
+    -109.8172
+   ],
+   [
+    38.1819,
+    -109.881
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Confluence Overlook Trail"
+  ]
+ },
+ {
+  "t": "Druid Arch",
+  "s": "out",
+  "via": [
+   [
+    38.1417,
+    -109.8276
+   ],
+   [
+    38.0885,
+    -109.8318
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Elephant Hill Trail",
+   "Elephant Canyon Trail"
+  ]
+ },
+ {
+  "t": "Chesler Park Viewpoint",
+  "s": "out",
+  "via": [
+   [
+    38.1417,
+    -109.8276
+   ],
+   [
+    38.1195,
+    -109.8493
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Elephant Hill Trail",
+   "Chesler Park Trail"
+  ]
+ },
+ {
+  "t": "Chesler Park Loop and Joint Trail",
+  "s": "loop",
+  "via": [
+   [
+    38.1417,
+    -109.8276
+   ],
+   [
+    38.1195,
+    -109.8493
+   ],
+   [
+    38.1036,
+    -109.8664
+   ],
+   [
+    38.1417,
+    -109.8276
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Elephant Hill Trail",
+   "Chesler Park Trail",
+   "Joint Trail"
+  ]
+ },
+ {
+  "t": "Peekaboo",
+  "s": "out",
+  "via": [
+   [
+    38.1474,
+    -109.8029
+   ],
+   [
+    38.1147,
+    -109.7545
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Peekaboo Trail"
+  ]
+ },
+ {
+  "t": "Big Spring to Elephant Canyon Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.143,
+    -109.8037
+   ],
+   [
+    38.1364,
+    -109.8109
+   ],
+   [
+    38.1252,
+    -109.8327
+   ],
+   [
+    38.1235,
+    -109.8401
+   ],
+   [
+    38.1147,
+    -109.8359
+   ],
+   [
+    38.1082,
+    -109.8165
+   ],
+   [
+    38.143,
+    -109.8037
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Big Spring Canyon Trail",
+   "North Connector Trail",
+   "Chesler Park Trail",
+   "Elephant Canyon Trail",
+   "South Connector Trail",
+   "Wooden Shoe Canyon Trail"
+  ],
+  "start": "Needles Loop A trailhead",
+  "end": "Same trailhead",
+  "source": "NPS loop page and NPS place coordinates; the connecting trails are read from the map"
+ },
+ {
+  "t": "Big Spring to Wooden Shoe Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.143,
+    -109.8037
+   ],
+   [
+    38.1364,
+    -109.8109
+   ],
+   [
+    38.1082,
+    -109.8165
+   ],
+   [
+    38.143,
+    -109.8037
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Big Spring Canyon Trail",
+   "Wooden Shoe Canyon Trail"
+  ],
+  "start": "Needles Loop A trailhead",
+  "end": "Same trailhead",
+  "source": "NPS loop page and NPS place coordinates"
+ },
+ {
+  "t": "Wooden Shoe to Lost Canyon Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.1474,
+    -109.8029
+   ],
+   "Wooden Shoe Canyon Trail|Lost Canyon Trail",
+   [
+    38.1474,
+    -109.8029
+   ]
+  ],
+  "area": "Needles",
+  "also": [
+   "Wooden Shoe Canyon Trail",
+   "Lost Canyon Trail"
+  ]
+ },
+ {
+  "t": "Great Gallery (Horseshoe Canyon)",
+  "s": "out",
+  "via": [
+   [
+    38.47365,
+    -110.20039
+   ],
+   [
+    38.44703,
+    -110.21298
+   ]
+  ],
+  "area": "Horseshoe Canyon",
+  "also": [
+   "Horseshoe Canyon Trail"
+  ]
+ }
+]

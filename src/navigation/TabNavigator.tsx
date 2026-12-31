@@ -48,7 +48,6 @@ import ParkDetailScreen from '@/screens/ParkDetail/ParkDetailScreen';
 import ParkTrailsScreen from '@/screens/ParkDetail/ParkTrailsScreen';
 import FieldGuideScreen from '@/screens/ParkDetail/FieldGuideScreen';
 import TrailDetailScreen from '@/screens/ParkDetail/TrailDetailScreen';
-import TrailMapScreen from '@/screens/ParkDetail/TrailMapScreen';
 import AnimalDetailScreen from '@/screens/ParkDetail/AnimalDetailScreen';
 import PlantDetailScreen from '@/screens/ParkDetail/PlantDetailScreen';
 import LogTripScreen from '@/screens/LogTrip/LogTripScreen';
@@ -83,7 +82,6 @@ function HomeStackNav() {
       <HomeStack.Screen name="ParkTrails" component={ParkTrailsScreen} />
       <HomeStack.Screen name="FieldGuide" component={FieldGuideScreen} />
       <HomeStack.Screen name="TrailDetail" component={TrailDetailScreen} />
-      <HomeStack.Screen name="TrailMap" component={TrailMapScreen} />
       <HomeStack.Screen name="AnimalDetail" component={AnimalDetailScreen} />
       <HomeStack.Screen name="PlantDetail" component={PlantDetailScreen} />
       <HomeStack.Screen name="TripDetail" component={TripDetailScreen} />
@@ -100,7 +98,6 @@ function ParksStackNav() {
       <ParksStack.Screen name="ParkTrails" component={ParkTrailsScreen} />
       <ParksStack.Screen name="FieldGuide" component={FieldGuideScreen} />
       <ParksStack.Screen name="TrailDetail" component={TrailDetailScreen} />
-      <ParksStack.Screen name="TrailMap" component={TrailMapScreen} />
       <ParksStack.Screen name="AnimalDetail" component={AnimalDetailScreen} />
       <ParksStack.Screen name="PlantDetail" component={PlantDetailScreen} />
       <ParksStack.Screen name="TripDetail" component={TripDetailScreen} />
@@ -123,7 +120,6 @@ function TripsStackNav() {
       <TripsStack.Screen name="Trips" component={TripsScreen} />
       <TripsStack.Screen name="TripDetail" component={TripDetailScreen} />
       <TripsStack.Screen name="TrailDetail" component={TrailDetailScreen} />
-      <TripsStack.Screen name="TrailMap" component={TrailMapScreen} />
       <TripsStack.Screen name="AnimalDetail" component={AnimalDetailScreen} />
       <TripsStack.Screen name="TripPhotoAlbum" component={TripPhotoAlbumScreen} />
       <TripsStack.Screen name="LogTripForm" component={LogTripScreen} />
@@ -147,7 +143,6 @@ function ProfileStackNav() {
       <ProfileStack.Screen name="ParkTrails" component={ParkTrailsScreen} />
       <ProfileStack.Screen name="FieldGuide" component={FieldGuideScreen} />
       <ProfileStack.Screen name="TrailDetail" component={TrailDetailScreen} />
-      <ProfileStack.Screen name="TrailMap" component={TrailMapScreen} />
       <ProfileStack.Screen name="AnimalDetail" component={AnimalDetailScreen} />
       <ProfileStack.Screen name="PlantDetail" component={PlantDetailScreen} />
       <ProfileStack.Screen name="Settings" component={SettingsScreen} />

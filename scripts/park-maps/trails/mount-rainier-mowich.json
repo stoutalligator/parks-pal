@@ -1,0 +1,3 @@
+{"name": "Mount Rainier", "bbox": [-121.91, 46.92, -121.84, 46.965], "trails": [
+  {"id": "tolmie-peak", "name": "Tolmie Peak Lookout", "shape": "outAndBack", "points": [[-121.86483, 46.93327], [-121.86825, 46.95067], [-121.87731, 46.95814]], "published": {"miles": 6.5, "climb": 1010, "source": "nps", "url": "https://www.nps.gov/mora/planyourvisit/tolmie-peak.htm", "note": "From Mowich Lake"}, "accepted": {"why": "Out and back with a drop to Eunice Lake side and back: about 1,000 ft net to the lookout, matching NPS, and more counting every rise. Length agrees; USGS has no connected line.", "climb": "measured", "line": "checked"}}
+]}

@@ -1,0 +1,42 @@
+{
+ "Door Trail": {
+  "miles": 0.75,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ },
+ "Window Trail": {
+  "miles": 0.25,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ },
+ "Notch Trail": {
+  "miles": 1.5,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ },
+ "Castle Trail": {
+  "miles": 10,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ },
+ "Cliff Shelf": {
+  "miles": 0.5,
+  "climb": 200,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ },
+ "Saddle Pass": {
+  "miles": 0.25,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ },
+ "Medicine Root Loop": {
+  "miles": 4,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ },
+ "Fossil Exhibit Trail": {
+  "miles": 0.25,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-badl.htm"
+ }
+}

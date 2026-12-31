@@ -3,15 +3,16 @@ import { View, Text, Image, StyleSheet, Animated, Easing, useWindowDimensions } 
 import { spacing, radius, typography } from '@/theme';
 import { themes } from '@/theme/themes';
 
-// `foot` is the loading line's color: dark where the bottom of the scene is light grass.
-// Fixed felt artwork, so it keeps the Classic Forest colors whatever theme is chosen.
+// Fixed paper artwork, so it keeps its own colors whatever theme is chosen.
 const art = themes[0].colors;
+const DAY = { main: '#1C2B13', sub: '#8E4F2E' };
+const NIGHT = { main: '#F5F0E8', sub: '#F0AE74' };
 
 const SCENES = [
-  { source: require('@/assets/loading/scene-1.jpg'), main: art.cream, sub: art.orange, foot: art.cream },
-  { source: require('@/assets/loading/scene-2.jpg'), main: art.cream, sub: art.orange, foot: art.textPrimary },
-  { source: require('@/assets/loading/scene-3.jpg'), main: art.textPrimary, sub: art.primary, foot: art.textPrimary },
-  { source: require('@/assets/loading/scene-5.jpg'), main: art.cream, sub: art.orange, foot: art.cream },
+  { source: require('@/assets/loading/lake-day.jpg'), ...DAY },
+  { source: require('@/assets/loading/lake-night.jpg'), ...NIGHT },
+  { source: require('@/assets/loading/arch-day.jpg'), ...DAY },
+  { source: require('@/assets/loading/arch-night.jpg'), ...NIGHT },
 ];
 
 // One scene per launch.
@@ -39,11 +40,11 @@ export default function LoadingScreen({ onShown }: { onShown: () => void }) {
         <Text style={[styles.eyebrow, { color: scene.sub }]}>NATIONAL PARK TRACKER</Text>
         <Text style={[styles.motto, { color: scene.main }]}>Collect memories. Explore more.</Text>
       </View>
-      <View style={[styles.loading, { bottom: height * 0.08 }]}>
+      <View style={[styles.loading, { bottom: height * 0.036 }]}>
         <View style={styles.track}>
           <Animated.View style={[styles.fill, { width: fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} />
         </View>
-        <Text style={[styles.loadingText, { color: scene.foot }]}>Preparing your adventure...</Text>
+        <Text style={styles.loadingText}>Preparing your adventure...</Text>
       </View>
     </View>
   );
@@ -55,8 +56,12 @@ const styles = StyleSheet.create({
   wordmark: { ...typography.h1, fontSize: 48 },
   eyebrow: { ...typography.labelBold },
   motto: { ...typography.labelSemiBold },
-  loading: { position: 'absolute', alignSelf: 'center', alignItems: 'center', gap: spacing.sm },
-  track: { width: 180, height: 7, borderRadius: radius.full, backgroundColor: art.cream, overflow: 'hidden' },
+  loading: {
+    position: 'absolute', alignSelf: 'center', alignItems: 'center', gap: spacing.sm,
+    paddingHorizontal: spacing.xl, paddingVertical: spacing.md, borderRadius: radius.full,
+    backgroundColor: 'rgba(255,255,255,0.94)',
+  },
+  track: { width: 180, height: 7, borderRadius: radius.full, backgroundColor: '#E2DAD0', overflow: 'hidden' },
   fill: { height: '100%', borderRadius: radius.full, backgroundColor: art.orange },
-  loadingText: { ...typography.labelSemiBold },
+  loadingText: { ...typography.labelSemiBold, color: DAY.main },
 });

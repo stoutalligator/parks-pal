@@ -30,6 +30,7 @@ const REASONS: Record<ContentEntryType, { value: ContentReportReason; label: str
     { value: 'closed_or_permit', label: 'Closed or permit info' },
     { value: 'difficulty', label: 'Difficulty' },
     { value: 'wrong_park', label: 'Wrong park' },
+    { value: 'description', label: 'Add or edit description' },
     { value: 'other', label: 'Something else' },
   ],
   animal: [
@@ -75,9 +76,11 @@ interface Props {
   entryId: string;
   entryName: string;
   parkId: string;
+  /** Picked when the sheet opens. */
+  initialReason?: ContentReportReason;
 }
 
-export default function ReportSheet({ visible, onClose, entryType, entryId, entryName, parkId }: Props) {
+export default function ReportSheet({ visible, onClose, entryType, entryId, entryName, parkId, initialReason }: Props) {
   const { submitContentReport } = useApp();
   const insets = useSafeAreaInsets();
   const [reason, setReason] = useState<ContentReportReason | null>(null);
@@ -86,13 +89,13 @@ export default function ReportSheet({ visible, onClose, entryType, entryId, entr
 
   useEffect(() => {
     if (visible) {
-      setReason(null);
+      setReason(initialReason ?? null);
       setNote('');
       setSending(false);
     }
-  }, [visible]);
+  }, [visible, initialReason]);
 
-  const needsNote = reason === 'other';
+  const needsNote = reason === 'other' || reason === 'description';
   const canSend = !!reason && !sending && (!needsNote || note.trim().length >= OTHER_NOTE_MIN);
 
   const send = async () => {
@@ -134,7 +137,7 @@ export default function ReportSheet({ visible, onClose, entryType, entryId, entr
             style={styles.input}
             value={note}
             onChangeText={setNote}
-            placeholder={needsNote ? 'What did you notice?' : 'What did you notice? (optional)'}
+            placeholder={reason === 'description' ? 'Write the description you would give it' : needsNote ? 'What did you notice?' : 'What did you notice? (optional)'}
             placeholderTextColor={colors.textMuted}
             multiline
             maxLength={NOTE_MAX}

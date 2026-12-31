@@ -1,0 +1,339 @@
+[
+ {
+  "t": "James Irvine and Fern Canyon Loop",
+  "s": "loop",
+  "via": [
+   [
+    41.36406,
+    -124.02343
+   ],
+   [
+    41.36542,
+    -124.02386
+   ],
+   [
+    41.4024,
+    -124.0597
+   ],
+   [
+    41.4037,
+    -124.0637
+   ],
+   [
+    41.4006,
+    -124.0656
+   ],
+   [
+    41.3849,
+    -124.0678
+   ],
+   [
+    41.3699,
+    -124.0281
+   ],
+   [
+    41.36542,
+    -124.02386
+   ],
+   [
+    41.36406,
+    -124.02343
+   ]
+  ],
+  "area": "Prairie Creek",
+  "also": [
+   "Karl Knapp Trail",
+   "Redwood Access Trail",
+   "Nature Trail",
+   "James Irvine Trail",
+   "Fern Canyon Loop Trail",
+   "Davison Trail",
+   "Davison Road",
+   "Miner's Ridge Trail"
+  ],
+  "start": "Prairie Creek Visitor Center",
+  "end": "Prairie Creek Visitor Center",
+  "source": "NPS James Irvine and Fern Canyon Loop page: out on James Irvine, Fern Canyon, Davison Road, back on Miners Ridge, 12 mi"
+ },
+ {
+  "t": "Tall Trees Grove",
+  "s": "loop",
+  "via": [
+   [
+    41.20804,
+    -123.99304
+   ],
+   [
+    41.20786,
+    -124.01205
+   ],
+   [
+    41.21078,
+    -124.00995
+   ],
+   [
+    41.20786,
+    -124.01218
+   ],
+   [
+    41.20804,
+    -123.99304
+   ]
+  ],
+  "area": "Orick and south",
+  "also": [
+   "Tall Trees Trail",
+   "Tall Trees Loop Trail"
+  ],
+  "start": "Tall Trees Trailhead",
+  "end": "Tall Trees Trailhead",
+  "source": "NPS Tall Trees page: 4.5 mi round trip; OSM Tall Trees Trail and Loop"
+ },
+ {
+  "t": "Fern Canyon Loop",
+  "s": "net",
+  "via": [
+   "Fern Canyon Loop Trail"
+  ],
+  "area": "Prairie Creek"
+ },
+ {
+  "t": "Stout Memorial Grove",
+  "s": "net",
+  "via": [
+   "Stout Grove Trail"
+  ],
+  "area": "Jedediah Smith"
+ },
+ {
+  "t": "Simpson-Reed Trail",
+  "s": "net",
+  "via": [
+   "Simpson-Reed Grove Trail"
+  ],
+  "area": "Jedediah Smith"
+ },
+ {
+  "t": "Boy Scout Tree Trail",
+  "s": "out",
+  "via": [
+   "all:Boy Scout Tree Trail"
+  ],
+  "area": "Jedediah Smith"
+ },
+ {
+  "t": "Karl Knapp and Foothill Loop",
+  "s": "loop",
+  "via": [
+   [
+    41.36406,
+    -124.02343
+   ],
+   [
+    41.36518,
+    -124.02224
+   ],
+   [
+    41.37611,
+    -124.01578
+   ],
+   [
+    41.37663,
+    -124.01451
+   ],
+   [
+    41.37656,
+    -124.01302
+   ],
+   [
+    41.36478,
+    -124.01914
+   ],
+   [
+    41.36406,
+    -124.02343
+   ]
+  ],
+  "area": "Prairie Creek",
+  "also": [
+   "Karl Knapp Trail",
+   "Foothill Trail",
+   "Cathedral Trees Trail",
+   ""
+  ],
+  "start": "Prairie Creek Visitor Center",
+  "end": "Prairie Creek Visitor Center",
+  "source": "NPS Karl Knapp to Foothill Trail Loop page"
+ },
+ {
+  "t": "Zig Zag Loop",
+  "s": "loop",
+  "via": [
+   [
+    41.40759,
+    -124.03008
+   ],
+   [
+    41.3933,
+    -124.024
+   ],
+   [
+    41.3896,
+    -124.0272
+   ],
+   [
+    41.4052,
+    -124.0356
+   ],
+   [
+    41.4076,
+    -124.0309
+   ],
+   [
+    41.40759,
+    -124.03008
+   ]
+  ],
+  "area": "Prairie Creek",
+  "also": [
+   "Karl Knapp Trail",
+   "Zigzag Trail #1",
+   "West Ridge Trail",
+   "Zigzag Trail #2",
+   ""
+  ],
+  "start": "Moorman Pond Trailhead",
+  "end": "Moorman Pond Trailhead",
+  "source": "NPS Zig Zag Loop page: south on Prairie Creek Trail, Zig Zag 1, north on West Ridge, Zig Zag 2"
+ },
+ {
+  "t": "Lady Bird Johnson Grove",
+  "s": "net",
+  "via": [
+   "Lady Bird Grove Trail"
+  ],
+  "area": "Orick and south"
+ },
+ {
+  "t": "Grove of Titans",
+  "s": "out",
+  "via": [
+   [
+    41.77247,
+    -124.09925
+   ],
+   [
+    41.77836,
+    -124.10068
+   ],
+   [
+    41.77863,
+    -124.10128
+   ]
+  ],
+  "area": "Jedediah Smith",
+  "also": [
+   "Mill Creek Trail",
+   "Grove of Titans"
+  ],
+  "start": "Grove of Titans (Mill Creek) Trailhead on Howland Hill Road",
+  "end": "Grove of Titans boardwalk",
+  "source": "NPS Grove of Titans page: trailhead on Howland Hill Road, 1.5 mi; OSM Mill Creek Trail and boardwalk"
+ },
+ {
+  "t": "Trillium Falls Trail",
+  "s": "net",
+  "via": [
+   "Trillium Falls Trail"
+  ],
+  "area": "Prairie Creek"
+ },
+ {
+  "t": "Emerald Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Emerald Ridge Trail"
+  ],
+  "area": "Orick and south",
+  "npsOneWay": true
+ },
+ {
+  "t": "Lieffer Loop",
+  "s": "net",
+  "via": [
+   "Leiffer Loop Trail"
+  ],
+  "area": "Jedediah Smith"
+ },
+ {
+  "t": "Revelation Trail",
+  "s": "net",
+  "via": [
+   "Revelation Trail"
+  ],
+  "area": "Prairie Creek"
+ },
+ {
+  "t": "Yurok Loop",
+  "s": "net",
+  "via": [
+   "Yurok Loop Trail"
+  ],
+  "area": "Del Norte and Klamath"
+ },
+ {
+  "t": "Dolason Prairie Trail",
+  "s": "out",
+  "via": [
+   "all:Dolason Prairie Trail"
+  ],
+  "area": "Orick and south",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Ossagon Trail",
+  "s": "out",
+  "via": [
+   "all:Ossagon Trail"
+  ],
+  "area": "Prairie Creek",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Redwood Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Redwood Creek Trail"
+  ],
+  "area": "Orick and south",
+  "npsOneWay": true
+ },
+ {
+  "t": "Lost Man Creek Trail",
+  "s": "one",
+  "via": [
+   "all:Lost Man Creek Trail"
+  ],
+  "area": "Prairie Creek"
+ },
+ {
+  "t": "Damnation Creek / Coastal Trail",
+  "s": "out",
+  "via": [
+   "all:Coastal Trail"
+  ],
+  "area": "Del Norte and Klamath",
+  "npsOneWay": true
+ },
+ {
+  "t": "Little Bald Hills Trail",
+  "s": "out",
+  "via": [
+   "all:Little Bald Hills Trail"
+  ],
+  "area": "Jedediah Smith",
+  "npsOneWay": true
+ }
+]

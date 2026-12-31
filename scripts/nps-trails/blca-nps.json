@@ -1,0 +1,47 @@
+{
+ "Rim Rock Trail": {
+  "miles": 1.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hike-the-rim-rock-trail.htm"
+ },
+ "Uplands Trail": {
+  "miles": 0.9,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/uplands-trail.htm"
+ },
+ "Oak Flat Trail": {
+  "miles": 1.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/oak-flat.htm"
+ },
+ "Cedar Point Nature Trail": {
+  "miles": 0.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/cedar-point.htm"
+ },
+ "Warner Point Trail": {
+  "miles": 0.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/warner-trail.htm"
+ },
+ "North Vista to Exclamation Point": {
+  "miles": 3.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/north-vista-trail.htm"
+ },
+ "North Vista to Green Mountain": {
+  "miles": 7.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/north-vista-trail.htm"
+ },
+ "Deadhorse Trail": {
+  "miles": 2.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/deadhorse-trail.htm"
+ },
+ "Chasm View Nature Trail": {
+  "miles": 0.3,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/chasm-view-trail.htm"
+ }
+}

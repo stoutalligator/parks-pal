@@ -1,0 +1,58 @@
+[
+ {
+  "t": "Forest Trail",
+  "s": "net",
+  "via": [
+   "Forest Loop"
+  ],
+  "area": "Bartlett Cove"
+ },
+ {
+  "t": "Bartlett River Trail",
+  "s": "out",
+  "via": [
+   [
+    58.4542,
+    -135.8692
+   ],
+   [
+    58.4607,
+    -135.8585
+   ],
+   [
+    58.4726,
+    -135.8478
+   ],
+   [
+    58.478,
+    -135.8398
+   ]
+  ],
+  "area": "Bartlett Cove",
+  "also": [
+   "Bartlett Lake Trail",
+   "Bartlett River Trail",
+   "bartlett river trail extension"
+  ],
+  "start": "Trailhead parking on Park Road",
+  "end": "Bartlett River estuary",
+  "source": "NPS hiking page: ends at the river estuary; the first stretch is shared with the Bartlett Lake Trail"
+ },
+ {
+  "t": "Bartlett Lake Trail",
+  "s": "out",
+  "via": [
+   "all:Bartlett Lake Trail"
+  ],
+  "area": "Bartlett Cove",
+  "flip": true
+ },
+ {
+  "t": "Tlingit Trail",
+  "s": "one",
+  "via": [
+   "all:Tlingit Trail"
+  ],
+  "area": "Bartlett Cove"
+ }
+]

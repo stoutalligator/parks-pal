@@ -1,0 +1,7 @@
+[
+{"t": "Alkali Flat Trail", "s": "net", "via": ["Alkali Flat Trail"], "area": "Dunes Drive"},
+{"t": "Dune Life Nature Trail", "s": "net", "via": ["Dune Life Nature Trail"], "area": "Dunes Drive"},
+{"t": "Interdune Boardwalk", "s": "out", "via": ["all:Interdune Boardwalk"], "area": "Dunes Drive"},
+{"t": "Playa Trail", "s": "out", "via": ["all:Playa Trail"], "area": "Dunes Drive"},
+{"t": "Ice Age Trail", "s": "net", "via": ["Ice Age (unmapped)"], "area": "Dunes Drive"}
+]

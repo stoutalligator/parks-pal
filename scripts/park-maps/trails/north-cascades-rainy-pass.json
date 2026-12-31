@@ -1,0 +1,7 @@
+{
+ "name": "North Cascades: Rainy Pass",
+ "bbox": [-120.8, 48.46, -120.7, 48.54],
+ "trails": [
+  {"id": "maple-pass", "name": "Maple Pass Loop", "shape": "loop", "points": [[-120.7358, 48.5152], [-120.7689, 48.5049], [-120.7347, 48.5105], [-120.7358, 48.5152]], "published": {"miles": 7.2, "climb": 2020, "source": "guide", "url": "https://www.wta.org/go-hiking/hikes/maple-pass", "note": "On Forest Service land; NPS lists it on its trail conditions page"}}
+ ]
+}

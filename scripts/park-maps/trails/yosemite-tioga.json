@@ -1,3 +1,7 @@
-{"name": "Yosemite", "bbox": [-119.58, 37.79, -119.25, 37.915], "trails": [
-  {"id": "cathedral-lakes", "name": "Cathedral Lakes", "shape": "outAndBack", "points": ["Cathedral Lakes Trailhead", [-119.41386, 37.84293]], "published": {"miles": 7.6, "climb": 1000, "source": "nps", "url": "https://www.nps.gov/yose/planyourvisit/tmhikes.htm", "note": "To Upper Cathedral Lake"}, "closure": "Tioga Road closes in winter", "accepted": {"why": "Start and top differ by 1,000 ft, matching NPS; the dips between add the rest both ways.", "climb": "measured"}}
-]}
+{
+ "name": "Yosemite",
+ "bbox": [-119.58, 37.79, -119.25, 37.915],
+ "trails": [
+  {"id": "cathedral-lakes", "name": "Cathedral Lakes", "shape": "outAndBack", "points": ["Cathedral Lakes Trailhead", [-119.41386, 37.84293]], "published": {"miles": 7.6, "climb": 1000, "source": "nps", "url": "https://www.nps.gov/yose/planyourvisit/tmhikes.htm", "note": "To Upper Cathedral Lake"}, "accepted": {"why": "Start and top differ by 1,000 ft, matching NPS; the dips between add the rest both ways.", "climb": "measured"}}
+ ]
+}

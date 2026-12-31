@@ -1,0 +1,7 @@
+{
+ "name": "Big Bend",
+ "bbox": [-103.22, 29.38, -103.15, 29.44],
+ "trails": [
+  {"id": "grapevine-hills", "name": "Grapevine Hills to Balanced Rock", "shape": "outAndBack", "points": [[-103.20767, 29.41052], [-103.20291, 29.39893]], "published": {"miles": 2.2, "climb": 240, "source": "nps", "url": "https://www.nps.gov/bibe/planyourvisit/desert_hikes.htm", "climbSource": "guide", "climbUrl": "https://www.morethanjustparks.com/best-hikes-big-bend-national-park/"}, "warning": {"text": "No shade; use extreme caution, especially coming back down, and watch for snakes. The road to the trailhead requires a sturdy high-clearance vehicle.", "url": "https://www.nps.gov/bibe/planyourvisit/desert_hikes.htm"}}
+ ]
+}

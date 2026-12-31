@@ -1,0 +1,1020 @@
+[
+ {
+  "t": "Jenny Lake Loop",
+  "s": "net",
+  "via": [
+   "Jenny Lake Loop Trail"
+  ],
+  "area": "Jenny Lake"
+ },
+ {
+  "t": "Paintbrush Canyon - Cascade Canyon Loop",
+  "s": "loop",
+  "via": [
+   [
+    43.78446,
+    -110.72739
+   ],
+   [
+    43.78205,
+    -110.73291
+   ],
+   [
+    43.78598,
+    -110.73634
+   ],
+   [
+    43.79158,
+    -110.73653
+   ],
+   [
+    43.79762,
+    -110.73898
+   ],
+   [
+    43.80252,
+    -110.74318
+   ],
+   [
+    43.80517,
+    -110.75025
+   ],
+   [
+    43.803,
+    -110.75735
+   ],
+   [
+    43.80248,
+    -110.76452
+   ],
+   [
+    43.79966,
+    -110.76902
+   ],
+   [
+    43.7963,
+    -110.77508
+   ],
+   [
+    43.79549,
+    -110.77964
+   ],
+   [
+    43.79299,
+    -110.78416
+   ],
+   [
+    43.79,
+    -110.78585
+   ],
+   [
+    43.78894,
+    -110.79269
+   ],
+   [
+    43.79045,
+    -110.79869
+   ],
+   [
+    43.79125,
+    -110.80434
+   ],
+   [
+    43.79345,
+    -110.811
+   ],
+   [
+    43.7955,
+    -110.8165
+   ],
+   [
+    43.79299,
+    -110.81853
+   ],
+   [
+    43.79434,
+    -110.82368
+   ],
+   [
+    43.79057,
+    -110.82289
+   ],
+   [
+    43.79335,
+    -110.82995
+   ],
+   [
+    43.7955,
+    -110.83749
+   ],
+   [
+    43.79234,
+    -110.84142
+   ],
+   [
+    43.78823,
+    -110.83645
+   ],
+   [
+    43.78426,
+    -110.83096
+   ],
+   [
+    43.7792,
+    -110.82701
+   ],
+   [
+    43.77459,
+    -110.82368
+   ],
+   [
+    43.76918,
+    -110.82004
+   ],
+   [
+    43.76456,
+    -110.81631
+   ],
+   [
+    43.76512,
+    -110.80842
+   ],
+   [
+    43.76448,
+    -110.79994
+   ],
+   [
+    43.76418,
+    -110.7916
+   ],
+   [
+    43.76364,
+    -110.78322
+   ],
+   [
+    43.76322,
+    -110.77455
+   ],
+   [
+    43.76332,
+    -110.76689
+   ],
+   [
+    43.76392,
+    -110.75938
+   ],
+   [
+    43.76731,
+    -110.75294
+   ],
+   [
+    43.76622,
+    -110.74955
+   ],
+   [
+    43.76607,
+    -110.74724
+   ],
+   [
+    43.76967,
+    -110.74347
+   ],
+   [
+    43.77358,
+    -110.7381
+   ],
+   [
+    43.77756,
+    -110.73268
+   ],
+   [
+    43.7824,
+    -110.73046
+   ],
+   [
+    43.78446,
+    -110.72739
+   ]
+  ],
+  "area": "Jenny Lake",
+  "also": [
+   "",
+   "Cascade Canyon Trail",
+   "Holly Lake Trail",
+   "Inspiration Point Trail",
+   "Jenny Lake Horse Trail Bypass",
+   "Jenny Lake Lodge Trail",
+   "Jenny Lake Loop Trail",
+   "Lake Solitude Trail",
+   "Lake of the Crags Trail",
+   "Laurel Hill Climb Trail",
+   "North Cascade Creek Trail",
+   "North Fork Cascade Canyon Trail",
+   "Paintbrush Canyon Trail",
+   "Paintbrush Trail",
+   "South Cascade Creek Trail",
+   "String Lake Loop Trail"
+  ],
+  "retrace": true,
+  "source": ""
+ },
+ {
+  "t": "Taggart Lake - Beaver Creek Loop",
+  "s": "loop",
+  "via": [
+   [
+    43.69314,
+    -110.73294
+   ],
+   [
+    43.69968,
+    -110.7523
+   ],
+   [
+    43.69314,
+    -110.73294
+   ]
+  ],
+  "area": "South: Taggart, Death Canyon and Phelps",
+  "also": [
+   "Alaska Basin Trail",
+   "Alaska Basin-Buck Mountain Pass Trail",
+   "Albright Loop",
+   "Apex Trail",
+   "Aspen Ridge Trail",
+   "Avalanche Divide Trail",
+   "Bear Paw Trail",
+   "Bearpaw Lake Trail",
+   "Bike Loop",
+   "Boat Dock Trail",
+   "Boulder Ridge Trail",
+   "Bradley Lake Trail",
+   "Bug Canyon Trail",
+   "Cascade Canyon Trail",
+   "Casper Ridge Loop",
+   "Christian Pond Loop Trail",
+   "Christian Pond Spur Trail",
+   "Colter Bay Horse Trail",
+   "Colter Bay Loop",
+   "Coyote Loop Trail",
+   "Death Canyon Trail",
+   "Death Canyon Trailhead Spur",
+   "Delta Lake Trail",
+   "Disappointment Peak Trail",
+   "East Moulton Loop Road",
+   "Elk Loop Trail",
+   "Emma Matilda Lake Trail",
+   "Emma Matilda Loop Trail",
+   "Exum Trail",
+   "GTNP Pathways",
+   "Garnet Canyon Trail",
+   "Grand View Point Trail",
+   "Grandview Point Trail North Spur",
+   "Grandview Point Trail South Spur",
+   "Granite Canyon Trail",
+   "Granite Canyon Trailhead Parking",
+   "Granite Loop Road",
+   "Group Loop",
+   "Hermitage Point Cutoff Trail",
+   "Hermitage Point Trail",
+   "Hidden Falls Trail",
+   "Holly Lake Trail",
+   "Horse Trail Spur Trail",
+   "Horse Trail To String Lake Trail",
+   "Howard'S Trail",
+   "Huckleberry Point Trail",
+   "Hurricane Pass Trail",
+   "Inspiration Point Trail",
+   "JH Community Pathways",
+   "Jackson Lake Dam Trail",
+   "Jackson Lake Lodge Spur Trail",
+   "Jenny Lake Horse Trail",
+   "Jenny Lake Horse Trail Bypass",
+   "Jenny Lake Lodge Trail",
+   "Jenny Lake Loop",
+   "Jenny Lake Loop Trail",
+   "Kaufmann Creek Trail",
+   "Lake Creek Trail",
+   "Lake Solitude Trail",
+   "Lake of the Crags Trail",
+   "Lakeshore Trail",
+   "Laurel Hill Climb Trail",
+   "Leigh Lake Spur Trail",
+   "Leigh Lake Trail",
+   "Lookout Rock Cutoff Trail",
+   "Lookout Rock Spur Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Loop D",
+   "Loop E",
+   "Loop F",
+   "Loop G",
+   "Loop H",
+   "Loop I",
+   "Loop J",
+   "Loop K",
+   "Loop L",
+   "Loop M",
+   "Loop N",
+   "Loop O",
+   "Lower Faces Loop",
+   "Lower Faces Loop Access",
+   "Lower Saddle Trail",
+   "Lunchtree Hill Loop Trail",
+   "Menor's Ferry Historic District Pathway",
+   "Moose Pond Trail",
+   "Mount Hunt Trail",
+   "Murie Ranch Trail",
+   "North Cascade Creek Trail",
+   "North Fork Cascade Canyon Trail",
+   "North Teton Trail",
+   "Old Bear Paw Rd Trail",
+   "Old Ranch Trail",
+   "Open Canyon Cut off Trail",
+   "Open Canyon Trail",
+   "Oxbow Bend Trail",
+   "Paintbrush Canyon Trail",
+   "Paintbrush Trail",
+   "Phelps Lake Loop Trail",
+   "Pilgrim-Middle Pilgrim Creek Trail",
+   "Pilgrim/Middle Pilgrim Creek Trail",
+   "Porter Loop Road",
+   "Restroom Cutoff Trail",
+   "River Trail",
+   "Saratoga Loop",
+   "Signal Mountain Trail",
+   "Signal Mt. Boat Trailer Parking",
+   "Signal Mtn Overlook Trail",
+   "Solitude Trail",
+   "South Cascade Creek Trail",
+   "South Fork Cascade Canyon Trail",
+   "South Jenny Lake Walkways",
+   "South Landing Trail",
+   "South Teton/Buck Mountain Pass Trail",
+   "South-Middle Saddle Trail",
+   "String Lake Loop Trail",
+   "String Lake Trailhead Parking",
+   "Surprise Lake Spur Trail",
+   "Surprise/Ampitheater Lakes Trail",
+   "Swan Lake Cutoff Trail",
+   "Swan Lake Trail",
+   "Taggart Lake Trail",
+   "Teton Crest South Trail",
+   "Teton Village Internal Pathway",
+   "Trapper Lake Trail",
+   "Two Ocean Lake Trail",
+   "Valley Trail",
+   "White Grass Trailhead Road",
+   "Wister Draw Trail",
+   "Woodland Trail",
+   "Woods Trail"
+  ]
+ },
+ {
+  "t": "Taggart Lake - Bradley Lake Loop",
+  "s": "loop",
+  "via": [
+   [
+    43.69314,
+    -110.73294
+   ],
+   [
+    43.69968,
+    -110.7523
+   ],
+   [
+    43.71226,
+    -110.75172
+   ],
+   [
+    43.69314,
+    -110.73294
+   ]
+  ],
+  "area": "South: Taggart, Death Canyon and Phelps",
+  "also": [
+   "Alaska Basin Trail",
+   "Alaska Basin-Buck Mountain Pass Trail",
+   "Albright Loop",
+   "Apex Trail",
+   "Aspen Ridge Trail",
+   "Avalanche Divide Trail",
+   "Bear Paw Trail",
+   "Bearpaw Lake Trail",
+   "Bike Loop",
+   "Boat Dock Trail",
+   "Boulder Ridge Trail",
+   "Bradley Lake Trail",
+   "Bug Canyon Trail",
+   "Cascade Canyon Trail",
+   "Casper Ridge Loop",
+   "Christian Pond Loop Trail",
+   "Christian Pond Spur Trail",
+   "Colter Bay Horse Trail",
+   "Colter Bay Loop",
+   "Coyote Loop Trail",
+   "Death Canyon Trail",
+   "Death Canyon Trailhead Spur",
+   "Delta Lake Trail",
+   "Disappointment Peak Trail",
+   "East Moulton Loop Road",
+   "Elk Loop Trail",
+   "Emma Matilda Lake Trail",
+   "Emma Matilda Loop Trail",
+   "Exum Trail",
+   "GTNP Pathways",
+   "Garnet Canyon Trail",
+   "Grand View Point Trail",
+   "Grandview Point Trail North Spur",
+   "Grandview Point Trail South Spur",
+   "Granite Canyon Trail",
+   "Granite Canyon Trailhead Parking",
+   "Granite Loop Road",
+   "Group Loop",
+   "Hermitage Point Cutoff Trail",
+   "Hermitage Point Trail",
+   "Hidden Falls Trail",
+   "Holly Lake Trail",
+   "Horse Trail Spur Trail",
+   "Horse Trail To String Lake Trail",
+   "Howard'S Trail",
+   "Huckleberry Point Trail",
+   "Hurricane Pass Trail",
+   "Inspiration Point Trail",
+   "JH Community Pathways",
+   "Jackson Lake Dam Trail",
+   "Jackson Lake Lodge Spur Trail",
+   "Jenny Lake Horse Trail",
+   "Jenny Lake Horse Trail Bypass",
+   "Jenny Lake Lodge Trail",
+   "Jenny Lake Loop",
+   "Jenny Lake Loop Trail",
+   "Kaufmann Creek Trail",
+   "Lake Creek Trail",
+   "Lake Solitude Trail",
+   "Lake of the Crags Trail",
+   "Lakeshore Trail",
+   "Laurel Hill Climb Trail",
+   "Leigh Lake Spur Trail",
+   "Leigh Lake Trail",
+   "Lookout Rock Cutoff Trail",
+   "Lookout Rock Spur Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Loop D",
+   "Loop E",
+   "Loop F",
+   "Loop G",
+   "Loop H",
+   "Loop I",
+   "Loop J",
+   "Loop K",
+   "Loop L",
+   "Loop M",
+   "Loop N",
+   "Loop O",
+   "Lower Faces Loop",
+   "Lower Faces Loop Access",
+   "Lower Saddle Trail",
+   "Lunchtree Hill Loop Trail",
+   "Menor's Ferry Historic District Pathway",
+   "Moose Pond Trail",
+   "Mount Hunt Trail",
+   "Murie Ranch Trail",
+   "North Cascade Creek Trail",
+   "North Fork Cascade Canyon Trail",
+   "North Teton Trail",
+   "Old Bear Paw Rd Trail",
+   "Old Ranch Trail",
+   "Open Canyon Cut off Trail",
+   "Open Canyon Trail",
+   "Oxbow Bend Trail",
+   "Paintbrush Canyon Trail",
+   "Paintbrush Trail",
+   "Phelps Lake Loop Trail",
+   "Pilgrim-Middle Pilgrim Creek Trail",
+   "Pilgrim/Middle Pilgrim Creek Trail",
+   "Porter Loop Road",
+   "Restroom Cutoff Trail",
+   "River Trail",
+   "Saratoga Loop",
+   "Signal Mountain Trail",
+   "Signal Mt. Boat Trailer Parking",
+   "Signal Mtn Overlook Trail",
+   "Solitude Trail",
+   "South Cascade Creek Trail",
+   "South Fork Cascade Canyon Trail",
+   "South Jenny Lake Walkways",
+   "South Landing Trail",
+   "South Teton/Buck Mountain Pass Trail",
+   "South-Middle Saddle Trail",
+   "String Lake Loop Trail",
+   "String Lake Trailhead Parking",
+   "Surprise Lake Spur Trail",
+   "Surprise/Ampitheater Lakes Trail",
+   "Swan Lake Cutoff Trail",
+   "Swan Lake Trail",
+   "Taggart Lake Trail",
+   "Teton Crest South Trail",
+   "Teton Village Internal Pathway",
+   "Trapper Lake Trail",
+   "Two Ocean Lake Trail",
+   "Valley Trail",
+   "White Grass Trailhead Road",
+   "Wister Draw Trail",
+   "Woodland Trail",
+   "Woods Trail"
+  ]
+ },
+ {
+  "t": "Static Peak Divide",
+  "s": "out",
+  "via": [
+   [
+    43.65586,
+    -110.7811
+   ],
+   [
+    43.68274,
+    -110.81627
+   ]
+  ],
+  "area": "South: Taggart, Death Canyon and Phelps",
+  "also": [
+   "Alaska Basin Trail",
+   "Alaska Basin-Buck Mountain Pass Trail",
+   "Albright Loop",
+   "Apex Trail",
+   "Aspen Ridge Trail",
+   "Avalanche Divide Trail",
+   "Bear Paw Trail",
+   "Bearpaw Lake Trail",
+   "Bike Loop",
+   "Boat Dock Trail",
+   "Boulder Ridge Trail",
+   "Bradley Lake Trail",
+   "Bug Canyon Trail",
+   "Cascade Canyon Trail",
+   "Casper Ridge Loop",
+   "Christian Pond Loop Trail",
+   "Christian Pond Spur Trail",
+   "Colter Bay Horse Trail",
+   "Colter Bay Loop",
+   "Coyote Loop Trail",
+   "Death Canyon Trail",
+   "Death Canyon Trailhead Spur",
+   "Delta Lake Trail",
+   "Disappointment Peak Trail",
+   "East Moulton Loop Road",
+   "Elk Loop Trail",
+   "Emma Matilda Lake Trail",
+   "Emma Matilda Loop Trail",
+   "Exum Trail",
+   "GTNP Pathways",
+   "Garnet Canyon Trail",
+   "Grand View Point Trail",
+   "Grandview Point Trail North Spur",
+   "Grandview Point Trail South Spur",
+   "Granite Canyon Trail",
+   "Granite Canyon Trailhead Parking",
+   "Granite Loop Road",
+   "Group Loop",
+   "Hermitage Point Cutoff Trail",
+   "Hermitage Point Trail",
+   "Hidden Falls Trail",
+   "Holly Lake Trail",
+   "Horse Trail Spur Trail",
+   "Horse Trail To String Lake Trail",
+   "Howard'S Trail",
+   "Huckleberry Point Trail",
+   "Hurricane Pass Trail",
+   "Inspiration Point Trail",
+   "JH Community Pathways",
+   "Jackson Lake Dam Trail",
+   "Jackson Lake Lodge Spur Trail",
+   "Jenny Lake Horse Trail",
+   "Jenny Lake Horse Trail Bypass",
+   "Jenny Lake Lodge Trail",
+   "Jenny Lake Loop",
+   "Jenny Lake Loop Trail",
+   "Kaufmann Creek Trail",
+   "Lake Creek Trail",
+   "Lake Solitude Trail",
+   "Lake of the Crags Trail",
+   "Lakeshore Trail",
+   "Laurel Hill Climb Trail",
+   "Leigh Lake Spur Trail",
+   "Leigh Lake Trail",
+   "Lookout Rock Cutoff Trail",
+   "Lookout Rock Spur Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Loop D",
+   "Loop E",
+   "Loop F",
+   "Loop G",
+   "Loop H",
+   "Loop I",
+   "Loop J",
+   "Loop K",
+   "Loop L",
+   "Loop M",
+   "Loop N",
+   "Loop O",
+   "Lower Faces Loop",
+   "Lower Faces Loop Access",
+   "Lower Saddle Trail",
+   "Lunchtree Hill Loop Trail",
+   "Menor's Ferry Historic District Pathway",
+   "Moose Pond Trail",
+   "Mount Hunt Trail",
+   "Murie Ranch Trail",
+   "North Cascade Creek Trail",
+   "North Fork Cascade Canyon Trail",
+   "North Teton Trail",
+   "Old Bear Paw Rd Trail",
+   "Old Ranch Trail",
+   "Open Canyon Cut off Trail",
+   "Open Canyon Trail",
+   "Oxbow Bend Trail",
+   "Paintbrush Canyon Trail",
+   "Paintbrush Trail",
+   "Phelps Lake Loop Trail",
+   "Pilgrim-Middle Pilgrim Creek Trail",
+   "Pilgrim/Middle Pilgrim Creek Trail",
+   "Porter Loop Road",
+   "Restroom Cutoff Trail",
+   "River Trail",
+   "Saratoga Loop",
+   "Signal Mountain Trail",
+   "Signal Mt. Boat Trailer Parking",
+   "Signal Mtn Overlook Trail",
+   "Solitude Trail",
+   "South Cascade Creek Trail",
+   "South Fork Cascade Canyon Trail",
+   "South Jenny Lake Walkways",
+   "South Landing Trail",
+   "South Teton/Buck Mountain Pass Trail",
+   "South-Middle Saddle Trail",
+   "String Lake Loop Trail",
+   "String Lake Trailhead Parking",
+   "Surprise Lake Spur Trail",
+   "Surprise/Ampitheater Lakes Trail",
+   "Swan Lake Cutoff Trail",
+   "Swan Lake Trail",
+   "Taggart Lake Trail",
+   "Teton Crest South Trail",
+   "Teton Village Internal Pathway",
+   "Trapper Lake Trail",
+   "Two Ocean Lake Trail",
+   "Valley Trail",
+   "White Grass Trailhead Road",
+   "Wister Draw Trail",
+   "Woodland Trail",
+   "Woods Trail"
+  ]
+ },
+ {
+  "t": "Phelps Lake Loop",
+  "s": "loop",
+  "via": [
+   [
+    43.62661,
+    -110.77345
+   ],
+   [
+    43.63442,
+    -110.7875
+   ],
+   [
+    43.64135,
+    -110.7887
+   ],
+   [
+    43.65265,
+    -110.80462
+   ],
+   [
+    43.6485,
+    -110.8085
+   ],
+   [
+    43.63461,
+    -110.79109
+   ],
+   [
+    43.62661,
+    -110.77345
+   ]
+  ],
+  "area": "South: Taggart, Death Canyon and Phelps",
+  "also": [
+   "Phelps Lake Loop Trail",
+   "Valley Trail",
+   "Woodland Trail",
+   "Lake Creek Trail"
+  ],
+  "start": "Laurance S. Rockefeller Preserve",
+  "end": "Laurance S. Rockefeller Preserve",
+  "source": "NPS: 6.4 mi loop from the Laurance S. Rockefeller Preserve"
+ },
+ {
+  "t": "Lake Creek - Woodland Trail Loop",
+  "s": "net",
+  "via": [
+   "Lake Creek Trail",
+   "Woodland Trail"
+  ],
+  "area": "South: Taggart, Death Canyon and Phelps"
+ },
+ {
+  "t": "Valley Trail - Phelps Lake Overlook",
+  "s": "out",
+  "via": [
+   [
+    43.58793,
+    -110.828
+   ],
+   [
+    43.65713,
+    -110.79916
+   ]
+  ],
+  "area": "South: Taggart, Death Canyon and Phelps",
+  "also": [
+   "Alaska Basin Trail",
+   "Alaska Basin-Buck Mountain Pass Trail",
+   "Albright Loop",
+   "Apex Trail",
+   "Aspen Ridge Trail",
+   "Avalanche Divide Trail",
+   "Bear Paw Trail",
+   "Bearpaw Lake Trail",
+   "Bike Loop",
+   "Boat Dock Trail",
+   "Boulder Ridge Trail",
+   "Bradley Lake Trail",
+   "Bug Canyon Trail",
+   "Cascade Canyon Trail",
+   "Casper Ridge Loop",
+   "Christian Pond Loop Trail",
+   "Christian Pond Spur Trail",
+   "Colter Bay Horse Trail",
+   "Colter Bay Loop",
+   "Coyote Loop Trail",
+   "Death Canyon Trail",
+   "Death Canyon Trailhead Spur",
+   "Delta Lake Trail",
+   "Disappointment Peak Trail",
+   "East Moulton Loop Road",
+   "Elk Loop Trail",
+   "Emma Matilda Lake Trail",
+   "Emma Matilda Loop Trail",
+   "Exum Trail",
+   "GTNP Pathways",
+   "Garnet Canyon Trail",
+   "Grand View Point Trail",
+   "Grandview Point Trail North Spur",
+   "Grandview Point Trail South Spur",
+   "Granite Canyon Trail",
+   "Granite Canyon Trailhead Parking",
+   "Granite Loop Road",
+   "Group Loop",
+   "Hermitage Point Cutoff Trail",
+   "Hermitage Point Trail",
+   "Hidden Falls Trail",
+   "Holly Lake Trail",
+   "Horse Trail Spur Trail",
+   "Horse Trail To String Lake Trail",
+   "Howard'S Trail",
+   "Huckleberry Point Trail",
+   "Hurricane Pass Trail",
+   "Inspiration Point Trail",
+   "JH Community Pathways",
+   "Jackson Lake Dam Trail",
+   "Jackson Lake Lodge Spur Trail",
+   "Jenny Lake Horse Trail",
+   "Jenny Lake Horse Trail Bypass",
+   "Jenny Lake Lodge Trail",
+   "Jenny Lake Loop",
+   "Jenny Lake Loop Trail",
+   "Kaufmann Creek Trail",
+   "Lake Creek Trail",
+   "Lake Solitude Trail",
+   "Lake of the Crags Trail",
+   "Lakeshore Trail",
+   "Laurel Hill Climb Trail",
+   "Leigh Lake Spur Trail",
+   "Leigh Lake Trail",
+   "Lookout Rock Cutoff Trail",
+   "Lookout Rock Spur Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Loop D",
+   "Loop E",
+   "Loop F",
+   "Loop G",
+   "Loop H",
+   "Loop I",
+   "Loop J",
+   "Loop K",
+   "Loop L",
+   "Loop M",
+   "Loop N",
+   "Loop O",
+   "Lower Faces Loop",
+   "Lower Faces Loop Access",
+   "Lower Saddle Trail",
+   "Lunchtree Hill Loop Trail",
+   "Menor's Ferry Historic District Pathway",
+   "Moose Pond Trail",
+   "Mount Hunt Trail",
+   "Murie Ranch Trail",
+   "North Cascade Creek Trail",
+   "North Fork Cascade Canyon Trail",
+   "North Teton Trail",
+   "Old Bear Paw Rd Trail",
+   "Old Ranch Trail",
+   "Open Canyon Cut off Trail",
+   "Open Canyon Trail",
+   "Oxbow Bend Trail",
+   "Paintbrush Canyon Trail",
+   "Paintbrush Trail",
+   "Phelps Lake Loop Trail",
+   "Pilgrim-Middle Pilgrim Creek Trail",
+   "Pilgrim/Middle Pilgrim Creek Trail",
+   "Porter Loop Road",
+   "Restroom Cutoff Trail",
+   "River Trail",
+   "Saratoga Loop",
+   "Signal Mountain Trail",
+   "Signal Mt. Boat Trailer Parking",
+   "Signal Mtn Overlook Trail",
+   "Solitude Trail",
+   "South Cascade Creek Trail",
+   "South Fork Cascade Canyon Trail",
+   "South Jenny Lake Walkways",
+   "South Landing Trail",
+   "South Teton/Buck Mountain Pass Trail",
+   "South-Middle Saddle Trail",
+   "String Lake Loop Trail",
+   "String Lake Trailhead Parking",
+   "Surprise Lake Spur Trail",
+   "Surprise/Ampitheater Lakes Trail",
+   "Swan Lake Cutoff Trail",
+   "Swan Lake Trail",
+   "Taggart Lake Trail",
+   "Teton Crest South Trail",
+   "Teton Village Internal Pathway",
+   "Trapper Lake Trail",
+   "Two Ocean Lake Trail",
+   "Valley Trail",
+   "White Grass Trailhead Road",
+   "Wister Draw Trail",
+   "Woodland Trail",
+   "Woods Trail"
+  ]
+ },
+ {
+  "t": "Murie Ranch Hike",
+  "s": "out",
+  "via": [
+   "all:Murie Ranch Trail"
+  ],
+  "area": "South: Taggart, Death Canyon and Phelps"
+ },
+ {
+  "t": "Polecat Creek Loop",
+  "s": "net",
+  "via": [
+   "Polecat Creek Loop Trail",
+   "Polecat Creek Trail"
+  ],
+  "area": "Colter Bay and the north"
+ },
+ {
+  "t": "Heron Pond - Swan Lake Loop",
+  "s": "loop",
+  "via": [
+   [
+    43.90121,
+    -110.64161
+   ],
+   [
+    43.89579,
+    -110.64231
+   ],
+   [
+    43.88455,
+    -110.63288
+   ],
+   [
+    43.88842,
+    -110.63247
+   ],
+   [
+    43.89579,
+    -110.64231
+   ],
+   [
+    43.90121,
+    -110.64161
+   ]
+  ],
+  "area": "Colter Bay and the north",
+  "also": [
+   "Hermitage Point Trail",
+   "Swan Lake Trail",
+   "Swan Lake Cutoff Trail"
+  ],
+  "start": "Colter Bay Trailhead",
+  "end": "Colter Bay Trailhead",
+  "source": "NPS: 3.1 mi loop from Colter Bay past Heron Pond and Swan Lake"
+ },
+ {
+  "t": "Lakeshore Trail",
+  "s": "net",
+  "via": [
+   "Lakeshore Trail"
+  ],
+  "area": "Colter Bay and the north",
+  "start": "Colter Bay Visitor Center",
+  "end": "Colter Bay Visitor Center",
+  "source": "NPS: 2.2 mi loop from the Colter Bay Visitor Center",
+  "box": [
+   -110.66,
+   43.89,
+   -110.63,
+   43.906
+  ]
+ },
+ {
+  "t": "Christian Pond Loop",
+  "s": "loop",
+  "via": [
+   [
+    43.87844,
+    -110.57416
+   ],
+   [
+    43.87832,
+    -110.57053
+   ],
+   [
+    43.88933,
+    -110.56802
+   ],
+   [
+    43.88836,
+    -110.5606
+   ],
+   [
+    43.87508,
+    -110.55858
+   ],
+   [
+    43.87191,
+    -110.56548
+   ],
+   [
+    43.87832,
+    -110.57053
+   ],
+   [
+    43.87844,
+    -110.57416
+   ]
+  ],
+  "area": "Colter Bay and the north",
+  "also": [
+   "Christian Pond Loop Trail",
+   "Jackson Lake Lodge Spur Trail",
+   "Emma Matilda Loop Trail"
+  ],
+  "start": "Jackson Lake Lodge",
+  "end": "Jackson Lake Lodge",
+  "source": "NPS: 3.5 mi loop starting at Jackson Lake Lodge"
+ },
+ {
+  "t": "Two Ocean Lake - Emma Matilda Lake Loop",
+  "s": "net",
+  "via": [
+   "Two Ocean Lake Trail",
+   "Emma Matilda Lake Trail",
+   "Emma Matilda Loop Trail"
+  ],
+  "area": "Colter Bay and the north"
+ },
+ {
+  "t": "Signal Mountain Trail",
+  "s": "out",
+  "via": [
+   "all:Signal Mountain Trail"
+  ],
+  "area": "Colter Bay and the north"
+ }
+]

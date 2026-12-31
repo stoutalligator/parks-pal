@@ -1,0 +1,140 @@
+{
+ "Lassen Peak": {
+  "miles": 5.0,
+  "climb": 1957,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm"
+ },
+ "Bumpass Hell": {
+  "miles": 3.0,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm"
+ },
+ "Kings Creek Falls": {
+  "miles": 2.3,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Measured there and back by one way; NPS describes a loop."
+ },
+ "Manzanita Lake": {
+  "miles": 1.7,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm"
+ },
+ "Reflection Lake": {
+  "miles": 0.5,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm"
+ },
+ "Lily Pond": {
+  "miles": 0.5,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm"
+ },
+ "Devastated Area": {
+  "miles": 0.2,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm"
+ },
+ "Cinder Cone": {
+  "miles": 4.0,
+  "climb": 846,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "NPS distance is from Butte Lake parking to the summit."
+ },
+ "Brokeoff Mountain": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Mill Creek Falls": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Ridge Lakes": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Bench Lake": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Cold Boiling Lake": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Crumbaugh Lake": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Terminal Geyser": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Devil's Kitchen": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Boiling Springs Lake": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Mount Harkness": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Inspiration Point": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Chaos Crags": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Manzanita Creek": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Paradise Meadows": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Prospect Peak": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ },
+ "Echo and Twin Lakes": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm",
+  "note": "Named on the map; NPS distance not collected."
+ }
+}

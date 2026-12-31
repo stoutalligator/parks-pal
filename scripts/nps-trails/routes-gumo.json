@@ -1,0 +1,154 @@
+[
+ {
+  "t": "Guadalupe Peak",
+  "s": "out",
+  "via": [
+   [
+    31.89627,
+    -104.82846
+   ],
+   [
+    31.8914,
+    -104.86099
+   ]
+  ],
+  "area": "Pine Springs and Frijole",
+  "also": [
+   "Amphitheatre Trail",
+   "Bear Canyon Trail",
+   "Blue Ridge Trail",
+   "Bowl Trail",
+   "Bush Mountain Trail",
+   "Butterfield Stage Ruins Trail",
+   "Butterfield Trail",
+   "Camp Wilderness Ridge Trail",
+   "Devil's Hall Trail",
+   "El Capitan Trail",
+   "Foothills Trail",
+   "Frijole Trail",
+   "Guadalupe Peak Horse Trail",
+   "Guadalupe Peak Trail",
+   "Hunter Peak Trail",
+   "Indian Meadow Nature Trail",
+   "Jeep Trail",
+   "Juniper Trail",
+   "Kincaid Trail",
+   "Manzanita Ridge Route",
+   "Marcus Trail",
+   "McKittrick Canyon Trail",
+   "McKittrick Nature Trail",
+   "Mckittrick Ridge Trail",
+   "Permian Reef Trail",
+   "Pine Springs Campground Trail",
+   "Pinery Trail",
+   "Salt Basin Overlook Trail",
+   "Smith Springs Trail",
+   "Tejas Trail"
+  ]
+ },
+ {
+  "t": "Devil's Hall",
+  "s": "out",
+  "via": [
+   "all:Devil's Hall Trail"
+  ],
+  "area": "Pine Springs and Frijole"
+ },
+ {
+  "t": "El Capitan Trail",
+  "s": "out",
+  "via": [
+   "all:El Capitan Trail"
+  ],
+  "area": "Pine Springs and Frijole"
+ },
+ {
+  "t": "Pinery Trail",
+  "s": "net",
+  "via": [
+   "Pinery Trail"
+  ],
+  "area": "Pine Springs and Frijole"
+ },
+ {
+  "t": "Indian Meadow Nature Trail",
+  "s": "net",
+  "via": [
+   "Indian Meadow Nature Trail"
+  ],
+  "area": "Dog Canyon and west side"
+ },
+ {
+  "t": "McKittrick Canyon Nature Trail",
+  "s": "net",
+  "via": [
+   "McKittrick Nature Trail"
+  ],
+  "area": "McKittrick Canyon"
+ },
+ {
+  "t": "Smith Spring Loop",
+  "s": "net",
+  "via": [
+   "Smith Springs Trail"
+  ],
+  "area": "Pine Springs and Frijole"
+ },
+ {
+  "t": "Foothills Loop",
+  "s": "loop",
+  "via": [
+   [
+    31.90773,
+    -104.80145
+   ],
+   [
+    31.89908,
+    -104.80202
+   ],
+   [
+    31.8979,
+    -104.8214
+   ],
+   [
+    31.90669,
+    -104.81854
+   ],
+   [
+    31.90935,
+    -104.80385
+   ],
+   [
+    31.90773,
+    -104.80145
+   ]
+  ],
+  "area": "Pine Springs and Frijole",
+  "also": [
+   "Foothills Trail",
+   "Frijole Trail",
+   "Smith Springs Trail"
+  ],
+  "start": "Frijole Ranch Trailhead",
+  "end": "Frijole Ranch Trailhead",
+  "source": "NPS Foothills Loop page: Foothills and Frijole Trails, 4.5 mi from Frijole Ranch"
+ },
+ {
+  "t": "Permian Reef Trail",
+  "s": "out",
+  "via": [
+   "all:Permian Reef Trail"
+  ],
+  "area": "McKittrick Canyon",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Salt Basin Dunes Trail",
+  "s": "out",
+  "via": [
+   "all:Salt Basin Overlook Trail"
+  ],
+  "area": "Dog Canyon and west side"
+ }
+]

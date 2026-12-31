@@ -1,0 +1,2007 @@
+[
+ {
+  "t": "Arch Point",
+  "s": "out",
+  "via": [
+   [
+    33.4819,
+    -119.0296
+   ],
+   [
+    33.487186431884766,
+    -119.0301513671875
+   ]
+  ],
+  "area": "Santa Barbara"
+ },
+ {
+  "t": "Becher's Bay Coastal Trail",
+  "s": "out",
+  "via": [
+   [
+    34.00643,
+    -120.04813
+   ],
+   [
+    33.99706,
+    -120.04716
+   ]
+  ],
+  "area": "Santa Rosa",
+  "also": [
+   "Bechers Bay Coastal Trail"
+  ],
+  "start": "Santa Rosa Island pier",
+  "end": "airstrip junction",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "Black Mountain",
+  "s": "out",
+  "via": [
+   [
+    33.99316,
+    -120.04419
+   ],
+   [
+    33.99197,
+    -120.05339
+   ],
+   [
+    33.97889,
+    -120.07898
+   ]
+  ],
+  "area": "Santa Rosa",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Cherry Canyon trailhead near Bechers Bay campground",
+  "end": "Black Mountain summit",
+  "source": "User, typical maps, 2026-12-31: up Cherry Canyon Trail, then Telephone Road"
+ },
+ {
+  "t": "Cabrillo Monument",
+  "s": "out",
+  "via": [
+   [
+    34.0488,
+    -120.3525
+   ],
+   [
+    34.04248,
+    -120.35127
+   ]
+  ],
+  "area": "San Miguel",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Cuyler Harbor",
+  "end": "Cabrillo Monument",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines",
+  "notice": "San Miguel is open only when NPS staff are on the island, and a permit is required."
+ },
+ {
+  "t": "Caliche Forest",
+  "s": "out",
+  "via": [
+   [
+    34.0488,
+    -120.3525
+   ],
+   [
+    34.03502,
+    -120.37547
+   ]
+  ],
+  "area": "San Miguel",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Cuyler Harbor",
+  "end": "caliche forest",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines",
+  "notice": "Ranger required: you may only go here with a ranger, because of unexploded ordnance. San Miguel is open only when NPS staff are on the island, and a permit is required."
+ },
+ {
+  "t": "Cardwell Point",
+  "s": "out",
+  "via": [
+   [
+    34.03817,
+    -120.35046
+   ],
+   [
+    34.02066,
+    -120.31198
+   ]
+  ],
+  "area": "San Miguel",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Junction with the Point Bennett Trail",
+  "end": "Cardwell Point",
+  "source": "User comment 2026-12-31",
+  "notice": "Ranger required: you may only go here with a ranger, because of unexploded ordnance. San Miguel is open only when NPS staff are on the island, and a permit is required."
+ },
+ {
+  "t": "Carrington Point",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    34.033226013183594,
+    -120.04830932617188
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Cathedral Cove",
+  "s": "out",
+  "via": [
+   [
+    34.0167,
+    -119.3622
+   ],
+   [
+    34.015586853027344,
+    -119.36798858642578
+   ]
+  ],
+  "area": "Anacapa"
+ },
+ {
+  "t": "Cavern Point Loop",
+  "s": "loop",
+  "via": [
+   [
+    34.049,
+    -119.557
+   ],
+   [
+    34.05474853515625,
+    -119.5648193359375
+   ],
+   [
+    34.049,
+    -119.557
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Cherry Canyon",
+  "s": "loop",
+  "via": [
+   [
+    34.00643,
+    -120.04813
+   ],
+   [
+    33.99887,
+    -120.06082
+   ],
+   [
+    33.99348,
+    -120.05411
+   ],
+   [
+    33.99315,
+    -120.04424
+   ],
+   [
+    34.00643,
+    -120.04813
+   ]
+  ],
+  "area": "Santa Rosa",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Santa Rosa Island pier",
+  "end": "same",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "China Pines",
+  "s": "out",
+  "via": [
+   [
+    34.0214,
+    -119.6849
+   ],
+   [
+    34.017330169677734,
+    -119.6048355102539
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Chinese Harbor",
+  "s": "out",
+  "via": [
+   [
+    34.0214,
+    -119.6849
+   ],
+   [
+    34.01626968383789,
+    -119.61943817138672
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Cuyler Harbor Beach",
+  "s": "loop",
+  "via": [
+   [
+    34.0488,
+    -120.3525
+   ],
+   [
+    34.05167,
+    -120.36076
+   ],
+   [
+    34.0488,
+    -120.3525
+   ],
+   [
+    34.04616,
+    -120.34455
+   ],
+   [
+    34.0488,
+    -120.3525
+   ]
+  ],
+  "area": "San Miguel",
+  "also": [
+   "Cuyler Harbor Beach"
+  ],
+  "start": "Cuyler Harbor",
+  "end": "same",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines",
+  "notice": "San Miguel is open only when NPS staff are on the island, and a permit is required."
+ },
+ {
+  "t": "Del Norte Campground",
+  "s": "out",
+  "via": [
+   [
+    34.01996,
+    -119.68428
+   ],
+   [
+    34.0109,
+    -119.66065
+   ]
+  ],
+  "area": "Santa Cruz",
+  "also": [
+   "Del Norte Trail"
+  ],
+  "start": "Prisoners Harbor pier",
+  "end": "Del Norte campground",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "Del Norte Trail Overlook",
+  "s": "out",
+  "via": [
+   [
+    34.0214,
+    -119.6849
+   ],
+   [
+    34.0123405456543,
+    -119.67235565185547
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "East Point",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    33.94293212890625,
+    -119.96829986572266
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Elephant Seal Cove Overlook",
+  "s": "out",
+  "via": [
+   [
+    33.4819,
+    -119.0296
+   ],
+   [
+    33.48327,
+    -119.04096
+   ]
+  ],
+  "area": "Santa Barbara",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "visitor center at the landing",
+  "end": "Elephant Seal Cove overlook",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "Historic Ranch",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    34.004791259765625,
+    -120.05162811279297
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Historic Scorpion Ranch",
+  "s": "out",
+  "via": [
+   [
+    34.049,
+    -119.557
+   ],
+   [
+    34.04884719848633,
+    -119.55844116210938
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Inspiration Point",
+  "s": "out",
+  "via": [
+   [
+    34.0167,
+    -119.3622
+   ],
+   [
+    34.012908935546875,
+    -119.37422180175781
+   ]
+  ],
+  "area": "Anacapa"
+ },
+ {
+  "t": "Johnson's Lee",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    33.905879974365234,
+    -120.10636138916016
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Lester Point",
+  "s": "out",
+  "via": [
+   [
+    34.0488,
+    -120.3525
+   ],
+   [
+    34.06883,
+    -120.36734
+   ]
+  ],
+  "area": "San Miguel",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Cuyler Harbor",
+  "end": "Lester Point",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines",
+  "notice": "Ranger required: you may only go here with a ranger, because of unexploded ordnance. San Miguel is open only when NPS staff are on the island, and a permit is required."
+ },
+ {
+  "t": "Lighthouse",
+  "s": "out",
+  "via": [
+   [
+    34.0167,
+    -119.3622
+   ],
+   [
+    34.01566696166992,
+    -119.36021423339844
+   ]
+  ],
+  "area": "Anacapa"
+ },
+ {
+  "t": "Lobo Canyon",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    34.01873016357422,
+    -120.09799194335938
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Montañon Ridge Loop",
+  "s": "loop",
+  "via": [
+   [
+    34.049,
+    -119.557
+   ],
+   [
+    34.02904510498047,
+    -119.59024047851562
+   ],
+   [
+    34.049,
+    -119.557
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Pelican Bay",
+  "s": "out",
+  "via": [
+   [
+    34.01996,
+    -119.68428
+   ],
+   [
+    34.01755,
+    -119.68327
+   ],
+   [
+    34.02686,
+    -119.69491
+   ],
+   [
+    34.03176,
+    -119.70032
+   ]
+  ],
+  "area": "Santa Cruz",
+  "also": [
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)"
+  ],
+  "start": "Prisoners Harbor pier",
+  "end": "Pelican Bay",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "Pinniped Point",
+  "s": "out",
+  "via": [
+   [
+    34.0167,
+    -119.3622
+   ],
+   [
+    34.013710021972656,
+    -119.36595153808594
+   ]
+  ],
+  "area": "Anacapa"
+ },
+ {
+  "t": "Point Bennett",
+  "s": "out",
+  "via": [
+   [
+    34.0488,
+    -120.3525
+   ],
+   [
+    34.03158,
+    -120.43879
+   ]
+  ],
+  "area": "San Miguel",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Cuyler Harbor",
+  "end": "Point Bennett",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines",
+  "notice": "Ranger required: you may only go here with a ranger, because of unexploded ordnance. San Miguel is open only when NPS staff are on the island, and a permit is required."
+ },
+ {
+  "t": "Potato Harbor Overlook",
+  "s": "out",
+  "via": [
+   [
+    34.049,
+    -119.557
+   ],
+   [
+    34.04819869995117,
+    -119.58831787109375
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Prisoner’s Harbor",
+  "s": "out",
+  "via": [
+   [
+    34.0214,
+    -119.6849
+   ],
+   [
+    34.01902831871167,
+    -119.68378943252564
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "San Pedro Point",
+  "s": "out",
+  "via": [
+   [
+    34.022,
+    -119.54499
+   ],
+   [
+    34.02944,
+    -119.54475
+   ],
+   [
+    34.03405,
+    -119.52079
+   ]
+  ],
+  "area": "Santa Cruz",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Smugglers Cove",
+  "end": "San Pedro Point",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "Scorpion Canyon Loop",
+  "s": "loop",
+  "via": [
+   [
+    34.049,
+    -119.557
+   ],
+   [
+    34.04114532470703,
+    -119.57420349121094
+   ],
+   [
+    34.049,
+    -119.557
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Sea Lion Rookery Overlook",
+  "s": "out",
+  "via": [
+   [
+    33.4819,
+    -119.0296
+   ],
+   [
+    33.472564697265625,
+    -119.03273010253906
+   ]
+  ],
+  "area": "Santa Barbara"
+ },
+ {
+  "t": "Signal Peak",
+  "s": "out",
+  "via": [
+   [
+    33.4819,
+    -119.0296
+   ],
+   [
+    33.471885681152344,
+    -119.04149627685547
+   ]
+  ],
+  "area": "Santa Barbara"
+ },
+ {
+  "t": "Smuggler's Canyon",
+  "s": "out",
+  "via": [
+   [
+    34.0222,
+    -119.5399
+   ],
+   [
+    34.02446746826172,
+    -119.54926300048828
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Smuggler’s Cove",
+  "s": "out",
+  "via": [
+   [
+    34.049,
+    -119.557
+   ],
+   [
+    34.02105712890625,
+    -119.54083251953125
+   ]
+  ],
+  "area": "Santa Cruz"
+ },
+ {
+  "t": "Torrey Pines",
+  "s": "out",
+  "via": [
+   [
+    34.00643,
+    -120.04813
+   ],
+   [
+    33.98389,
+    -120.0265
+   ]
+  ],
+  "area": "Santa Rosa",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Santa Rosa Island pier",
+  "end": "base of the Torrey pines",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "Water Canyon Beach",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    33.99470520019531,
+    -120.04136657714844
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Water Canyon Campground",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    33.99091720581055,
+    -120.04824829101562
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Water Canyon",
+  "s": "out",
+  "via": [
+   [
+    34.0055,
+    -120.0465
+   ],
+   [
+    33.99276850107061,
+    -120.0413806438446
+   ]
+  ],
+  "area": "Santa Rosa"
+ },
+ {
+  "t": "Webster Point",
+  "s": "out",
+  "via": [
+   [
+    33.4819,
+    -119.0296
+   ],
+   [
+    33.481014251708984,
+    -119.04476165771484
+   ]
+  ],
+  "area": "Santa Barbara"
+ },
+ {
+  "t": "Yellowbanks",
+  "s": "out",
+  "via": [
+   [
+    34.022,
+    -119.54499
+   ],
+   [
+    34.01813,
+    -119.55436
+   ],
+   [
+    34.01448,
+    -119.54588
+   ]
+  ],
+  "area": "Santa Cruz",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Smugglers Cove",
+  "end": "Yellowbanks",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines"
+ },
+ {
+  "t": "Crook Point Overlook",
+  "s": "out",
+  "via": [
+   [
+    34.0488,
+    -120.3525
+   ],
+   [
+    34.02678,
+    -120.34096
+   ]
+  ],
+  "area": "San Miguel",
+  "also": [
+   "",
+   "1932 Rainshed",
+   "Airstrip Road",
+   "Arch Point Loop Trail",
+   "Arlington Springs Road",
+   "Bechers Bay Campground",
+   "Bechers Bay Campground Trail",
+   "Bechers Bay Coastal Trail",
+   "Brockway Point Road",
+   "Burma Road",
+   "Cabrillo Monument Trail",
+   "Caliche Forest Trail",
+   "Campground access",
+   "Canada de la Calera",
+   "Canyon Trail",
+   "Canyon View Nature Trail",
+   "Cardwell Point Trail",
+   "Carrington Green Road",
+   "Carrington Point Road",
+   "Cathedral Cove",
+   "Cave Canyon Nature Trail",
+   "Cavern Point",
+   "Cavern Point Loop Trail",
+   "Cavern Point Overlook",
+   "Cherry Canyon Trail",
+   "China Camp Road",
+   "China Pines Road",
+   "Coche Point",
+   "Cuyler Harbor Beach",
+   "Cypress Grove",
+   "Del Norte Trail",
+   "Del Norte-Montanon",
+   "Eagle Ridge Trail",
+   "East End Road",
+   "East Point Road",
+   "Elephant Seal Cove Loop Trail",
+   "Elephant Seal Cove Trail",
+   "Frenchys Cove",
+   "Graveyard Canyon Overlook",
+   "Gull",
+   "Harris Point Trail",
+   "High Mount",
+   "Inspiration Point",
+   "Landing Cove",
+   "Lighthouse",
+   "Lobo Canyon",
+   "Lobo Canyon Side Trail",
+   "Lobo Canyon Trail",
+   "Loma Pelona",
+   "Loma Pelona Loop Road",
+   "Lopez Road",
+   "Los Pinos del Sur",
+   "Main Road",
+   "Monanon Ridge",
+   "Montanon",
+   "Montanon Trail",
+   "Montañon Ridge Trail",
+   "Montañon Trail",
+   "Navy Road",
+   "North Bluff Trail",
+   "Oil Well",
+   "Old Ranch Connector Road",
+   "Old Ranch Road",
+   "Orrs Camp Road",
+   "Overlook",
+   "Pelican Bay Trail",
+   "Pelican Bay Trail (Restricted Access)",
+   "Pocket Field Road",
+   "Point Bennett Trail",
+   "Potato Harbor Road",
+   "Potato Harbor Trail",
+   "Quemada Canyon Road",
+   "Quinn Knob Road",
+   "San Miguel Campground Trail",
+   "San Pedro Point Social Trail",
+   "Scorpion Canyon Loop Trail",
+   "Scorpion Loop",
+   "Scorpion Rock Overlook",
+   "Scorpion Valley Road",
+   "Sierra Pablo Connector Road",
+   "Sierra Pablo Road",
+   "Signal Connection Road",
+   "Signal Peak Loop",
+   "Signal Peak Loop Trail",
+   "Signal Road",
+   "Skunk Point",
+   "Skunk Point Trail",
+   "Smith Highway",
+   "Smugglers Road",
+   "South Point Spur",
+   "South Road",
+   "Southeast Anchorage",
+   "Telephone Road",
+   "Torrey Pines Road",
+   "Torrey Pines Trail",
+   "Trancion Road",
+   "Twin Peaks Road",
+   "Webster Point Overlook",
+   "Yellowbanks Access",
+   "Yellowbanks Trail",
+   "cow canyon bluff trail"
+  ],
+  "start": "Cuyler Harbor",
+  "end": "Crook Point overlook",
+  "source": "NPS Channel Islands trail page and the USGS/OSM lines",
+  "notice": "Ranger required: you may only go here with a ranger, because of unexploded ordnance. San Miguel is open only when NPS staff are on the island, and a permit is required."
+ }
+]

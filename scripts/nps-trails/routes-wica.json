@@ -1,0 +1,118 @@
+[
+ {
+  "t": "Prairie Vista",
+  "s": "net",
+  "via": [
+   "Prairie Vista Trail"
+  ],
+  "area": "Wind Cave"
+ },
+ {
+  "t": "Elk Mountain",
+  "s": "net",
+  "via": [
+   "Elk Mountain Nature Trail"
+  ],
+  "area": "Wind Cave"
+ },
+ {
+  "t": "Rankin Ridge",
+  "s": "net",
+  "via": [
+   "Rankin Ridge Trail"
+  ],
+  "area": "Wind Cave"
+ },
+ {
+  "t": "Wind Cave Canyon",
+  "s": "out",
+  "via": [
+   "all:Wind Cave Canyon Trail"
+  ],
+  "area": "Wind Cave"
+ },
+ {
+  "t": "Cold Brook Canyon",
+  "s": "out",
+  "via": [
+   "all:Cold Brook Canyon Trail"
+  ],
+  "area": "Wind Cave"
+ },
+ {
+  "t": "Lookout Point",
+  "s": "out",
+  "via": [
+   "all:Lookout Point Trail"
+  ],
+  "area": "Wind Cave",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Boland Ridge",
+  "s": "out",
+  "via": [
+   "all:Boland Ridge Trail"
+  ],
+  "area": "Wind Cave"
+ },
+ {
+  "t": "East Bison Flats",
+  "s": "out",
+  "via": [
+   "all:East Bison Flats Trail"
+  ],
+  "area": "Wind Cave",
+  "npsOneWay": true
+ },
+ {
+  "t": "Sanctuary",
+  "s": "out",
+  "via": [
+   "all:Sanctuary Trail"
+  ],
+  "area": "Wind Cave",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Highland Creek",
+  "s": "out",
+  "via": [
+   "all:Highland Creek Trail"
+  ],
+  "area": "Wind Cave",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Centennial (park section)",
+  "s": "one",
+  "via": [
+   [
+    43.58144,
+    -103.48378
+   ],
+   [
+    43.58396,
+    -103.45967
+   ],
+   [
+    43.61525,
+    -103.4617
+   ],
+   [
+    43.62964,
+    -103.44047
+   ]
+  ],
+  "area": "Wind Cave",
+  "also": [
+   "Centennial Trail #89"
+  ],
+  "start": "Centennial Trail trailhead on SD 87",
+  "end": "NPS Road 5 trailhead",
+  "source": "NPS Wind Cave hiking page: 6 miles, reached by SD 87 or NPS 5"
+ }
+]

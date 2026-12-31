@@ -1,0 +1,302 @@
+[
+ {
+  "t": "Dixon Cave Trail",
+  "s": "out",
+  "via": [
+   "all:Dixon Cave Trail"
+  ],
+  "area": "Visitor center",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Green River Bluffs Trail",
+  "s": "out",
+  "via": [
+   "all:Green River Bluffs Trail"
+  ],
+  "area": "Visitor center",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Heritage Trail",
+  "s": "net",
+  "via": [
+   "Heritage Trail"
+  ],
+  "area": "Visitor center"
+ },
+ {
+  "t": "River Styx Spring Trail",
+  "s": "out",
+  "via": [
+   "all:River Styx Spring Trail"
+  ],
+  "area": "Visitor center",
+  "npsOneWay": true
+ },
+ {
+  "t": "River Valley Trail",
+  "s": "out",
+  "via": [
+   "all:River Valley Trail"
+  ],
+  "area": "Visitor center",
+  "npsOneWay": true
+ },
+ {
+  "t": "Sinkhole Trail",
+  "s": "out",
+  "via": [
+   "all:Sinkhole Trail"
+  ],
+  "area": "Visitor center",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Whites Cave Trail",
+  "s": "out",
+  "via": [
+   "all:Whites Cave Trail"
+  ],
+  "area": "Visitor center",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Echo River Springs Trail",
+  "s": "net",
+  "via": [
+   "Echo River Springs Trail",
+   "Echo River Spring Trail"
+  ],
+  "area": "Visitor center"
+ },
+ {
+  "t": "Cedar Sink Trail",
+  "s": "out",
+  "via": [
+   "all:Cedar Sink Trail"
+  ],
+  "area": "South side",
+  "npsOneWay": true
+ },
+ {
+  "t": "Sand Cave Trail",
+  "s": "out",
+  "via": [
+   "all:Sand Cave Trail"
+  ],
+  "area": "South side",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Sloan's Crossing Pond Walk",
+  "s": "net",
+  "via": [
+   "Sloans Crossing Pond Walk"
+  ],
+  "area": "South side"
+ },
+ {
+  "t": "Mammoth Cave Railroad Bike and Hike Trail",
+  "s": "one",
+  "via": [
+   "all:Mammoth Cave Rail-Trail"
+  ],
+  "area": "South side"
+ },
+ {
+  "t": "Blair Springs Hollow Trail",
+  "s": "out",
+  "via": [
+   "all:Blair Springs Hollow Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Buffalo Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Buffalo Creek Trail"
+  ],
+  "area": "Backcountry",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Collie Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Collie Ridge Trail"
+  ],
+  "area": "Backcountry",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Dry Prong Trail",
+  "s": "out",
+  "via": [
+   "all:Dry Prong Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "First Creek Trail",
+  "s": "one",
+  "via": [
+   "all:First Creek Trail"
+  ],
+  "area": "Backcountry"
+ },
+ {
+  "t": "McCoy Hollow Trail",
+  "s": "out",
+  "via": [
+   "all:McCoy Hollow Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Mill Branch Trail",
+  "s": "out",
+  "via": [
+   "all:Mill Branch Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Raymer Hollow Trail",
+  "s": "out",
+  "via": [
+   "all:Raymer Hollow Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Sal Hollow Trail",
+  "s": "out",
+  "via": [
+   "all:Sal Hollow Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Turnhole Bend Trail",
+  "s": "out",
+  "via": [
+   "all:Turnhole Bend Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Wet Prong Trail",
+  "s": "out",
+  "via": [
+   "all:Wet Prong Trail"
+  ],
+  "area": "Backcountry",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "White Oak Trail",
+  "s": "out",
+  "via": [
+   "all:White Oak Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Miles Davis Cemetery Trail",
+  "s": "out",
+  "via": [
+   "all:Miles Davis Cemetery Trail"
+  ],
+  "area": "Backcountry",
+  "npsOneWay": true
+ },
+ {
+  "t": "Maple Springs Trail",
+  "s": "one",
+  "via": [
+   [
+    37.20702,
+    -86.13921
+   ],
+   [
+    37.2159,
+    -86.13556
+   ],
+   [
+    37.21894,
+    -86.13126
+   ]
+  ],
+  "area": "Backcountry",
+  "also": [
+   "Maple Springs Loop"
+  ],
+  "start": "Maple Springs Trailhead (Good Spring Road)",
+  "end": "Green River Ferry Road",
+  "source": "NPS: 1.0 mi from Maple Springs Trailhead; Mill Branch Trail leaves it"
+ },
+ {
+  "t": "Big Hollow North Loop",
+  "s": "net",
+  "via": [
+   "Big Hollow Trail North Loop"
+  ],
+  "area": "Backcountry"
+ },
+ {
+  "t": "Big Hollow South Loop",
+  "s": "loop",
+  "via": [
+   [
+    37.20417,
+    -86.11668
+   ],
+   [
+    37.19435,
+    -86.11583
+   ],
+   [
+    37.18614,
+    -86.11299
+   ],
+   [
+    37.18822,
+    -86.11306
+   ],
+   [
+    37.19435,
+    -86.11583
+   ],
+   [
+    37.20417,
+    -86.11668
+   ]
+  ],
+  "area": "Backcountry",
+  "also": [
+   "Big Hollow Trail South Loop",
+   "Big Hollow Trail South Loop Connector"
+  ],
+  "start": "North Loop junction",
+  "end": "North Loop junction",
+  "source": "NPS: 3.7 mi, starts at the Big Hollow North Loop junction"
+ }
+]

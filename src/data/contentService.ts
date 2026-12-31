@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { fetchParkTrails } from '@/data/parkTrails';
 import { Trail, Animal, Plant, TrailDetail, AnimalDetail, PlantDetail, ElevationPoint } from '@/types';
 import { ALL_TRAILS } from '@/data/trails';
 import { ALL_ANIMALS } from '@/data/animals';
@@ -162,19 +163,21 @@ function mapAnimalDetailRow(row: AnimalDetailRow): AnimalDetail {
 // Guide migration hasn't reached yet), a Supabase outage, or offline use, so
 // the app never ends up with zero cards.
 export async function fetchContentBundle(): Promise<ContentBundle> {
-  const [trailsRes, animalsRes, plantsRes, trailDetailsRes, animalDetailsRes, plantDetailsRes] = await Promise.all([
+  const [trailsRes, animalsRes, plantsRes, trailDetailsRes, animalDetailsRes, plantDetailsRes, parkTrails] = await Promise.all([
     supabase.from('trails').select('id, park_id, name, description, miles, elevation_gain_ft, difficulty'),
     supabase.from('animals').select('id, park_id, name, description, rarity'),
     supabase.from('plants').select('id, park_id, name, description, rarity, type, bloom_months'),
     supabase.from('trail_details').select('*'),
     supabase.from('animal_details').select('*'),
     supabase.from('plant_details').select('*'),
+    fetchParkTrails(),
   ]);
 
-  const trails =
-    !trailsRes.error && trailsRes.data && trailsRes.data.length > 0
+  // The measured set replaces the old list once it is loaded.
+  const trails = parkTrails ??
+    (!trailsRes.error && trailsRes.data && trailsRes.data.length > 0
       ? (trailsRes.data as TrailRow[]).map(mapTrailRow)
-      : ALL_TRAILS;
+      : ALL_TRAILS);
 
   const animals =
     !animalsRes.error && animalsRes.data && animalsRes.data.length > 0

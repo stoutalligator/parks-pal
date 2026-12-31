@@ -2,7 +2,7 @@
  "name": "Olympic: Hurricane Ridge and Heart O' the Hills",
  "bbox": [-123.54, 47.95, -123.41, 48.06],
  "trails": [
-  {"id": "hurricane-hill", "name": "Hurricane Hill", "shape": "outAndBack", "points": [[-123.51782, 47.97646], [-123.52771, 47.98996]], "published": {"miles": 3.2, "climb": 700, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "1.6 mi one way, about 700 ft."}, "closure": "Hurricane Hill Road is closed in winter.", "accepted": {"why": "The gap between lowest and highest point is about NPS's 700 ft; the measured climb counts every uphill.", "climb": "measured"}},
+  {"id": "hurricane-hill", "name": "Hurricane Hill", "shape": "outAndBack", "points": [[-123.51782, 47.97646], [-123.52771, 47.98996]], "published": {"miles": 3.2, "climb": 700, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "1.6 mi one way, about 700 ft."}, "accepted": {"why": "The gap between lowest and highest point is about NPS's 700 ft; the measured climb counts every uphill.", "climb": "measured"}},
   {"id": "lake-angeles", "name": "Lake Angeles", "shape": "outAndBack", "points": [[-123.43154, 48.03902], [-123.43306, 48.00872]], "published": {"miles": 6.8, "climb": 2350, "source": "nps", "url": "https://www.nps.gov/places/000/lake-angeles-and-heather-park-trailheads.htm", "note": "NPS 3.4 mi one way; climb from WTA (7.4 mi).", "climbSource": "guide", "climbUrl": "https://www.wta.org/go-hiking/hikes/lake-angeles"}}
  ]
 }

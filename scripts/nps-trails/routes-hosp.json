@@ -1,0 +1,184 @@
+[
+ {
+  "t": "Goat Rock Trail",
+  "s": "out",
+  "via": [
+   "all:Goat Rock Trail"
+  ],
+  "area": "Hot Springs and North Mountain",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Oak Trail",
+  "s": "one",
+  "via": [
+   "all:Oak Trail"
+  ],
+  "area": "West Mountain"
+ },
+ {
+  "t": "Tufa Terrace Trail",
+  "s": "one",
+  "via": [
+   "all:Tufa Terrace Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "Honeysuckle Trail",
+  "s": "one",
+  "via": [
+   "all:Honeysuckle Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "Short Cut Trail",
+  "s": "one",
+  "via": [
+   "all:Short Cut Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "West Mountain Trail",
+  "s": "out",
+  "via": [
+   "all:West Mountain Trail"
+  ],
+  "area": "West Mountain",
+  "npsOneWay": true
+ },
+ {
+  "t": "Whittington Trail",
+  "s": "net",
+  "via": [
+   "Whittington Trail"
+  ],
+  "area": "West Mountain",
+  "start": "Whittington Park trailhead",
+  "end": "Whittington Park trailhead",
+  "source": "NPS Whittington Trail page: loops around Whittington Park, 1.2 mi; OSM Whittington Trail"
+ },
+ {
+  "t": "Mountain Top Trail",
+  "s": "one",
+  "via": [
+   "all:Mountain Top Trail"
+  ],
+  "area": "West Mountain"
+ },
+ {
+  "t": "Canyon Trail",
+  "s": "one",
+  "via": [
+   "all:Canyon Trail"
+  ],
+  "area": "West Mountain"
+ },
+ {
+  "t": "Pullman Trail",
+  "s": "out",
+  "via": [
+   "all:Pullman Trail"
+  ],
+  "area": "Hot Springs and North Mountain",
+  "npsOneWay": true
+ },
+ {
+  "t": "Arlington Trail",
+  "s": "out",
+  "via": [
+   "all:Arlington Trail"
+  ],
+  "area": "Hot Springs and North Mountain",
+  "npsOneWay": true
+ },
+ {
+  "t": "Floral Trail",
+  "s": "out",
+  "via": [
+   "all:Floral Trail"
+  ],
+  "area": "Hot Springs and North Mountain",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Gulpha Gorge Trail",
+  "s": "one",
+  "via": [
+   "all:Gulpha Gorge Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "Grand Avenue Trail",
+  "s": "one",
+  "via": [
+   "all:Grand Avenue Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "Fountain Trail",
+  "s": "one",
+  "via": [
+   "all:Fountain Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "Reserve Trail",
+  "s": "out",
+  "via": [
+   "all:Reserve Trail"
+  ],
+  "area": "Hot Springs and North Mountain",
+  "npsOneWay": true
+ },
+ {
+  "t": "Hot Springs Mountain Trail",
+  "s": "net",
+  "via": [
+   "Hot Springs Mountain Trail"
+  ],
+  "area": "Hot Springs and North Mountain",
+  "start": "Hot Springs Mountain trailhead",
+  "end": "Hot Springs Mountain trailhead",
+  "source": "NPS Hot Springs Mountain Trail page (1.7 mi); OSM Hot Springs Mountain Trail"
+ },
+ {
+  "t": "Sunset Trail",
+  "s": "one",
+  "via": [
+   "all:Sunset Trail"
+  ],
+  "area": "Sunset Trail"
+ },
+ {
+  "t": "Oertel Trail",
+  "s": "one",
+  "via": [
+   "all:Oertel Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "Peak Trail",
+  "s": "one",
+  "via": [
+   "all:Peak Trail"
+  ],
+  "area": "Hot Springs and North Mountain"
+ },
+ {
+  "t": "Grand Promenade",
+  "s": "one",
+  "via": [
+   "all:Grand Promenade"
+  ],
+  "area": "Hot Springs and North Mountain"
+ }
+]

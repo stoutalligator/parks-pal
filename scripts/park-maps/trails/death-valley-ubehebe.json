@@ -1,0 +1,7 @@
+{
+ "name": "Death Valley",
+ "bbox": [-117.48, 36.98, -117.43, 37.03],
+ "trails": [
+  {"id": "ubehebe-crater", "name": "Ubehebe Crater rim loop", "shape": "loop", "points": [[-117.454924, 37.010748], [-117.452866, 37.005838], [-117.448004, 37.006514], [-117.446099, 37.010385], [-117.452142, 37.012843], [-117.454721, 37.012096], [-117.454924, 37.010748]], "published": {"miles": 1.5, "climb": 500, "source": "nps", "url": "https://www.nps.gov/deva/planyourvisit/hiking.htm"}, "warning": {"text": "Use caution near the edge. Exposed edges, not good for those with a fear of heights.", "url": "https://www.nps.gov/deva/planyourvisit/hiking.htm"}, "accepted": {"why": "The mapped rim path measures 1.8 mi around against the NPS 1.5. Keep the NPS length.", "miles": "published"}}
+ ]
+}

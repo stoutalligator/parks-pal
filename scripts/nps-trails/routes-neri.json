@@ -1,0 +1,453 @@
+[
+ {
+  "t": "Adena Trail",
+  "s": "net",
+  "via": [
+   "Adena Trail"
+  ],
+  "area": "Arrowhead",
+  "start": "Adena junction off the Craig Branch Trail",
+  "source": "NPS: 3.1 mi, the trail loops through the forest"
+ },
+ {
+  "t": "Arbuckle Connector Trail",
+  "s": "out",
+  "via": [
+   "all:Arbuckle Connector Trail"
+  ],
+  "area": "Cunard, Thurmond and Stone Cliff",
+  "npsOneWay": true
+ },
+ {
+  "t": "Big Branch Trail",
+  "s": "net",
+  "via": [
+   "Big Branch Trail"
+  ],
+  "area": "Sandstone Brooks"
+ },
+ {
+  "t": "Big Buck Trail",
+  "s": "net",
+  "via": [
+   "Big Buck Trail"
+  ],
+  "area": "Grandview"
+ },
+ {
+  "t": "Brooklyn Mine Trail",
+  "s": "out",
+  "via": [
+   "all:Brooklyn Mine Trail"
+  ],
+  "area": "Cunard, Thurmond and Stone Cliff",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Burnwood Trail",
+  "s": "out",
+  "via": [
+   "all:Burnwood Trail"
+  ],
+  "area": "Fayetteville - Lansing",
+  "flip": true
+ },
+ {
+  "t": "Butcher Branch Trail",
+  "s": "out",
+  "via": [
+   "all:Butcher Branch Trail"
+  ],
+  "area": "Fayetteville - Lansing",
+  "npsOneWay": true
+ },
+ {
+  "t": "Canyon Rim Boardwalk",
+  "s": "out",
+  "via": [
+   "all:Canyon Rim Boardwalk"
+  ],
+  "area": "Fayetteville - Lansing",
+  "npsOneWay": true
+ },
+ {
+  "t": "Castle Rock Trail",
+  "s": "out",
+  "via": [
+   "all:Castle Rock Trail"
+  ],
+  "area": "Grandview",
+  "npsOneWay": true
+ },
+ {
+  "t": "Church Loop Trail",
+  "s": "out",
+  "via": [
+   "all:Church Loop Trail"
+  ],
+  "area": "Cunard, Thurmond and Stone Cliff",
+  "npsOneWay": true
+ },
+ {
+  "t": "Clovis Trail",
+  "s": "net",
+  "via": [
+   "Clovis Trail"
+  ],
+  "area": "Arrowhead"
+ },
+ {
+  "t": "Conveyor Trail",
+  "s": "out",
+  "via": [
+   "all:Conveyor Trail"
+  ],
+  "area": "Nuttallburg",
+  "npsOneWay": true
+ },
+ {
+  "t": "Craig Branch Trail",
+  "s": "out",
+  "via": [
+   "all:Craig Branch Trail"
+  ],
+  "area": "Fayetteville - Lansing",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Dalton Trail",
+  "s": "net",
+  "via": [
+   "Dalton Trail"
+  ],
+  "area": "Arrowhead"
+ },
+ {
+  "t": "Endless Wall Trail",
+  "s": "one",
+  "via": [
+   "all:Endless Wall Trail"
+  ],
+  "area": "Fayetteville - Lansing"
+ },
+ {
+  "t": "Fayetteville Trail",
+  "s": "one",
+  "via": [
+   "all:Fayetteville Trail"
+  ],
+  "area": "Fayetteville - Lansing"
+ },
+ {
+  "t": "Glade Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Glade Creek Trail"
+  ],
+  "area": "Glade Creek",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Grandview Rim Trail",
+  "s": "one",
+  "via": [
+   "all:Grandview Rim Trail"
+  ],
+  "area": "Grandview"
+ },
+ {
+  "t": "Gwinn Ridge Trail",
+  "s": "net",
+  "via": [
+   "Gwinn Ridge Trail"
+  ],
+  "area": "Sandstone Brooks"
+ },
+ {
+  "t": "Headhouse Trail",
+  "s": "out",
+  "via": [
+   "all:Headhouse Trail"
+  ],
+  "area": "Nuttallburg",
+  "npsOneWay": true
+ },
+ {
+  "t": "Island Loop Trail",
+  "s": "net",
+  "via": [
+   "Island Loop Trail"
+  ],
+  "area": "Sandstone Brooks"
+ },
+ {
+  "t": "Kates Falls Trail",
+  "s": "out",
+  "via": [
+   "all:Kates Falls Trail"
+  ],
+  "area": "Glade Creek",
+  "npsOneWay": true
+ },
+ {
+  "t": "Kates Plateau Trail",
+  "s": "net",
+  "via": [
+   "Kate's Plateau Trail"
+  ],
+  "area": "Glade Creek"
+ },
+ {
+  "t": "Kaymoor Miners Trail",
+  "s": "out",
+  "via": [
+   [
+    38.04519,
+    -81.06763
+   ],
+   [
+    38.04714,
+    -81.06601
+   ],
+   [
+    38.04831,
+    -81.06387
+   ]
+  ],
+  "area": "Fayetteville - Lansing",
+  "also": [
+   "Kaymoor Miners Trail"
+  ],
+  "start": "Kaymoor Top trailhead",
+  "end": "Foot of the wooden stairs",
+  "source": "NPS: 1.0 mi one way, down to the mine site and then 821 wooden steps",
+  "npsOneWay": true
+ },
+ {
+  "t": "Kaymoor Trail",
+  "s": "one",
+  "via": [
+   "all:Kaymoor Trail"
+  ],
+  "area": "Fayetteville - Lansing"
+ },
+ {
+  "t": "Keeneys Creek Rail Trail",
+  "s": "out",
+  "via": [
+   [
+    38.03083,
+    -81.01709
+   ],
+   [
+    38.04811,
+    -81.03222
+   ],
+   [
+    38.05235,
+    -81.04295
+   ]
+  ],
+  "area": "Nuttallburg",
+  "also": [
+   "Keeneys Creek Trail"
+  ],
+  "start": "Upper trailhead on Keeneys Creek Road",
+  "end": "Nuttallburg (Conveyor Trail junction)",
+  "source": "NPS: 3.3 mi one way, trailhead parking areas on Keeneys Creek Road",
+  "npsOneWay": true
+ },
+ {
+  "t": "LeCroy Trail",
+  "s": "out",
+  "via": [
+   "all:LeCroy Trail"
+  ],
+  "area": "Arrowhead",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Little Laurel Trail",
+  "s": "one",
+  "via": [
+   "all:Little Laurel Trail"
+  ],
+  "area": "Grandview"
+ },
+ {
+  "t": "Long Point Trail",
+  "s": "out",
+  "via": [
+   "all:Long Point Trail"
+  ],
+  "area": "Fayetteville - Lansing",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Park Loop Trail",
+  "s": "loop",
+  "via": [
+   [
+    38.05758,
+    -81.09067
+   ],
+   [
+    38.0562,
+    -81.08666
+   ],
+   [
+    38.05733,
+    -81.08558
+   ],
+   [
+    38.05758,
+    -81.09067
+   ]
+  ],
+  "area": "Fayetteville - Lansing",
+  "also": [
+   "Park Loop",
+   "Park Loop Trail",
+   "Fayetteville Trail"
+  ],
+  "start": "Fayetteville Town Park trailhead",
+  "end": "Fayetteville Town Park trailhead",
+  "source": "NPS: 1.1 mi round trip loop beginning at the Town Park"
+ },
+ {
+  "t": "Polls Plateau Trail",
+  "s": "net",
+  "via": [
+   "Polls Plateau Trail"
+  ],
+  "area": "Glade Creek"
+ },
+ {
+  "t": "Rend Trail",
+  "s": "out",
+  "via": [
+   [
+    37.95174,
+    -81.07945
+   ],
+   [
+    37.96085,
+    -81.08666
+   ],
+   [
+    37.97575,
+    -81.10895
+   ],
+   [
+    37.97454,
+    -81.11684
+   ],
+   [
+    37.97548,
+    -81.11971
+   ]
+  ],
+  "area": "Cunard, Thurmond and Stone Cliff",
+  "also": [
+   "Rend Trail",
+   "Mary Lane"
+  ],
+  "start": "Thurmond trailhead",
+  "end": "Minden trailhead",
+  "source": "NPS: 3.4 mi one way; a bridge is 1.27 mi from the Minden and 1.96 mi from the Thurmond trailhead",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Sandstone Falls Boardwalk",
+  "s": "out",
+  "via": [
+   "all:Sandstone Falls Boardwalk"
+  ],
+  "area": "Sandstone Brooks",
+  "npsOneWay": true
+ },
+ {
+  "t": "Seldom Seen Trail",
+  "s": "out",
+  "via": [
+   "all:Seldom Seen Trail"
+  ],
+  "area": "Nuttallburg",
+  "npsOneWay": true
+ },
+ {
+  "t": "Southside Trail",
+  "s": "out",
+  "via": [
+   "all:Southside Trail"
+  ],
+  "area": "Cunard, Thurmond and Stone Cliff",
+  "npsOneWay": true
+ },
+ {
+  "t": "Stone Cliff Trail",
+  "s": "out",
+  "via": [
+   "all:Stone Cliff Trail"
+  ],
+  "area": "Cunard, Thurmond and Stone Cliff",
+  "npsOneWay": true
+ },
+ {
+  "t": "Timber Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Timber Ridge Trail"
+  ],
+  "area": "Fayetteville - Lansing",
+  "npsOneWay": true
+ },
+ {
+  "t": "Tipple Trail",
+  "s": "out",
+  "via": [
+   "all:Tipple Trail"
+  ],
+  "area": "Nuttallburg",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Town Loop Connector Trail",
+  "s": "one",
+  "via": [
+   "all:Town Loop Connector Trail"
+  ],
+  "area": "Nuttallburg"
+ },
+ {
+  "t": "Town Loop Trail",
+  "s": "net",
+  "via": [
+   "Town Loop Trail"
+  ],
+  "area": "Nuttallburg"
+ },
+ {
+  "t": "Tunnel Trail",
+  "s": "net",
+  "via": [
+   "Tunnel Trail"
+  ],
+  "area": "Grandview"
+ },
+ {
+  "t": "Woodland Loop Trail",
+  "s": "net",
+  "via": [
+   "Woodland Loop Trail"
+  ],
+  "area": "Grandview"
+ }
+]

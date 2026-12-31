@@ -2,6 +2,6 @@
  "name": "Olympic: Staircase",
  "bbox": [-123.37, 47.49, -123.3, 47.55],
  "trails": [
-  {"id": "staircase-rapids", "name": "Staircase Rapids Loop", "shape": "loop", "points": [[-123.33099, 47.5162], [-123.34109, 47.52511], [-123.34161, 47.52461], [-123.3421, 47.52426], [-123.33099, 47.5162]], "published": {"miles": 2.0, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "No climb figure found."}, "accepted": {"why": "Mapped loop over the bridge is about a quarter mile longer than the rounded NPS 2 mi; keep NPS.", "miles": "published"}}
+  {"id": "staircase-rapids", "name": "Staircase Rapids Loop", "shape": "loop", "points": [[-123.33099, 47.5162], [-123.34109, 47.52511], [-123.34161, 47.52461], [-123.3421, 47.52426], [-123.33099, 47.5162]], "published": {"miles": 2.0, "source": "nps", "url": "https://www.nps.gov/olym/planyourvisit/day-hiking-at-olympic.htm", "note": "No climb figure found."}, "accepted": {"why": "Loop over the bridge matches the AllTrails shape (checked by eye); USGS has no line on the far bank. It is about a quarter mile longer than the rounded NPS 2 mi; keep NPS.", "miles": "published", "lineChecked": true}}
  ]
 }

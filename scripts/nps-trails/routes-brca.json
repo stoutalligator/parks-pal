@@ -1,0 +1,210 @@
+[
+ {
+  "t": "Navajo Loop",
+  "s": "net",
+  "via": [
+   "Navajo Loop Trail"
+  ]
+ },
+ {
+  "t": "Queen's Garden",
+  "s": "out",
+  "via": [
+   [
+    37.6284,
+    -112.163
+   ],
+   [
+    37.626,
+    -112.1617
+   ]
+  ],
+  "also": [
+   "Queen's Garden Trail"
+  ],
+  "start": "Queens Garden Trailhead near Sunrise Point",
+  "end": "Queen Victoria formation",
+  "source": "NPS Queens Garden trail page and NPS place coordinates"
+ },
+ {
+  "t": "Queen's and Navajo Loop",
+  "s": "loop",
+  "via": [
+   [
+    37.6227,
+    -112.1661
+   ],
+   "Navajo Loop Trail|Queen's Garden Trail",
+   "Queen's Garden Trail|Rim Trail",
+   [
+    37.6227,
+    -112.1661
+   ]
+  ],
+  "also": [
+   "Navajo Loop Trail",
+   "Queen's Garden Trail",
+   "Rim Trail"
+  ]
+ },
+ {
+  "t": "Navajo and Peekaboo Loop",
+  "s": "loop",
+  "via": [
+   [
+    37.6227,
+    -112.1661
+   ],
+   "Peekaboo Loop Connector|Peekaboo Loop Trail",
+   [
+    37.6085,
+    -112.16
+   ],
+   "Peekaboo Loop Connector|Peekaboo Loop Trail",
+   [
+    37.6227,
+    -112.1661
+   ]
+  ],
+  "also": [
+   "Navajo Loop Trail",
+   "Peekaboo Loop Connector",
+   "Peekaboo Loop Trail"
+  ]
+ },
+ {
+  "t": "Peekaboo Loop",
+  "s": "loop",
+  "via": [
+   [
+    37.6058,
+    -112.1574
+   ],
+   "Peekaboo Loop Connector|Peekaboo Loop Trail",
+   [
+    37.614,
+    -112.16
+   ],
+   [
+    37.6058,
+    -112.1574
+   ]
+  ],
+  "also": [
+   "Peekaboo Loop Connector",
+   "Peekaboo Loop Trail",
+   "Under-the-Rim Trail"
+  ]
+ },
+ {
+  "t": "Fairyland Loop",
+  "s": "loop",
+  "via": [
+   [
+    37.6496,
+    -112.1475
+   ],
+   "Fairyland Loop Trail|Rim Trail:far",
+   [
+    37.6496,
+    -112.1475
+   ]
+  ],
+  "also": [
+   "Fairyland Loop Trail",
+   "Rim Trail"
+  ]
+ },
+ {
+  "t": "Riggs Spring Loop",
+  "s": "net",
+  "via": [
+   "Riggs Spring Loop Trail"
+  ]
+ },
+ {
+  "t": "Swamp Canyon Loop",
+  "s": "loop",
+  "via": [
+   [
+    37.5877,
+    -112.2131
+   ],
+   [
+    37.5767,
+    -112.2133
+   ],
+   [
+    37.5877,
+    -112.2131
+   ]
+  ],
+  "also": [
+   "Swamp Canyon Connector Trail",
+   "Under-the-Rim Trail",
+   "Sheep Creek Connector Trail"
+  ]
+ },
+ {
+  "t": "Bristlecone Loop",
+  "s": "net",
+  "via": [
+   "Bristlecone Loop Trail"
+  ]
+ },
+ {
+  "t": "Rim Trail",
+  "s": "out",
+  "via": [
+   "all:Rim Trail"
+  ],
+  "npsOneWay": true
+ },
+ {
+  "t": "Sunset Point to Sunrise Point",
+  "s": "out",
+  "via": [
+   [
+    37.6226,
+    -112.166
+   ],
+   [
+    37.6282,
+    -112.163
+   ]
+  ],
+  "also": [
+   "Rim Trail"
+  ]
+ },
+ {
+  "t": "Mossy Cave",
+  "s": "out",
+  "via": [
+   "all:Mossy Cave Trail"
+  ],
+  "flip": true
+ },
+ {
+  "t": "Tower Bridge",
+  "area": "Bryce Amphitheater",
+  "s": "out",
+  "via": [
+   [
+    37.63192,
+    -112.16268
+   ],
+   [
+    37.63224,
+    -112.14472
+   ]
+  ],
+  "also": [
+   "Fairyland Loop Trail",
+   ""
+  ],
+  "start": "Sunrise Point (Fairyland Loop south trailhead)",
+  "end": "Tower Bridge",
+  "source": "NPS Tower Bridge: the south part of the Fairyland Loop and a short spur"
+ }
+]

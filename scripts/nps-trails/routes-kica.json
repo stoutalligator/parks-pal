@@ -1,0 +1,635 @@
+[
+ {
+  "t": "General Grant Tree Trail",
+  "s": "net",
+  "via": [
+   "General Grant Trail",
+   "Grant Tree Loop"
+  ],
+  "area": "Grant Grove"
+ },
+ {
+  "t": "North Grove Loop",
+  "s": "net",
+  "via": [
+   "North Grove Trail"
+  ],
+  "area": "Grant Grove"
+ },
+ {
+  "t": "Big Stump Loop",
+  "s": "net",
+  "via": [
+   "Big Stump Trail"
+  ],
+  "area": "Grant Grove"
+ },
+ {
+  "t": "Buena Vista Peak",
+  "s": "out",
+  "via": [
+   [
+    36.71827,
+    -118.89688
+   ],
+   [
+    36.71116,
+    -118.89672
+   ]
+  ],
+  "area": "Grant Grove",
+  "also": [
+   "Buena Vista Trail"
+  ],
+  "start": "Buena Vista trailhead on the Generals Highway",
+  "end": "Buena Vista Peak",
+  "source": "NPS Buena Vista page (2 mi round trip); OSM Buena Vista Trail"
+ },
+ {
+  "t": "Redwood Canyon",
+  "s": "net",
+  "via": [
+   "Redwood Canyon Trail"
+  ],
+  "area": "Grant Grove"
+ },
+ {
+  "t": "Hart Tree Trail",
+  "s": "loop",
+  "area": "Grant Grove",
+  "via": [
+   [
+    36.70997,
+    -118.91962
+   ],
+   [
+    36.69621,
+    -118.89182
+   ],
+   [
+    36.68987,
+    -118.9099
+   ],
+   [
+    36.70997,
+    -118.91962
+   ]
+  ],
+  "also": [
+   "Hart Tree Trail",
+   "Redwood Canyon Trail",
+   "",
+   "Big Springs Trail"
+  ],
+  "start": "Redwood Saddle end of the Hart Tree Trail",
+  "end": "same",
+  "source": "User 2026-12-31: Hart Tree Trail, back down the Redwood Canyon Trail"
+ },
+ {
+  "t": "Sugar Bowl Trail",
+  "s": "net",
+  "via": [
+   "Sugar Bowl Trail"
+  ],
+  "area": "Grant Grove"
+ },
+ {
+  "t": "Big Baldy Ridge",
+  "s": "out",
+  "via": [
+   [
+    36.69743,
+    -118.87874
+   ],
+   [
+    36.67189,
+    -118.88253
+   ]
+  ],
+  "area": "Grant Grove",
+  "start": "Big Baldy trailhead on the Generals Highway",
+  "end": "Big Baldy summit",
+  "source": "NPS Big Baldy Trailhead page (2.2 mi one way); OSM path to Big Baldy"
+ },
+ {
+  "t": "Zumwalt Meadow",
+  "s": "net",
+  "via": [
+   "Zumwalt Meadow Loop Trail"
+  ],
+  "area": "Cedar Grove"
+ },
+ {
+  "t": "Mist Falls",
+  "s": "out",
+  "via": [
+   [
+    36.79465,
+    -118.58294
+   ],
+   [
+    36.81346,
+    -118.54927
+   ]
+  ],
+  "area": "Cedar Grove",
+  "also": [
+   "Admiration Point Trail",
+   "Alta Meadow Trail",
+   "Alta Peak Trail",
+   "Alta Trail",
+   "Alta-Panther Gap Trail",
+   "Avalanche Pass Trail",
+   "Azalea Trail",
+   "Bear Hill Trail",
+   "Bear's Bathtub Trail",
+   "Bearpaw Cutoff Trail",
+   "Beetle Rock Trail",
+   "Big Stump Trail",
+   "Big Trees Trail",
+   "Bobcat Point Trail",
+   "Bubbs Creek Trail",
+   "Cedar Trail",
+   "Choke Creek Trail",
+   "Circle Meadow Loops",
+   "Cold Spring Nature Trail",
+   "Colony Mill Trail",
+   "Congress Trail",
+   "Copper Creek Trail",
+   "Corrals Trail",
+   "Crescent Meadow Loop Trail",
+   "Crystal Lake Trail",
+   "Crystal/Cedar Springs Trail",
+   "Dead Giant Loop Trail",
+   "Deer Cove Trail",
+   "Don Cecil Trail",
+   "Eagle Lake Trail",
+   "Farewell Gap - Franklin Lakes Trail",
+   "Farewell Gap Trail",
+   "Forest Route 14S43",
+   "Forest Route 14S45",
+   "Forest Route 14S75",
+   "Forest Route Nm528B",
+   "Franklin Lakes Trail",
+   "Franklin Pass Trail",
+   "Gardiner Basin Trail",
+   "General Grant Trail",
+   "Giant Forest-Alta Trail",
+   "Grant Tree Loop",
+   "Grizzly Falls Trail",
+   "Hanging Rock Trail",
+   "Hart Tree Trail",
+   "Hazelwood Trail",
+   "High Sierra Trail",
+   "Hotel Creek Trail",
+   "Hotel Lewis Connector Trail",
+   "Huckleberry Trail",
+   "Kanawyer Loop Trail",
+   "Kanawyer Trail",
+   "Lakes Trail",
+   "Lakes Trail - The Hump",
+   "Lakes Trail - The Watchtower",
+   "Lewis Creek Trail",
+   "Little Baldy Trail",
+   "Lodgepole-Sherman Tree Trail",
+   "Log Meadow Loop",
+   "Lone Pine Trail",
+   "Long Meadow Loop Trail",
+   "Lower Loop Road",
+   "Manzanita Trail",
+   "Marble Falls Trail",
+   "Middle Fork Kaweah Trail",
+   "Monarch Lakes Trail",
+   "Moro Rock Loop",
+   "Moro Rock Trail",
+   "Mosquito Lakes Trail",
+   "North Boundary Trail",
+   "North Grove Trail",
+   "Oak Leaf Trail",
+   "Panther Gap Trail",
+   "Paradise Valley Trail",
+   "Park Ridge Trail",
+   "Potwisha Hospital Rock Trail",
+   "Redwood Canyon Trail",
+   "Rimrock Trail",
+   "Roaring River Falls Trail",
+   "Round Meadow Trail",
+   "Route 13S97",
+   "Sawtooth Pass Trail",
+   "Sherman Tree Trail",
+   "Silliman Lake Use Trail",
+   "Soldiers Hill Trail",
+   "South Boundary Trail",
+   "Sugar Bowl Trail",
+   "Sugar Pine Trail",
+   "Sunset Rock Trail",
+   "Sunset Trail",
+   "Tar Gap Trail",
+   "Tharp's Log Trail",
+   "Timber Gap Cliff Creek Trail",
+   "Timber Gap Trail",
+   "Tokopah Falls Trail",
+   "Trail of the Sequoias",
+   "Trail to Sequoia Lake",
+   "Twin Lakes Trail",
+   "Upper Loop Road",
+   "Viola Falls Spur Trail",
+   "Washington Tree Trail",
+   "White Chief Trail",
+   "Wolverton Cutoff Trail",
+   "Wuksachi Trail",
+   "Yucca Creek Trail",
+   "Zumwalt Meadow Loop Trail",
+   "Zumwalt Meadow to Roaring River Falls Trail"
+  ]
+ },
+ {
+  "t": "Sheep Creek Cascade",
+  "s": "out",
+  "via": [
+   [
+    36.78869,
+    -118.67045
+   ],
+   [
+    36.79389,
+    -118.68267
+   ]
+  ],
+  "area": "Cedar Grove",
+  "also": [
+   "Admiration Point Trail",
+   "Alta Meadow Trail",
+   "Alta Peak Trail",
+   "Alta Trail",
+   "Alta-Panther Gap Trail",
+   "Avalanche Pass Trail",
+   "Azalea Trail",
+   "Bear Hill Trail",
+   "Bear's Bathtub Trail",
+   "Bearpaw Cutoff Trail",
+   "Beetle Rock Trail",
+   "Big Stump Trail",
+   "Big Trees Trail",
+   "Bobcat Point Trail",
+   "Bubbs Creek Trail",
+   "Cedar Trail",
+   "Choke Creek Trail",
+   "Circle Meadow Loops",
+   "Cold Spring Nature Trail",
+   "Colony Mill Trail",
+   "Congress Trail",
+   "Copper Creek Trail",
+   "Corrals Trail",
+   "Crescent Meadow Loop Trail",
+   "Crystal Lake Trail",
+   "Crystal/Cedar Springs Trail",
+   "Dead Giant Loop Trail",
+   "Deer Cove Trail",
+   "Don Cecil Trail",
+   "Eagle Lake Trail",
+   "Farewell Gap - Franklin Lakes Trail",
+   "Farewell Gap Trail",
+   "Forest Route 14S43",
+   "Forest Route 14S45",
+   "Forest Route 14S75",
+   "Forest Route Nm528B",
+   "Franklin Lakes Trail",
+   "Franklin Pass Trail",
+   "Gardiner Basin Trail",
+   "General Grant Trail",
+   "Giant Forest-Alta Trail",
+   "Grant Tree Loop",
+   "Grizzly Falls Trail",
+   "Hanging Rock Trail",
+   "Hart Tree Trail",
+   "Hazelwood Trail",
+   "High Sierra Trail",
+   "Hotel Creek Trail",
+   "Hotel Lewis Connector Trail",
+   "Huckleberry Trail",
+   "Kanawyer Loop Trail",
+   "Kanawyer Trail",
+   "Lakes Trail",
+   "Lakes Trail - The Hump",
+   "Lakes Trail - The Watchtower",
+   "Lewis Creek Trail",
+   "Little Baldy Trail",
+   "Lodgepole-Sherman Tree Trail",
+   "Log Meadow Loop",
+   "Lone Pine Trail",
+   "Long Meadow Loop Trail",
+   "Lower Loop Road",
+   "Manzanita Trail",
+   "Marble Falls Trail",
+   "Middle Fork Kaweah Trail",
+   "Monarch Lakes Trail",
+   "Moro Rock Loop",
+   "Moro Rock Trail",
+   "Mosquito Lakes Trail",
+   "North Boundary Trail",
+   "North Grove Trail",
+   "Oak Leaf Trail",
+   "Panther Gap Trail",
+   "Paradise Valley Trail",
+   "Park Ridge Trail",
+   "Potwisha Hospital Rock Trail",
+   "Redwood Canyon Trail",
+   "Rimrock Trail",
+   "Roaring River Falls Trail",
+   "Round Meadow Trail",
+   "Route 13S97",
+   "Sawtooth Pass Trail",
+   "Sherman Tree Trail",
+   "Silliman Lake Use Trail",
+   "Soldiers Hill Trail",
+   "South Boundary Trail",
+   "Sugar Bowl Trail",
+   "Sugar Pine Trail",
+   "Sunset Rock Trail",
+   "Sunset Trail",
+   "Tar Gap Trail",
+   "Tharp's Log Trail",
+   "Timber Gap Cliff Creek Trail",
+   "Timber Gap Trail",
+   "Tokopah Falls Trail",
+   "Trail of the Sequoias",
+   "Trail to Sequoia Lake",
+   "Twin Lakes Trail",
+   "Upper Loop Road",
+   "Viola Falls Spur Trail",
+   "Washington Tree Trail",
+   "White Chief Trail",
+   "Wolverton Cutoff Trail",
+   "Wuksachi Trail",
+   "Yucca Creek Trail",
+   "Zumwalt Meadow Loop Trail",
+   "Zumwalt Meadow to Roaring River Falls Trail"
+  ]
+ },
+ {
+  "t": "Lookout Peak",
+  "s": "out",
+  "via": [
+   [
+    36.78869,
+    -118.67045
+   ],
+   [
+    36.77319,
+    -118.71605
+   ]
+  ],
+  "area": "Cedar Grove",
+  "also": [
+   "Admiration Point Trail",
+   "Alta Meadow Trail",
+   "Alta Peak Trail",
+   "Alta Trail",
+   "Alta-Panther Gap Trail",
+   "Avalanche Pass Trail",
+   "Azalea Trail",
+   "Bear Hill Trail",
+   "Bear's Bathtub Trail",
+   "Bearpaw Cutoff Trail",
+   "Beetle Rock Trail",
+   "Big Stump Trail",
+   "Big Trees Trail",
+   "Bobcat Point Trail",
+   "Bubbs Creek Trail",
+   "Cedar Trail",
+   "Choke Creek Trail",
+   "Circle Meadow Loops",
+   "Cold Spring Nature Trail",
+   "Colony Mill Trail",
+   "Congress Trail",
+   "Copper Creek Trail",
+   "Corrals Trail",
+   "Crescent Meadow Loop Trail",
+   "Crystal Lake Trail",
+   "Crystal/Cedar Springs Trail",
+   "Dead Giant Loop Trail",
+   "Deer Cove Trail",
+   "Don Cecil Trail",
+   "Eagle Lake Trail",
+   "Farewell Gap - Franklin Lakes Trail",
+   "Farewell Gap Trail",
+   "Forest Route 14S43",
+   "Forest Route 14S45",
+   "Forest Route 14S75",
+   "Forest Route Nm528B",
+   "Franklin Lakes Trail",
+   "Franklin Pass Trail",
+   "Gardiner Basin Trail",
+   "General Grant Trail",
+   "Giant Forest-Alta Trail",
+   "Grant Tree Loop",
+   "Grizzly Falls Trail",
+   "Hanging Rock Trail",
+   "Hart Tree Trail",
+   "Hazelwood Trail",
+   "High Sierra Trail",
+   "Hotel Creek Trail",
+   "Hotel Lewis Connector Trail",
+   "Huckleberry Trail",
+   "Kanawyer Loop Trail",
+   "Kanawyer Trail",
+   "Lakes Trail",
+   "Lakes Trail - The Hump",
+   "Lakes Trail - The Watchtower",
+   "Lewis Creek Trail",
+   "Little Baldy Trail",
+   "Lodgepole-Sherman Tree Trail",
+   "Log Meadow Loop",
+   "Lone Pine Trail",
+   "Long Meadow Loop Trail",
+   "Lower Loop Road",
+   "Manzanita Trail",
+   "Marble Falls Trail",
+   "Middle Fork Kaweah Trail",
+   "Monarch Lakes Trail",
+   "Moro Rock Loop",
+   "Moro Rock Trail",
+   "Mosquito Lakes Trail",
+   "North Boundary Trail",
+   "North Grove Trail",
+   "Oak Leaf Trail",
+   "Panther Gap Trail",
+   "Paradise Valley Trail",
+   "Park Ridge Trail",
+   "Potwisha Hospital Rock Trail",
+   "Redwood Canyon Trail",
+   "Rimrock Trail",
+   "Roaring River Falls Trail",
+   "Round Meadow Trail",
+   "Route 13S97",
+   "Sawtooth Pass Trail",
+   "Sherman Tree Trail",
+   "Silliman Lake Use Trail",
+   "Soldiers Hill Trail",
+   "South Boundary Trail",
+   "Sugar Bowl Trail",
+   "Sugar Pine Trail",
+   "Sunset Rock Trail",
+   "Sunset Trail",
+   "Tar Gap Trail",
+   "Tharp's Log Trail",
+   "Timber Gap Cliff Creek Trail",
+   "Timber Gap Trail",
+   "Tokopah Falls Trail",
+   "Trail of the Sequoias",
+   "Trail to Sequoia Lake",
+   "Twin Lakes Trail",
+   "Upper Loop Road",
+   "Viola Falls Spur Trail",
+   "Washington Tree Trail",
+   "White Chief Trail",
+   "Wolverton Cutoff Trail",
+   "Wuksachi Trail",
+   "Yucca Creek Trail",
+   "Zumwalt Meadow Loop Trail",
+   "Zumwalt Meadow to Roaring River Falls Trail"
+  ]
+ },
+ {
+  "t": "Don Cecil Trail",
+  "s": "out",
+  "via": [
+   "all:Don Cecil Trail"
+  ],
+  "area": "Cedar Grove",
+  "npsOneWay": true
+ },
+ {
+  "t": "Hotel Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Hotel Creek Trail"
+  ],
+  "area": "Cedar Grove",
+  "npsOneWay": true
+ },
+ {
+  "t": "Cedar Grove Overlook",
+  "s": "out",
+  "via": [
+   [
+    36.79338,
+    -118.66868
+   ],
+   [
+    36.79467,
+    -118.66587
+   ],
+   [
+    36.79644,
+    -118.66549
+   ],
+   [
+    36.79874,
+    -118.66469
+   ],
+   [
+    36.8006,
+    -118.67039
+   ],
+   [
+    36.80133,
+    -118.67704
+   ],
+   [
+    36.80047,
+    -118.67888
+   ]
+  ],
+  "area": "Cedar Grove",
+  "also": [
+   "",
+   "Cedar Grove Overlook",
+   "Hotel Creek Trail",
+   "Hotel Lewis Connector Trail"
+  ],
+  "retrace": true,
+  "source": ""
+ },
+ {
+  "t": "Hotel Creek - Lewis Creek Loop",
+  "s": "loop",
+  "via": [
+   [
+    36.79347,
+    -118.66859
+   ],
+   [
+    36.80048,
+    -118.69122
+   ],
+   [
+    36.81404,
+    -118.68009
+   ],
+   [
+    36.80165,
+    -118.67218
+   ],
+   [
+    36.80047,
+    -118.67888
+   ],
+   [
+    36.80165,
+    -118.67218
+   ],
+   [
+    36.79347,
+    -118.66859
+   ]
+  ],
+  "area": "Cedar Grove",
+  "also": [
+   "",
+   "Cedar Grove Overlook",
+   "Hotel Creek Trail",
+   "Hotel Lewis Connector Trail",
+   "Lewis Creek Trail"
+  ],
+  "start": "Hotel Creek trailhead",
+  "end": "same",
+  "source": "NPS Cedar Grove description: up Hotel Creek, down to Lewis Creek, back on the trail above the road; user 2026-12-31: up Lewis Creek, out to the Cedar Grove Overlook and back, down Hotel Creek",
+  "retrace": true
+ },
+ {
+  "t": "Roaring River Falls",
+  "s": "out",
+  "via": [
+   "all:Roaring River Falls Trail"
+  ],
+  "area": "Cedar Grove"
+ },
+ {
+  "t": "Copper Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Copper Creek Trail"
+  ],
+  "area": "Cedar Grove",
+  "npsOneWay": true
+ },
+ {
+  "t": "Bubbs Creek Trail",
+  "s": "one",
+  "via": [
+   "all:Bubbs Creek Trail"
+  ],
+  "area": "Cedar Grove"
+ },
+ {
+  "t": "Paradise Valley Trail",
+  "s": "out",
+  "via": [
+   "all:Paradise Valley Trail"
+  ],
+  "area": "Cedar Grove",
+  "npsOneWay": true
+ }
+]

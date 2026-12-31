@@ -1,0 +1,454 @@
+[
+ {
+  "t": "Boot Canyon Trail",
+  "s": "out",
+  "via": [
+   "all:Boot Canyon Trail"
+  ],
+  "area": "Chisos Mountains",
+  "npsOneWay": true
+ },
+ {
+  "t": "Chisos Basin Loop Trail",
+  "s": "loop",
+  "via": [
+   [
+    29.27048,
+    -103.30167
+   ],
+   [
+    29.26917,
+    -103.30356
+   ],
+   [
+    29.2655,
+    -103.30159
+   ],
+   [
+    29.26852,
+    -103.30309
+   ],
+   [
+    29.26917,
+    -103.30356
+   ],
+   [
+    29.27048,
+    -103.30167
+   ]
+  ],
+  "area": "Chisos Mountains",
+  "also": [
+   "Basin Loop",
+   "Basin Loop-Pinnacles",
+   "Pinnacles Trail",
+   "Laguna Meadows Trail"
+  ],
+  "start": "Chisos Basin Trailhead",
+  "end": "same",
+  "source": "NPS mountain hikes page and the USGS Basin Loop lines"
+ },
+ {
+  "t": "Emory Peak",
+  "s": "out",
+  "via": [
+   [
+    29.2703,
+    -103.3011
+   ],
+   "Pinnacles Trail|Emory Peak Trail",
+   [
+    29.2459,
+    -103.3051
+   ]
+  ],
+  "area": "Chisos Mountains"
+ },
+ {
+  "t": "Lost Mine Trail",
+  "s": "out",
+  "via": [
+   "all:Lost Mine Trail"
+  ],
+  "area": "Chisos Mountains"
+ },
+ {
+  "t": "South Rim",
+  "s": "loop",
+  "via": [
+   [
+    29.2703,
+    -103.3011
+   ],
+   "Pinnacles Trail|Boot Canyon Trail",
+   [
+    29.226,
+    -103.3028
+   ],
+   [
+    29.2703,
+    -103.3011
+   ]
+  ],
+  "area": "Chisos Mountains"
+ },
+ {
+  "t": "Window Trail",
+  "s": "out",
+  "via": [
+   [
+    29.2703,
+    -103.3011
+   ],
+   [
+    29.281,
+    -103.3302
+   ]
+  ],
+  "area": "Chisos Mountains"
+ },
+ {
+  "t": "Window View Trail",
+  "s": "net",
+  "via": [
+   "Window View Trail"
+  ],
+  "area": "Chisos Mountains"
+ },
+ {
+  "t": "Chihuahuan Desert Nature Trail",
+  "s": "net",
+  "via": [
+   "Chihuahuan Desert Nature Trail"
+  ],
+  "area": "Desert"
+ },
+ {
+  "t": "Chimneys Trail",
+  "s": "out",
+  "via": [
+   [
+    29.2057268,
+    -103.4233839
+   ],
+   [
+    29.2122,
+    -103.4596
+   ]
+  ],
+  "area": "Desert"
+ },
+ {
+  "t": "Dog Canyon",
+  "s": "out",
+  "via": [
+   [
+    29.62239,
+    -103.14287
+   ],
+   [
+    29.62526,
+    -103.10838
+   ]
+  ],
+  "area": "Desert",
+  "also": [
+   "Dog Canyon"
+  ],
+  "start": "pull-off 3.5 mi south of Persimmon Gap Visitor Center",
+  "end": "far end of Dog Canyon",
+  "source": "NPS Big Bend desert hikes page and the USGS trail line"
+ },
+ {
+  "t": "Lone Mountain Trail",
+  "s": "net",
+  "via": [
+   "Lone Mountain Trail"
+  ],
+  "area": "Desert"
+ },
+ {
+  "t": "Grapevine Hills Trail",
+  "s": "out",
+  "via": [
+   "all:Balanced Rock Trail"
+  ],
+  "area": "Desert",
+  "flip": true
+ },
+ {
+  "t": "Lower Burro Mesa Pour-off",
+  "s": "out",
+  "via": [
+   [
+    29.23411,
+    -103.40701
+   ],
+   [
+    29.23568,
+    -103.40064
+   ]
+  ],
+  "area": "Desert",
+  "also": [
+   "Lower Burro Mesa"
+  ],
+  "start": "end of Burro Mesa Spur Road",
+  "end": "base of the pour-off",
+  "source": "NPS Big Bend desert hikes page and the USGS trail line"
+ },
+ {
+  "t": "Marufo Vega",
+  "s": "loop",
+  "via": [
+   [
+    29.19942,
+    -102.92807
+   ],
+   [
+    29.21006,
+    -102.93299
+   ],
+   [
+    29.21846,
+    -102.93259
+   ],
+   [
+    29.22352,
+    -102.93327
+   ],
+   [
+    29.22891,
+    -102.93238
+   ],
+   [
+    29.22487,
+    -102.92608
+   ],
+   [
+    29.23574,
+    -102.91688
+   ],
+   [
+    29.24391,
+    -102.88726
+   ],
+   [
+    29.24561,
+    -102.8846
+   ],
+   [
+    29.24391,
+    -102.88726
+   ],
+   [
+    29.25058,
+    -102.89514
+   ],
+   [
+    29.23574,
+    -102.91688
+   ],
+   [
+    29.22487,
+    -102.92608
+   ],
+   [
+    29.21846,
+    -102.93259
+   ],
+   [
+    29.21006,
+    -102.93299
+   ],
+   [
+    29.19942,
+    -102.92807
+   ]
+  ],
+  "area": "Desert",
+  "also": [
+   "Marufo Vega",
+   "Ore Terminal - Strawhouse - Marufo Vega",
+   "Strawhouse - Marufo Vega",
+   "Marufo Vega Trail",
+   "Marufo Vega River Spur",
+   "Strawhouse Trail",
+   "Strawhouse - Marufo Vega",
+   "Ore Terminal - Strawhouse - Marufo Vega",
+   "Ore Terminal Trail"
+  ],
+  "start": "Marufo Vega trailhead near Boquillas Canyon",
+  "end": "same",
+  "source": "User, hiked route, 2026-12-31"
+ },
+ {
+  "t": "Mariscal Canyon Rim",
+  "s": "out",
+  "via": [
+   "all:Mariscal Rim Trail"
+  ],
+  "area": "Desert",
+  "flip": true
+ },
+ {
+  "t": "Mule Ears Spring",
+  "s": "out",
+  "via": [
+   [
+    29.16658,
+    -103.43516
+   ],
+   [
+    29.16228,
+    -103.40845
+   ]
+  ],
+  "area": "Desert",
+  "also": [
+   "Mule Ears"
+  ],
+  "start": "Mule Ears Overlook parking, mile 15 Ross Maxwell Drive",
+  "end": "Mule Ears Spring",
+  "source": "NPS Big Bend desert hikes page and the USGS trail line"
+ },
+ {
+  "t": "Panther Path",
+  "s": "net",
+  "via": [
+   "Panther Path"
+  ],
+  "area": "Desert"
+ },
+ {
+  "t": "Sam Nail Ranch",
+  "s": "net",
+  "via": [
+   "Sam Nail Ranch"
+  ],
+  "area": "Desert",
+  "also": [
+   "Sam Nail Ranch"
+  ],
+  "start": "mile 3 Ross Maxwell Drive",
+  "end": "old homestead",
+  "source": "NPS Big Bend desert hikes page and the USGS trail line"
+ },
+ {
+  "t": "Tuff Canyon",
+  "s": "net",
+  "via": [
+   "Tuff Canyon Trail"
+  ],
+  "area": "Desert"
+ },
+ {
+  "t": "Upper Burro Mesa Pour-off",
+  "s": "out",
+  "via": [
+   [
+    29.22952,
+    -103.37771
+   ],
+   [
+    29.23577,
+    -103.40067
+   ]
+  ],
+  "area": "Desert",
+  "also": [
+   "Upper Burro Mesa"
+  ],
+  "start": "pull-off at mile 6.6 Ross Maxwell Drive",
+  "end": "top of the Burro Mesa pour-off",
+  "source": "NPS Big Bend desert hikes page and the USGS trail line"
+ },
+ {
+  "t": "Boquillas Canyon Trail",
+  "s": "out",
+  "via": [
+   "all:Boquillas Canyon Trail"
+  ],
+  "area": "Rio Grande"
+ },
+ {
+  "t": "Hot Springs Historic Trail",
+  "s": "net",
+  "via": [
+   "Hot Springs Loop"
+  ],
+  "area": "Rio Grande"
+ },
+ {
+  "t": "Rio Grande Village Nature Trail",
+  "s": "net",
+  "via": [
+   "Río Grande Village Nature Trail"
+  ],
+  "area": "Rio Grande"
+ },
+ {
+  "t": "Santa Elena Canyon Trail",
+  "s": "out",
+  "via": [
+   "all:Santa Elena Canyon Trail"
+  ],
+  "area": "Rio Grande",
+  "flip": true
+ },
+ {
+  "t": "Ernst Ridge Trail",
+  "s": "out",
+  "via": [
+   [
+    29.18657,
+    -102.97273
+   ],
+   [
+    29.17744,
+    -102.99904
+   ]
+  ],
+  "area": "Rio Grande",
+  "also": [
+   "Hot Springs Historic Trail"
+  ],
+  "start": "Daniels Ranch picnic area",
+  "end": "Rio Grande at the Hot Springs end",
+  "source": "NPS river hikes page: begins at Daniels Ranch, over the canyon rim and down to the river in 3 miles; OSM maps it as Hot Springs Historic Trail"
+ },
+ {
+  "t": "Blue Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Blue Creek Trail"
+  ],
+  "area": "Desert",
+  "npsOneWay": true
+ },
+ {
+  "t": "Dorgan-Sublett Trail",
+  "s": "out",
+  "via": [
+   "all:Dorgan-Sublett Trail"
+  ],
+  "area": "Desert"
+ },
+ {
+  "t": "Ward Spring Trail",
+  "s": "out",
+  "via": [
+   "all:Ward Spring Trail"
+  ],
+  "area": "Desert",
+  "flip": true
+ },
+ {
+  "t": "Dodson Trail",
+  "s": "one",
+  "via": [
+   "all:Dodson Trail"
+  ],
+  "area": "Desert"
+ }
+]

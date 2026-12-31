@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, Pressable, Linking } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Polyline, Path } from 'react-native-svg';
@@ -9,6 +9,11 @@ import { colors, spacing, radius, shadows, typography, fontFamilies } from '@/th
 import { getParkScene } from '@/data/parkImages';
 import ParkIcon from '@/screens/Scrapbook/ParkIcon';
 import { getParkGuide } from '@/data/parkGuides';
+import { byPopularity, fetchParkLines, fetchTrailHikers } from '@/data/parkTrails';
+import { useParkMap } from '@/data/parkMaps';
+import ParkMap from '@/components/ParkMap';
+import { TrailLine } from '@/types';
+import PARK_NOTES from '@/data/parkTrailNotes.json';
 import { alertsForPark } from '@/data/npsAlerts';
 import NpsAlertsCard from '@/components/NpsAlertsCard';
 import StatusBadge from '@/components/StatusBadge';
@@ -78,7 +83,7 @@ function shortAcres(acres: number): string {
 }
 
 const STOP_WIDTH = 232;
-const TRAIL_CARDS = 6;
+const TRAIL_CARDS = 8;
 // Species card colors run easy to hard the same way the difficulty inks do.
 const DIFFICULTY_TONE = { Easy: 'Common', Moderate: 'Uncommon', Hard: 'Rare' } as const;
 
@@ -159,7 +164,25 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
   const insets = useSafeAreaInsets();
   const park = parks.find((p) => p.id === parkId);
   const parkTrips = trips.filter((t) => t.parkId === parkId);
-  const parkTrails = trails.filter((t) => t.parkId === parkId);
+  const [hikers, setHikers] = useState<Record<string, number>>({});
+  const [lines, setLines] = useState<Record<string, TrailLine>>({});
+  const map = useParkMap(parkId);
+  useEffect(() => {
+    let cancelled = false;
+    setLines({});
+    fetchParkLines(parkId).then((found) => !cancelled && found && setLines(found));
+    return () => {
+      cancelled = true;
+    };
+  }, [parkId]);
+  useEffect(() => {
+    let cancelled = false;
+    fetchTrailHikers(parkId).then((found) => !cancelled && setHikers(found));
+    return () => {
+      cancelled = true;
+    };
+  }, [parkId]);
+  const parkTrails = byPopularity(trails.filter((t) => t.parkId === parkId), hikers);
   const parkAnimals = animals.filter((a) => a.parkId === parkId);
   const trailsCompletedCount = parkTrails.filter((t) => isTrailCompleted(t.id)).length;
   const animalsSpottedCount = parkAnimals.filter((a) => isAnimalSpotted(a.id)).length;
@@ -313,10 +336,10 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
             </View>
           )}
 
-          {parkTrails.length > 0 && (
+          {(parkTrails.length > 0 || parkId in PARK_NOTES) && (
             <View>
               <SectionHead
-                title="Trails to know"
+                title="Popular trails"
                 note={`${trailsCompletedCount} of ${parkTrails.length} done`}
                 onPress={() => go.navigate('ParkTrails', { parkId: park.id })}
               />
@@ -328,6 +351,11 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
                     <SpeciesCard
                       key={trail.id}
                       icon={<TrailSignIcon size={24} color="#FFFFFF" />}
+                      picture={
+                        lines[trail.id] && (
+                          <ParkMap lines={{ [trail.id]: lines[trail.id] }} selectedId={trail.id} height={100} map={map} small />
+                        )
+                      }
                       tone={DIFFICULTY_TONE[trail.difficulty]}
                       name={trail.name}
                       detail={figures}
@@ -338,16 +366,16 @@ export default function ParkDetailScreen({ route, navigation }: Props) {
                     />
                   );
                 })}
-                {parkTrails.length > TRAIL_CARDS && (
+                {(parkTrails.length > 0 || parkId in PARK_NOTES) && (
                   <PressableScale
                     onPress={() => go.navigate('ParkTrails', { parkId: park.id })}
                     style={styles.moreCard}
-                    accessibilityLabel={`View all ${parkTrails.length} trails`}
+                    accessibilityLabel="Trail map and all trails"
                   >
                     <View style={styles.moreIcon}>
                       <Text style={styles.moreArrow}>›</Text>
                     </View>
-                    <Text style={styles.moreText}>View all {parkTrails.length} trails</Text>
+                    <Text style={styles.moreText}>{parkTrails.length ? `Map and all ${parkTrails.length} trails` : 'About hiking here'}</Text>
                   </PressableScale>
                 )}
               </ScrollView>
@@ -422,7 +450,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     ...shadows.md,
-  },
+  },
+
   titleBlock: { flex: 1 },
   parkName: { ...typography.h2, color: colors.textPrimary },
   parkType: { ...typography.bodySmall, color: colors.textSecondary },

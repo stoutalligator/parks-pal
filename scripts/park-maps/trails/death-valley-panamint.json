@@ -1,0 +1,8 @@
+{
+ "name": "Death Valley",
+ "bbox": [-117.13, 36.16, -117.03, 36.27],
+ "trails": [
+  {"id": "telescope-peak", "name": "Telescope Peak", "shape": "outAndBack", "points": [[-117.06842, 36.22965], [-117.08921, 36.16985]], "published": {"miles": 12.2, "climb": 3375, "source": "nps", "url": "https://www.nps.gov/deva/planyourvisit/hiking.htm", "note": "The NPS Telescope Peak page gives 14 mi and 3,000 ft"}, "warning": {"text": "High peaks are usually snow-covered in winter and spring. To climb them in winter, be properly equipped with adequate winter clothing, an ice axe and crampons.", "url": "https://www.nps.gov/deva/planyourvisit/hiking.htm"}},
+  {"id": "wildrose-peak", "name": "Wildrose Peak", "shape": "outAndBack", "points": [[-117.07656, 36.24695], [-117.07895, 36.27578]], "published": {"miles": 8.4, "climb": 2200, "source": "nps", "url": "https://www.nps.gov/deva/planyourvisit/wildrose-peak.htm", "note": "The NPS hiking page gives 7.9 mi and 2,572 ft"}, "warning": {"text": "High peaks are usually snow-covered in winter and spring. To climb them in winter, be properly equipped with adequate winter clothing, an ice axe and crampons.", "url": "https://www.nps.gov/deva/planyourvisit/hiking.htm"}}
+ ]
+}

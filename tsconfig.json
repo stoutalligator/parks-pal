@@ -4,7 +4,8 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "expo-file-system/*": ["node_modules/expo/node_modules/expo-file-system/*"]
     }
   },
   "exclude": ["node_modules", "supabase/functions"]

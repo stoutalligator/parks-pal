@@ -1,0 +1,8 @@
+{
+ "name": "Big Bend",
+ "bbox": [-103.63, 29.12, -103.47, 29.25],
+ "trails": [
+  {"id": "santa-elena", "name": "Santa Elena Canyon", "shape": "outAndBack", "points": [[-103.61044, 29.16739], [-103.62012, 29.16332]], "published": {"miles": 1.7, "climb": 80, "source": "nps", "url": "https://www.nps.gov/bibe/planyourvisit/river_hikes.htm", "climbSource": "guide", "climbUrl": "https://www.morethanjustparks.com/best-hikes-big-bend-national-park/"}, "warning": {"text": "If water levels are too high, do not attempt to cross Terlingua Creek. The trail is impassable when the creek floods.", "url": "https://www.nps.gov/bibe/planyourvisit/river_hikes.htm"}, "canyon": true},
+  {"id": "chimneys", "name": "Chimneys Trail", "shape": "outAndBack", "points": [[-103.52775, 29.21922], [-103.502274, 29.203728]], "published": {"miles": 4.8, "climb": 350, "source": "nps", "url": "https://www.nps.gov/bibe/planyourvisit/desert_hikes.htm", "climbSource": "guide", "climbUrl": "https://www.morethanjustparks.com/best-hikes-big-bend-national-park/"}, "warning": {"text": "During the hottest days, usually May through August, avoid hiking in the lower elevations during the heat of the day, generally 10 a.m. to 6 p.m.", "url": "https://www.nps.gov/bibe/planyourvisit/survive_the_sun.htm"}}
+ ]
+}

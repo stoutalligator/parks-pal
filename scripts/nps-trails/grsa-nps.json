@@ -1,0 +1,35 @@
+{
+ "High Dune on First Ridge": {
+  "miles": 2.5,
+  "climb": null,
+  "url": "https://www.nps.gov/grsa/planyourvisit/hiking.htm",
+  "note": "NPS: there are no trails in the dunefield."
+ },
+ "Hidden Dune": {
+  "miles": 7.0,
+  "climb": null,
+  "url": "https://www.nps.gov/grsa/planyourvisit/hiking.htm",
+  "note": "NPS: there are no trails in the dunefield."
+ },
+ "Star Dune": {
+  "miles": 6.0,
+  "climb": null,
+  "url": "https://www.nps.gov/grsa/planyourvisit/hiking.htm",
+  "note": "NPS: there are no trails in the dunefield."
+ },
+ "Montville Nature Trail": {
+  "miles": 0.5,
+  "climb": null,
+  "url": "https://www.nps.gov/grsa/planyourvisit/hiking.htm"
+ },
+ "Mosca Pass Trail": {
+  "miles": 7.0,
+  "climb": null,
+  "url": "https://www.nps.gov/grsa/planyourvisit/hiking.htm"
+ },
+ "Sand Ramp Trail": {
+  "miles": 11.0,
+  "climb": null,
+  "url": "https://www.nps.gov/grsa/planyourvisit/hiking.htm"
+ }
+}

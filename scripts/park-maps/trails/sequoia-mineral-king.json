@@ -1,0 +1,4 @@
+{"name": "Sequoia", "bbox": [-118.62, 36.4, -118.54, 36.48], "trails": [
+ {"id": "monarch-lakes", "name": "Monarch Lakes", "shape": "outAndBack", "points": [[-118.59676, 36.4533], [-118.58768, 36.45499], [-118.58243, 36.45177], [-118.56634, 36.45418], [-118.56569, 36.45363]], "published": {"miles": 10.0, "climb": 2867, "source": "nps", "url": "https://www.nps.gov/thingstodo/monarch-lake.htm"}},
+ {"id": "eagle-lake", "name": "Eagle Lake", "shape": "outAndBack", "points": [[-118.59535, 36.44845], [-118.59202, 36.43326], [-118.59923, 36.42907], [-118.607, 36.4158]], "published": {"miles": 6.8, "climb": 2200, "source": "nps", "url": "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm", "note": "NPS: 3.4 mi one way; climb from hikespeak.com", "climbSource": "guide", "climbUrl": "https://www.hikespeak.com/trails/eagle-lake-sequoia-mineral-king/"}}
+]}

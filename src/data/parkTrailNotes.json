@@ -1,0 +1,20 @@
+{
+  "gates-arctic": {
+    "trailless": true,
+    "note": "No trails, roads or services. Hiking here is cross-country backpacking in true wilderness.",
+    "url": "https://www.nps.gov/thingstodo/backpack-arctic-wilderness.htm"
+  },
+  "kobuk-valley": {
+    "trailless": true,
+    "note": "No roads or trails. Hikers cross tundra, mountains and the Great Kobuk Sand Dunes on their own routes.",
+    "url": "https://www.nps.gov/kova/planyourvisit/backpacking.htm"
+  },
+  "gateway-arch": {
+    "note": "Over five miles of paved paths cross the Gateway Arch grounds.",
+    "url": "https://www.nps.gov/thingstodo/carve-your-own-path.htm"
+  },
+  "dry-tortugas": {
+    "note": "Most of the park is open water. Walking is around Fort Jefferson on Garden Key, and on Loggerhead Key for those who paddle there.",
+    "url": "https://www.nps.gov/places/fort-jefferson.htm"
+  }
+}

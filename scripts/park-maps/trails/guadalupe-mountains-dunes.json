@@ -1,0 +1,7 @@
+{
+ "name": "Guadalupe Mountains",
+ "bbox": [-105.03, 31.86, -104.9, 31.96],
+ "trails": [
+  {"id": "salt-basin-dunes", "name": "Salt Basin Dunes", "shape": "outAndBack", "points": [[-105.00631, 31.92349], [-104.98224, 31.92578]], "published": {"miles": 3.0, "source": "nps", "url": "https://www.nps.gov/gumo/planyourvisit/trails.htm", "note": "1.5 mi one way; NPS elsewhere gives 3 to 4 mi round trip"}, "warning": {"text": "There is no shade along the trail, so carry plenty of water and avoid hiking in the midday heat.", "url": "https://www.nps.gov/thingstodo/gumo_salt_basin_dunes_trail.htm"}}
+ ]
+}

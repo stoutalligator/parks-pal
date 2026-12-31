@@ -1,0 +1,332 @@
+[
+ {
+  "t": "Boardwalk Trail",
+  "s": "net",
+  "via": [
+   "Boardwalk Loop",
+   "Boardwalk"
+  ],
+  "area": "Congaree"
+ },
+ {
+  "t": "Bluff Trail",
+  "s": "loop",
+  "via": [
+   [
+    33.82963,
+    -80.82461
+   ],
+   [
+    33.83265,
+    -80.82337
+   ],
+   [
+    33.83274,
+    -80.81905
+   ],
+   [
+    33.82991,
+    -80.81862
+   ],
+   [
+    33.82937,
+    -80.81979
+   ],
+   [
+    33.82963,
+    -80.82461
+   ]
+  ],
+  "area": "Congaree",
+  "also": [
+   "Bluff",
+   "Bluff Extension",
+   "Boardwalk",
+   "Boardwalk Loop",
+   "Firefly Trail"
+  ],
+  "start": "Harry Hampton Visitor Center",
+  "end": "same",
+  "source": "NPS Congaree trail information page"
+ },
+ {
+  "t": "Sims Trail",
+  "s": "out",
+  "via": [
+   "all:Sims Trail"
+  ],
+  "area": "Congaree",
+  "flip": true
+ },
+ {
+  "t": "Weston Lake Trail",
+  "s": "loop",
+  "via": [
+   [
+    33.82963,
+    -80.82461
+   ],
+   [
+    33.822,
+    -80.8178
+   ],
+   [
+    33.8112,
+    -80.8137
+   ],
+   [
+    33.8162,
+    -80.8274
+   ],
+   [
+    33.82963,
+    -80.82461
+   ]
+  ],
+  "area": "Congaree",
+  "also": [
+   "Boardwalk",
+   "Boardwalk Loop",
+   "Sims Trail",
+   "Weston Lake Loop"
+  ],
+  "start": "Harry Hampton Visitor Center",
+  "end": "same",
+  "source": "NPS Congaree trail information page"
+ },
+ {
+  "t": "Oakridge Trail",
+  "s": "loop",
+  "via": [
+   [
+    33.82963,
+    -80.82461
+   ],
+   [
+    33.8162,
+    -80.8274
+   ],
+   [
+    33.813,
+    -80.8344
+   ],
+   [
+    33.8106,
+    -80.8121
+   ],
+   [
+    33.8112,
+    -80.8137
+   ],
+   [
+    33.822,
+    -80.8178
+   ],
+   [
+    33.82963,
+    -80.82461
+   ]
+  ],
+  "area": "Congaree",
+  "also": [
+   "Boardwalk",
+   "Boardwalk Loop",
+   "Sims Trail",
+   "Weston Lake Loop",
+   "Oakridge Trail"
+  ],
+  "start": "Harry Hampton Visitor Center",
+  "end": "same",
+  "source": "NPS Congaree trail information page"
+ },
+ {
+  "t": "Boggy Gut Trail",
+  "s": "loop",
+  "via": [
+   [
+    33.82963,
+    -80.82461
+   ],
+   [
+    33.82224,
+    -80.82126
+   ],
+   [
+    33.8162,
+    -80.8274
+   ],
+   [
+    33.813,
+    -80.8344
+   ],
+   [
+    33.80649,
+    -80.8416
+   ],
+   [
+    33.80111,
+    -80.85348
+   ],
+   [
+    33.81326,
+    -80.86079
+   ],
+   [
+    33.80649,
+    -80.8416
+   ],
+   [
+    33.813,
+    -80.8344
+   ],
+   [
+    33.8162,
+    -80.8274
+   ],
+   [
+    33.82224,
+    -80.82126
+   ],
+   [
+    33.82963,
+    -80.82461
+   ]
+  ],
+  "area": "Congaree",
+  "also": [
+   "Boardwalk Loop",
+   "Boardwalk",
+   "Sims Trail",
+   "Oakridge Trail",
+   "River Trail"
+  ],
+  "start": "Harry Hampton Visitor Center",
+  "end": "same",
+  "source": "User comment 2026-12-31",
+  "retrace": true
+ },
+ {
+  "t": "Kingsnake Trail",
+  "s": "loop",
+  "via": [
+   [
+    33.82963,
+    -80.82461
+   ],
+   [
+    33.822,
+    -80.8178
+   ],
+   [
+    33.8112,
+    -80.8137
+   ],
+   [
+    33.8106,
+    -80.8121
+   ],
+   [
+    33.8022,
+    -80.7832
+   ],
+   [
+    33.8194,
+    -80.7877
+   ],
+   [
+    33.8022,
+    -80.7832
+   ],
+   [
+    33.8106,
+    -80.8121
+   ],
+   [
+    33.8112,
+    -80.8137
+   ],
+   [
+    33.822,
+    -80.8178
+   ],
+   [
+    33.82963,
+    -80.82461
+   ]
+  ],
+  "area": "Congaree",
+  "also": [
+   "Boardwalk",
+   "Boardwalk Loop",
+   "Sims Trail",
+   "Weston Lake Loop",
+   "Oakridge Trail",
+   "Kingsnake Trail"
+  ],
+  "start": "Harry Hampton Visitor Center",
+  "end": "same",
+  "source": "NPS Congaree trail information page"
+ },
+ {
+  "t": "Bates Ferry Trail",
+  "s": "out",
+  "via": [
+   "all:Bates Ferry Trail"
+  ],
+  "area": "Congaree",
+  "also": [
+   "Bates Ferry Trail"
+  ],
+  "start": "Route 601 trailhead",
+  "end": "Congaree River",
+  "source": "NPS Congaree trail information page"
+ },
+ {
+  "t": "Longleaf Trail",
+  "s": "out",
+  "via": [
+   [
+    33.83555,
+    -80.82809
+   ],
+   [
+    33.82963,
+    -80.82461
+   ]
+  ],
+  "area": "Congaree",
+  "also": [
+   "Longleaf Trail"
+  ],
+  "start": "Longleaf Campground",
+  "end": "Harry Hampton Visitor Center",
+  "source": "NPS Congaree trail information page",
+  "npsOneWay": true
+ },
+ {
+  "t": "Fork Swamp Trail",
+  "s": "net",
+  "via": [
+   "Fork Swamp Trail"
+  ],
+  "area": "Congaree",
+  "also": [],
+  "start": "Fork Swamp trailhead",
+  "end": "same",
+  "source": "NPS Congaree trail information page"
+ },
+ {
+  "t": "Firefly Trail",
+  "s": "out",
+  "via": [
+   "all:Firefly Trail"
+  ],
+  "area": "Congaree",
+  "also": [
+   "Firefly Trail"
+  ],
+  "start": "Harry Hampton Visitor Center",
+  "end": "same",
+  "source": "NPS Congaree trail information page"
+ }
+]

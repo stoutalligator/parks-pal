@@ -1,0 +1,175 @@
+[
+ {
+  "t": "Agate House",
+  "s": "out",
+  "via": [
+   [
+    34.8152,
+    -109.8655
+   ],
+   [
+    34.8147,
+    -109.8618
+   ],
+   [
+    34.8103,
+    -109.8592
+   ],
+   [
+    34.8089,
+    -109.8593
+   ],
+   [
+    34.8051,
+    -109.8615
+   ]
+  ],
+  "area": "Petrified Forest",
+  "also": [
+   "Long Logs Trail",
+   "Agate House Trail",
+   ""
+  ],
+  "start": "Rainbow Forest Museum parking",
+  "end": "Agate House",
+  "source": "NPS Agate House and Long Logs pages: from the Rainbow Forest Museum parking"
+ },
+ {
+  "t": "Blue Mesa",
+  "s": "net",
+  "via": [
+   "Blue Mesa Trail"
+  ],
+  "area": "Petrified Forest"
+ },
+ {
+  "t": "Crystal Forest",
+  "s": "net",
+  "via": [
+   "Crystal Forest Trail"
+  ],
+  "area": "Petrified Forest"
+ },
+ {
+  "t": "Giant Logs",
+  "s": "net",
+  "via": [
+   "Giant Logs Loop"
+  ],
+  "area": "Petrified Forest"
+ },
+ {
+  "t": "Long Logs",
+  "s": "net",
+  "via": [
+   "Long Logs Trail"
+  ],
+  "area": "Petrified Forest"
+ },
+ {
+  "t": "Tawa Trail",
+  "s": "one",
+  "via": [
+   "all:Tawa Trail"
+  ],
+  "area": "Petrified Forest"
+ },
+ {
+  "t": "Painted Desert Rim",
+  "s": "out",
+  "via": [
+   [
+    35.0836,
+    -109.788
+   ],
+   [
+    35.0805,
+    -109.7834
+   ]
+  ],
+  "area": "Petrified Forest",
+  "also": [
+   ""
+  ],
+  "start": "Tawa Point",
+  "end": "Kachina Point (Painted Desert Inn)",
+  "source": "NPS Painted Desert Rim page: between Kachina and Tawa Points, 1 mile round trip; user 2026-12-31: start at Tawa Point (works either way)",
+  "flip": true
+ },
+ {
+  "t": "Puerco Pueblo",
+  "s": "loop",
+  "via": [
+   [
+    34.977,
+    -109.7941
+   ],
+   [
+    34.9769,
+    -109.7938
+   ],
+   [
+    34.976,
+    -109.794
+   ],
+   [
+    34.9755,
+    -109.7943
+   ],
+   [
+    34.9747,
+    -109.7937
+   ],
+   [
+    34.9746,
+    -109.7941
+   ],
+   [
+    34.9755,
+    -109.7943
+   ],
+   [
+    34.976,
+    -109.794
+   ],
+   [
+    34.977,
+    -109.7941
+   ]
+  ],
+  "area": "Petrified Forest",
+  "also": [
+   "Puerco Pueblo",
+   ""
+  ],
+  "start": "Puerco Pueblo parking",
+  "end": "Same place",
+  "source": "NPS Puerco Pueblo pages and the mapped paved paths"
+ },
+ {
+  "t": "Jasper Forest",
+  "s": "out",
+  "via": [
+   "all:Jasper Forest Trail"
+  ],
+  "area": "Petrified Forest"
+ },
+ {
+  "t": "Historic Blue Forest",
+  "s": "out",
+  "via": [
+   "all:Historic Blue Forest Trail"
+  ],
+  "area": "Petrified Forest",
+  "flip": true
+ },
+ {
+  "t": "Onyx Bridge",
+  "s": "out",
+  "via": [
+   "all:Trail to Onyx Bridge"
+  ],
+  "area": "Petrified Forest",
+  "flip": true
+ }
+]

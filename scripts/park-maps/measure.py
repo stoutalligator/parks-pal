@@ -9,7 +9,7 @@ A recipe's points are [lon, lat], "way:Name" (the whole of a named path) or the 
 Optional per trail: "canyon": true (walled canyon: take the floor, not the walls), "roads": true (the hike really
 does use a road), "accepted": {"why": "...", "miles"/"climb": "published" or "measured"} once a difference is reviewed.
 """
-import argparse, heapq, json, math, pathlib, sys, time, urllib.parse, urllib.request
+import argparse, hashlib, heapq, json, math, pathlib, sys, time, urllib.parse, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'trail-maps'))
@@ -181,7 +181,7 @@ def clean(e, canyon):
     for order in (range(3, -1, -1), range(len(e) - 4, len(e))):
         for i in order:
             j = i + 1 if i < len(e) / 2 else i - 1
-            if 0 <= j < len(e) and abs(e[i] - e[j]) > 40:
+            if 0 <= i < len(e) and 0 <= j < len(e) and abs(e[i] - e[j]) > 40:
                 e[i] = e[j]
     if canyon:
         e = [min(e[max(0, i - 15):i + 16]) for i in range(len(e))]
@@ -235,7 +235,7 @@ def strays(line, other):
     return far / seen if seen else 0
 
 
-def measure(t, sources, elements):
+def measure(t, sources, elements, store):
     points = resolve(t['points'], elements)
     loop = t['shape'] == 'loop'
     lines = {}
@@ -257,7 +257,8 @@ def measure(t, sources, elements):
     pick = 'osm' if 'osm' in lines else 'usgs'
     line, one = lines[pick]
     pts = resample(line, STEP)
-    up, down, smooth = rises(clean(heights(pts), t.get('canyon')))
+    raw = cached(store / (hashlib.md5(json.dumps(pts).encode()).hexdigest() + '.json'), lambda: heights(pts))  # kept for retuning
+    up, down, smooth = rises(clean(raw, t.get('canyon')))
     climb = up + down if t['shape'] == 'outAndBack' else up
     miles = one * double
     checks = {}
@@ -289,7 +290,7 @@ def main():
     ap.add_argument('--work', required=True)
     a = ap.parse_args()
     work = pathlib.Path(a.work)
-    work.mkdir(parents=True, exist_ok=True)
+    (work / 'heights').mkdir(parents=True, exist_ok=True)
     recipe = json.loads((HERE / 'trails' / f'{a.park}.json').read_text(encoding='utf-8'))
     bb = recipe['bbox']
     elements = cached(work / f'{a.park}.osm.json', lambda: osm(bb))
@@ -307,7 +308,7 @@ def main():
         if a.trails and t['id'] not in a.trails:
             continue
         try:
-            r = measure(t, sources, elements)
+            r = measure(t, sources, elements, work / 'heights')
         except ValueError as err:
             r = dict(t, error=str(err))
         done[t['id']] = r

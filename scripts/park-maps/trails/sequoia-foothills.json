@@ -1,0 +1,3 @@
+{"name": "Sequoia", "bbox": [-118.83, 36.49, -118.76, 36.56], "trails": [
+ {"id": "marble-falls", "name": "Marble Falls", "shape": "outAndBack", "points": [[-118.80115, 36.51785], [-118.79509, 36.54841]], "published": {"miles": 7.0, "climb": 2150, "source": "nps", "url": "https://www.nps.gov/thingstodo/marble-falls.htm", "note": "Starts near site 14 at Potwisha Campground; climb from the guide", "climbSource": "guide", "climbUrl": "https://www.hikespeak.com/trails/marble-falls-sequoia/"}, "roads": true, "accepted": {"why": "Guides disagree on climb (about 1,470 to 2,150 ft); the measured figure is inside that range.", "climb": "measured"}}
+]}

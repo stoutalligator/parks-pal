@@ -1,0 +1,182 @@
+[
+ {
+  "t": "Haʻakulamanu (Sulphur Banks) Trail",
+  "s": "out",
+  "via": [
+   "all:Sulfur Banks Trail"
+  ],
+  "area": "Kīlauea summit"
+ },
+ {
+  "t": "Devastation Trail",
+  "s": "out",
+  "via": [
+   "all:Devastation Trail"
+  ],
+  "area": "Kīlauea summit"
+ },
+ {
+  "t": "Nāhuku Lava Tube",
+  "s": "net",
+  "via": [
+   "Lava Tube Trail"
+  ],
+  "area": "Kīlauea summit"
+ },
+ {
+  "t": "Kīlauea Iki Trail",
+  "s": "loop",
+  "via": [
+   [
+    19.4163,
+    -155.2429
+   ],
+   [
+    19.4136,
+    -155.2389
+   ],
+   [
+    19.4174,
+    -155.2521
+   ],
+   [
+    19.4163,
+    -155.2429
+   ]
+  ],
+  "area": "Kīlauea summit",
+  "also": [
+   "Kīlauea Iki Trail",
+   "Crater Rim Trail"
+  ],
+  "start": "Kīlauea Iki Overlook",
+  "end": "Same overlook",
+  "source": "NPS Kīlauea Iki page: 3.3 mile loop from the overlook"
+ },
+ {
+  "t": "Halemaʻumaʻu Trail",
+  "s": "out",
+  "via": [
+   "all:Halemaʻumaʻu Trail"
+  ],
+  "area": "Kīlauea summit",
+  "npsOneWay": true
+ },
+ {
+  "t": "Crater Rim Trail",
+  "s": "out",
+  "via": [
+   "all:Crater Rim Trail"
+  ],
+  "area": "Kīlauea summit",
+  "npsOneWay": true
+ },
+ {
+  "t": "Puʻuloa Petroglyphs",
+  "s": "out",
+  "via": [
+   "all:Puʻu Loa Petroglyphs Trail"
+  ],
+  "area": "Chain of Craters"
+ },
+ {
+  "t": "Puʻu Huluhulu (Mauna Ulu)",
+  "s": "out",
+  "via": [
+   "all:Puʻu Huluhulu Trail"
+  ],
+  "area": "Chain of Craters"
+ },
+ {
+  "t": "Kīpukapuaulu Trail",
+  "s": "net",
+  "via": [
+   "Kīpuka Puaulu Trail"
+  ],
+  "area": "Mauna Loa and Kaʻū"
+ },
+ {
+  "t": "Maunaiki Trail",
+  "s": "out",
+  "via": [
+   [
+    19.3689,
+    -155.3675
+   ],
+   [
+    19.3474,
+    -155.3535
+   ],
+   [
+    19.3532,
+    -155.346
+   ],
+   [
+    19.3416,
+    -155.2752
+   ]
+  ],
+  "area": "Mauna Loa and Kaʻū",
+  "also": [
+   "Footprints Trail",
+   "Kaʻu Desert Trail",
+   "Mauna Iki Trail"
+  ],
+  "start": "Kaʻū Desert Trailhead on Highway 11",
+  "end": "Hilina Pali Road trailhead (and back)",
+  "source": "NPS Maunaiki page: 8 miles from the Kaʻū Desert Trailhead to Hilina Pali Road"
+ },
+ {
+  "t": "Kona Trail",
+  "s": "net",
+  "via": [
+   "Kona Trail"
+  ],
+  "area": "Kahuku"
+ },
+ {
+  "t": "Kamakapaʻa Trail",
+  "s": "out",
+  "via": [
+   "all:Kamakapaʻa Trail"
+  ],
+  "area": "Kahuku"
+ },
+ {
+  "t": "Glover Trail",
+  "s": "net",
+  "via": [
+   "Glover Trail"
+  ],
+  "area": "Kahuku"
+ },
+ {
+  "t": "Palm Trail",
+  "s": "loop",
+  "via": [
+   [
+    19.0862,
+    -155.6839
+   ],
+   [
+    19.0974,
+    -155.6875
+   ],
+   [
+    19.0929,
+    -155.6848
+   ],
+   [
+    19.0862,
+    -155.6839
+   ]
+  ],
+  "area": "Kahuku",
+  "also": [
+   "Palm Trail"
+  ],
+  "start": "Lower Palm Trailhead",
+  "end": "Same trailhead, by the ranch road",
+  "source": "NPS Palm Trail page: up the trail, then follow the road down"
+ }
+]

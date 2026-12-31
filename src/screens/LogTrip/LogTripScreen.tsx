@@ -26,7 +26,8 @@ import {
 import { getParkGuide } from '@/data/parkGuides';
 import PrimaryButton from '@/components/PrimaryButton';
 import SecondaryButton from '@/components/SecondaryButton';
-import { TRAIL_ROUTES } from '@/data/trailRoutes';
+import TrailThumb from '@/components/trips/TrailThumb';
+import { byPopularity } from '@/data/parkTrails';
 import { ANIMAL_ART } from '@/data/animalArt';
 import { PLANT_ART } from '@/data/plantArt';
 import PhotoCaptionSheet from '@/components/PhotoCaptionSheet';
@@ -475,7 +476,7 @@ function CheckIcon({ color, size = 14 }: { color: string; size?: number }) {
   );
 }
 
-const DIFFICULTY_RANK: Record<TrailDifficulty, number> = { Easy: 0, Moderate: 1, Hard: 2 };
+const TRAILS_SHOWN = 8;
 const RARITY_RANK: Record<AnimalRarity, number> = { Common: 0, Uncommon: 1, Rare: 2 };
 
 const ACTIVITIES: { label: ActivityType; render: (color: string) => React.ReactElement }[] = [
@@ -727,6 +728,7 @@ function DiscoveryPanel({
 // just scoped to a single day's DayFormState instead of the whole trip.
 function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, parkActivities, value, onChange, width, tab, onTab, journal, onJournal, rating, onRating, wholeTrip, photos, photosLeft, onAddPhoto, onRemovePhoto, onCaption, photoHint }: DayPageProps) {
   const [addingTrail, setAddingTrail] = useState(false);
+  const [trailSearch, setTrailSearch] = useState('');
   const [customTrailName, setCustomTrailName] = useState('');
   const [customTrailMiles, setCustomTrailMiles] = useState('');
   const [customTrailElevation, setCustomTrailElevation] = useState('');
@@ -907,13 +909,27 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
     </>
   );
 
+  const trailMatch = trailSearch.trim().toLowerCase();
+  // A park can have well over a hundred trails: the popular ones, anything picked, then search for the rest.
+  const listedTrails = trailMatch
+    ? parkTrails.filter((t) => t.name.toLowerCase().includes(trailMatch)).slice(0, TRAILS_SHOWN * 3)
+    : parkTrails.filter((t, i) => i < TRAILS_SHOWN || value.trails.some((v) => v.trailId === t.id));
+
   const trailsBlock = (
     <>
+            {parkTrails.length > TRAILS_SHOWN && (
+              <TextInput
+                style={styles.wildlifeInput}
+                placeholder={`Search all ${parkTrails.length} trails`}
+                placeholderTextColor={colors.textMuted}
+                value={trailSearch}
+                onChangeText={setTrailSearch}
+              />
+            )}
             {parkTrails.length > 0 && (
               <View style={styles.trailList}>
-                {parkTrails.map((trail) => {
+                {listedTrails.map((trail) => {
                   const active = value.trails.some((t) => t.trailId === trail.id);
-                  const art = TRAIL_ROUTES[trail.id]?.map;
                   return (
                     <TouchableOpacity
                       key={trail.id}
@@ -926,7 +942,7 @@ function DayPage({ mode, units, parkTrails, parkAnimals, parkPlants, month, park
                       accessibilityRole="button"
                       accessibilityState={{ selected: active }}
                     >
-                      {art ? <Image source={art} style={styles.trailThumb} /> : <View style={[styles.trailThumb, styles.artMissing]}><BootIcon color={colors.brown} size={22} /></View>}
+                      <TrailThumb trailId={trail.id} size={48} />
                       <View style={styles.trailCardText}>
                         <Text style={styles.trailCardName}>{trail.name}</Text>
                         <Text style={styles.trailChipMeta}>
@@ -1371,9 +1387,7 @@ export default function LogTripScreen() {
   }, [navigation, isDirty]);
 
   const selectedPark = parks.find((p) => p.id === selectedParkId);
-  const parkTrails = trails.filter((t) => t.parkId === selectedParkId).sort(
-    (a, b) => DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty]
-  );
+  const parkTrails = byPopularity(trails.filter((t) => t.parkId === selectedParkId), {});
   const parkAnimals = animals.filter((a) => a.parkId === selectedParkId).sort(
     (a, b) => RARITY_RANK[a.rarity] - RARITY_RANK[b.rarity]
   );

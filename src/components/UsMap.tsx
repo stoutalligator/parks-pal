@@ -499,7 +499,7 @@ export default function UsMap({ parks, highlight, onPressPark, onMovingChange, o
     <View style={styles.viewport} onLayout={onLayout}>
       {base > 0 && (
         <GestureDetector gesture={gesture}>
-          <View style={[styles.touch, { backgroundColor: night ? '#35456E' : '#A3C8CF' }]} collapsable={false}>
+          <View style={[styles.touch, { backgroundColor: night ? '#3E4865' : '#A9CBD0' }]} collapsable={false}>
             <Animated.View style={[styles.world, { width: width * SHARP, height: height * SHARP }, worldStyle]}>
               <Image
                 source={night ? require('@/assets/maps/us-map-wide-night.webp') : require('@/assets/maps/us-map-wide.webp')}

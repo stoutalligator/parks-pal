@@ -1,0 +1,215 @@
+[
+ {
+  "t": "Main Trail",
+  "s": "one",
+  "via": [
+   [
+    32.84232,
+    -83.60384
+   ],
+   [
+    32.84084,
+    -83.60514
+   ],
+   [
+    32.84043,
+    -83.60741
+   ],
+   [
+    32.83951,
+    -83.60735
+   ],
+   [
+    32.83867,
+    -83.60717
+   ],
+   [
+    32.83698,
+    -83.60775
+   ]
+  ],
+  "area": "Mounds and river",
+  "also": [
+   ""
+  ],
+  "start": "Visitor center",
+  "end": "Great Temple Mound parking lot",
+  "source": "NPS Main Trail page: visitor center past the Earth Lodge and Trading Post to the Great Temple Mound; OSM unnamed paths"
+ },
+ {
+  "t": "Ocmulgee River Trail",
+  "s": "net",
+  "via": [
+   "River Trail",
+   "Riverwalk"
+  ],
+  "area": "Mounds and river"
+ },
+ {
+  "t": "Heritage Trail",
+  "s": "out",
+  "via": [
+   "all:Heritage Trail"
+  ],
+  "area": "Mounds and river",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Dunlap Trail",
+  "s": "one",
+  "via": [
+   [
+    32.8434,
+    -83.60383
+   ],
+   [
+    32.84473,
+    -83.60307
+   ],
+   [
+    32.84402,
+    -83.60231
+   ],
+   [
+    32.84473,
+    -83.60307
+   ],
+   [
+    32.84483,
+    -83.6038
+   ]
+  ],
+  "area": "Mounds and river",
+  "also": [
+   ""
+  ],
+  "start": "Visitor center parking lot",
+  "end": "Dunlap Mound",
+  "source": "NPS Dunlap Trail page: from the visitor center lot to the earthwork and Dunlap Mound, 1/4 mi; OSM paths and earthwork"
+ },
+ {
+  "t": "McDougal Trail",
+  "s": "out",
+  "via": [
+   "all:McDougal Mound Trail"
+  ],
+  "area": "Mounds and river",
+  "npsOneWay": true
+ },
+ {
+  "t": "Bartram Trail",
+  "s": "one",
+  "via": [
+   "all:Bartram Trail"
+  ],
+  "area": "Mounds and river"
+ },
+ {
+  "t": "Funeral Loop Trail",
+  "s": "net",
+  "via": [
+   "Loop Trail"
+  ],
+  "area": "Mounds and river"
+ },
+ {
+  "t": "Hitchiti Village Site Trail",
+  "s": "out",
+  "via": [
+   [
+    32.83951,
+    -83.60735
+   ],
+   [
+    32.83969,
+    -83.60876
+   ],
+   [
+    32.83905,
+    -83.6105
+   ],
+   [
+    32.83954,
+    -83.61042
+   ]
+  ],
+  "area": "Mounds and river",
+  "also": [
+   ""
+  ],
+  "start": "Trading Post site, by the railroad bridge",
+  "end": "Funeral Mound parking lot",
+  "source": "NPS page: Trading Post to the Funeral Mound parking lot, 1/4 mi",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Southeast Mound Trail",
+  "s": "one",
+  "via": [
+   [
+    32.83867,
+    -83.60717
+   ],
+   [
+    32.83909,
+    -83.6039
+   ],
+   [
+    32.83814,
+    -83.60369
+   ]
+  ],
+  "area": "Mounds and river",
+  "also": [
+   "",
+   "Bartram Trail"
+  ],
+  "start": "Trading Post site",
+  "end": "Park road",
+  "source": "NPS Southeast Mound Trail page: Trading Post past the Southeast Mound to the park road"
+ },
+ {
+  "t": "Cornfield Mound Trail",
+  "s": "out",
+  "via": [
+   [
+    32.84084,
+    -83.60544
+   ],
+   [
+    32.84168,
+    -83.60745
+   ]
+  ],
+  "area": "Mounds and river",
+  "also": [
+   ""
+  ],
+  "start": "Behind the Earth Lodge",
+  "end": "Heritage Trail",
+  "source": "NPS Cornfield Mound Trail page: from behind the Earth Lodge past the mound and trenches to the Heritage Trail",
+  "npsOneWay": true
+ },
+ {
+  "t": "Opelofa Loop Trail",
+  "s": "net",
+  "via": [
+   "Loop Trail"
+  ],
+  "area": "Mounds and river",
+  "start": "End of the Opelofa Trail near the park road",
+  "end": "Same point",
+  "source": "NPS Opelofa Loop Trail page: 1/4 mi loop off the Opelofa Trail; OSM Loop Trail at the NPS trailhead point"
+ },
+ {
+  "t": "Opelofa Trail",
+  "s": "out",
+  "via": [
+   "all:Opelofa Trail"
+  ],
+  "area": "Mounds and river",
+  "npsOneWay": true
+ }
+]

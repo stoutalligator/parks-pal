@@ -1,0 +1,243 @@
+{
+ "Trout Lake Trail": {
+  "miles": 1.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-trout-lake.htm"
+ },
+ "Wraith Falls Trail": {
+  "miles": 1.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-wraith-falls.htm"
+ },
+ "Osprey Falls Trail": {
+  "miles": 8.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-osprey-falls.htm",
+  "note": "Old Bunsen Peak Road to the falls trail, then down into Sheepeater Canyon."
+ },
+ "Bunsen Peak Trail": {
+  "miles": 4.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-bunsen-peak.htm"
+ },
+ "Lost Lake Trail": {
+  "miles": 2.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-lost-lake.htm",
+  "note": "Loop also uses other trails."
+ },
+ "Hellroaring Trail": {
+  "miles": 6.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-hellroaring.htm"
+ },
+ "Slough Creek Trail": {
+  "miles": 3.4,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-slough-creek.htm",
+  "note": "Turns around at the first meadow; the turnaround point is placed by the NPS distance."
+ },
+ "Blacktail Deer Creek to Yellowstone River Trail": {
+  "miles": 7.4,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-blacktail-deer-creek-to-yellowstone-river.htm"
+ },
+ "Beaver Ponds Trail": {
+  "miles": 5.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-beaver-ponds.htm"
+ },
+ "Sepulcher Mountain Trail": {
+  "miles": 11.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-sepulcher-mountain.htm",
+  "note": "Loop uses parts of other trails."
+ },
+ "Yellowstone River Picnic Area Trail": {
+  "miles": 3.7,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-yellowstone-river-picnic-area.htm",
+  "note": "Up to the rim, along it, down at the junction and back along the road."
+ },
+ "Garnet Hill Trail": {
+  "miles": 7.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-garnet-hill.htm"
+ },
+ "Lava Creek Trail": {
+  "miles": 4.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-lava-creek.htm",
+  "note": "Through hike; bridge washed out in 2022."
+ },
+ "Forces of the Northern Range Self-guided Trail": {
+  "miles": 0.5,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/forces-of-the-northern-range-self-guided-trail.htm"
+ },
+ "Specimen Ridge Day Hike Trail": {
+  "miles": 3.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-specimen-ridge-day-hike.htm",
+  "note": "The day-hike turnaround is not on the map."
+ },
+ "Dunraven Pass - Mount Washburn Trail": {
+  "miles": 6.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-dunraven-pass-mount-washburn.htm"
+ },
+ "Chittenden Road - Mount Washburn Trail": {
+  "miles": 5.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-chittdenden-road-mount-washburn.htm"
+ },
+ "Mount Washburn Spur Trail": {
+  "miles": 16.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-mount-washburn-spur.htm"
+ },
+ "Seven Mile Hole Trail": {
+  "miles": 10.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-seven-mile-hole.htm"
+ },
+ "Cascade Lake Trail": {
+  "miles": 4.4,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-cascade-lake.htm"
+ },
+ "Observation Peak Trail": {
+  "miles": 9.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-observation-peak.htm"
+ },
+ "Grebe Lake Trail": {
+  "miles": 6.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-grebe-lake.htm"
+ },
+ "Howard Eaton Trail (Canyon Area)": {
+  "miles": 10.7,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-howard-eaton-canyon.htm",
+  "note": "One way to Ice Lake."
+ },
+ "Ribbon Lake Trail": {
+  "miles": 5.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-ribbon-lake.htm"
+ },
+ "Natural Bridge Trail": {
+  "miles": 2.5,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-natural-bridge.htm"
+ },
+ "Storm Point Trail": {
+  "miles": 2.3,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-storm-point.htm"
+ },
+ "Pelican Creek Nature Trail": {
+  "miles": 0.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-pelican-creek.htm"
+ },
+ "Pelican Valley Trail": {
+  "miles": 6.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-pelican-valley.htm",
+  "note": "Turns around at Pelican Creek; NPS stops at a washed-out bridge near here."
+ },
+ "Avalanche Peak Trail": {
+  "miles": 4.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-avalanche-peak.htm",
+  "note": "Steep climb to the ridge."
+ },
+ "Elephant Back Mountain Trail": {
+  "miles": 3.5,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-elephant-back-mountain.htm"
+ },
+ "West Thumb Geyser Basin Trail": {
+  "miles": 0.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-west-thumb-geyser-basin.htm"
+ },
+ "Yellowstone Lake Overlook Trail": {
+  "miles": 1.7,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-yellowstone-lake-overlook.htm"
+ },
+ "Duck Lake Trail": {
+  "miles": 0.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-duck-lake.htm"
+ },
+ "Riddle Lake Trail": {
+  "miles": 4.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-riddle-lake.htm",
+  "note": "Easy walk to the lake."
+ },
+ "DeLacy Creek Trail": {
+  "miles": 5.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-delacy-creek.htm",
+  "note": "Down the creek to Shoshone Lake."
+ },
+ "Purple Mountain Trail": {
+  "miles": 6.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-purple-mountain.htm",
+  "note": "Climb to the summit."
+ },
+ "Harlequin Lake Trail": {
+  "miles": null,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-harlequin-lake.htm"
+ },
+ "Mystic Falls Trail": {
+  "miles": 2.4,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-mystic-falls.htm"
+ },
+ "Observation Point Trail": {
+  "miles": 1.6,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-observation-point.htm",
+  "note": "From the visitor center, over the Firehole bridge and up the switchbacks."
+ },
+ "Mallard Lake Trail": {
+  "miles": 7.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-mallard-lake.htm",
+  "note": "Over the hills to the lake."
+ },
+ "Lone Star Geyser Trail": {
+  "miles": 4.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-lone-star-geyser.htm"
+ },
+ "Sentinel Meadows & Queen’s Laundry Trail": {
+  "miles": 3.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-sentinel-meadows.htm"
+ },
+ "Grand Prismatic Overlook Trail": {
+  "miles": 1.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-grand-prismatic-overlook.htm",
+  "note": "From the Fairy Falls trailhead, round the loop at the overlook."
+ },
+ "Fairy Falls Trail": {
+  "miles": 3.2,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/yell-trail-fairy-falls.htm"
+ },
+ "Old Faithful Loop": {
+  "miles": 0.7,
+  "climb": null,
+  "url": "https://www.nps.gov/places/old-faithful-geyser.htm"
+ }
+}

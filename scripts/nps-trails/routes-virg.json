@@ -1,0 +1,320 @@
+[
+ {
+  "t": "Reef Bay Trail",
+  "s": "out",
+  "via": [
+   [
+    18.3476,
+    -64.7428
+   ],
+   [
+    18.3229,
+    -64.7456
+   ]
+  ],
+  "area": "South and east",
+  "also": [
+   "America House Trail",
+   "Bordeaux Mountain Trail",
+   "Brown Bay Trail",
+   "Caneel Hill Trail",
+   "Cinnamon Bay Trail",
+   "Cocoloba Trail",
+   "Contant Point Loop",
+   "Dock Trail",
+   "Drunk Bay Trail",
+   "Europa Bay Trail",
+   "Europa Point Trail",
+   "Francis Bay Trail",
+   "Harmour Trail",
+   "Hawksnest Trail",
+   "Johnny Horn Trail",
+   "L'Esperance Trail",
+   "Lameshur Bay Trail",
+   "Leinster Bay Trail",
+   "Lind Point Trail",
+   "Maria Hope Trail",
+   "National Park Service Trail",
+   "Peace Hill Trail",
+   "Petroglyph Trail",
+   "Pond Loop",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Route 10 Alternate",
+   "Tamarind Tree Trail",
+   "Traveler Trail",
+   "Water Catchment Trail (unmaintained)",
+   "Yawzi Point Trail",
+   "Dock Trail",
+   "Caneel Hill Spur",
+   "Caneel Hill Trail",
+   "Lind Point Trail",
+   "Drunk Bay Trail",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Petroglyph Trail"
+  ]
+ },
+ {
+  "t": "Reef Bay Trail to the Petroglyphs",
+  "s": "out",
+  "via": [
+   [
+    18.3476,
+    -64.7428
+   ],
+   [
+    18.3305,
+    -64.7408
+   ],
+   [
+    18.3316,
+    -64.7436
+   ]
+  ],
+  "area": "South and east",
+  "also": [
+   "America House Trail",
+   "Bordeaux Mountain Trail",
+   "Brown Bay Trail",
+   "Caneel Hill Trail",
+   "Cinnamon Bay Trail",
+   "Cocoloba Trail",
+   "Contant Point Loop",
+   "Dock Trail",
+   "Drunk Bay Trail",
+   "Europa Bay Trail",
+   "Europa Point Trail",
+   "Francis Bay Trail",
+   "Harmour Trail",
+   "Hawksnest Trail",
+   "Johnny Horn Trail",
+   "L'Esperance Trail",
+   "Lameshur Bay Trail",
+   "Leinster Bay Trail",
+   "Lind Point Trail",
+   "Maria Hope Trail",
+   "National Park Service Trail",
+   "Peace Hill Trail",
+   "Petroglyph Trail",
+   "Pond Loop",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Route 10 Alternate",
+   "Tamarind Tree Trail",
+   "Traveler Trail",
+   "Water Catchment Trail (unmaintained)",
+   "Yawzi Point Trail",
+   "Dock Trail",
+   "Caneel Hill Spur",
+   "Caneel Hill Trail",
+   "Lind Point Trail",
+   "Drunk Bay Trail",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Petroglyph Trail"
+  ]
+ },
+ {
+  "t": "Ram Head Trail",
+  "s": "out",
+  "via": [
+   [
+    18.3118,
+    -64.7078
+   ],
+   [
+    18.3085,
+    -64.704
+   ],
+   [
+    18.2993,
+    -64.7025
+   ]
+  ],
+  "area": "South and east",
+  "also": [
+   "America House Trail",
+   "Bordeaux Mountain Trail",
+   "Brown Bay Trail",
+   "Caneel Hill Trail",
+   "Cinnamon Bay Trail",
+   "Cocoloba Trail",
+   "Contant Point Loop",
+   "Dock Trail",
+   "Drunk Bay Trail",
+   "Europa Bay Trail",
+   "Europa Point Trail",
+   "Francis Bay Trail",
+   "Harmour Trail",
+   "Hawksnest Trail",
+   "Johnny Horn Trail",
+   "L'Esperance Trail",
+   "Lameshur Bay Trail",
+   "Leinster Bay Trail",
+   "Lind Point Trail",
+   "Maria Hope Trail",
+   "National Park Service Trail",
+   "Peace Hill Trail",
+   "Petroglyph Trail",
+   "Pond Loop",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Route 10 Alternate",
+   "Tamarind Tree Trail",
+   "Traveler Trail",
+   "Water Catchment Trail (unmaintained)",
+   "Yawzi Point Trail",
+   "Dock Trail",
+   "Caneel Hill Spur",
+   "Caneel Hill Trail",
+   "Lind Point Trail",
+   "Drunk Bay Trail",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Petroglyph Trail"
+  ]
+ },
+ {
+  "t": "Drunk Bay Trail",
+  "s": "out",
+  "via": [
+   "all:Drunk Bay Trail"
+  ],
+  "area": "South and east"
+ },
+ {
+  "t": "Yawzi Point Trail",
+  "s": "out",
+  "via": [
+   "all:Yawzi Point Trail"
+  ],
+  "area": "South and east"
+ },
+ {
+  "t": "Tektite Trail",
+  "s": "out",
+  "via": [
+   [
+    18.31752,
+    -64.71683
+   ],
+   [
+    18.30812,
+    -64.72159
+   ]
+  ],
+  "area": "South and east",
+  "start": "Tektite trailhead, south side of Lameshur Road",
+  "end": "Cabritte Horn Point",
+  "source": "NPS thing-to-do page; OSM; user 2026-12-31: run to the end of the mapped path"
+ },
+ {
+  "t": "Lind Point Trail to Honeymoon Beach",
+  "s": "out",
+  "via": [
+   [
+    18.3334,
+    -64.7939
+   ],
+   [
+    18.3407,
+    -64.7908
+   ]
+  ],
+  "area": "North shore and west",
+  "also": [
+   "America House Trail",
+   "Bordeaux Mountain Trail",
+   "Brown Bay Trail",
+   "Caneel Hill Trail",
+   "Cinnamon Bay Trail",
+   "Cocoloba Trail",
+   "Contant Point Loop",
+   "Dock Trail",
+   "Drunk Bay Trail",
+   "Europa Bay Trail",
+   "Europa Point Trail",
+   "Francis Bay Trail",
+   "Harmour Trail",
+   "Hawksnest Trail",
+   "Johnny Horn Trail",
+   "L'Esperance Trail",
+   "Lameshur Bay Trail",
+   "Leinster Bay Trail",
+   "Lind Point Trail",
+   "Maria Hope Trail",
+   "National Park Service Trail",
+   "Peace Hill Trail",
+   "Petroglyph Trail",
+   "Pond Loop",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Route 10 Alternate",
+   "Tamarind Tree Trail",
+   "Traveler Trail",
+   "Water Catchment Trail (unmaintained)",
+   "Yawzi Point Trail",
+   "Dock Trail",
+   "Caneel Hill Spur",
+   "Caneel Hill Trail",
+   "Lind Point Trail",
+   "Drunk Bay Trail",
+   "Ram Head Trail",
+   "Reef Bay Trail",
+   "Petroglyph Trail"
+  ]
+ },
+ {
+  "t": "Caneel Hill Trail",
+  "s": "one",
+  "via": [
+   "all:Caneel Hill Trail"
+  ],
+  "area": "North shore and west"
+ },
+ {
+  "t": "Cinnamon Bay Trail",
+  "s": "one",
+  "via": [
+   "all:Cinnamon Bay Trail"
+  ],
+  "area": "North shore and west"
+ },
+ {
+  "t": "Francis Bay Trail",
+  "s": "out",
+  "via": [
+   "all:Francis Bay Trail"
+  ],
+  "area": "North shore and west"
+ },
+ {
+  "t": "L'Esperance Trail",
+  "s": "out",
+  "via": [
+   "all:L'Esperance Trail"
+  ],
+  "area": "North shore and west",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Johnny Horn Trail",
+  "s": "out",
+  "via": [
+   "all:Johnny Horn Trail"
+  ],
+  "area": "North shore and west",
+  "npsOneWay": true
+ },
+ {
+  "t": "Leinster Bay Trail",
+  "s": "out",
+  "via": [
+   "all:Leinster Bay Trail"
+  ],
+  "area": "North shore and west",
+  "flip": true
+ }
+]

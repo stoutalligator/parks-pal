@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, View, Text, StyleSheet, ScrollView, ImageBackground, Pressable } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -7,15 +7,17 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ParksStackParamList } from '@/navigation/types';
 import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
-import { Trip, TrailRoute } from '@/types';
-import { TRAIL_ROUTES } from '@/data/trailRoutes';
+import { Trip, TrailLine, ContentReportReason } from '@/types';
+import ParkMap from '@/components/ParkMap';
+import ParkMapFull from '@/components/ParkMapFull';
+import { useParkMap } from '@/data/parkMaps';
+import { SHAPE_LABEL, fetchParkLines, formatMinutes } from '@/data/parkTrails';
 import { alertsForTrail } from '@/data/npsAlerts';
 import { getParkGuide } from '@/data/parkGuides';
 import { getParkScene } from '@/data/parkImages';
 import { addDays } from '@/utils/dates';
 import { tapHaptic } from '@/utils/haptics';
 import { formatDistance, formatElevation } from '@/utils/units';
-import TrailMap, { withTrailMiles } from '@/components/TrailMap';
 import ScreenHeader from '@/components/ScreenHeader';
 import ElevationProfileChart from '@/components/ElevationProfileChart';
 import VerifiedNote from '@/components/VerifiedNote';
@@ -23,12 +25,9 @@ import NpsAlertsCard from '@/components/NpsAlertsCard';
 import ReportSheet, { ReportFlagButton } from '@/components/ReportSheet';
 import { InkPill, difficultyInk, tagInk } from '@/components/Pills';
 import { Stamp, WhenSheet } from '@/components/park/SpeciesProfile';
-import PressableScale from '@/components/PressableScale';
 import Paper from '@/components/Paper';
 
 type Props = NativeStackScreenProps<ParksStackParamList, 'TrailDetail'>;
-
-export const ROUTE_LABEL: Record<TrailRoute['type'], string> = { outAndBack: 'Round trip', loop: 'Loop', oneWay: 'One way', mapOnly: 'Distance' };
 
 export default function TrailDetailScreen({ route, navigation }: Props) {
   const { trailId } = route.params;
@@ -37,12 +36,27 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
   const insets = useSafeAreaInsets();
   const scroll = useRef<ScrollView>(null);
   const [reportVisible, setReportVisible] = useState(false);
+  const [reportReason, setReportReason] = useState<ContentReportReason | undefined>();
+  const [lines, setLines] = useState<Record<string, TrailLine>>({});
+  const [full, setFull] = useState(false);
+  // The trail picked on the full screen map, starting with this one.
+  const [picked, setPicked] = useState(trailId);
   const [asking, setAsking] = useState(false);
-  const [scrubMile, setScrubMile] = useState(0);
 
   const trail = trails.find((t) => t.id === trailId);
   const detail = trailDetails[trailId];
   const park = trail ? parks.find((p) => p.id === trail.parkId) : undefined;
+
+  const lineParkId = trail?.parkId;
+  useEffect(() => {
+    let cancelled = false;
+    setLines({});
+    if (lineParkId) fetchParkLines(lineParkId).then((found) => !cancelled && found && setLines(found));
+    return () => {
+      cancelled = true;
+    };
+  }, [lineParkId]);
+  const map = useParkMap(lineParkId);
 
   if (!trail) {
     return (
@@ -56,20 +70,17 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
 
   const completed = isTrailCompleted(trail.id);
   const hikedOn = completed ? trailHikedOn(trail.id) ?? null : null;
-  const bundled: TrailRoute | undefined = TRAIL_ROUTES[trail.id];
-  const trailRoute = bundled && withTrailMiles(bundled, trail.miles);
-  // A map with no line gets no chart either. Without any map, the written profile is stretched to the trail's miles.
+  // The written profile, stretched to the trail's miles.
   const written = detail?.elevationProfile;
   const writtenMiles = written?.[written.length - 1]?.mile;
-  const profile = trailRoute
-    ? trailRoute.profile.length ? trailRoute.profile : undefined
-    : writtenMiles && trail.miles && trail.elevationGainFt ? written?.map((p) => ({ ...p, mile: (p.mile / writtenMiles) * trail.miles })) : undefined;
+  const profile = writtenMiles && trail.miles && trail.elevationGainFt ? written?.map((p) => ({ ...p, mile: (p.mile / writtenMiles) * trail.miles })) : undefined;
   const parkTrails = trails.filter((t) => t.parkId === trail.parkId);
   const parkTrips = trips
     .filter((t) => t.parkId === trail.parkId && t.tripType === 'logged' && t.days?.length)
     .sort((a, b) => b.startDate.localeCompare(a.startDate));
   const ink = difficultyInk()[trail.difficulty];
-  const openMap = () => navigation.navigate('TrailMap', { trailId: trail.id });
+  const line = lines[trail.id];
+  const onMap = parkTrails.find((t) => t.id === picked) ?? trail;
   const markToday = () => markTrailCompleted(trail.id, trail.parkId, trail.name);
 
   const stampPress = () => {
@@ -101,9 +112,9 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
   };
 
   const stats: [string, string][] = [
-    ...(trail.miles ? [[formatDistance(trail.miles, units), trailRoute ? ROUTE_LABEL[trailRoute.type] : 'Round trip'] as [string, string]] : []),
+    ...(trail.miles ? [[formatDistance(trail.miles, units), trail.shape ? SHAPE_LABEL[trail.shape] : 'Round trip'] as [string, string]] : []),
     ...(trail.elevationGainFt ? [[formatElevation(trail.elevationGainFt, units), 'Climb'] as [string, string]] : []),
-    ...(detail && trail.miles ? [[detail.estimatedTime, 'Time'] as [string, string]] : []),
+    ...(trail.minutes ? [[formatMinutes(trail.minutes), 'Est. time'] as [string, string]] : detail && trail.miles ? [[detail.estimatedTime, 'Time'] as [string, string]] : []),
   ];
 
   return (
@@ -123,17 +134,39 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
               <InkPill label={trail.difficulty} color={ink} upper />
             </View>
 
-            {trailRoute && (
-              <PressableScale onPress={openMap} containerStyle={styles.stretch} accessibilityLabel="Open the trail map">
-                <View pointerEvents="none">
-                  <TrailMap route={trailRoute} mile={scrubMile} />
-                </View>
-                <Text style={styles.expand}>Tap to explore ›</Text>
-              </PressableScale>
+            {line && (
+              <View style={styles.mapCard}>
+                <ParkMap lines={{ [trail.id]: line }} selectedId={trail.id} height={260} map={map} />
+                <Pressable
+                  style={styles.mapExpand}
+                  onPress={() => {
+                    setPicked(trail.id);
+                    setFull(true);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel="Full screen map"
+                >
+                  <Svg width={18} height={18} viewBox="0 0 24 24">
+                    <Path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke={colors.textPrimary} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+                  </Svg>
+                </Pressable>
+              </View>
             )}
 
             <Text style={styles.name}>{trail.name}</Text>
-            <Text style={styles.description}>{trail.description}</Text>
+            {!!trail.description && <Text style={styles.description}>{trail.description}</Text>}
+            {trail.shape && (
+              <Pressable
+                onPress={() => {
+                  setReportReason('description');
+                  setReportVisible(true);
+                }}
+                hitSlop={8}
+                accessibilityRole="button"
+              >
+                <Text style={styles.suggest}>{trail.description ? 'Suggest an edit' : 'Add a description'}</Text>
+              </Pressable>
+            )}
 
             <View style={styles.stats}>
               {stats.map(([value, key], i) => (
@@ -149,7 +182,14 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
         </View>
 
         <View style={styles.below}>
-          {profile && <ElevationProfileChart key={trail.id} profile={profile} units={units} onScrub={setScrubMile} />}
+          {profile && <ElevationProfileChart key={trail.id} profile={profile} units={units} />}
+
+          {!!trail.notice && (
+            <View style={[styles.notes, styles.note]}>
+              <Text style={styles.label}>Before you go</Text>
+              <Text style={styles.noteText}>{trail.notice}</Text>
+            </View>
+          )}
 
           <NpsAlertsCard
             alerts={alertsForTrail(parkAlerts, trail, detail?.alertKeywords)}
@@ -158,34 +198,21 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
             title="NPS alerts mentioning this trail"
           />
 
-          {(trailRoute || detail) && (
+          {detail && (
             <View style={styles.notes}>
-              {trailRoute && (
-                <View style={styles.note}>
-                  <Text style={styles.label}>{trailRoute.profile.length ? 'Trailhead' : 'Where it is'}</Text>
-                  <View style={styles.trailhead}>
-                    <View style={styles.dot} />
-                    <Text style={[styles.noteText, styles.flex]}>{trailRoute.trailhead.name}</Text>
-                  </View>
+              <View style={styles.note}>
+                <Text style={styles.label}>Trail tip</Text>
+                <Text style={styles.noteText}>{detail.trailTip}</Text>
+                <View style={styles.tags}>
+                  {detail.tags.map((tag) => (
+                    <InkPill key={tag} label={tag} color={tagInk(tag)} />
+                  ))}
                 </View>
-              )}
-              {detail && (
-                <>
-                  <View style={[styles.note, !!trailRoute && styles.noteRule]}>
-                    <Text style={styles.label}>Trail tip</Text>
-                    <Text style={styles.noteText}>{detail.trailTip}</Text>
-                    <View style={styles.tags}>
-                      {detail.tags.map((tag) => (
-                        <InkPill key={tag} label={tag} color={tagInk(tag)} />
-                      ))}
-                    </View>
-                  </View>
-                  <View style={[styles.note, styles.noteRule]}>
-                    <Text style={styles.label}>Did you know</Text>
-                    <Text style={styles.noteText}>{detail.didYouKnow}</Text>
-                  </View>
-                </>
-              )}
+              </View>
+              <View style={[styles.note, styles.noteRule]}>
+                <Text style={styles.label}>Did you know</Text>
+                <Text style={styles.noteText}>{detail.didYouKnow}</Text>
+              </View>
             </View>
           )}
 
@@ -201,7 +228,6 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
                       key={t.id}
                       style={styles.mini}
                       onPress={() => {
-                        setScrubMile(0);
                         navigation.setParams({ trailId: t.id });
                         scroll.current?.scrollTo({ y: 0 });
                       }}
@@ -230,9 +256,32 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
           </Svg>
         </Pressable>
         <View style={styles.round}>
-          <ReportFlagButton onPress={() => setReportVisible(true)} />
+          <ReportFlagButton
+            onPress={() => {
+              setReportReason(undefined);
+              setReportVisible(true);
+            }}
+          />
         </View>
       </View>
+
+      <ParkMapFull
+        visible={full}
+        onClose={() => setFull(false)}
+        lines={lines}
+        selectedId={onMap.id}
+        onSelect={setPicked}
+        map={map}
+        trail={{
+          name: onMap.name,
+          meta: [onMap.miles ? formatDistance(onMap.miles, units) : '', onMap.difficulty, onMap.shape ? SHAPE_LABEL[onMap.shape] : '', onMap.minutes ? formatMinutes(onMap.minutes) : ''].filter(Boolean).join(' · '),
+          onOpen: () => {
+            setFull(false);
+            navigation.setParams({ trailId: onMap.id });
+            scroll.current?.scrollTo({ y: 0 });
+          },
+        }}
+      />
 
       <WhenSheet
         visible={asking}
@@ -257,6 +306,7 @@ export default function TrailDetailScreen({ route, navigation }: Props) {
         entryId={trail.id}
         entryName={trail.name}
         parkId={trail.parkId}
+        initialReason={reportReason}
       />
     </View>
   );
@@ -272,14 +322,16 @@ const styles = StyleSheet.create({
   round: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.md },
   flex: { flex: 1 },
   stretch: { alignSelf: 'stretch' },
+  mapCard: { alignSelf: 'stretch', borderRadius: radius.lg, overflow: 'hidden' },
+  mapExpand: { position: 'absolute', right: spacing.sm, bottom: spacing.sm, width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', ...shadows.md },
 
   card: { marginTop: -(250 - 64), marginHorizontal: spacing.xl, padding: spacing.sm, borderRadius: 24, backgroundColor: colors.surfaceWarm, ...shadows.md },
   frame: { borderWidth: 3, borderRadius: 18, backgroundColor: colors.surface, padding: spacing.md, alignItems: 'center', gap: spacing.sm },
   cardTop: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   number: { ...typography.labelSmall, color: colors.textMuted, flex: 1 },
-  expand: { ...typography.labelSmall, position: 'absolute', left: spacing.sm, bottom: spacing.sm, color: colors.primary, backgroundColor: colors.surface, paddingHorizontal: spacing.md, paddingVertical: 4, borderRadius: radius.full, overflow: 'hidden' },
   name: { ...typography.h3, color: colors.textPrimary, textAlign: 'center' },
   description: { ...typography.bodySmall, color: colors.textSecondary, lineHeight: 20, textAlign: 'center' },
+  suggest: { ...typography.labelSemiBold, color: colors.primary },
   stats: { alignSelf: 'stretch', flexDirection: 'row', paddingVertical: spacing.sm, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.divider },
   stat: { flex: 1, alignItems: 'center', paddingHorizontal: 2 },
   statRule: { borderLeftWidth: 1, borderLeftColor: colors.divider },
@@ -292,8 +344,6 @@ const styles = StyleSheet.create({
   noteRule: { borderTopWidth: 1, borderTopColor: colors.divider },
   noteText: { ...typography.bodySmall, color: colors.textPrimary, lineHeight: 20 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: 4 },
-  trailhead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  dot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.primary, borderWidth: 2, borderColor: colors.mapCasing, ...shadows.sm },
 
   more: { marginHorizontal: -spacing.xl },
   moreContent: { paddingHorizontal: spacing.xl, paddingVertical: spacing.sm, gap: spacing.sm },

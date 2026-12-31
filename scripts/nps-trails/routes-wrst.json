@@ -1,0 +1,121 @@
+[
+ {
+  "t": "Boreal Forest Trail",
+  "s": "net",
+  "via": [
+   "Boreal Forest Trail"
+  ],
+  "area": "Copper Center"
+ },
+ {
+  "t": "Copper River Bluff Trail",
+  "s": "net",
+  "via": [
+   "Copper River Bluff Trail"
+  ],
+  "area": "Copper Center"
+ },
+ {
+  "t": "Root Glacier Trail",
+  "s": "out",
+  "via": [
+   "all:Root Glacier Trail"
+  ],
+  "area": "McCarthy and Kennecott",
+  "npsOneWay": true
+ },
+ {
+  "t": "Bonanza Mine Trail",
+  "s": "out",
+  "via": [
+   "all:bonanza mine trail"
+  ],
+  "area": "McCarthy and Kennecott",
+  "npsOneWay": true
+ },
+ {
+  "t": "Jumbo Mine Trail",
+  "s": "out",
+  "via": [
+   "all:Jumbo Mine Trail"
+  ],
+  "area": "McCarthy and Kennecott",
+  "npsOneWay": true
+ },
+ {
+  "t": "Erie Mine Trail",
+  "s": "out",
+  "via": [
+   "all:Erie Mine Trail"
+  ],
+  "area": "McCarthy and Kennecott",
+  "npsOneWay": true
+ },
+ {
+  "t": "Skookum Volcano Trail",
+  "s": "out",
+  "via": [
+   "all:Skookum Volcano Trail"
+  ],
+  "area": "Nabesna Road",
+  "npsOneWay": true
+ },
+ {
+  "t": "Caribou Creek Trail",
+  "s": "out",
+  "via": [
+   [
+    62.5716,
+    -143.504
+   ],
+   [
+    62.6127,
+    -143.4652
+   ]
+  ],
+  "area": "Nabesna Road",
+  "also": [
+   "Caribou Creek"
+  ],
+  "start": "Caribou Creek trailhead, mile 19.5 Nabesna Road",
+  "end": "Caribou Creek public use cabin",
+  "source": "NPS Caribou Creek Trail sheet: 3 miles to the cabin"
+ },
+ {
+  "t": "Trail Creek Trail",
+  "s": "one",
+  "via": [
+   "all:Trail Creek (unmapped)"
+  ],
+  "area": "Nabesna Road"
+ },
+ {
+  "t": "Lost Creek Trail",
+  "s": "one",
+  "via": [
+   "all:Lost Creek (unmapped)"
+  ],
+  "area": "Nabesna Road"
+ },
+ {
+  "t": "Rambler Mine Trail",
+  "s": "out",
+  "via": [
+   [
+    62.389,
+    -142.9999
+   ],
+   [
+    62.38461,
+    -143.00786
+   ]
+  ],
+  "area": "Nabesna Road",
+  "also": [
+   ""
+  ],
+  "start": "End of the maintained Nabesna Road, mile 42",
+  "end": "Rambler Mine",
+  "source": "NPS Rambler Mine Trail sheet; the mapped path there is unnamed; user 2026-12-31: stop at the last bend"
+ }
+]

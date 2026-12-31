@@ -1,0 +1,72 @@
+[
+ {
+  "t": "Harding Icefield Trail",
+  "s": "out",
+  "via": [
+   [
+    60.18399,
+    -149.6378
+   ],
+   [
+    60.18547,
+    -149.64389
+   ],
+   [
+    60.18366,
+    -149.65113
+   ],
+   [
+    60.18209,
+    -149.65917
+   ],
+   [
+    60.18325,
+    -149.66401
+   ],
+   [
+    60.18311,
+    -149.67012
+   ],
+   [
+    60.18502,
+    -149.67661
+   ],
+   [
+    60.18442,
+    -149.68807
+   ],
+   [
+    60.18266,
+    -149.69936
+   ],
+   [
+    60.18001,
+    -149.70617
+   ]
+  ],
+  "area": "Exit Glacier",
+  "shape": "out",
+  "only": "USGS: Harding Icefield Trail",
+  "also": [
+   "USGS: Harding Icefield Trail"
+  ],
+  "retrace": true,
+  "source": "; USGS line, which maps the switchbacks (2026-12-31)"
+ },
+ {
+  "t": "Glacier View Loop",
+  "s": "net",
+  "via": [
+   "Glacier View Loop Trail"
+  ],
+  "area": "Exit Glacier"
+ },
+ {
+  "t": "Glacier Overlook",
+  "s": "net",
+  "via": [
+   "Overlook Trail"
+  ],
+  "area": "Exit Glacier"
+ }
+]

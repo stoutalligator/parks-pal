@@ -1,0 +1,265 @@
+[
+ {
+  "t": "Harmony Borax Works",
+  "s": "net",
+  "via": [
+   "Harmony Borax Works Trail"
+  ],
+  "area": "Furnace Creek and Badwater"
+ },
+ {
+  "t": "Salt Creek Boardwalk",
+  "s": "net",
+  "via": [
+   "Salt Creek Boardwalk"
+  ],
+  "area": "Furnace Creek and Badwater"
+ },
+ {
+  "t": "Natural Bridge",
+  "s": "out",
+  "via": [
+   "all:Natural Bridge Trail"
+  ],
+  "area": "Furnace Creek and Badwater",
+  "flip": true
+ },
+ {
+  "t": "Badwater Salt Flat",
+  "s": "out",
+  "via": [
+   "all:Badwater Salt Flats Trail"
+  ],
+  "area": "Furnace Creek and Badwater",
+  "npsOneWay": true
+ },
+ {
+  "t": "Golden Canyon",
+  "s": "out",
+  "via": [
+   "all:Golden Canyon Trail"
+  ],
+  "area": "Furnace Creek and Badwater",
+  "flip": true
+ },
+ {
+  "t": "Gower Gulch Loop",
+  "s": "loop",
+  "via": [
+   [
+    36.42069,
+    -116.84669
+   ],
+   [
+    36.42462,
+    -116.83195
+   ],
+   [
+    36.42264,
+    -116.82638
+   ],
+   [
+    36.41929,
+    -116.82234
+   ],
+   [
+    36.41674,
+    -116.8258
+   ],
+   [
+    36.41673,
+    -116.8272
+   ],
+   [
+    36.42069,
+    -116.84669
+   ]
+  ],
+  "area": "Furnace Creek and Badwater",
+  "also": [
+   "Golden Canyon Trail",
+   "Gower Gulch Trail",
+   "Badlands Loop"
+  ],
+  "start": "Golden Canyon Trailhead",
+  "end": "Golden Canyon Trailhead",
+  "source": "NPS Death Valley hiking page: 4.3 mi loop from Golden Canyon; OSM Gower Gulch Trail"
+ },
+ {
+  "t": "Badlands Loop",
+  "s": "net",
+  "via": [
+   "Badlands Loop"
+  ],
+  "area": "Furnace Creek and Badwater"
+ },
+ {
+  "t": "Desolation Canyon",
+  "s": "out",
+  "via": [
+   "all:Desolation Canyon Trail"
+  ],
+  "area": "Furnace Creek and Badwater"
+ },
+ {
+  "t": "Mosaic Canyon",
+  "s": "out",
+  "via": [
+   "all:Mosaic Canyon Trail"
+  ],
+  "area": "Stovepipe Wells"
+ },
+ {
+  "t": "Corkscrew Peak",
+  "s": "out",
+  "via": [
+   "all:Corkscrew Peak Trail"
+  ],
+  "area": "Stovepipe Wells",
+  "flip": true
+ },
+ {
+  "t": "Dante's Ridge (Mount Perry)",
+  "s": "out",
+  "via": [
+   "all:Mount Perry trail"
+  ],
+  "area": "Furnace Creek and Badwater"
+ },
+ {
+  "t": "Wildrose Peak",
+  "s": "out",
+  "via": [
+   "all:Wildrose Trail"
+  ],
+  "area": "Wildrose and Panamints",
+  "flip": true
+ },
+ {
+  "t": "Telescope Peak",
+  "s": "out",
+  "via": [
+   "all:Telescope Peak Trail"
+  ],
+  "area": "Wildrose and Panamints"
+ },
+ {
+  "t": "Mesquite Flat Sand Dunes",
+  "s": "one",
+  "via": [
+   "all:Mesquite Flat Sand Dunes (unmapped)"
+  ],
+  "area": "Stovepipe Wells"
+ },
+ {
+  "t": "Ubehebe Crater Loop",
+  "s": "loop",
+  "via": [
+   [
+    37.01075,
+    -117.45492
+   ],
+   [
+    37.00683,
+    -117.45454
+   ],
+   [
+    37.00545,
+    -117.45104
+   ],
+   [
+    37.00649,
+    -117.44853
+   ],
+   [
+    37.00798,
+    -117.44704
+   ],
+   [
+    37.0127,
+    -117.45431
+   ],
+   [
+    37.01075,
+    -117.45492
+   ]
+  ],
+  "area": "North",
+  "also": [
+   "",
+   "Ubehebe Crater Road"
+  ],
+  "start": "Ubehebe Crater parking lot",
+  "end": "Ubehebe Crater parking lot",
+  "source": "NPS Death Valley hiking page: 1.5 mi loop from the crater lot, counter-clockwise; unnamed OSM rim paths"
+ },
+ {
+  "t": "Darwin Falls",
+  "s": "out",
+  "via": [
+   [
+    36.33999,
+    -117.4801
+   ],
+   [
+    36.32764,
+    -117.51471
+   ],
+   [
+    36.32077,
+    -117.52385
+   ]
+  ],
+  "area": "Wildrose and Panamints",
+  "also": [
+   "Old Toll Road",
+   "Darwin Falls Access Road",
+   "Darwin Falls Trail"
+  ],
+  "start": "Darwin Falls Road at CA-190",
+  "end": "Darwin Falls",
+  "source": "NPS Death Valley hiking page: park on the shoulder of CA-190 and hike to the trailhead, 7 mi round trip"
+ },
+ {
+  "t": "Little Bridge Canyon",
+  "s": "one",
+  "via": [
+   "all:Little Bridge Canyon (unmapped)"
+  ],
+  "area": "Stovepipe Wells"
+ },
+ {
+  "t": "Fall Canyon",
+  "s": "out",
+  "via": [
+   "all:Fall Canyon Trail"
+  ],
+  "area": "North"
+ },
+ {
+  "t": "Willow Canyon",
+  "s": "out",
+  "via": [
+   "all:Willow Canyon"
+  ],
+  "area": "Furnace Creek and Badwater",
+  "flip": true
+ },
+ {
+  "t": "Sidewinder Canyon",
+  "s": "out",
+  "via": [
+   "all:Sidewinder Canyon"
+  ],
+  "area": "Furnace Creek and Badwater",
+  "flip": true
+ },
+ {
+  "t": "Panamint Dunes",
+  "s": "one",
+  "via": [
+   "all:Panamint Dunes (unmapped)"
+  ],
+  "area": "Wildrose and Panamints"
+ }
+]

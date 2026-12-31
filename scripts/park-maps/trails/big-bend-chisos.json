@@ -1,0 +1,10 @@
+{
+ "name": "Big Bend",
+ "bbox": [-103.36, 29.17, -103.25, 29.3],
+ "trails": [
+  {"id": "window", "name": "Window Trail", "shape": "outAndBack", "points": [[-103.30105, 29.27025], [-103.33074, 29.28071]], "published": {"miles": 5.6, "climb": 950, "source": "nps", "url": "https://www.nps.gov/bibe/planyourvisit/mountain_hikes.htm", "climbSource": "guide", "climbUrl": "https://www.morethanjustparks.com/best-hikes-big-bend-national-park/"}, "warning": {"text": "The top of the Window pour-off is slickrock with no railings, and the return hike is uphill.", "url": "https://www.nps.gov/bibe/planyourvisit/mountain_hikes.htm"}},
+  {"id": "lost-mine", "name": "Lost Mine Trail", "shape": "outAndBack", "points": [[-103.28635, 29.2745], [-103.26747, 29.26764]], "published": {"miles": 4.8, "climb": 1100, "source": "nps", "url": "https://www.nps.gov/thingstodo/hike-the-lost-mine-trail.htm"}},
+  {"id": "emory-peak", "name": "Emory Peak", "shape": "outAndBack", "points": [[-103.30358, 29.26917], [-103.29726, 29.25186], [-103.3051, 29.24612]], "published": {"miles": 10.5, "climb": 2500, "source": "nps", "url": "https://www.nps.gov/places/emory-peak-trail.htm", "note": "The NPS mountain hikes page gives 10.0 mi"}, "warning": {"text": "Skip the last mile if thunderstorms are threatening, especially during the July to September monsoon season. The final 25 feet is a scramble up solid rock with no rails or handholds.", "url": "https://www.nps.gov/places/emory-peak-trail.htm"}, "accepted": {"why": "Both map sources give less than NPS (8.6 and 9.4 mi); NPS itself gives 10.0 and 10.5. Keep the NPS length.", "miles": "published"}},
+  {"id": "south-rim", "name": "South Rim loop", "shape": "loop", "points": [[-103.30358, 29.26917], [-103.29726, 29.25186], [-103.29747, 29.24094], [-103.29732, 29.2283], [-103.29976, 29.22515], [-103.3051, 29.24142], [-103.31154, 29.24287], [-103.30358, 29.26917]], "published": {"miles": 12.6, "climb": 2800, "source": "guide", "url": "https://www.earthtrekkers.com/best-hikes-in-big-bend-national-park/", "note": "NPS gives 12 to 14.5 mi and 2,000 ft"}}
+ ]
+}

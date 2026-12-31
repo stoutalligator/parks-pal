@@ -1,0 +1,179 @@
+[
+ {
+  "code": "chis",
+  "title": "Skunk Point",
+  "why": "User: our line is in the wrong place and the trail runs off the map; drop for now.",
+  "on": "2026-12-31",
+  "route": {
+   "t": "Skunk Point",
+   "s": "out",
+   "via": [
+    [
+     34.0085757,
+     -120.0469336
+    ],
+    [
+     33.9934852,
+     -120.0436801
+    ],
+    [
+     33.9923512,
+     -120.0407299
+    ],
+    [
+     33.97861,
+     -120.00961
+    ],
+    [
+     33.98327,
+     -119.9796
+    ]
+   ],
+   "area": "Santa Rosa",
+   "also": [
+    "",
+    "1932 Rainshed",
+    "Airstrip Road",
+    "Arch Point Loop Trail",
+    "Arlington Springs Road",
+    "Bechers Bay Campground",
+    "Bechers Bay Campground Trail",
+    "Bechers Bay Coastal Trail",
+    "Brockway Point Road",
+    "Burma Road",
+    "Cabrillo Monument Trail",
+    "Caliche Forest Trail",
+    "Campground access",
+    "Canada de la Calera",
+    "Canyon Trail",
+    "Canyon View Nature Trail",
+    "Cardwell Point Trail",
+    "Carrington Green Road",
+    "Carrington Point Road",
+    "Cathedral Cove",
+    "Cave Canyon Nature Trail",
+    "Cavern Point",
+    "Cavern Point Loop Trail",
+    "Cavern Point Overlook",
+    "Cherry Canyon Trail",
+    "China Camp Road",
+    "China Pines Road",
+    "Coche Point",
+    "Cuyler Harbor Beach",
+    "Cypress Grove",
+    "Del Norte Trail",
+    "Del Norte-Montanon",
+    "Eagle Ridge Trail",
+    "East End Road",
+    "East Point Road",
+    "Elephant Seal Cove Loop Trail",
+    "Elephant Seal Cove Trail",
+    "Frenchys Cove",
+    "Graveyard Canyon Overlook",
+    "Gull",
+    "Harris Point Trail",
+    "High Mount",
+    "Inspiration Point",
+    "Landing Cove",
+    "Lighthouse",
+    "Lobo Canyon",
+    "Lobo Canyon Side Trail",
+    "Lobo Canyon Trail",
+    "Loma Pelona",
+    "Loma Pelona Loop Road",
+    "Lopez Road",
+    "Los Pinos del Sur",
+    "Main Road",
+    "Monanon Ridge",
+    "Montanon",
+    "Montanon Trail",
+    "Montañon Ridge Trail",
+    "Montañon Trail",
+    "Navy Road",
+    "North Bluff Trail",
+    "Oil Well",
+    "Old Ranch Connector Road",
+    "Old Ranch Road",
+    "Orrs Camp Road",
+    "Overlook",
+    "Pelican Bay Trail",
+    "Pelican Bay Trail (Restricted Access)",
+    "Pocket Field Road",
+    "Point Bennett Trail",
+    "Potato Harbor Road",
+    "Potato Harbor Trail",
+    "Quemada Canyon Road",
+    "Quinn Knob Road",
+    "San Miguel Campground Trail",
+    "San Pedro Point Social Trail",
+    "Scorpion Canyon Loop Trail",
+    "Scorpion Loop",
+    "Scorpion Rock Overlook",
+    "Scorpion Valley Road",
+    "Sierra Pablo Connector Road",
+    "Sierra Pablo Road",
+    "Signal Connection Road",
+    "Signal Peak Loop",
+    "Signal Peak Loop Trail",
+    "Signal Road",
+    "Skunk Point",
+    "Skunk Point Trail",
+    "Smith Highway",
+    "Smugglers Road",
+    "South Point Spur",
+    "South Road",
+    "Southeast Anchorage",
+    "Telephone Road",
+    "Torrey Pines Road",
+    "Torrey Pines Trail",
+    "Trancion Road",
+    "Twin Peaks Road",
+    "Webster Point Overlook",
+    "Yellowbanks Access",
+    "Yellowbanks Trail",
+    "cow canyon bluff trail",
+    "Airstrip Road",
+    "South Road",
+    "East Point Road"
+   ],
+   "start": "Santa Rosa Island pier",
+   "end": "End of the mapped Skunk Point path, about 0.3 mi before the point",
+   "source": "NPS: follow the coastal road to the Skunk Point trail; 12 mi round trip from the pier"
+  }
+ },
+ {
+  "code": "thro",
+  "title": "Maah Daah Hey (South Unit section)",
+  "why": "User: the trail is much longer than the South Unit; exclude for now.",
+  "on": "2026-12-31",
+  "route": {
+   "t": "Maah Daah Hey (South Unit section)",
+   "s": "one",
+   "via": [
+    [
+     46.9332,
+     -103.5539
+    ],
+    [
+     46.963,
+     -103.5295
+    ],
+    [
+     46.9822,
+     -103.5377
+    ],
+    [
+     47.0249,
+     -103.563
+    ]
+   ],
+   "area": "South Unit",
+   "also": [
+    "Maah Daah Hey Trail"
+   ],
+   "start": "South boundary of the South Unit",
+   "end": "North boundary of the South Unit",
+   "source": "NPS: the portion through the South Unit, 7.1 mi one way; ends placed where the mapped trail crosses the unit boundary"
+  }
+ }
+]

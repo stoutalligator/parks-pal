@@ -1,0 +1,244 @@
+[
+ {
+  "code": "bibe",
+  "title": "Marufo Vega",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "chis",
+  "title": "Cardwell Point",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "chis",
+  "title": "Black Mountain",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "chis",
+  "title": "Crook Point Overlook",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "chis",
+  "title": "Lester Point",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "cong",
+  "title": "Boggy Gut Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "glac",
+  "title": "Rocky Point",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "glac",
+  "title": "Fish Creek Bike Path",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grba",
+  "title": "Lexington Arch",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grba",
+  "title": "Shoshone Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grba",
+  "title": "Big Wash Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grba",
+  "title": "Snake Divide",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grca",
+  "title": "Hermit: Santa Maria Spring",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grsm",
+  "title": "Rainbow Falls",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grsm",
+  "title": "Porters Creek (Fern Branch Falls)",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grsm",
+  "title": "Twentymile Cascade",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grsm",
+  "title": "Steve Woody House",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grsm",
+  "title": "Bradley Fork Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "grsm",
+  "title": "Chestnut Top Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "hale",
+  "title": "Crater crossing: Sliding Sands to Halemauʻu",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "hale",
+  "title": "Halemauʻu to the first crater overlook",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "kica",
+  "title": "Hart Tree Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "kica",
+  "title": "Hotel Creek - Lewis Creek Loop",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "mora",
+  "title": "Spray Park",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "noca",
+  "title": "Fourth of July Pass Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "npsa",
+  "title": "Si'u Point Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "ocmu",
+  "title": "Cornfield Mound Trail",
+  "by": "user",
+  "on": "2026-12-31",
+  "revisit": "Approved for now; user will review later"
+ },
+ {
+  "code": "ocmu",
+  "title": "Funeral Loop Trail",
+  "by": "user",
+  "on": "2026-12-31",
+  "revisit": "Approved for now; user will review later"
+ },
+ {
+  "code": "pefo",
+  "title": "Painted Desert Rim",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "pinn",
+  "title": "Prewett Point Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "sagu",
+  "title": "Garwood Dam and Wildhorse Tank",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "seki",
+  "title": "Marble Falls Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "virg",
+  "title": "Tektite Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "wrst",
+  "title": "Rambler Mine Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "yell",
+  "title": "Slough Creek Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "yell",
+  "title": "Pelican Valley Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "yell",
+  "title": "Yellowstone River Picnic Area Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "yell",
+  "title": "Fairy Falls Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "yell",
+  "title": "Grand Prismatic Overlook Trail",
+  "by": "user",
+  "on": "2026-12-31"
+ },
+ {
+  "code": "yose",
+  "title": "Cook's Meadow Loop",
+  "by": "user",
+  "on": "2026-12-31"
+ }
+]

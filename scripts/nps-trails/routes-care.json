@@ -1,0 +1,286 @@
+[
+ {
+  "t": "Goosenecks",
+  "s": "out",
+  "via": [
+   "all:Goosenecks Overlook Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "npsOneWay": true
+ },
+ {
+  "t": "Sunset Point",
+  "s": "out",
+  "via": [
+   "all:Sunset Point Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Capitol Gorge",
+  "s": "out",
+  "via": [
+   [
+    38.2095,
+    -111.1687
+   ],
+   [
+    38.2141,
+    -111.1563
+   ]
+  ],
+  "area": "Fruita and Scenic Drive",
+  "also": [
+   "Capitol Gorge Trail"
+  ],
+  "start": "Capitol Gorge trailhead at the end of Capitol Gorge Road",
+  "end": "Tanks junction",
+  "source": "NPS easy and moderate trails page; 1 mile down the gorge to the Tanks spur",
+  "npsOneWay": true
+ },
+ {
+  "t": "Grand Wash",
+  "s": "out",
+  "via": [
+   "all:Grand Wash Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Cohab Canyon",
+  "s": "one",
+  "via": [
+   "all:Cohab Canyon Trail"
+  ],
+  "area": "Fruita and Scenic Drive"
+ },
+ {
+  "t": "Fremont River",
+  "s": "out",
+  "via": [
+   "all:Fremont River Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "npsOneWay": true
+ },
+ {
+  "t": "Hickman Bridge",
+  "s": "out",
+  "via": [
+   "all:Hickman Bridge Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Cassidy Arch",
+  "s": "out",
+  "via": [
+   "all:Cassidy Arch Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "npsOneWay": true
+ },
+ {
+  "t": "Fremont River Gorge",
+  "s": "out",
+  "via": [
+   "all:Fremont Gorge Overlook Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "npsOneWay": true
+ },
+ {
+  "t": "Frying Pan",
+  "s": "out",
+  "via": [
+   "all:Frying Pan Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "npsOneWay": true
+ },
+ {
+  "t": "Golden Throne",
+  "s": "out",
+  "via": [
+   "all:Golden Throne Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Chimney Rock Loop",
+  "s": "net",
+  "via": [
+   "Chimney Rock Loop Trail"
+  ],
+  "area": "Fruita and Scenic Drive"
+ },
+ {
+  "t": "Old Wagon Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.2168,
+    -111.2135
+   ],
+   [
+    38.2137,
+    -111.227
+   ],
+   [
+    38.2167,
+    -111.2369
+   ],
+   [
+    38.2137,
+    -111.227
+   ],
+   [
+    38.2168,
+    -111.2135
+   ]
+  ],
+  "area": "Fruita and Scenic Drive",
+  "also": [
+   "Old Wagon Trail Loop"
+  ],
+  "start": "Old Wagon Loop trailhead on the Scenic Drive",
+  "end": "Same trailhead",
+  "source": "NPS strenuous trails page: a 3.8 mile loop"
+ },
+ {
+  "t": "Rim Overlook",
+  "s": "out",
+  "via": [
+   [
+    38.2886,
+    -111.2277
+   ],
+   [
+    38.2912,
+    -111.2493
+   ]
+  ],
+  "area": "Fruita and Scenic Drive",
+  "also": [
+   "Rim Overlook Trail",
+   "Hickman Bridge Trail",
+   "Navajo Knobs Trail"
+  ],
+  "start": "Hickman Bridge trailhead",
+  "end": "Rim Overlook",
+  "source": "NPS strenuous trails page: 2.3 miles one way",
+  "npsOneWay": true
+ },
+ {
+  "t": "Navajo Knobs",
+  "s": "out",
+  "via": [
+   [
+    38.2886,
+    -111.2277
+   ],
+   "Rim Overlook Trail|Navajo Knobs Trail",
+   "end:Navajo Knobs Trail"
+  ],
+  "area": "Fruita and Scenic Drive",
+  "also": [
+   "Hickman Bridge Trail"
+  ],
+  "npsOneWay": true
+ },
+ {
+  "t": "Jailhouse Rock and Temple Rock",
+  "s": "out",
+  "via": [
+   "all:Jailhouse Rock and Temple Rock Route"
+  ],
+  "area": "Cathedral Valley",
+  "start": "Lower South Desert Overlook",
+  "end": "Temple Rock",
+  "source": "NPS Cathedral Valley page: starts at Lower South Desert Overlook"
+ },
+ {
+  "t": "Lower Cathedral Valley Overlooks",
+  "s": "out",
+  "via": [
+   "all:Lower Cathedral Valley Overlooks Route"
+  ],
+  "area": "Cathedral Valley"
+ },
+ {
+  "t": "Upper South Desert Overlook",
+  "s": "out",
+  "via": [
+   "all:Upper South Desert Overlook Trail"
+  ],
+  "area": "Cathedral Valley",
+  "flip": true
+ },
+ {
+  "t": "Upper Cathedral Valley Overlook",
+  "s": "out",
+  "via": [
+   "all:Upper Cathedral Valley Overlook Trail"
+  ],
+  "area": "Cathedral Valley"
+ },
+ {
+  "t": "Morrell Cabin",
+  "s": "out",
+  "via": [
+   "all:Morrell Cabin Trail"
+  ],
+  "area": "Cathedral Valley"
+ },
+ {
+  "t": "Cathedrals",
+  "s": "out",
+  "via": [
+   "all:Cathedrals Trail"
+  ],
+  "area": "Cathedral Valley",
+  "flip": true
+ },
+ {
+  "t": "Red Canyon",
+  "s": "out",
+  "via": [
+   "all:Red Canyon Trail"
+  ],
+  "area": "Waterpocket District",
+  "flip": true
+ },
+ {
+  "t": "Surprise Canyon",
+  "s": "out",
+  "via": [
+   "all:Surprise Canyon Trail"
+  ],
+  "area": "Waterpocket District"
+ },
+ {
+  "t": "Headquarters Canyon",
+  "s": "out",
+  "via": [
+   "all:Headquarters Canyon"
+  ],
+  "area": "Waterpocket District",
+  "flip": true
+ },
+ {
+  "t": "Strike Valley Overlook",
+  "s": "out",
+  "via": [
+   "all:Strike Valley Overlook Trail"
+  ],
+  "area": "Waterpocket District"
+ }
+]

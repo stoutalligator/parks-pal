@@ -1,0 +1,4 @@
+{"name": "North Cascades", "bbox": [-121.24, 48.45, -121.03, 48.52], "trails": [
+  {"id": "cascade-pass", "name": "Cascade Pass", "shape": "outAndBack", "points": [[-121.07516, 48.47549], [-121.05862, 48.46798]], "published": {"miles": 7.4, "climb": 1700, "source": "nps", "url": "https://www.nps.gov/noca/planyourvisit/cascade-pass-trail.htm"}, "warning": {"text": "The Cascade Pass Trail may have steep snow sections that require an ice axe for safe travel as late as July.", "url": "https://www.nps.gov/noca/planyourvisit/cascade-pass-trail.htm"}},
+  {"id": "hidden-lake-lookout", "name": "Hidden Lake Lookout", "shape": "outAndBack", "points": [[-121.22192, 48.51419], [-121.20496, 48.49537]], "published": {"miles": 8.0, "climb": 3300, "source": "guide", "url": "https://www.wta.org/go-hiking/hikes/hidden-lake-lookout"}, "accepted": {"why": "Length and climb match the guide; the line follows the mapped trail where USGS differs.", "line": "checked"}}
+]}

@@ -1,0 +1,3 @@
+{"name": "North Cascades", "bbox": [-121.08, 48.85, -120.97, 48.93], "trails": [
+  {"id": "desolation-peak", "name": "Desolation Peak", "shape": "outAndBack", "points": [[-121.04755, 48.89619], [-121.0163, 48.91124]], "published": {"miles": 9.4, "climb": 4400, "source": "guide", "url": "https://www.wta.org/go-hiking/hikes/desolation-peak", "note": "From the Ross Lake shore, reached by boat"}, "warning": {"text": "This is a steep hike that is often hot and dry; know your limits and bring plenty of water. There is no reliable water source once you leave Ross Lake and the snow has melted.", "url": "https://www.nps.gov/noca/planyourvisit/desolation-peak-trail.htm"}}
+]}

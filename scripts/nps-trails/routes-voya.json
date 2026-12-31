@@ -1,0 +1,248 @@
+[
+ {
+  "t": "Blind Ash Bay Trail",
+  "s": "loop",
+  "via": [
+   [
+    48.43422,
+    -92.8503
+   ],
+   [
+    48.43328,
+    -92.85205
+   ],
+   [
+    48.4332,
+    -92.8666
+   ],
+   [
+    48.4336,
+    -92.87195
+   ],
+   [
+    48.4319,
+    -92.8694
+   ],
+   [
+    48.4332,
+    -92.8666
+   ],
+   [
+    48.43328,
+    -92.85205
+   ],
+   [
+    48.43422,
+    -92.8503
+   ]
+  ],
+  "area": "Kabetogama and Ash River",
+  "also": [
+   "Blind Ash Bay Trail"
+  ],
+  "start": "upper parking lot, Ash River Visitor Center",
+  "end": "same",
+  "source": "NPS Blind Ash Bay page: 2.9 mi lollipop loop from the upper lot"
+ },
+ {
+  "t": "Echo Bay Trail",
+  "s": "net",
+  "via": [
+   "Echo Bay Hiking Trail"
+  ],
+  "area": "Kabetogama and Ash River"
+ },
+ {
+  "t": "Sullivan Bay Trail",
+  "s": "out",
+  "via": [
+   "all:Sullivan Bay Trail"
+  ],
+  "area": "Kabetogama and Ash River"
+ },
+ {
+  "t": "Beaver Pond Overlook Trail",
+  "s": "out",
+  "via": [
+   "all:Beaver Pond Overlook Trail"
+  ],
+  "area": "Kabetogama and Ash River"
+ },
+ {
+  "t": "Oberholtzer Trail",
+  "s": "net",
+  "via": [
+   "Oberholtzer Hiking Trail"
+  ],
+  "area": "Rainy Lake"
+ },
+ {
+  "t": "Rainy Lake Recreation Trail",
+  "s": "one",
+  "via": [
+   "all:Rainy Lake Recreation Trail"
+  ],
+  "area": "Rainy Lake"
+ },
+ {
+  "t": "Black Bay Beaver Pond Trail",
+  "s": "out",
+  "via": [
+   "all:Beaver Pond Hiking Trail"
+  ],
+  "area": "Boat-in and remote"
+ },
+ {
+  "t": "Locator Lake Trail",
+  "s": "out",
+  "via": [
+   "all:Locator Lake Trail"
+  ],
+  "area": "Boat-in and remote"
+ },
+ {
+  "t": "Cruiser Lake Trail",
+  "s": "out",
+  "via": [
+   [
+    48.4658,
+    -92.8218
+   ],
+   [
+    48.5268,
+    -92.7512
+   ]
+  ],
+  "area": "Boat-in and remote",
+  "also": [
+   "Cruiser Lake Trail"
+  ],
+  "start": "Lost Bay dock (Kabetogama side)",
+  "end": "Anderson Bay dock (Rainy Lake side)",
+  "source": "NPS Cruiser Lake Trail page: 8.0 mi one way from Lost Bay to Anderson Bay; boat access at both ends",
+  "npsOneWay": true
+ },
+ {
+  "t": "Kab-Ash Trail",
+  "s": "net",
+  "via": [
+   "Kab-Ash Hiking Trail",
+   "Kab-Ash Trail"
+  ],
+  "area": "Kabetogama and Ash River"
+ },
+ {
+  "t": "Kabetogama Lake Overlook Trail",
+  "s": "out",
+  "via": [
+   [
+    48.43183,
+    -92.85011
+   ],
+   [
+    48.43328,
+    -92.85205
+   ]
+  ],
+  "area": "Kabetogama and Ash River",
+  "also": [
+   "Blind Ash Bay Trail"
+  ],
+  "start": "third parking area on Meadwood Drive",
+  "end": "overlook at the Blind Ash Bay junction",
+  "source": "NPS pages: trailhead at the third lot; the overlook trail connects into Blind Ash Bay Trail. OSM draws it as part of Blind Ash Bay Trail"
+ },
+ {
+  "t": "Voyageurs Forest Overlook Trail",
+  "s": "net",
+  "via": [
+   "Voyageurs Forest Overlook Trail (unmapped)"
+  ],
+  "area": "Kabetogama and Ash River"
+ },
+ {
+  "t": "Mukooda Trail",
+  "s": "loop",
+  "via": [
+   [
+    48.33353,
+    -92.47652
+   ],
+   [
+    48.34101,
+    -92.48026
+   ],
+   [
+    48.34442,
+    -92.47556
+   ],
+   [
+    48.34769,
+    -92.47682
+   ],
+   [
+    48.34111,
+    -92.48159
+   ],
+   [
+    48.34101,
+    -92.48026
+   ],
+   [
+    48.33353,
+    -92.47652
+   ]
+  ],
+  "area": "Boat-in and remote",
+  "also": [
+   "Mukooda Trail"
+  ],
+  "start": "Mukooda Lake day-use dock",
+  "end": "same",
+  "source": "NPS Mukooda Trail page: 2.8 mi round trip from the day-use area, boat access",
+  "miles": 2.8
+ },
+ {
+  "t": "Anderson Bay Loop",
+  "s": "loop",
+  "via": [
+   [
+    48.5268,
+    -92.7512
+   ],
+   [
+    48.52711,
+    -92.75504
+   ],
+   [
+    48.52853,
+    -92.75445
+   ],
+   [
+    48.53247,
+    -92.74614
+   ],
+   [
+    48.53083,
+    -92.75929
+   ],
+   [
+    48.52632,
+    -92.75797
+   ],
+   [
+    48.5268,
+    -92.7512
+   ]
+  ],
+  "area": "Boat-in and remote",
+  "also": [
+   "Anderson Bay Overlook Trail",
+   "Cruiser Lake Trail"
+  ],
+  "start": "Anderson Bay dock",
+  "end": "same",
+  "source": "NPS Anderson Bay Loop: 2.5 mi loop including the walk in from the Anderson Bay dock",
+  "miles": 2.5
+ }
+]

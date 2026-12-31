@@ -1,0 +1,243 @@
+[
+ {
+  "t": "Horseshoe Lake Trail",
+  "s": "net",
+  "via": [
+   "Horseshoe Lake Trail"
+  ],
+  "area": "Park entrance"
+ },
+ {
+  "t": "McKinley Station Trail",
+  "s": "one",
+  "via": [
+   "all:McKinley Station Trail"
+  ],
+  "area": "Park entrance"
+ },
+ {
+  "t": "Meadow View Trail",
+  "s": "out",
+  "via": [
+   "all:Meadowview Trail"
+  ],
+  "area": "Park entrance",
+  "npsOneWay": true
+ },
+ {
+  "t": "Morino Trail",
+  "s": "out",
+  "via": [
+   "all:Morino Loop"
+  ],
+  "area": "Park entrance",
+  "npsOneWay": true
+ },
+ {
+  "t": "Spruce Forest Trail",
+  "s": "net",
+  "via": [
+   "Spruce Loop"
+  ],
+  "area": "Park entrance"
+ },
+ {
+  "t": "Jonesville Trail",
+  "s": "one",
+  "via": [
+   "all:Jonesville Trail"
+  ],
+  "area": "Park entrance"
+ },
+ {
+  "t": "Mount Healy Overlook Trail",
+  "s": "out",
+  "via": [
+   "all:Mt. Healy Trail"
+  ],
+  "area": "Park entrance",
+  "npsOneWay": true
+ },
+ {
+  "t": "Roadside Hiking Trail",
+  "s": "one",
+  "via": [
+   "all:Roadside Trail"
+  ],
+  "area": "Park entrance"
+ },
+ {
+  "t": "Rock Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Rock Creek Trail"
+  ],
+  "area": "Park entrance",
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Triple Lakes Trail",
+  "s": "out",
+  "via": [
+   "all:Triple Lakes Trail"
+  ],
+  "area": "Park entrance",
+  "npsOneWay": true
+ },
+ {
+  "t": "Mountain Vista Trail",
+  "s": "net",
+  "via": [
+   "Mountain Vista Trail"
+  ],
+  "area": "Mountain Vista and Savage River"
+ },
+ {
+  "t": "Savage River Loop",
+  "s": "net",
+  "via": [
+   "Savage River Loop Trail"
+  ],
+  "area": "Mountain Vista and Savage River"
+ },
+ {
+  "t": "Savage Alpine Trail",
+  "s": "out",
+  "via": [
+   [
+    63.74004,
+    -149.2915
+   ],
+   [
+    63.73959,
+    -149.25812
+   ],
+   [
+    63.72143,
+    -149.25035
+   ]
+  ],
+  "area": "Mountain Vista and Savage River",
+  "also": [
+   "Savage Alpine Trail"
+  ],
+  "start": "Savage River",
+  "end": "Mountain Vista",
+  "source": "NPS Denali day hiking page (4 mi one way) and the USGS Savage Alpine Trail line",
+  "npsOneWay": true
+ },
+ {
+  "t": "Savage Cabin Trail",
+  "s": "net",
+  "via": [
+   "Savage Cabin"
+  ],
+  "area": "Mountain Vista and Savage River"
+ },
+ {
+  "t": "Tundra Loop",
+  "s": "net",
+  "via": [
+   "Tundra Loop Trail"
+  ],
+  "area": "Eielson and Wonder Lake"
+ },
+ {
+  "t": "Thorofare Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Eielson Alpine Trail"
+  ],
+  "area": "Eielson and Wonder Lake",
+  "npsOneWay": true
+ },
+ {
+  "t": "Gorge Creek Trail",
+  "s": "out",
+  "via": [
+   [
+    63.42981,
+    -150.31221
+   ],
+   [
+    63.42299,
+    -150.31743
+   ]
+  ],
+  "area": "Eielson and Wonder Lake",
+  "also": [
+   "Gorge Creek Trail"
+  ],
+  "start": "Eielson Visitor Center",
+  "end": "Gorge Creek and Thorofare River bars",
+  "source": "NPS Denali day hiking page (2 mi round trip) and the USGS line"
+ },
+ {
+  "t": "McKinley River Bar Trail",
+  "s": "out",
+  "via": [
+   [
+    63.45809,
+    -150.85004
+   ],
+   [
+    63.43016,
+    -150.81825
+   ]
+  ],
+  "area": "Eielson and Wonder Lake",
+  "also": [
+   "McKinley Bar Trail"
+  ],
+  "start": "road junction before Wonder Lake Campground",
+  "end": "McKinley River",
+  "source": "NPS Denali day hiking page (2.4 mi one way) and the USGS McKinley Bar Trail line",
+  "npsOneWay": true
+ },
+ {
+  "t": "Oxbow Loop Trail",
+  "s": "loop",
+  "via": [
+   [
+    63.65757,
+    -148.83705
+   ],
+   [
+    63.6573,
+    -148.82661
+   ],
+   [
+    63.65476,
+    -148.8171
+   ],
+   [
+    63.65703,
+    -148.81737
+   ],
+   [
+    63.6573,
+    -148.82661
+   ],
+   [
+    63.65757,
+    -148.83705
+   ]
+  ],
+  "area": "South of the entrance",
+  "also": [
+   "Oxbow Trail"
+  ],
+  "start": "Tsenesdghaas Na' trailhead",
+  "end": "same",
+  "source": "NPS Denali day hiking page (1.5 mi) and the USGS Oxbow Trail line"
+ },
+ {
+  "t": "Nenana River Trail",
+  "s": "one",
+  "via": [
+   "all:Nenana River Trail"
+  ],
+  "area": "South of the entrance"
+ }
+]

@@ -1,0 +1,1249 @@
+[
+ {
+  "t": "Greenstone 1: Lookout Louise to Mount Franklin",
+  "s": "one",
+  "via": [
+   [
+    48.1645,
+    -88.48279
+   ],
+   [
+    48.12678,
+    -88.56666
+   ]
+  ],
+  "area": "Greenstone Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Greenstone 2: Mount Franklin to Mount Ojibway",
+  "s": "one",
+  "via": [
+   [
+    48.12678,
+    -88.56666
+   ],
+   [
+    48.1093,
+    -88.60585
+   ]
+  ],
+  "area": "Greenstone Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Greenstone 3: Mount Ojibway to Chickenbone Lake",
+  "s": "one",
+  "via": [
+   [
+    48.10919,
+    -88.60584
+   ],
+   [
+    48.0731,
+    -88.693
+   ],
+   [
+    48.07417,
+    -88.69614
+   ]
+  ],
+  "area": "Greenstone Ridge",
+  "also": [
+   "Greenstone Ridge Trail",
+   "East Chickenbone Lake Trail"
+  ],
+  "start": "Mount Ojibway tower",
+  "end": "East Chickenbone Lake Campground",
+  "source": "NPS Greenstone Section 3 title; OSM Greenstone Ridge and East Chickenbone Lake trails"
+ },
+ {
+  "t": "Greenstone 4: Chickenbone Lake to Hatchet Lake",
+  "s": "one",
+  "via": [
+   [
+    48.0639,
+    -88.72374
+   ],
+   [
+    48.02126,
+    -88.85139
+   ]
+  ],
+  "area": "Greenstone Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Greenstone 5: Hatchet Lake to Ishpeming Tower",
+  "s": "one",
+  "via": [
+   [
+    48.02126,
+    -88.85139
+   ],
+   [
+    47.99421,
+    -88.91545
+   ]
+  ],
+  "area": "Greenstone Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Greenstone 6: Ishpeming Tower to South Desor",
+  "s": "one",
+  "via": [
+   [
+    47.99421,
+    -88.91545
+   ],
+   [
+    47.9694,
+    -88.97368
+   ]
+  ],
+  "area": "Greenstone Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Greenstone 7: South Desor to Island Mine",
+  "s": "one",
+  "via": [
+   [
+    47.9694,
+    -88.97368
+   ],
+   [
+    47.93037,
+    -89.04022
+   ]
+  ],
+  "area": "Greenstone Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Harbor to Hills 1: Rock Harbor to Three Mile",
+  "s": "one",
+  "via": [
+   [
+    48.14534,
+    -88.48348
+   ],
+   [
+    48.1241,
+    -88.5299
+   ]
+  ],
+  "area": "Harbor to Hills",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Harbor to Hills 2: Three Mile to Daisy Farm",
+  "s": "one",
+  "via": [
+   [
+    48.1241,
+    -88.5299
+   ],
+   [
+    48.09141,
+    -88.59566
+   ]
+  ],
+  "area": "Harbor to Hills",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Harbor to Hills 3: Daisy Farm to Moskey Basin",
+  "s": "one",
+  "via": [
+   [
+    48.09141,
+    -88.59566
+   ],
+   [
+    48.06359,
+    -88.64413
+   ]
+  ],
+  "area": "Harbor to Hills",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Harbor to Hills 4: Moskey Basin to Lake Richie",
+  "s": "one",
+  "via": [
+   [
+    48.06359,
+    -88.64413
+   ],
+   [
+    48.05082,
+    -88.68791
+   ]
+  ],
+  "area": "Harbor to Hills",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Harbor to Hills 5: Lake Richie to West Chickenbone",
+  "s": "one",
+  "via": [
+   [
+    48.05082,
+    -88.68791
+   ],
+   [
+    48.0639,
+    -88.72374
+   ]
+  ],
+  "area": "Harbor to Hills",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Minong 1: McCargoe Cove to Todd Harbor",
+  "s": "one",
+  "via": [
+   [
+    48.08799,
+    -88.70907
+   ],
+   [
+    48.05133,
+    -88.82131
+   ]
+  ],
+  "area": "Minong Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Minong 2: Todd Harbor to Little Todd",
+  "s": "one",
+  "via": [
+   [
+    48.05133,
+    -88.82131
+   ],
+   [
+    48.02014,
+    -88.92714
+   ]
+  ],
+  "area": "Minong Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Minong 3: Little Todd to North Desor",
+  "s": "one",
+  "via": [
+   [
+    48.02014,
+    -88.92714
+   ],
+   [
+    47.98124,
+    -88.99414
+   ]
+  ],
+  "area": "Minong Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Minong 4: North Desor to Windigo",
+  "s": "one",
+  "via": [
+   [
+    47.98124,
+    -88.99414
+   ],
+   [
+    47.9119,
+    -89.15696
+   ]
+  ],
+  "area": "Minong Ridge",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Feldtmann Loop 1: Windigo to Feldtmann Lake",
+  "s": "one",
+  "via": [
+   [
+    47.9119,
+    -89.15696
+   ],
+   [
+    47.84821,
+    -89.18299
+   ]
+  ],
+  "area": "Feldtmann Loop",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Feldtmann Loop 2: Feldtmann Lake to Siskiwit Bay",
+  "s": "one",
+  "via": [
+   [
+    47.84744,
+    -89.17997
+   ],
+   [
+    47.88993,
+    -89.00058
+   ],
+   [
+    47.88972,
+    -88.99806
+   ]
+  ],
+  "area": "Feldtmann Loop",
+  "also": [
+   "Feldtmann Ridge Trail",
+   "Siskiwit Bay Access Trail"
+  ],
+  "start": "Feldtmann Lake (start of Feldtmann Ridge Trail)",
+  "end": "Siskiwit Bay Campground",
+  "source": "NPS Feldtmann Loop Section 2 page: Feldtmann Ridge Trail, 10.3 mi"
+ },
+ {
+  "t": "Feldtmann Loop 3: Siskiwit Bay to Island Mine",
+  "s": "one",
+  "via": [
+   [
+    47.89047,
+    -88.99815
+   ],
+   [
+    47.93037,
+    -89.04022
+   ]
+  ],
+  "area": "Feldtmann Loop",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Feldtmann Loop 4: Island Mine to Windigo",
+  "s": "one",
+  "via": [
+   [
+    47.93037,
+    -89.04022
+   ],
+   [
+    47.9119,
+    -89.15696
+   ]
+  ],
+  "area": "Feldtmann Loop",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Mount Franklin Trail",
+  "s": "one",
+  "via": [
+   "all:Mount Franklin Trail"
+  ],
+  "area": "Rock Harbor"
+ },
+ {
+  "t": "Mount Ojibway Trail",
+  "s": "one",
+  "via": [
+   "all:Mount Ojibway Trail"
+  ],
+  "area": "Rock Harbor"
+ },
+ {
+  "t": "Daisy Farm Trail",
+  "s": "one",
+  "via": [
+   "all:Daisy Farm Trail"
+  ],
+  "area": "Rock Harbor"
+ },
+ {
+  "t": "Tobin Harbor Trail",
+  "s": "one",
+  "via": [
+   "all:Tobin Harbor Trail"
+  ],
+  "area": "Rock Harbor"
+ },
+ {
+  "t": "Stoll Memorial Trail (Scoville Point)",
+  "s": "net",
+  "via": [
+   "Stoll Trail"
+  ],
+  "area": "Rock Harbor"
+ },
+ {
+  "t": "Windigo Nature Trail",
+  "s": "net",
+  "via": [
+   "Windigo Nature Trail"
+  ],
+  "area": "Windigo"
+ },
+ {
+  "t": "Huginnin Loop",
+  "s": "net",
+  "via": [
+   "East Huginnin Cove Trail",
+   "West Huginnin Cove Trail"
+  ],
+  "area": "Windigo"
+ },
+ {
+  "t": "Minong Ridge Overlook",
+  "s": "out",
+  "via": [
+   [
+    47.91142,
+    -89.15808
+   ],
+   [
+    47.9219,
+    -89.1478
+   ],
+   [
+    47.94222,
+    -89.12596
+   ]
+  ],
+  "area": "Windigo",
+  "also": [
+   "Feldtmann Lake Trail",
+   "Minong Ridge Trail"
+  ],
+  "start": "Windigo",
+  "end": "Minong Ridge Overlook",
+  "source": "NPS Minong Ridge Overlook page: about 3 mi from Windigo on the Minong Ridge Trail"
+ },
+ {
+  "t": "Grace Creek Overlook",
+  "s": "out",
+  "via": [
+   [
+    47.9119,
+    -89.15696
+   ],
+   [
+    47.89452,
+    -89.17855
+   ]
+  ],
+  "area": "Windigo",
+  "also": [
+   "Chickenbone Lake Access Trail",
+   "Daisy Farm Trail",
+   "East Chickenbone Lake Trail",
+   "East Huginnin Cove Trail",
+   "Edisen Fishery Trail",
+   "Feldtmann Lake Trail",
+   "Feldtmann Ridge Trail",
+   "Greenstone Ridge Trail",
+   "Group campsite trail",
+   "Hatchet Lake Access Trail",
+   "Hatchet Lake Trail",
+   "Indian Portage Trail",
+   "Ishpeming Trail",
+   "Island Mine Trail",
+   "Lake Lesage Access Trail",
+   "Lake Livermore Access Trail",
+   "Lake Mason Access Trail",
+   "Lake Richie Access Trail",
+   "Lake Richie Trail",
+   "Lane Cove Trail",
+   "Little Todd Access Trail",
+   "Lookout Louise Access Trail",
+   "Minong Mine Access Trail",
+   "Minong Ridge Trail",
+   "Moskey Basin Access Trail",
+   "Mott Island Trail",
+   "Mount Franklin Trail",
+   "Mount Ojibway Trail",
+   "North Lake Desor Access Trail",
+   "Rock Harbor Trail",
+   "Siskiwit Bay Access Trail",
+   "South Lake Desor Access Trail",
+   "Stoll Trail",
+   "Tobin Harbor Access Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Todd Harbor Access Trail",
+   "West Huginnin Cove Trail",
+   "Windigo Nature Trail"
+  ]
+ },
+ {
+  "t": "Suzy's Cave",
+  "s": "loop",
+  "via": [
+   [
+    48.14614,
+    -88.48617
+   ],
+   [
+    48.14491,
+    -88.4902
+   ],
+   [
+    48.13189,
+    -88.5143
+   ],
+   [
+    48.13235,
+    -88.51489
+   ],
+   [
+    48.13449,
+    -88.51612
+   ],
+   [
+    48.14457,
+    -88.49327
+   ],
+   [
+    48.14681,
+    -88.48581
+   ],
+   [
+    48.14614,
+    -88.48617
+   ]
+  ],
+  "area": "Rock Harbor",
+  "also": [
+   "Rock Harbor Trail",
+   "Tobin Harbor Cut off Trail",
+   "Tobin Harbor Trail",
+   "Tobin Harbor Access Trail"
+  ],
+  "start": "Rock Harbor",
+  "end": "Rock Harbor",
+  "source": "NPS Suzy's Cave page: out on the Rock Harbor Trail, back on the Tobin Harbor Trail, about 3.8 mi"
+ }
+]

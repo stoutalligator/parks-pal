@@ -1,0 +1,28 @@
+{
+ "Alkali Flat Trail": {
+  "miles": 5.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/alkali-flat-trail.htm"
+ },
+ "Dune Life Nature Trail": {
+  "miles": 1.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/dune-life-nature-trail.htm"
+ },
+ "Interdune Boardwalk": {
+  "miles": 0.4,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/interdune-boardwalk.htm"
+ },
+ "Playa Trail": {
+  "miles": 0.5,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/playa-trail.htm"
+ },
+ "Ice Age Trail": {
+  "miles": 0.8,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/hiking-the-ice-age-trail.htm",
+  "note": "Not named on the map."
+ }
+}

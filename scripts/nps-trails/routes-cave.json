@@ -1,0 +1,155 @@
+[
+ {
+  "t": "Chihuahuan Desert Nature Trail",
+  "s": "net",
+  "via": [
+   "Chihuahuan Desert Nature Trail",
+   "Chihuahuan Desert Nature Trail (Old Guano Road)"
+  ],
+  "also": [
+   "Chihuahuan Desert Nature Trail",
+   "Chihuahuan Desert Nature Trail (Old Guano Road)"
+  ],
+  "start": "east end of the visitor center parking lot",
+  "end": "same",
+  "source": "NPS page (0.7 mi loop past the visitor center) and the USGS trail line"
+ },
+ {
+  "t": "Walnut Canyon Overlook",
+  "s": "net",
+  "via": [
+   "Walnut Canyon Vista Trail"
+  ]
+ },
+ {
+  "t": "Juniper Ridge",
+  "s": "out",
+  "via": [
+   [
+    32.18623,
+    -104.44526
+   ],
+   [
+    32.19521,
+    -104.48175
+   ]
+  ],
+  "also": [
+   "Juniper Ridge Trail"
+  ],
+  "start": "Juniper Ridge trailhead on Walnut Canyon Desert Drive",
+  "end": "west end of the mapped trail",
+  "source": "NPS page (3.5 mi path) and the USGS Juniper Ridge Trail line",
+  "npsOneWay": true
+ },
+ {
+  "t": "Old Guano Trail",
+  "s": "out",
+  "via": [
+   "all:Old Guano Road Trail"
+  ],
+  "npsOneWay": true
+ },
+ {
+  "t": "Upper Rattlesnake Canyon Loop",
+  "s": "loop",
+  "via": [
+   [
+    32.16563,
+    -104.50333
+   ],
+   [
+    32.16516,
+    -104.51383
+   ],
+   [
+    32.1818,
+    -104.5219
+   ],
+   [
+    32.174,
+    -104.4989
+   ],
+   [
+    32.16563,
+    -104.50333
+   ]
+  ],
+  "also": [
+   "Upper Rattlesnake Canyon Trail",
+   "Guadalupe Ridge Trail",
+   "Reef Top Circle"
+  ],
+  "start": "Rattlesnake Canyon trailhead",
+  "end": "same",
+  "source": "NPS description: trailhead to Guadalupe Ridge Trail, down to Walnut Canyon Desert Drive and back to the trailhead"
+ },
+ {
+  "t": "Lower Rattlesnake Canyon",
+  "s": "out",
+  "via": [
+   [
+    32.16563,
+    -104.50333
+   ],
+   [
+    32.16516,
+    -104.51383
+   ],
+   [
+    32.1528,
+    -104.5009
+   ]
+  ],
+  "also": [
+   "Lower Rattlesnake Canyon Trail",
+   "Upper Rattlesnake Canyon Trail"
+  ],
+  "start": "Rattlesnake Canyon trailhead",
+  "end": "lower end of the canyon trail",
+  "source": "NPS page: from the Rattlesnake Canyon Trailhead, follow down the canyon for 3 miles",
+  "npsOneWay": true
+ },
+ {
+  "t": "Yucca Canyon",
+  "s": "out",
+  "via": [
+   [
+    32.0983,
+    -104.58728
+   ],
+   [
+    32.09671,
+    -104.60908
+   ]
+  ],
+  "also": [
+   "Yucca Canyon Trail"
+  ],
+  "start": "Yucca Canyon trailhead",
+  "end": "top of the side canyon",
+  "source": "NPS Yucca Canyon page; the turnaround at the Big Canyon view is not marked on any map"
+ },
+ {
+  "t": "Slaughter Canyon Cave Trail",
+  "s": "out",
+  "via": [
+   "all:Slaughter Canyon Cave Trail"
+  ],
+  "npsOneWay": true
+ },
+ {
+  "t": "Slaughter Canyon",
+  "s": "out",
+  "via": [
+   "all:Slaughter Canyon Trail"
+  ]
+ },
+ {
+  "t": "Guadalupe Ridge Trail",
+  "s": "one",
+  "via": [
+   "all:Guadalupe Ridge Trail"
+  ]
+ }
+]

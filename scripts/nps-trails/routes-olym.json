@@ -1,0 +1,620 @@
+[
+ {
+  "t": "Hall of Mosses Trail",
+  "s": "net",
+  "via": [
+   "Hall of Mosses Trail"
+  ],
+  "area": "Hoh"
+ },
+ {
+  "t": "Spruce Nature Trail",
+  "s": "net",
+  "via": [
+   "Spruce Nature Trail"
+  ],
+  "area": "Hoh"
+ },
+ {
+  "t": "Mini Trail",
+  "s": "net",
+  "via": [
+   "Mini Trail"
+  ],
+  "area": "Hoh"
+ },
+ {
+  "t": "Hoh River Trail",
+  "s": "one",
+  "via": [
+   "all:Hoh River Trail"
+  ],
+  "area": "Hoh"
+ },
+ {
+  "t": "Sam's River Loop",
+  "s": "loop",
+  "via": [
+   [
+    47.62499,
+    -124.01505
+   ],
+   [
+    47.6153,
+    -124.03143
+   ],
+   [
+    47.6163,
+    -124.03188
+   ],
+   [
+    47.62581,
+    -124.01867
+   ],
+   [
+    47.62499,
+    -124.01505
+   ]
+  ],
+  "area": "Queets and Quinault",
+  "also": [
+   "Sam's River Loop Trail",
+   "Queets River Road"
+  ],
+  "start": "Sam's River Loop Trailhead (Queets)",
+  "end": "Sam's River Loop Trailhead",
+  "source": "NPS day hiking page: 2.8 mi loop"
+ },
+ {
+  "t": "Maple Glade Trail",
+  "s": "net",
+  "via": [
+   "Maple Glade Nature Trail"
+  ],
+  "area": "Queets and Quinault"
+ },
+ {
+  "t": "Cascading Terraces Trail",
+  "s": "net",
+  "via": [
+   "Cascading Terraces Nature Trail"
+  ],
+  "area": "Queets and Quinault"
+ },
+ {
+  "t": "Irely Lake Trail",
+  "s": "out",
+  "via": [
+   "all:Irely Lake Trail"
+  ],
+  "area": "Queets and Quinault",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Kestner Homestead Trail",
+  "s": "net",
+  "via": [
+   "Kestner Homestead Trail"
+  ],
+  "area": "Queets and Quinault"
+ },
+ {
+  "t": "Quinault Loop Trail",
+  "s": "net",
+  "via": [
+   "Quinault Loop Trail"
+  ],
+  "area": "Queets and Quinault"
+ },
+ {
+  "t": "Enchanted Valley (East Fork Quinault)",
+  "s": "one",
+  "via": [
+   "all:East Fork Quinault River Trail"
+  ],
+  "area": "Queets and Quinault"
+ },
+ {
+  "t": "Hurricane Hill",
+  "s": "out",
+  "via": [
+   "all:Hurricane Hill Nature Trail"
+  ],
+  "area": "Hurricane Ridge",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Klahhane Ridge",
+  "s": "out",
+  "via": [
+   "all:Klahhane Ridge Trail"
+  ],
+  "area": "Hurricane Ridge",
+  "npsOneWay": true
+ },
+ {
+  "t": "Lake Angeles Trail",
+  "s": "out",
+  "via": [
+   "all:Lake Angeles Trail"
+  ],
+  "area": "Hurricane Ridge",
+  "npsOneWay": true
+ },
+ {
+  "t": "Grand Valley Trail",
+  "s": "out",
+  "via": [
+   "all:Grand Valley Trail"
+  ],
+  "area": "Hurricane Ridge",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Rain Shadow Loop",
+  "s": "net",
+  "via": [
+   "Rain Shadow Nature Trail"
+  ],
+  "area": "Deer Park"
+ },
+ {
+  "t": "Ancient Groves Nature Trail",
+  "s": "net",
+  "via": [
+   "Ancient Groves Nature Trail"
+  ],
+  "area": "Sol Duc"
+ },
+ {
+  "t": "Sol Duc Falls",
+  "s": "out",
+  "via": [
+   "all:Sol Duc Falls Nature Trail"
+  ],
+  "area": "Sol Duc",
+  "npsOneWay": true
+ },
+ {
+  "t": "Lover's Lane Loop",
+  "s": "loop",
+  "via": [
+   [
+    47.96957,
+    -123.86514
+   ],
+   [
+    47.95113,
+    -123.82092
+   ],
+   [
+    47.95487,
+    -123.83487
+   ],
+   [
+    47.96999,
+    -123.8628
+   ],
+   [
+    47.96957,
+    -123.86514
+   ]
+  ],
+  "area": "Sol Duc",
+  "also": [
+   "Lover's Lane Trail",
+   "Sol Duc Falls Nature Trail",
+   "Deer Lake Trail",
+   "B Loop Trail",
+   "Sol Duc Campground Nature Trail",
+   "Lover's Lane"
+  ],
+  "start": "Sol Duc Resort trailhead",
+  "end": "Sol Duc Resort trailhead",
+  "source": "NPS day hiking page: 5.8 mi loop connecting Sol Duc campground, Sol Duc Falls and the resort"
+ },
+ {
+  "t": "Mink Lake Trail",
+  "s": "out",
+  "via": [
+   [
+    47.96957,
+    -123.86514
+   ],
+   [
+    47.94728,
+    -123.87021
+   ]
+  ],
+  "area": "Sol Duc",
+  "also": [
+   "Mink Lake Trail"
+  ],
+  "start": "Mink Lake / Lovers Lane Trailhead",
+  "end": "Mink Lake",
+  "source": "NPS day hiking page: 2.6 mi to Mink Lake",
+  "npsOneWay": true
+ },
+ {
+  "t": "High Divide Trail",
+  "s": "out",
+  "via": [
+   "all:High Divide Trail"
+  ],
+  "area": "Sol Duc",
+  "npsOneWay": true
+ },
+ {
+  "t": "Moments in Time Nature Trail",
+  "s": "net",
+  "via": [
+   "Moments in Time Nature Trail"
+  ],
+  "area": "Lake Crescent"
+ },
+ {
+  "t": "Marymere Falls",
+  "s": "out",
+  "via": [
+   "all:Marymere Falls Nature Trail"
+  ],
+  "area": "Lake Crescent",
+  "npsOneWay": true
+ },
+ {
+  "t": "Mount Storm King Trail",
+  "s": "out",
+  "via": [
+   [
+    48.0579,
+    -123.7885
+   ],
+   [
+    48.05365,
+    -123.79013
+   ],
+   [
+    48.05536,
+    -123.77339
+   ]
+  ],
+  "area": "Lake Crescent",
+  "also": [
+   "Marymere Falls Nature Trail",
+   "Mt. Storm King Trail"
+  ],
+  "start": "Storm King Ranger Station",
+  "end": "End of maintained trail",
+  "source": "NPS day hiking page: 2.1 mi one way from the turnoff on Marymere Falls Trail",
+  "npsOneWay": true
+ },
+ {
+  "t": "Pyramid Peak Trail",
+  "s": "out",
+  "via": [
+   "all:Pyramid Mountain Trail"
+  ],
+  "area": "Lake Crescent",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Spruce Railroad Trail",
+  "s": "one",
+  "via": [
+   [
+    48.09343,
+    -123.8028
+   ],
+   [
+    48.08426,
+    -123.7893
+   ],
+   [
+    48.06788,
+    -123.82597
+   ]
+  ],
+  "area": "Lake Crescent",
+  "also": [
+   "Spruce Railroad Trail"
+  ],
+  "start": "Spruce Railroad Trailhead, east",
+  "end": "Camp David Jr. Road Trailhead",
+  "source": "NPS day hiking page: 4 mi one way along the lake"
+ },
+ {
+  "t": "Heart o' the Forest Trail",
+  "s": "out",
+  "via": [
+   "all:Heart of the Forest Trail"
+  ],
+  "area": "Heart o' the Hills",
+  "npsOneWay": true
+ },
+ {
+  "t": "Peabody Creek Loop",
+  "s": "net",
+  "via": [
+   "Peabody Creek Loop"
+  ],
+  "area": "Heart o' the Hills"
+ },
+ {
+  "t": "Living Forest Trail",
+  "s": "net",
+  "via": [
+   "Living Forest Trail"
+  ],
+  "area": "Heart o' the Hills"
+ },
+ {
+  "t": "Madison Falls Trail",
+  "s": "out",
+  "via": [
+   "all:Madison Falls Nature Trail"
+  ],
+  "area": "Elwha",
+  "npsOneWay": true
+ },
+ {
+  "t": "Cascade Rock Trail",
+  "s": "out",
+  "via": [
+   "all:Cascade Rock Trail"
+  ],
+  "area": "Elwha",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Smokey Hill Trail",
+  "s": "out",
+  "via": [
+   "all:Smokey Hill Trail"
+  ],
+  "area": "Elwha",
+  "npsOneWay": true
+ },
+ {
+  "t": "Smokey Bottom Trail",
+  "s": "out",
+  "via": [
+   "all:Smokey Bottom Trail"
+  ],
+  "area": "Elwha",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "West Elwha Trail",
+  "s": "out",
+  "via": [
+   "all:West Elwha Trail"
+  ],
+  "area": "Elwha",
+  "npsOneWay": true
+ },
+ {
+  "t": "Geyser Valley Loop",
+  "s": "loop",
+  "via": [
+   [
+    47.96784,
+    -123.58248
+   ],
+   [
+    47.95575,
+    -123.57238
+   ],
+   [
+    47.94969,
+    -123.54728
+   ],
+   [
+    47.95321,
+    -123.5537
+   ],
+   [
+    47.96784,
+    -123.58248
+   ]
+  ],
+  "area": "Elwha",
+  "also": [
+   "Elwha River Trail",
+   "Rica Canyon Trail",
+   "Geyser Valley Trail",
+   "Humes Ranch Loop Trail"
+  ],
+  "start": "End of Whiskey Bend Road",
+  "end": "End of Whiskey Bend Road",
+  "source": "NPS day hiking page: 6.0 mi loop from the end of Whiskey Bend Road"
+ },
+ {
+  "t": "Shady Lane Nature Trail",
+  "s": "one",
+  "via": [
+   "all:Shady Lane Trail"
+  ],
+  "area": "Staircase"
+ },
+ {
+  "t": "Staircase Rapids Loop",
+  "s": "loop",
+  "via": [
+   [
+    47.5162,
+    -123.33099
+   ],
+   [
+    47.52334,
+    -123.34191
+   ],
+   [
+    47.52511,
+    -123.34109
+   ],
+   [
+    47.5162,
+    -123.33099
+   ]
+  ],
+  "area": "Staircase",
+  "also": [
+   "Staircase Rapids Nature Trail",
+   "North Fork Skokomish River Trail",
+   "Skokomish River Suspension Bridge",
+   "North Staircase Road"
+  ],
+  "start": "Staircase Ranger Station",
+  "end": "Staircase Ranger Station",
+  "source": "NPS day hiking page: 2 mi loop with a bridge over the Skokomish River"
+ },
+ {
+  "t": "Flapjack Lakes Trail",
+  "s": "out",
+  "via": [
+   "all:Flapjack Lakes Trail"
+  ],
+  "area": "Staircase",
+  "npsOneWay": true
+ },
+ {
+  "t": "Cape Alava Trail",
+  "s": "out",
+  "via": [
+   "all:Cape Alava Trail"
+  ],
+  "area": "Ozette",
+  "npsOneWay": true
+ },
+ {
+  "t": "Sand Point Trail",
+  "s": "out",
+  "via": [
+   "all:Sand Point Trail"
+  ],
+  "area": "Ozette",
+  "npsOneWay": true
+ },
+ {
+  "t": "Rialto Beach to Hole-in-the-Wall",
+  "s": "out",
+  "via": [
+   [
+    47.92052,
+    -124.63879
+   ],
+   [
+    47.94171,
+    -124.65013
+   ]
+  ],
+  "area": "Mora and La Push",
+  "also": [
+   "North Coast Beach Travelway"
+  ],
+  "start": "Rialto Beach",
+  "end": "Hole-in-the-Wall",
+  "source": "NPS day hiking page: 1.5 mi to Hole-in-the-Wall",
+  "npsOneWay": true
+ },
+ {
+  "t": "Second Beach",
+  "s": "out",
+  "via": [
+   [
+    47.89818,
+    -124.62403
+   ],
+   [
+    47.89101,
+    -124.62765
+   ]
+  ],
+  "area": "Mora and La Push",
+  "also": [
+   "Second Beach Trail"
+  ],
+  "start": "Second Beach Trailhead",
+  "end": "Second Beach",
+  "source": "NPS day hiking page: 0.7 mi",
+  "npsOneWay": true
+ },
+ {
+  "t": "Third Beach Trail",
+  "s": "out",
+  "via": [
+   [
+    47.89055,
+    -124.59926
+   ],
+   [
+    47.87851,
+    -124.58811
+   ]
+  ],
+  "area": "Mora and La Push",
+  "also": [
+   "Third Beach Trail"
+  ],
+  "start": "Third Beach Trailhead",
+  "end": "Third Beach",
+  "source": "NPS day hiking page: 1.4 mi",
+  "npsOneWay": true
+ },
+ {
+  "t": "James Pond",
+  "s": "net",
+  "via": [
+   "James Pond Nature Trail"
+  ],
+  "area": "Mora and La Push",
+  "start": "James Pond Trailhead",
+  "end": "James Pond Trailhead",
+  "source": "NPS day hiking page: 0.3 mi loop"
+ },
+ {
+  "t": "Beach 4",
+  "s": "out",
+  "via": [
+   "all:Beach 4 Nature Trail"
+  ],
+  "area": "Kalaloch",
+  "npsOneWay": true
+ },
+ {
+  "t": "Ruby Beach",
+  "s": "out",
+  "via": [
+   [
+    47.71,
+    -124.41371
+   ],
+   [
+    47.7118,
+    -124.41632
+   ]
+  ],
+  "area": "Kalaloch",
+  "also": [
+   "Kalaloch Beaches"
+  ],
+  "start": "Ruby Beach parking",
+  "end": "Ruby Beach",
+  "source": "NPS day hiking page: 0.2 mi",
+  "npsOneWay": true
+ },
+ {
+  "t": "Kalaloch Creek Nature Trail",
+  "s": "net",
+  "via": [
+   "Kalaloch Creek Nature Trail"
+  ],
+  "area": "Kalaloch"
+ }
+]

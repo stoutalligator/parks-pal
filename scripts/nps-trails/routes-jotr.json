@@ -1,0 +1,432 @@
+[
+ {
+  "t": "Arch Rock",
+  "s": "loop",
+  "via": [
+   [
+    33.98953,
+    -116.02291
+   ],
+   [
+    33.9888,
+    -116.02291
+   ],
+   [
+    33.98794,
+    -116.0226
+   ],
+   [
+    33.98686,
+    -116.01641
+   ],
+   [
+    33.98645,
+    -116.01601
+   ],
+   [
+    33.98622,
+    -116.01559
+   ],
+   [
+    33.98648,
+    -116.01557
+   ],
+   [
+    33.9869,
+    -116.01615
+   ],
+   [
+    33.98686,
+    -116.01641
+   ],
+   [
+    33.98794,
+    -116.0226
+   ],
+   [
+    33.9888,
+    -116.02291
+   ],
+   [
+    33.98953,
+    -116.02291
+   ]
+  ],
+  "area": "Park center",
+  "also": [
+   "Arch Rock Trail",
+   "California Riding and Hiking Trail",
+   ""
+  ],
+  "start": "Twin Tanks parking (Arch Rock Trailhead)",
+  "end": "Twin Tanks parking",
+  "source": "NPS Joshua Tree hiking page: 0.6 mi trail to a 0.2 mi loop from Twin Tanks, 1.4 mi"
+ },
+ {
+  "t": "Bajada",
+  "s": "net",
+  "via": [
+   "Bajada Nature Trail"
+  ],
+  "area": "Cottonwood"
+ },
+ {
+  "t": "Barker Dam",
+  "s": "net",
+  "via": [
+   "Barker Dam Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Cap Rock",
+  "s": "net",
+  "via": [
+   "Cap Rock Nature Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Cholla Cactus Garden",
+  "s": "net",
+  "via": [
+   "Cholla Trail"
+  ],
+  "area": "Cottonwood"
+ },
+ {
+  "t": "Cottonwood Spring",
+  "s": "out",
+  "via": [
+   [
+    33.73729,
+    -115.81099
+   ],
+   [
+    33.73695,
+    -115.81071
+   ]
+  ],
+  "area": "Cottonwood",
+  "also": [
+   "Cottonwood Oasis Road"
+  ],
+  "start": "Cottonwood Spring parking area",
+  "end": "Cottonwood Spring palm oasis",
+  "source": "NPS Joshua Tree hiking page: short 0.1 mi walk to the fan palm oasis"
+ },
+ {
+  "t": "Discovery Trail",
+  "s": "net",
+  "via": [
+   "Discovery Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Hidden Valley",
+  "s": "net",
+  "via": [
+   "Hidden Valley Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Indian Cove",
+  "s": "net",
+  "via": [
+   "Indian Cove Trail"
+  ],
+  "area": "Boy Scout and north"
+ },
+ {
+  "t": "Oasis of Mara",
+  "s": "net",
+  "via": [
+   "Oasis of Mara Trail"
+  ],
+  "area": "Boy Scout and north"
+ },
+ {
+  "t": "Ryan Ranch",
+  "s": "out",
+  "via": [
+   "all:Ryan Ranch Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Skull Rock",
+  "s": "net",
+  "via": [
+   "Skull Rock Nature Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Hi-View",
+  "s": "loop",
+  "via": [
+   [
+    34.07599,
+    -116.39943
+   ],
+   [
+    34.07528,
+    -116.39882
+   ],
+   [
+    34.07526,
+    -116.39878
+   ],
+   [
+    34.07095,
+    -116.39923
+   ],
+   [
+    34.07026,
+    -116.39922
+   ],
+   [
+    34.07476,
+    -116.40053
+   ],
+   [
+    34.07599,
+    -116.39943
+   ]
+  ],
+  "area": "Black Rock",
+  "also": [
+   "High View Nature Trail",
+   "West Side Loop Trail",
+   ""
+  ],
+  "start": "Hi-View Trailhead",
+  "end": "Hi-View Trailhead",
+  "source": "NPS Joshua Tree hiking page: 1.4 mi loop from the parking area northwest of Black Rock Campground"
+ },
+ {
+  "t": "Lost Horse Mine",
+  "s": "out",
+  "via": [
+   [
+    33.95095,
+    -116.16128
+   ],
+   [
+    33.9406,
+    -116.1375
+   ],
+   [
+    33.94109,
+    -116.13672
+   ]
+  ],
+  "area": "Park center",
+  "also": [
+   "Lost Horse Mine Loop Trail",
+   "Lost Horse Mine Spur"
+  ],
+  "start": "Lost Horse Mine Trailhead",
+  "end": "Lost Horse Mine",
+  "source": "NPS Joshua Tree hiking page: out and back, 4 mi, from the Lost Horse Mine trailhead off Keys View Road"
+ },
+ {
+  "t": "Mastodon Peak",
+  "s": "loop",
+  "via": [
+   [
+    33.73695,
+    -115.81071
+   ],
+   [
+    33.73164,
+    -115.80142
+   ],
+   [
+    33.73374,
+    -115.79944
+   ],
+   [
+    33.73394,
+    -115.79878
+   ],
+   [
+    33.73374,
+    -115.79944
+   ],
+   [
+    33.7409,
+    -115.80988
+   ],
+   [
+    33.73695,
+    -115.81071
+   ]
+  ],
+  "area": "Cottonwood",
+  "also": [
+   "Mastodon Mine Loop Trail",
+   "Cottonwood Spring Nature Trail",
+   "Cottonwood Oasis Road",
+   ""
+  ],
+  "start": "Cottonwood Spring parking area",
+  "end": "Cottonwood Spring parking area",
+  "source": "NPS Joshua Tree hiking page: 3 mi loop from the Cottonwood Spring parking area"
+ },
+ {
+  "t": "Pine City",
+  "s": "out",
+  "via": [
+   "all:Pine City Trail"
+  ],
+  "area": "Park center",
+  "flip": true
+ },
+ {
+  "t": "Split Rock Loop",
+  "s": "net",
+  "via": [
+   "Split Rock Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "West Side Loop",
+  "s": "net",
+  "via": [
+   "West Side Loop Trail"
+  ],
+  "area": "Black Rock"
+ },
+ {
+  "t": "Boy Scout Trail",
+  "s": "one",
+  "via": [
+   "all:Boy Scout Trail"
+  ],
+  "area": "Boy Scout and north"
+ },
+ {
+  "t": "California Riding and Hiking Trail",
+  "s": "one",
+  "via": [
+   "all:California Riding and Hiking Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Fortynine Palms Oasis",
+  "s": "out",
+  "via": [
+   "all:Fortynine Palms Trail"
+  ],
+  "area": "Boy Scout and north"
+ },
+ {
+  "t": "Lost Horse Loop",
+  "s": "net",
+  "via": [
+   "Lost Horse Mine Loop Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Lost Palms Oasis",
+  "s": "out",
+  "via": [
+   "all:Lost Palms Oasis Trail"
+  ],
+  "area": "Cottonwood"
+ },
+ {
+  "t": "Panorama Loop",
+  "s": "net",
+  "via": [
+   "Panorama Trail",
+   "Panorama Loop/Morongo View Trail"
+  ],
+  "area": "Black Rock"
+ },
+ {
+  "t": "Ryan Mountain",
+  "s": "out",
+  "via": [
+   "all:Ryan Mountain Trail"
+  ],
+  "area": "Park center"
+ },
+ {
+  "t": "Warren Peak",
+  "s": "out",
+  "via": [
+   [
+    34.07515,
+    -116.38795
+   ],
+   [
+    34.0508,
+    -116.39975
+   ],
+   [
+    34.0551,
+    -116.4072
+   ]
+  ],
+  "area": "Black Rock",
+  "also": [
+   "Black Rock Canyon Trail",
+   "Warren Peak Trail",
+   "California Riding and Hiking Trail",
+   ""
+  ],
+  "start": "Black Rock trailhead",
+  "end": "Warren Peak",
+  "source": "NPS Joshua Tree hiking page: out and back, 6.3 mi, from Black Rock"
+ },
+ {
+  "t": "Willow Hole",
+  "s": "out",
+  "via": [
+   [
+    34.04109,
+    -116.18578
+   ],
+   [
+    34.0571,
+    -116.1796
+   ],
+   [
+    34.0686,
+    -116.1536
+   ]
+  ],
+  "area": "Boy Scout and north",
+  "also": [
+   "Boy Scout Trail",
+   "Willow Hole Trail"
+  ],
+  "start": "Boy Scout Trailhead (Keys West)",
+  "end": "Willow Hole",
+  "source": "NPS Joshua Tree hiking page: out and back, 7.2 mi, from the south Boy Scout trailhead"
+ },
+ {
+  "t": "Contact Mine",
+  "s": "out",
+  "via": [
+   "all:Contact Mine Trail"
+  ],
+  "area": "Park center",
+  "flip": true
+ },
+ {
+  "t": "Maze Loop",
+  "s": "net",
+  "via": [
+   "Maze Loop Trail"
+  ],
+  "area": "Park center"
+ }
+]

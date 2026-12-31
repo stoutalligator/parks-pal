@@ -1,0 +1,269 @@
+[
+ {
+  "t": "Pola Island Trail",
+  "s": "out",
+  "via": [
+   "all:Pola Island Trail"
+  ],
+  "area": "Tutuila",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ]
+ },
+ {
+  "t": "Lower Sauma Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Lower Sauma Ridge Trail"
+  ],
+  "area": "Tutuila",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ],
+  "flip": true
+ },
+ {
+  "t": "Upper Sauma Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Upper Sauma Ridge Trail"
+  ],
+  "area": "Tutuila",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ]
+ },
+ {
+  "t": "Tuafanua Trail",
+  "s": "out",
+  "via": [
+   [
+    -14.2511,
+    -170.6742
+   ],
+   [
+    -14.2458,
+    -170.6734
+   ],
+   [
+    -14.2448,
+    -170.6787
+   ]
+  ],
+  "area": "Tutuila",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ],
+  "also": [
+   "Tuafanua Trail",
+   ""
+  ],
+  "start": "Vatia village, just before the school",
+  "end": "Rocky beach",
+  "source": "NPS day hikes brochure: from Vatia Village, 2.2 miles round trip"
+ },
+ {
+  "t": "Mount 'Alava Trail",
+  "s": "out",
+  "via": [
+   "all:Mount ‘Alava Trail"
+  ],
+  "area": "Tutuila",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ]
+ },
+ {
+  "t": "Mount 'Alava Adventure Trail",
+  "s": "loop",
+  "via": [
+   [
+    -14.249,
+    -170.6629
+   ],
+   [
+    -14.2618,
+    -170.6642
+   ],
+   [
+    -14.2647,
+    -170.6872
+   ],
+   [
+    -14.2517,
+    -170.6753
+   ],
+   [
+    -14.249,
+    -170.6629
+   ]
+  ],
+  "area": "Tutuila",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ],
+  "also": [
+   "Upper Sauma Ridge Trail",
+   "Mount 'Alava Adventure Trail",
+   ""
+  ],
+  "start": "Across the road from the Lower Sauma Ridge trailhead",
+  "end": "Same place, back along the Vatia road",
+  "source": "NPS day hikes brochure: loop over the summit, down to Vatia and back along the road"
+ },
+ {
+  "t": "World War II Heritage Trail",
+  "s": "out",
+  "via": [
+   "all:WWII Heritage Trail"
+  ],
+  "area": "Tutuila",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ],
+  "start": "Trail start above Utulei",
+  "end": "Former tramway station",
+  "source": "NPS day hikes brochure: ends at the tramway and returns by road",
+  "npsOneWay": true
+ },
+ {
+  "t": "Si'u Point Trail",
+  "s": "out",
+  "via": [
+   [
+    -14.2169,
+    -169.4252
+   ],
+   [
+    -14.2255,
+    -169.4244
+   ],
+   [
+    -14.2505,
+    -169.4247
+   ]
+  ],
+  "area": "Tau",
+  "box": [
+   -169.53,
+   -14.29,
+   -169.41,
+   -14.19
+  ],
+  "also": [
+   "Si'u Point Trail",
+   "Old Plantation Trail (South)",
+   ""
+  ],
+  "start": "End of the paved road past Fiti'uta",
+  "end": "Si'u Point",
+  "source": "NPS day hikes brochure: trailhead continues from the Fiti'uta road"
+ },
+ {
+  "t": "Oge Beach Trail",
+  "s": "out",
+  "via": [
+   "all:South Olosega Trail"
+  ],
+  "area": "Ofu and Olosega",
+  "box": [
+   -169.7,
+   -14.2,
+   -169.6,
+   -14.15
+  ]
+ },
+ {
+  "t": "Blunts Point Trail",
+  "s": "out",
+  "via": [
+   "all:Blunts Point Trail"
+  ],
+  "area": "Outside the park",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ]
+ },
+ {
+  "t": "Breakers Point Trail",
+  "s": "out",
+  "via": [
+   "all:Breaker's Point Trail"
+  ],
+  "area": "Outside the park",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ]
+ },
+ {
+  "t": "Fagatele Bay Trail",
+  "s": "out",
+  "via": [
+   "all:Fagatele Bay Trail"
+  ],
+  "area": "Outside the park",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ],
+  "flip": true
+ },
+ {
+  "t": "Le'ala Shoreline Trail",
+  "s": "out",
+  "via": [
+   "all:Le'ala Shoreline Trail"
+  ],
+  "area": "Outside the park",
+  "box": [
+   -170.85,
+   -14.38,
+   -170.56,
+   -14.23
+  ]
+ },
+ {
+  "t": "Tumu Mountain Trail",
+  "s": "out",
+  "via": [
+   "all:Tumu Mountain Trail"
+  ],
+  "area": "Outside the park",
+  "box": [
+   -169.7,
+   -14.2,
+   -169.6,
+   -14.15
+  ],
+  "flip": true
+ }
+]

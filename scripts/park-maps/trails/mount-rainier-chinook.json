@@ -1,0 +1,3 @@
+{"name": "Mount Rainier", "bbox": [-121.54, 46.84, -121.49, 46.885], "trails": [
+  {"id": "naches-peak", "name": "Naches Peak Loop", "shape": "loop", "points": [[-121.5179, 46.86701], [-121.51599, 46.87201], [-121.49631, 46.86224], [-121.5179, 46.86701]], "published": {"miles": 3.5, "climb": 500, "source": "nps", "url": "https://www.nps.gov/mora/planyourvisit/natches-peak-loop.htm", "note": "NPS recommends clockwise"}, "accepted": {"why": "The loop rolls up and down, so total climb is more than the NPS 500 ft. Length agrees.", "climb": "measured"}}
+]}

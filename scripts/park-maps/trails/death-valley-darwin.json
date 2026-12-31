@@ -1,0 +1,7 @@
+{
+ "name": "Death Valley",
+ "bbox": [-117.55, 36.29, -117.46, 36.36],
+ "trails": [
+  {"id": "darwin-falls", "name": "Darwin Falls", "shape": "outAndBack", "points": [[-117.51471, 36.32764], [-117.52393, 36.32078]], "published": {"miles": 2.0, "climb": 275, "source": "guide", "url": "https://www.hikespeak.com/trails/darwin-falls-death-valley", "note": "From the Darwin Falls trailhead. NPS gives 7 mi and 450 ft counting a walk in from CA-190"}, "warning": {"text": "Hiking is not advised after 10 a.m. in the summer.", "url": "https://www.nps.gov/places/darwin-falls.htm"}}
+ ]
+}

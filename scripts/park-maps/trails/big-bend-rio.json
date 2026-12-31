@@ -1,0 +1,9 @@
+{
+ "name": "Big Bend",
+ "bbox": [-103.02, 29.14, -102.9, 29.21],
+ "trails": [
+  {"id": "boquillas-canyon", "name": "Boquillas Canyon", "shape": "outAndBack", "points": [[-102.91939, 29.20064], [-102.91437, 29.20438]], "published": {"miles": 1.4, "climb": 150, "source": "nps", "url": "https://www.nps.gov/bibe/planyourvisit/river_hikes.htm", "climbSource": "guide", "climbUrl": "https://www.morethanjustparks.com/best-hikes-big-bend-national-park/"}, "warning": {"text": "During the hottest days, usually May through August, avoid hiking in the lower elevations during the heat of the day, generally 10 a.m. to 6 p.m.", "url": "https://www.nps.gov/bibe/planyourvisit/survive_the_sun.htm"}},
+  {"id": "hot-springs-historic", "name": "Hot Springs Historic Trail", "shape": "loop", "points": [[-102.999043, 29.177445], [-102.99296, 29.18177], [-102.999043, 29.177445]], "published": {"miles": 1.0, "source": "nps", "url": "https://www.nps.gov/bibe/planyourvisit/river_hikes.htm"}, "warning": {"text": "During the hottest days, usually May through August, avoid hiking in the lower elevations during the heat of the day, generally 10 a.m. to 6 p.m.", "url": "https://www.nps.gov/bibe/planyourvisit/survive_the_sun.htm"}},
+  {"id": "rio-grande-village-nature", "name": "Rio Grande Village Nature Trail", "shape": "loop", "points": [[-102.954084, 29.179186], [-102.953384, 29.178463], [-102.951885, 29.177592], [-102.952983, 29.177582], [-102.953384, 29.178463], [-102.954084, 29.179186]], "published": {"miles": 0.75, "climb": 50, "source": "nps", "url": "https://www.nps.gov/bibe/planyourvisit/river_hikes.htm", "climbSource": "guide", "climbUrl": "https://www.morethanjustparks.com/best-hikes-big-bend-national-park/"}, "warning": {"text": "During the hottest days, usually May through August, avoid hiking in the lower elevations during the heat of the day, generally 10 a.m. to 6 p.m.", "url": "https://www.nps.gov/bibe/planyourvisit/survive_the_sun.htm"}}
+ ]
+}

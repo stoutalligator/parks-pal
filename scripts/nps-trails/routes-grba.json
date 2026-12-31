@@ -1,0 +1,652 @@
+[
+ {
+  "t": "Baker Creek Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.9765,
+    -114.2455
+   ],
+   [
+    38.9723,
+    -114.2662
+   ],
+   [
+    38.9674,
+    -114.2628
+   ],
+   [
+    38.9765,
+    -114.2455
+   ]
+  ],
+  "area": "Baker Creek",
+  "also": [
+   "Baker Creek Trail",
+   "Baker Creek Loop Trail",
+   "Baker Meadows Trail"
+  ],
+  "start": "Baker Creek trailhead",
+  "end": "same",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Bristlecone Grove",
+  "s": "out",
+  "via": [
+   [
+    39.01008,
+    -114.30704
+   ],
+   [
+    39.001,
+    -114.309
+   ]
+  ],
+  "area": "Wheeler Peak and Lehman",
+  "also": [
+   "Alpine Lakes Loop Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail",
+   "Baker Meadows Trail",
+   "Bristlecone Interpretive Trail",
+   "Bristlecone Trail",
+   "Camground Connector Trail",
+   "Dead Lake Trail",
+   "Glacier Trail",
+   "Highland Ridge Route",
+   "Island Forest Trail",
+   "Johnson Lake Trail",
+   "Johnson-Baker Trail",
+   "Lehman Creek Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Lower Lehman Trail",
+   "Mountain View Nature Trail",
+   "Osceola Ditch Trail",
+   "Pole Canyon Trail",
+   "Timber Creek Trail",
+   "Wheeler Peak Summit Trail"
+  ]
+ },
+ {
+  "t": "Wheeler Peak",
+  "s": "out",
+  "via": [
+   [
+    39.0172,
+    -114.30335
+   ],
+   [
+    38.98582,
+    -114.31386
+   ]
+  ],
+  "area": "Wheeler Peak and Lehman",
+  "also": [
+   "Alpine Lakes Loop Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail",
+   "Baker Meadows Trail",
+   "Bristlecone Interpretive Trail",
+   "Bristlecone Trail",
+   "Camground Connector Trail",
+   "Dead Lake Trail",
+   "Glacier Trail",
+   "Highland Ridge Route",
+   "Island Forest Trail",
+   "Johnson Lake Trail",
+   "Johnson-Baker Trail",
+   "Lehman Creek Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Lower Lehman Trail",
+   "Mountain View Nature Trail",
+   "Osceola Ditch Trail",
+   "Pole Canyon Trail",
+   "Timber Creek Trail",
+   "Wheeler Peak Summit Trail"
+  ]
+ },
+ {
+  "t": "Alpine Lakes Loop",
+  "s": "loop",
+  "via": [
+   [
+    39.01008,
+    -114.30704
+   ],
+   [
+    39.0062,
+    -114.31853
+   ],
+   [
+    39.00395,
+    -114.3108
+   ],
+   [
+    39.01008,
+    -114.30704
+   ]
+  ],
+  "area": "Wheeler Peak and Lehman",
+  "also": [
+   "Alpine Lakes Loop Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail",
+   "Baker Meadows Trail",
+   "Bristlecone Interpretive Trail",
+   "Bristlecone Trail",
+   "Camground Connector Trail",
+   "Dead Lake Trail",
+   "Glacier Trail",
+   "Highland Ridge Route",
+   "Island Forest Trail",
+   "Johnson Lake Trail",
+   "Johnson-Baker Trail",
+   "Lehman Creek Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Lower Lehman Trail",
+   "Mountain View Nature Trail",
+   "Osceola Ditch Trail",
+   "Pole Canyon Trail",
+   "Timber Creek Trail",
+   "Wheeler Peak Summit Trail"
+  ]
+ },
+ {
+  "t": "Glacier Trail",
+  "s": "out",
+  "via": [
+   [
+    39.01008,
+    -114.30704
+   ],
+   [
+    38.99144,
+    -114.30846
+   ]
+  ],
+  "area": "Wheeler Peak and Lehman",
+  "also": [
+   "Alpine Lakes Loop Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail",
+   "Baker Meadows Trail",
+   "Bristlecone Interpretive Trail",
+   "Bristlecone Trail",
+   "Camground Connector Trail",
+   "Dead Lake Trail",
+   "Glacier Trail",
+   "Highland Ridge Route",
+   "Island Forest Trail",
+   "Johnson Lake Trail",
+   "Johnson-Baker Trail",
+   "Lehman Creek Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Lower Lehman Trail",
+   "Mountain View Nature Trail",
+   "Osceola Ditch Trail",
+   "Pole Canyon Trail",
+   "Timber Creek Trail",
+   "Wheeler Peak Summit Trail"
+  ]
+ },
+ {
+  "t": "Sky Island Forest Trail",
+  "s": "net",
+  "via": [
+   "Island Forest Trail"
+  ],
+  "area": "Wheeler Peak and Lehman"
+ },
+ {
+  "t": "Lehman Creek Trail",
+  "s": "out",
+  "via": [
+   "all:Lehman Creek Trail"
+  ],
+  "area": "Wheeler Peak and Lehman"
+ },
+ {
+  "t": "Mountain View Nature Trail",
+  "s": "net",
+  "via": [
+   "Mountain View Nature Trail"
+  ],
+  "area": "Wheeler Peak and Lehman"
+ },
+ {
+  "t": "Baker Lake",
+  "s": "out",
+  "via": [
+   [
+    38.98263,
+    -114.24351
+   ],
+   [
+    38.9574,
+    -114.30811
+   ]
+  ],
+  "area": "Baker Creek",
+  "also": [
+   "Alpine Lakes Loop Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail",
+   "Baker Meadows Trail",
+   "Bristlecone Interpretive Trail",
+   "Bristlecone Trail",
+   "Camground Connector Trail",
+   "Dead Lake Trail",
+   "Glacier Trail",
+   "Highland Ridge Route",
+   "Island Forest Trail",
+   "Johnson Lake Trail",
+   "Johnson-Baker Trail",
+   "Lehman Creek Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Lower Lehman Trail",
+   "Mountain View Nature Trail",
+   "Osceola Ditch Trail",
+   "Pole Canyon Trail",
+   "Timber Creek Trail",
+   "Wheeler Peak Summit Trail"
+  ]
+ },
+ {
+  "t": "Timber Creek Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.9765,
+    -114.2455
+   ],
+   [
+    38.9519,
+    -114.2615
+   ],
+   [
+    38.9674,
+    -114.2628
+   ],
+   [
+    38.9723,
+    -114.2662
+   ],
+   [
+    38.9765,
+    -114.2455
+   ]
+  ],
+  "area": "Baker Creek",
+  "also": [
+   "Timber Creek Trail",
+   "Baker Meadows Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail"
+  ],
+  "start": "Baker Creek trailhead",
+  "end": "same",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Johnson Lake from Baker Creek",
+  "s": "out",
+  "via": [
+   [
+    38.98263,
+    -114.24351
+   ],
+   [
+    38.94286,
+    -114.2974
+   ]
+  ],
+  "area": "Baker Creek",
+  "also": [
+   "Alpine Lakes Loop Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail",
+   "Baker Meadows Trail",
+   "Bristlecone Interpretive Trail",
+   "Bristlecone Trail",
+   "Camground Connector Trail",
+   "Dead Lake Trail",
+   "Glacier Trail",
+   "Highland Ridge Route",
+   "Island Forest Trail",
+   "Johnson Lake Trail",
+   "Johnson-Baker Trail",
+   "Lehman Creek Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Lower Lehman Trail",
+   "Mountain View Nature Trail",
+   "Osceola Ditch Trail",
+   "Pole Canyon Trail",
+   "Timber Creek Trail",
+   "Wheeler Peak Summit Trail"
+  ]
+ },
+ {
+  "t": "Baker and Johnson Lakes Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.98263,
+    -114.24351
+   ],
+   [
+    38.9574,
+    -114.30811
+   ],
+   [
+    38.94286,
+    -114.2974
+   ],
+   [
+    38.98263,
+    -114.24351
+   ]
+  ],
+  "area": "Baker Creek",
+  "also": [
+   "Alpine Lakes Loop Trail",
+   "Baker Creek Loop Trail",
+   "Baker Creek Trail",
+   "Baker Meadows Trail",
+   "Bristlecone Interpretive Trail",
+   "Bristlecone Trail",
+   "Camground Connector Trail",
+   "Dead Lake Trail",
+   "Glacier Trail",
+   "Highland Ridge Route",
+   "Island Forest Trail",
+   "Johnson Lake Trail",
+   "Johnson-Baker Trail",
+   "Lehman Creek Trail",
+   "Loop A",
+   "Loop B",
+   "Loop C",
+   "Lower Lehman Trail",
+   "Mountain View Nature Trail",
+   "Osceola Ditch Trail",
+   "Pole Canyon Trail",
+   "Timber Creek Trail",
+   "Wheeler Peak Summit Trail"
+  ]
+ },
+ {
+  "t": "Pole Canyon",
+  "s": "out",
+  "via": [
+   "all:Pole Canyon Trail"
+  ],
+  "area": "Baker Creek",
+  "flip": true
+ },
+ {
+  "t": "Lexington Arch",
+  "s": "out",
+  "via": [
+   [
+    38.85231,
+    -114.17661
+   ],
+   [
+    38.844,
+    -114.2084
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Lexington Arch Trail",
+   "Lexington Arch Road"
+  ],
+  "start": "makeshift trailhead on Lexington Arch Road",
+  "end": "Lexington Arch",
+  "source": "NPS Lexington Arch page: the makeshift trailhead is about 1 mile short of the old one (where OSM starts the trail)"
+ },
+ {
+  "t": "Upper Strawberry Trail",
+  "s": "out",
+  "via": [
+   [
+    39.0551,
+    -114.3029
+   ],
+   [
+    39.0523,
+    -114.3121
+   ],
+   [
+    39.0417,
+    -114.3332
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Sage Steppe Loop Trail",
+   "Upper Strawberry Trail"
+  ],
+  "start": "Strawberry Creek trailhead",
+  "end": "saddle north of Bald Mountain",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Sage Steppe Loop",
+  "s": "net",
+  "via": [
+   "Sage Steppe Loop Trail"
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [],
+  "start": "Strawberry Creek trailhead",
+  "end": "same",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Serviceberry Trail",
+  "s": "net",
+  "via": [
+   "Serviceberry Trail"
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [],
+  "start": "Serviceberry trailhead on Snake Creek Road",
+  "end": "same",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Big Wash Trail",
+  "s": "out",
+  "via": [
+   [
+    38.92631,
+    -114.25167
+   ],
+   [
+    38.90367,
+    -114.23366
+   ],
+   [
+    38.8495,
+    -114.2237
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "",
+   "Lexington Creek Road",
+   "North Fork Big Wash Trail",
+   "Shoshone Trail"
+  ],
+  "start": "Dead Lake trailhead (Snake Creek)",
+  "end": "North Fork Lexington Creek trailhead, end of Lexington Creek Road",
+  "source": "NPS Big Wash page: Snake Creek trailhead to the end of North Fork Lexington Creek Road; counted out and back (user 2026-12-31)"
+ },
+ {
+  "t": "Johnson Lake from Snake Creek",
+  "s": "out",
+  "via": [
+   [
+    38.92631,
+    -114.25167
+   ],
+   [
+    38.9432,
+    -114.2979
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Johnson Lake Trail"
+  ],
+  "start": "Snake Creek trailhead",
+  "end": "Johnson Lake",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Snake Creek Overlook",
+  "s": "loop",
+  "via": [
+   [
+    38.92631,
+    -114.25167
+   ],
+   [
+    38.9258,
+    -114.2544
+   ],
+   [
+    38.9251,
+    -114.2585
+   ],
+   [
+    38.9258,
+    -114.2544
+   ],
+   [
+    38.92631,
+    -114.25167
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Dead Lake Trail",
+   "Snake Overlook Loop Trail"
+  ],
+  "start": "Snake Creek trailhead",
+  "end": "same",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Shoshone Trail",
+  "s": "out",
+  "via": [
+   [
+    38.92619,
+    -114.25165
+   ],
+   [
+    38.92513,
+    -114.25284
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Dead Lake Trail",
+   "Shoshone Trail"
+  ],
+  "start": "Dead Lake trailhead",
+  "end": "platform on Snake Creek",
+  "source": "User 2026-12-31: starts at the Dead Lake trailhead; NPS Shoshone ADA page"
+ },
+ {
+  "t": "Snake Divide",
+  "s": "out",
+  "via": [
+   [
+    38.92619,
+    -114.25165
+   ],
+   [
+    38.9169,
+    -114.2447
+   ],
+   [
+    38.91928,
+    -114.30521
+   ],
+   [
+    38.91615,
+    -114.30787
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Dead Lake Trail",
+   "Highland Ridge Route",
+   "Shoshone Trail",
+   "Snake Divide Trail"
+  ],
+  "start": "Dead Lake trailhead (Snake Creek)",
+  "end": "Mount Washington",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Dead Lake Loop",
+  "s": "loop",
+  "via": [
+   [
+    38.92631,
+    -114.25167
+   ],
+   [
+    38.936,
+    -114.2743
+   ],
+   [
+    38.9412,
+    -114.277
+   ],
+   [
+    38.92631,
+    -114.25167
+   ]
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Dead Lake Trail",
+   "Johnson Lake Trail"
+  ],
+  "start": "Snake Creek trailhead",
+  "end": "same",
+  "source": "NPS Great Basin trail page"
+ },
+ {
+  "t": "Highland Route",
+  "s": "out",
+  "via": [
+   "all:Highland Ridge Route"
+  ],
+  "area": "Strawberry, Snake Creek and the south",
+  "also": [
+   "Highland Ridge Route"
+  ],
+  "start": "north end of the mapped route",
+  "end": "south end of the mapped route",
+  "source": "NPS Great Basin trail page",
+  "npsOneWay": true
+ }
+]

@@ -187,7 +187,20 @@ export interface Trail {
   /** Where the figure came from. */
   milesSource?: TrailFigureSource;
   climbSource?: TrailFigureSource;
+  /** Set on trails from the measured set (park_trails). */
+  area?: string;
+  shape?: TrailShape;
+  /** Estimated walking time. */
+  minutes?: number;
+  popularityRank?: number;
+  /** An access rule that applies before anyone sets out. */
+  notice?: string;
 }
+
+export type TrailShape = 'outAndBack' | 'loop' | 'oneWay' | 'network';
+
+/** A trail's line as [lon, lat] pieces. */
+export type TrailLine = [number, number][][];
 
 export type TrailFigureSource = 'nps' | 'nps-trail-data' | 'usgs' | 'osm' | 'guide' | 'original';
 
@@ -206,35 +219,6 @@ export interface ElevationPoint {
   mile: number;
   elevationFt: number;
   label?: string;
-}
-
-/**
- * Researched enrichment data for a Trail, keyed by Trail.id — a superset staged
- * separately from the base Trail shape (see docs/compendium-research and the
- * compendium-research skill) rather than merged into it, so list screens that
- * only need the base shape are unaffected.
- */
-/**
- * Bundled map data for a trail, keyed by Trail.id. Coordinates are in map space: the 720x600 card around the
- * route. It holds no mileage or climb totals; those are the Trail's.
- */
-export interface TrailRoute {
-  map: number;
-  /** Where the terrain image sits in map space (left, top, width, height); it reaches past the card. */
-  art: [number, number, number, number];
-  /** mapOnly: terrain around the spot, with no line or profile. */
-  type: 'outAndBack' | 'loop' | 'oneWay' | 'mapOnly';
-  /** Where the line came from when it isn't USGS. */
-  source?: 'nps' | 'osm';
-  trailhead: { name: string; lat: number; lng: number };
-  path: string;
-  otherTrails: string;
-  rivers: string;
-  /**
-   * The whole hike (out and back again where that applies); elevation is relative to the trailhead. Miles
-   * are as measured along the line: see withTrailMiles.
-   */
-  profile: (ElevationPoint & { x: number; y: number })[];
 }
 
 export interface TrailDetail {
@@ -382,6 +366,7 @@ export type ContentReportReason =
   | 'closed_or_permit'
   | 'difficulty'
   | 'wrong_park'
+  | 'description'
   | 'not_found_here'
   | 'rarity'
   | 'tip_wrong'

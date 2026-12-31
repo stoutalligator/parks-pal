@@ -1,0 +1,859 @@
+[
+ {
+  "t": "Beehive Loop",
+  "s": "loop",
+  "at": [
+   44.33,
+   -68.186
+  ],
+  "via": [
+   "start:Bowl Trail",
+   "Bowl Trail|Beehive Trail",
+   "Beehive Trail|Bowl Trail:far",
+   "start:Bowl Trail"
+  ]
+ },
+ {
+  "t": "Jesup Path and Hemlock Path Loop",
+  "s": "loop",
+  "via": [
+   [
+    44.36221,
+    -68.20762
+   ],
+   [
+    44.3715,
+    -68.2118
+   ],
+   [
+    44.3711,
+    -68.2095
+   ],
+   [
+    44.363,
+    -68.209
+   ],
+   [
+    44.36221,
+    -68.20762
+   ]
+  ],
+  "also": [
+   "Jesup Path",
+   "Great Meadow Loop",
+   "Hemlock Path"
+  ],
+  "start": "Sieur de Monts parking",
+  "end": "Sieur de Monts parking",
+  "source": "NPS hike page, 1.5 mi"
+ },
+ {
+  "t": "Perpendicular and Razorback Loop",
+  "s": "loop",
+  "via": [
+   "start:Long Pond Trail",
+   "Long Pond Trail|Perpendicular Trail",
+   "Perpendicular Trail|Mansell Mountain Trail",
+   "Mansell Mountain Trail|Razorback Trail",
+   "Razorback Trail|Gilley Trail:far",
+   "Cold Brook Trail|Long Pond Trail",
+   "start:Long Pond Trail"
+  ],
+  "also": [
+   "Gilley Trail",
+   "Cold Brook Trail"
+  ],
+  "at": [
+   44.300052,
+   -68.35029
+  ]
+ },
+ {
+  "t": "Bar Island Trail",
+  "s": "out",
+  "via": [
+   "all:Bar Island Trail"
+  ]
+ },
+ {
+  "t": "Wonderland Trail",
+  "s": "out",
+  "via": [
+   "all:Wonderland Trail"
+  ],
+  "at": [
+   44.23383331298828,
+   -68.31999969482422
+  ]
+ },
+ {
+  "t": "Ship Harbor Trail",
+  "s": "net",
+  "via": [
+   "Ship Harbor"
+  ],
+  "at": [
+   44.228492736816406,
+   -68.32376098632812
+  ]
+ },
+ {
+  "t": "Ocean Path Trail",
+  "s": "net",
+  "via": [
+   "Ocean Path"
+  ],
+  "x": 2
+ },
+ {
+  "t": "Compass Harbor Trail",
+  "s": "out",
+  "via": [
+   "all:Compass Harbor Trail"
+  ]
+ },
+ {
+  "t": "Cadillac Summit Loop",
+  "s": "net",
+  "via": [
+   "Cadillac Summit Loop"
+  ],
+  "at": [
+   44.352562502420845,
+   -68.22529077529907
+  ]
+ },
+ {
+  "t": "Great Head Trail",
+  "s": "net",
+  "via": [
+   "Great Head Trail"
+  ],
+  "at": [
+   44.33000183105469,
+   -68.17752838134766
+  ]
+ },
+ {
+  "t": "Western Mountain Loop",
+  "s": "loop",
+  "via": [
+   [
+    44.3001,
+    -68.3503
+   ],
+   [
+    44.3014,
+    -68.3535
+   ],
+   [
+    44.3067,
+    -68.3618
+   ],
+   [
+    44.3049,
+    -68.3616
+   ],
+   [
+    44.3064,
+    -68.3661
+   ],
+   [
+    44.304,
+    -68.3713
+   ],
+   [
+    44.3,
+    -68.3657
+   ],
+   [
+    44.2966,
+    -68.3572
+   ],
+   [
+    44.3001,
+    -68.3503
+   ]
+  ],
+  "also": [
+   "Long Pond Trail",
+   "Perpendicular Trail",
+   "Mansell Mountain Trail",
+   "Razorback Trail",
+   "Bernard Mountain Trail",
+   "Sluiceway Trail",
+   "Western Mountain Connector",
+   "Cold Brook Trail",
+   "Great Notch Trail",
+   "Gilley Trail"
+  ],
+  "start": "Long Pond trailhead",
+  "end": "Long Pond trailhead",
+  "source": "NPS Western Mountain Loop page"
+ },
+ {
+  "t": "St. Sauveur and Acadia Mountain Loop",
+  "s": "loop",
+  "via": [
+   "start:Acadia Mountain Trail",
+   "Acadia Mountain Trail|Saint Sauveur Mountain Trail",
+   "Saint Sauveur Mountain Trail|Valley Peak Trail:far",
+   "Valley Peak Trail|Acadia Mountain Trail",
+   "start:Acadia Mountain Trail"
+  ],
+  "also": [
+   "Man O War Brook Trail"
+  ],
+  "at": [
+   44.322883,
+   -68.332294
+  ]
+ },
+ {
+  "t": "Schiff Path",
+  "s": "out",
+  "via": [
+   "all:Schiff Path"
+  ],
+  "at": [
+   44.359871,
+   -68.210763
+  ]
+ },
+ {
+  "t": "Precipice Loop",
+  "s": "loop",
+  "via": [
+   [
+    44.34951,
+    -68.18792
+   ],
+   [
+    44.3497,
+    -68.19102
+   ],
+   [
+    44.35331,
+    -68.19376
+   ],
+   [
+    44.35717,
+    -68.19108
+   ],
+   [
+    44.35191,
+    -68.18969
+   ],
+   [
+    44.34951,
+    -68.18792
+   ]
+  ],
+  "at": [
+   44.34951,
+   -68.187989
+  ],
+  "shape": "loop",
+  "only": "USGS: Precipice Loop",
+  "also": [
+   "USGS: Precipice Loop"
+  ],
+  "retrace": true,
+  "source": "; USGS line, which maps the switchbacks (2026-12-31)"
+ },
+ {
+  "t": "Pemetic South Ridge",
+  "s": "out",
+  "via": [
+   [
+    44.3215,
+    -68.2537
+   ],
+   [
+    44.3224,
+    -68.243
+   ],
+   [
+    44.3358,
+    -68.2456
+   ]
+  ],
+  "also": [
+   "Jordan Pond Path",
+   "Bubble & Jordan Ponds Path",
+   "Pemetic South Ridge Trail"
+  ],
+  "start": "Jordan Pond North Lot",
+  "end": "Pemetic summit, top of the South Ridge Trail",
+  "source": "NPS hike-pemetic-south-ridge.htm, 4.0 mi round trip"
+ },
+ {
+  "t": "Pemetic Mountain Loop",
+  "s": "loop",
+  "via": [
+   "start:Jordan Pond Path",
+   "Jordan Pond Path|Jordan Pond Carry",
+   "Jordan Pond Carry|Pemetic Mountain Northwest Trail:far",
+   "Pemetic Mountain Northwest Trail|Pemetic South Ridge Trail",
+   "Pemetic South Ridge Trail|Bubble & Jordan Ponds Path:far",
+   "start:Jordan Pond Path"
+  ],
+  "at": [
+   44.323013,
+   -68.253975
+  ]
+ },
+ {
+  "t": "Norumbega Mountain Loop",
+  "s": "loop",
+  "via": [
+   "start:Goat Trail",
+   "Goat Trail|Norumbega Mountain Trail",
+   "Norumbega Mountain Trail|Hadlock Ponds Trail:far",
+   "start:Goat Trail"
+  ],
+  "also": [
+   "Lower Hadlock Trail",
+   "Lower Norumbega Trail"
+  ],
+  "at": [
+   44.326057,
+   -68.291485
+  ]
+ },
+ {
+  "t": "Kurt Diederichs Climb",
+  "s": "out",
+  "via": [
+   "all:Kurt Diederichs Climb"
+  ],
+  "at": [
+   44.358536,
+   -68.207109
+  ]
+ },
+ {
+  "t": "Kebo Brook Trail to Kebo Mountain",
+  "s": "out",
+  "via": [
+   [
+    44.3788,
+    -68.2301
+   ],
+   [
+    44.3771,
+    -68.2189
+   ],
+   [
+    44.3737,
+    -68.218
+   ]
+  ],
+  "also": [
+   "Kebo Brook Trail",
+   "Kebo Mountain Trail"
+  ],
+  "start": "Cadillac North Ridge bus stop, Park Loop Road",
+  "end": "Kebo Mountain summit (placed 0.3 mi past the road, per NPS)",
+  "source": "NPS hike-kebo-brook-kebo-mountain.htm"
+ },
+ {
+  "t": "Jordan Pond Path",
+  "s": "net",
+  "via": [
+   "Jordan Pond Path"
+  ],
+  "at": [
+   44.32071067,
+   -68.253492
+  ]
+ },
+ {
+  "t": "Jordan Cliffs Loop",
+  "s": "loop",
+  "at": [
+   44.3225,
+   -68.2534
+  ],
+  "via": [
+   "start:Spring Trail",
+   "Spring Trail|Jordan Cliffs Trail",
+   "Jordan Cliffs Trail|Sargent East Cliffs Trail",
+   "Sargent East Cliffs Trail|Sargent Mountain South Ridge Trail",
+   "Sargent Mountain South Ridge Trail|Sargent South Ridge Trail",
+   "Sargent South Ridge Trail|Penobscot Mountain Trail",
+   "Penobscot Mountain Trail|Spring Trail:far",
+   "start:Spring Trail"
+  ],
+  "also": [
+   "Deer Brook Trail"
+  ]
+ },
+ {
+  "t": "Homans Path",
+  "s": "out",
+  "via": [
+   "all:Homans Path"
+  ],
+  "at": [
+   44.363008,
+   -68.209013
+  ]
+ },
+ {
+  "t": "Hadlock Ponds Loop",
+  "s": "net",
+  "via": [
+   "Hadlock Ponds Trail",
+   "Lower Hadlock Trail"
+  ]
+ },
+ {
+  "t": "Gorham Mountain Loop",
+  "s": "loop",
+  "via": [
+   "start:Gorham Mountain Trail",
+   "Gorham Mountain Trail|Bowl Trail:far",
+   "Bowl Trail|Ocean Path",
+   "start:Gorham Mountain Trail"
+  ],
+  "also": [
+   "Cadillac Cliffs Path"
+  ],
+  "at": [
+   44.322,
+   -68.191
+  ]
+ },
+ {
+  "t": "Gorge Path",
+  "s": "out",
+  "via": [
+   [
+    44.3726,
+    -68.2223
+   ],
+   [
+    44.3561,
+    -68.219
+   ]
+  ],
+  "also": [
+   "Gorge Path"
+  ],
+  "start": "Gorge Path parking, Park Loop Road",
+  "end": "Cadillac-Dorr Connector junction",
+  "source": "NPS hike-gorge-path.htm"
+ },
+ {
+  "t": "Giant Slide Loop",
+  "s": "loop",
+  "via": [
+   "start:Giant Slide Trail",
+   "Giant Slide Trail|Parkman Mountain Trail",
+   "Sargent Northwest Trail|Sargent Mountain South Ridge Trail",
+   "Sargent Mountain South Ridge Trail|Sargent South Ridge Trail",
+   "Sargent South Ridge Trail|Maple Spring Trail",
+   "Maple Spring Trail|Grandgent Trail",
+   "Grandgent Trail|Parkman Mountain Trail",
+   "Parkman Mountain Trail|Giant Slide Trail",
+   "start:Giant Slide Trail"
+  ],
+  "also": [
+   "Sargent Northwest Trail"
+  ],
+  "at": [
+   44.35079167,
+   -68.30218833
+  ]
+ },
+ {
+  "t": "Flying Mountain Loop",
+  "s": "loop",
+  "via": [
+   "start:Flying Mountain Trail",
+   "end:Flying Mountain Trail",
+   "start:Flying Mountain Trail"
+  ],
+  "also": [
+   "Valley Cove Trail"
+  ],
+  "at": [
+   44.29906967,
+   -68.31566767
+  ]
+ },
+ {
+  "t": "Emery Path",
+  "s": "out",
+  "via": [
+   "all:Emery Path"
+  ],
+  "flip": true
+ },
+ {
+  "t": "Dorr Mountain South Ridge Loop",
+  "s": "loop",
+  "via": [
+   "start:Ladder Trail",
+   "Ladder Trail|Schiff Path",
+   "Schiff Path|Dorr Mountain South Ridge Trail",
+   "Dorr Mountain South Ridge Trail|Canon Brook Trail",
+   "Canon Brook Trail|Kane Path",
+   "start:Ladder Trail"
+  ],
+  "also": [
+   "Kane Path"
+  ]
+ },
+ {
+  "t": "Cadillac South Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Cadillac South Ridge Trail"
+  ]
+ },
+ {
+  "t": "Cadillac North Ridge Trail",
+  "s": "out",
+  "via": [
+   "all:Cadillac North Ridge Trail"
+  ],
+  "at": [
+   44.37968,
+   -68.23216
+  ]
+ },
+ {
+  "t": "Bubbles Nubble Loop",
+  "s": "loop",
+  "at": [
+   44.3405,
+   -68.2503
+  ],
+  "via": [
+   "start:Bubbles Divide",
+   "Bubbles Divide|Bubbles Trail",
+   [
+    44.3382,
+    -68.254
+   ],
+   "Bubbles Divide|Bubbles Trail",
+   [
+    44.3424,
+    -68.2555
+   ],
+   "Bubbles Trail|Jordan Pond Carry:far",
+   "start:Bubbles Divide"
+  ],
+  "also": [
+   "Jordan Pond Carry"
+  ]
+ },
+ {
+  "t": "Bubbles",
+  "s": "loop",
+  "at": [
+   44.3405,
+   -68.2503
+  ],
+  "via": [
+   "start:Bubbles Divide",
+   "Bubbles Divide|Bubbles Trail",
+   [
+    44.3424,
+    -68.2555
+   ],
+   "Bubbles Divide|Bubbles Trail",
+   [
+    44.3382,
+    -68.254
+   ],
+   "Bubbles Divide|Bubbles Trail",
+   "start:Bubbles Divide"
+  ]
+ },
+ {
+  "t": "Beech Mountain Trail",
+  "s": "net",
+  "via": [
+   "Beech Mountain Loop Trail"
+  ]
+ },
+ {
+  "t": "Beech Mountain South Ridge Loop",
+  "s": "loop",
+  "via": [
+   "start:Beech Mountain Loop Trail",
+   "Beech Mountain Loop Trail|Beech South Ridge Trail",
+   "Beech South Ridge Trail|Valley Trail:far",
+   "start:Beech Mountain Loop Trail"
+  ],
+  "also": [
+   "Valley Trail"
+  ],
+  "at": [
+   44.315189,
+   -68.343597
+  ]
+ },
+ {
+  "t": "Beachcroft Path",
+  "s": "out",
+  "via": [
+   "all:Beachcroft Path"
+  ],
+  "at": [
+   44.3585023529493,
+   -68.2059851525353
+  ]
+ },
+ {
+  "t": "Bald Peak and Parkman Mountain Loop",
+  "s": "loop",
+  "at": [
+   44.3258,
+   -68.2911
+  ],
+  "via": [
+   "start:Hadlock Brook Trail",
+   "Hadlock Brook Trail|Bald Peak Trail",
+   "Bald Peak Trail|Parkman Mountain Trail:far",
+   "start:Hadlock Brook Trail"
+  ]
+ },
+ {
+  "t": "Alder Trail",
+  "s": "one",
+  "area": "Schoodic",
+  "miles": null,
+  "via": [
+   "all:Alder Trail"
+  ],
+  "box": [
+   -68.1,
+   44.31,
+   -68.02,
+   44.4
+  ]
+ },
+ {
+  "t": "Anvil Trail",
+  "s": "out",
+  "area": "Schoodic",
+  "miles": 1.1,
+  "via": [
+   "all:Anvil Trail"
+  ],
+  "box": [
+   -68.1,
+   44.31,
+   -68.02,
+   44.4
+  ],
+  "npsOneWay": true,
+  "flip": true
+ },
+ {
+  "t": "Buck Cove Mountain Trail",
+  "s": "one",
+  "area": "Schoodic",
+  "miles": 3.2,
+  "via": [
+   "all:Buck Cove Mountain Trail"
+  ],
+  "box": [
+   -68.1,
+   44.31,
+   -68.02,
+   44.4
+  ]
+ },
+ {
+  "t": "East Trail",
+  "s": "one",
+  "area": "Schoodic",
+  "miles": 0.5,
+  "via": [
+   "all:East Trail"
+  ],
+  "box": [
+   -68.1,
+   44.31,
+   -68.02,
+   44.4
+  ]
+ },
+ {
+  "t": "Lower Harbor Trail",
+  "s": "out",
+  "area": "Schoodic",
+  "miles": 1.2,
+  "via": [
+   "all:Lower Harbor Trail"
+  ],
+  "box": [
+   -68.1,
+   44.31,
+   -68.02,
+   44.4
+  ],
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Schoodic Head Trail",
+  "s": "one",
+  "area": "Schoodic",
+  "miles": null,
+  "via": [
+   "all:Schoodic Head Trail"
+  ],
+  "box": [
+   -68.1,
+   44.31,
+   -68.02,
+   44.4
+  ]
+ },
+ {
+  "t": "Bowditch Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Bowditch Trail"
+  ]
+ },
+ {
+  "t": "Cliff Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Cliff Trail"
+  ]
+ },
+ {
+  "t": "Deep Cove Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Deep Cove Trail"
+  ]
+ },
+ {
+  "t": "Duck Harbor Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Duck Harbor Trail"
+  ]
+ },
+ {
+  "t": "Eben's Head Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Ebens Head Trail"
+  ]
+ },
+ {
+  "t": "Goat Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Goat Trail"
+  ]
+ },
+ {
+  "t": "Long Pond Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Long Pond Trail"
+  ]
+ },
+ {
+  "t": "Median Ridge Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Median Ridge Trail"
+  ]
+ },
+ {
+  "t": "Nat Merchant Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Nat Merchant Trail"
+  ]
+ },
+ {
+  "t": "Western Head Trail (Isle au Haut)",
+  "s": "net",
+  "area": "Isle au Haut",
+  "box": [
+   -68.7,
+   43.98,
+   -68.56,
+   44.09
+  ],
+  "via": [
+   "Western Head Trail"
+  ]
+ }
+]

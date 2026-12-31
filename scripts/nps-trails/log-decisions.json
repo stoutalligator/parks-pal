@@ -1,0 +1,24 @@
+{
+  "_about": "User's calls, 2026-12-31, for moving logged hikes once the new app is released. Keys are parkId|old trail name. null = keep as the hiker's own typed trail.",
+  "moveTo": {
+    "acadia|Cadillac Mountain North Ridge": "Cadillac North Ridge Trail",
+    "acadia|Precipice Trail": "Precipice Loop",
+    "arches|Devils Garden Loop": "Devils Garden Primitive Loop",
+    "bryce-canyon|Rim Trail": "Rim Trail",
+    "bryce-canyon|Tower Bridge Trail": "Tower Bridge",
+    "canyonlands|Upheaval Dome Overlook Trail": "Upheaval Dome second overlook",
+    "channel-islands|Potato Harbor Trail": "Potato Harbor Overlook",
+    "death-valley|Badwater Basin Salt Flat Walk": "Badwater Salt Flat",
+    "death-valley|Natural Bridge Canyon Trail": "Natural Bridge",
+    "glacier|Highline Trail": "Highline Trail",
+    "grand-canyon|Bright Angel Trail": "Bright Angel: 3 Mile Resthouse",
+    "great-smoky|Clingmans Dome": "Kuwohi Tower",
+    "pinnacles|High Peaks Trail": "Condor Gulch to High Peaks Loop",
+    "yellowstone|Grand Prismatic Overlook Trail": "Grand Prismatic Overlook Trail",
+    "yellowstone|Old Faithful Loop": "Old Faithful Loop",
+    "zion|The Narrows": "The Narrows (bottom up)",
+    "zion|Emerald Pools": null,
+    "acadia|South Bubble Trail": null
+  },
+  "figures": "Keep what was logged, marked edited, when the new length differs by over 25% or 0.5 mi; otherwise take the new figures."
+}

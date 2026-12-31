@@ -1,0 +1,3 @@
+{"name": "Joshua Tree", "bbox": [-116.14, 34.08, -116.08, 34.14], "trails": [
+ {"id": "fortynine-palms-oasis", "name": "Fortynine Palms Oasis", "shape": "outAndBack", "points": [[-116.112, 34.11931], [-116.10785, 34.11697], [-116.10665, 34.1162], [-116.10525, 34.10606]], "published": {"miles": 3.0, "climb": 600, "source": "nps", "url": "https://www.nps.gov/jotr/planyourvisit/hiking.htm", "note": "NPS: 300 ft of gain in each direction"}, "warning": {"text": "Do not attempt in the heat: not during the summer or whenever it is hot out, because of sun exposure, temperatures and dehydration risk.", "url": "https://www.nps.gov/jotr/planyourvisit/hiking.htm"}}
+]}

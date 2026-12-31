@@ -1,0 +1,192 @@
+[
+ {
+  "t": "Anhinga Trail",
+  "s": "net",
+  "via": [
+   "Anhinga Trail"
+  ],
+  "area": "Royal Palm"
+ },
+ {
+  "t": "Gumbo Limbo Trail",
+  "s": "net",
+  "via": [
+   "Gumbo Limbo Trail"
+  ],
+  "area": "Royal Palm"
+ },
+ {
+  "t": "Pinelands Trail",
+  "s": "net",
+  "via": [
+   "Pinelands Trail"
+  ],
+  "area": "Long Pine Key and main road"
+ },
+ {
+  "t": "Long Pine Key Trail",
+  "s": "one",
+  "via": [
+   "all:Long Pine Key Nature Trail"
+  ],
+  "area": "Long Pine Key and main road"
+ },
+ {
+  "t": "Otter Cave Hammock Trail",
+  "s": "net",
+  "via": [
+   "Otter Cave Hammock Trail"
+  ],
+  "area": "Long Pine Key and main road"
+ },
+ {
+  "t": "Pa-hay-okee Trail",
+  "s": "net",
+  "via": [
+   "Pa-hay-okee Trail"
+  ],
+  "area": "Long Pine Key and main road"
+ },
+ {
+  "t": "Mahogany Hammock Boardwalk",
+  "s": "net",
+  "via": [
+   "Mahogany Hammock Boardwalk Trail"
+  ],
+  "area": "Long Pine Key and main road"
+ },
+ {
+  "t": "3-in-1 Trail",
+  "s": "net",
+  "via": [
+   "Three In One Hiking Trail"
+  ],
+  "area": "Flamingo"
+ },
+ {
+  "t": "Bayshore Loop Trail",
+  "s": "loop",
+  "via": [
+   [
+    25.13671,
+    -80.94854
+   ],
+   [
+    25.13743,
+    -80.9524
+   ],
+   [
+    25.13706,
+    -80.95842
+   ],
+   [
+    25.13671,
+    -80.94854
+   ]
+  ],
+  "area": "Flamingo",
+  "also": [
+   "Bayshore Loop Trail",
+   "Coastal Prairie Trail"
+  ],
+  "start": "Coastal Prairie Trailhead, Flamingo Campground loop C",
+  "end": "Coastal Prairie Trailhead",
+  "source": "NPS: 2 mi round trip, begins at the Coastal Prairie Trailhead at the back of loop C"
+ },
+ {
+  "t": "Bear Lake Trail",
+  "s": "out",
+  "via": [
+   "all:Bear Lake Hiking Trail"
+  ],
+  "area": "Flamingo",
+  "npsOneWay": true
+ },
+ {
+  "t": "Christian Point Trail",
+  "s": "out",
+  "via": [
+   "all:Christian Point Trail"
+  ],
+  "area": "Flamingo",
+  "npsOneWay": true
+ },
+ {
+  "t": "Coastal Prairie Trail",
+  "s": "out",
+  "via": [
+   "all:Coastal Prairie Trail"
+  ],
+  "area": "Flamingo",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Eco Pond Trail",
+  "s": "net",
+  "via": [
+   "Eco Pond Trail"
+  ],
+  "area": "Flamingo"
+ },
+ {
+  "t": "Guy Bradley Trail",
+  "s": "one",
+  "via": [
+   "all:Guy Bradley Trail"
+  ],
+  "area": "Flamingo"
+ },
+ {
+  "t": "Rowdy Bend Trail",
+  "s": "out",
+  "via": [
+   "all:Rowdy Bend Trail"
+  ],
+  "area": "Flamingo",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Snake Bight Trail",
+  "s": "out",
+  "via": [
+   "all:Snake Bight Trail"
+  ],
+  "area": "Flamingo",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "West Lake Boardwalk",
+  "s": "net",
+  "via": [
+   "West Lake Trail"
+  ],
+  "area": "Flamingo"
+ },
+ {
+  "t": "Bobcat Boardwalk Trail",
+  "s": "net",
+  "via": [
+   "Bobcat Broadwalk Trail"
+  ],
+  "area": "Shark Valley"
+ },
+ {
+  "t": "Borrow Pit Trail",
+  "s": "net",
+  "via": [
+   "Borrow Pit Trail"
+  ],
+  "area": "Shark Valley"
+ },
+ {
+  "t": "Sandfly Island Trail",
+  "s": "net",
+  "via": [
+   "Sandfly Island Trail"
+  ],
+  "area": "Gulf Coast"
+ }
+]

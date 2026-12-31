@@ -1,0 +1,85 @@
+[
+ {
+  "t": "Rim Rock Trail",
+  "s": "one",
+  "via": [
+   "all:Rim Rock Nature Trail"
+  ],
+  "area": "South Rim"
+ },
+ {
+  "t": "Uplands Trail",
+  "s": "out",
+  "via": [
+   "all:Uplands Trail"
+  ],
+  "area": "South Rim",
+  "npsOneWay": true
+ },
+ {
+  "t": "Oak Flat Trail",
+  "s": "net",
+  "via": [
+   "Oak Flat Loop Trail"
+  ],
+  "area": "South Rim"
+ },
+ {
+  "t": "Cedar Point Nature Trail",
+  "s": "net",
+  "via": [
+   "Cedar Point Nature Trail"
+  ],
+  "area": "South Rim"
+ },
+ {
+  "t": "Warner Point Trail",
+  "s": "out",
+  "via": [
+   "all:Warner Point Nature Trail"
+  ],
+  "area": "South Rim",
+  "npsOneWay": true
+ },
+ {
+  "t": "North Vista to Exclamation Point",
+  "s": "out",
+  "via": [
+   [
+    38.5867,
+    -107.7051
+   ],
+   [
+    38.5869,
+    -107.7209
+   ]
+  ],
+  "area": "North Rim"
+ },
+ {
+  "t": "North Vista to Green Mountain",
+  "s": "out",
+  "via": [
+   "all:North Vista Trail"
+  ],
+  "area": "North Rim"
+ },
+ {
+  "t": "Deadhorse Trail",
+  "s": "out",
+  "via": [
+   "all:Dead Horse Trail"
+  ],
+  "area": "North Rim",
+  "flip": true,
+  "npsOneWay": true
+ },
+ {
+  "t": "Chasm View Nature Trail",
+  "s": "net",
+  "via": [
+   "Chasm View Trail"
+  ],
+  "area": "North Rim"
+ }
+]

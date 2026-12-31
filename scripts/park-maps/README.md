@@ -12,7 +12,7 @@
   {"id": "angels-landing", "name": "Angels Landing", "shape": "outAndBack",
    "points": [[-112.95, 37.26], "way:Angels Landing Trail"],
    "published": {"miles": 5.4, "climb": 1488, "source": "nps", "url": "https://...", "note": ""},
-   "permit": "Lottery permit", "closure": ""}
+   "permit": "Lottery permit"}
 ]}
 ```
 
@@ -28,6 +28,7 @@
 - Climb counts every rise of 5 ft or more (set 2026-12-30: 10 ft lost the small ups and downs on rolling trails, and under 5 ft starts counting height noise). Published figures are calibrated differently from each other, so close is good enough.
 - Climb counts every uphill over the whole hike. An NPS one-way gain plus loss equals an out-and-back climb.
 - Long trails are the full official version.
+- Never record closures or open/closed status. The app reads that live from NPS alerts, so nothing is kept up by hand.
 - Each park shows 10 trails by default, chosen by popularity (NPS and guide coverage, then our users' logs). It is not a recommendation or a ranking to show as one. Closed trails stay listed.
 - Warnings: where NPS advises against something (a season, a time of day, a rim-to-river day hike), add `"warning": {"text": "...", "url": "..."}` at NPS's level of caution. Never soften or contradict NPS.
 - Listed trails start at a trailhead. Connectors are not listed but can build loops.
@@ -36,4 +37,4 @@
 ## What the flags mean
 
 - miles or climb differs: more than 10% (length) or 25% (climb) from the published figure. Check the start, the end and the way back first; NPS park "maps" pages often name the return trails.
-- line differs: over 10% of the line is more than 100 ft from the USGS line.
+- line differs: over 10% of the line is more than 100 ft from the USGS line. The review page compares each trail with USGS's version of the same hike (same points, length within 20%) and lists it only when 10% or more is over 200 ft away, drawing both lines. Smaller gaps, and trails USGS does not map, are not listed. Where the NPS trail service (mapservices.nps.gov, NationalDatasets/NPS_Public_Trails_Geographic) has the trail, use it to decide which line is right, then set `accepted.lineChecked`.

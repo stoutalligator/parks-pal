@@ -1,0 +1,13 @@
+[
+ {
+  "t": "Fort Jefferson Moat Walkway",
+  "area": "Garden Key",
+  "s": "net",
+  "shape": "loop",
+  "via": [
+   "Fort Jefferson Moat Walkway"
+  ],
+  "source": "NPS: walk around the moat. Lines: OpenStreetMap barrier=wall, note=moat ways.",
+  "notice": "Parts of the moat wall may be closed, so check with a ranger. Swimming and snorkeling in the moat are prohibited, as is getting into or out of the water from the moat wall."
+ }
+]

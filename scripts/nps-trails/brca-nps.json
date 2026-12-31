@@ -1,0 +1,68 @@
+{
+ "Navajo Loop": {
+  "miles": 1.3,
+  "climb": 515,
+  "url": "https://www.nps.gov/thingstodo/navajo-loop-trail.htm"
+ },
+ "Queen's Garden": {
+  "miles": 1.8,
+  "climb": 450,
+  "url": "https://www.nps.gov/thingstodo/queen-s-garden-trail.htm",
+  "note": "From Sunrise Point down to the Queen Victoria formation and back."
+ },
+ "Queen's and Navajo Loop": {
+  "miles": 2.9,
+  "climb": 625,
+  "url": "https://www.nps.gov/thingstodo/queen-s-navajo-combination-loop.htm"
+ },
+ "Navajo and Peekaboo Loop": {
+  "miles": 4.9,
+  "climb": 1475,
+  "url": "https://www.nps.gov/thingstodo/navajo-peekaboo-combination-loop.htm"
+ },
+ "Peekaboo Loop": {
+  "miles": 5.5,
+  "climb": 1560,
+  "url": "https://www.nps.gov/thingstodo/peekaboo-loop.htm"
+ },
+ "Fairyland Loop": {
+  "miles": 8.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/fairyland-loop.htm"
+ },
+ "Riggs Spring Loop": {
+  "miles": 8.6,
+  "climb": 2200,
+  "url": "https://www.nps.gov/thingstodo/riggs-spring-loop.htm"
+ },
+ "Swamp Canyon Loop": {
+  "miles": 4.0,
+  "climb": 800,
+  "url": "https://www.nps.gov/thingstodo/swamp-canyon-loop.htm"
+ },
+ "Bristlecone Loop": {
+  "miles": 1.0,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/bristlecone-loop-trail.htm"
+ },
+ "Rim Trail": {
+  "miles": 5.5,
+  "climb": null,
+  "url": "https://www.nps.gov/thingstodo/the-rim-trail.htm"
+ },
+ "Sunset Point to Sunrise Point": {
+  "miles": 1.0,
+  "climb": 40,
+  "url": "https://www.nps.gov/thingstodo/sunset-point-to-sunrise-point-hike.htm"
+ },
+ "Mossy Cave": {
+  "miles": 0.8,
+  "climb": 150,
+  "url": "https://www.nps.gov/thingstodo/mossy-cave-trail.htm"
+ },
+ "Tower Bridge": {
+  "miles": 3.0,
+  "climb": 802,
+  "url": "https://www.nps.gov/thingstodo/tower-bridge.htm"
+ }
+}

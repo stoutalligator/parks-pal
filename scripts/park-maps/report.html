@@ -36,25 +36,31 @@ a{color:var(--forest)}
 <body>
 <main>
 <h1>Trail check</h1>
-<p>Each map is zoomed to its trail. Orange is the measured line, blue dots are switchbacks, grey is the rest of the trail network. Pinch, scroll or use the buttons to zoom. Drag along the climb chart to see that spot on the map.</p>
+<p>Each map is zoomed to its trail. Orange is the measured line, blue dots are switchbacks, grey is the rest of the trail network. A purple dashed line is the USGS version, shown where the two maps are far apart. Pinch, scroll or use the buttons to zoom. Drag along the climb chart to see that spot on the map.</p>
 <p id="sum"></p>
+<details id="notes" open><summary><b>Open questions and trails left out</b></summary><ul id="notelist"></ul></details>
 <div class="filters" id="filters"></div>
 <div id="out"></div>
 </main>
 <script>
 const DATA = /*DATA*/[];
+const NOTES = /*NOTES*/[];
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at = {}, to) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (to) to.appendChild(e); return e; };
 const h = (tag, cls, text, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (to) to.appendChild(e); return e; };
-// A written reason settles length and climb; a line away from USGS needs its own "line" entry.
-const flagged = t => !!t.error || Object.entries(t.checks).some(([k, v]) => v === 'differs' && !(k === 'line' ? t.lineOk : t.accepted));
+// Only length and climb gaps without a written reason count. Two maps tracing a path differently is noted on the card.
+const flagged = t => !!t.error || Object.entries(t.checks).some(([k, v]) => k !== 'line' && v === 'differs' && !t.accepted);
 const FT = 3.28084;
+
+const wants = t => flagged(t) || !!t.review || t.gap > 0;
+const parkOf = t => t.park.split(':')[0];
+const lazy = new IntersectionObserver(seen => seen.forEach(e => { if (e.isIntersecting) { lazy.unobserve(e.target); e.target.replaceWith(card(e.target.trail)); } }), { rootMargin: '600px' });
 
 function card(t) {
   const c = h('div', 'card'); const head = h('div', 'head', null, c);
   const title = h('div', null, null, head); h('h3', null, t.name, title);
   h('p', 'note', t.park + ' · ' + ({ loop: 'loop', outAndBack: 'out and back', oneWay: 'one way' })[t.shape], title);
-  h('span', 'tag ' + (flagged(t) ? 'flag' : 'ok'), flagged(t) ? 'Needs a look' : t.accepted ? 'Reviewed' : Object.keys(t.checks).length ? 'Matches' : 'Nothing to compare', head);
+  h('span', 'tag ' + (wants(t) ? 'flag' : 'ok'), flagged(t) ? 'Needs a look' : t.review ? 'Your call' : t.gap ? 'Maps differ' : t.accepted ? 'Reviewed' : Object.keys(t.checks).length ? 'Matches' : 'Nothing to compare', head);
   if (t.error) { h('p', 'bad', t.error, c); return c; }
 
   // metres east / south of the trail's middle
@@ -69,6 +75,7 @@ function card(t) {
   const d = q => 'M' + q.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
   const stroke = (q, color, w, extra = {}) => el('path', { d: d(q), fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke', ...extra }, svg);
   for (const [road, way] of t.ways) stroke(way.map(xy), road ? '#c9cbc2' : '#9aa08f', road ? 3 : 1.2, road ? {} : { 'stroke-dasharray': '4 3' });
+  for (const way of t.second || []) stroke(way.map(xy), '#7b3fa0', 2, { 'stroke-dasharray': '7 4' });
   stroke(pts, '#fff', 7); stroke(pts, '#a2481f', 3.2);
   const dots = [];
   const dot = (p, r, fill, label) => {
@@ -154,30 +161,34 @@ function card(t) {
   const pub = t.published;
   row([['Miles'], [t.miles.toFixed(2), t.checks.miles === 'differs' ? 'bad' : ''], [pub.miles ?? '–'], [String(t.use.miles)]]);
   row([['Climb (ft)'], [t.climb.toLocaleString(), t.checks.climb === 'differs' ? 'bad' : ''], [pub.climb != null ? pub.climb.toLocaleString() : '–'], [t.use.climb.toLocaleString()]]);
-  if (t.checks.line) h('p', 'note bad', `${t.strays}% of this line is more than 100 ft from the USGS line. Check the route.`, c);
+  if (t.gap) h('p', 'note bad', `${t.gap}% of this line is more than 200 ft from the USGS line (purple).`, c);
   const src = h('p', 'note', null, c);
   const usgs = t.others && t.others.usgs;
   src.append(`Line: ${t.source === 'osm' ? 'OpenStreetMap' : 'USGS'}${usgs ? ` (USGS gives ${usgs} mi)` : ''} · ${t.switchbacks.length} switchbacks found · `);
   if (pub.url) { const a = h('a', null, pub.source === 'nps' ? 'NPS page' : 'Guide', src); a.href = pub.url; a.target = '_blank'; a.rel = 'noopener'; }
   else src.append(pub.source ? 'NPS figure, no link saved' : 'no published figure');
-  for (const s of [t.warning && 'NPS warning: ' + t.warning.text, pub.note, t.permit, t.closure, t.accepted && 'Reviewed: ' + t.accepted]) if (s) h('p', 'note', s, c);
+  if (t.review) h('p', 'note bad', 'Your call: ' + t.review, c);
+  for (const s of [t.warning && 'NPS warning: ' + t.warning.text, pub.note, t.permit, t.advice, t.accepted && 'Reviewed: ' + t.accepted]) if (s) h('p', 'note', s, c);
   requestAnimationFrame(draw);
   return c;
 }
 
 const out = document.getElementById('out'), filters = document.getElementById('filters');
-document.getElementById('sum').textContent = `${DATA.length} trails · ${DATA.filter(t => !flagged(t)).length} settled · ${DATA.filter(flagged).length} still to look at`;
+document.getElementById('sum').textContent = `${DATA.length} trails in ${new Set(DATA.map(parkOf)).size} parks · ${DATA.filter(t => !wants(t)).length} settled · ${DATA.filter(wants).length} for you to look at`;
+NOTES.forEach(n => h('li', 'note', n, document.getElementById('notelist')));
 function show(name) {
   [...filters.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === name));
-  out.textContent = '';
-  const list = DATA.filter(t => name === 'All' || (name === 'Needs a look' ? flagged(t) : t.park === name));
-  for (const park of [...new Set(list.map(t => t.park))]) {
+  lazy.disconnect(); out.textContent = '';
+  const list = DATA.filter(t => name === 'All' || (name === 'For you' ? wants(t) : parkOf(t) === name));
+  for (const park of [...new Set(list.map(parkOf))].sort()) {
     h('h2', null, park, out); const g = h('div', 'grid', null, out);
-    list.filter(t => t.park === park).forEach(t => g.appendChild(card(t)));
+    list.filter(t => parkOf(t) === park).forEach(t => {
+      const slot = h('div', 'card', t.name, g); slot.style.minHeight = '640px'; slot.trail = t; lazy.observe(slot);
+    });
   }
 }
-['Needs a look', 'All', ...new Set(DATA.map(t => t.park))].forEach(n => h('button', null, n, filters).addEventListener('click', () => show(n)));
-show(DATA.some(flagged) ? 'Needs a look' : 'All');
+['For you', 'All', ...[...new Set(DATA.map(parkOf))].sort()].forEach(n => h('button', null, n, filters).addEventListener('click', () => show(n)));
+show(DATA.some(wants) ? 'For you' : 'All');
 </script>
 </body>
 </html>
