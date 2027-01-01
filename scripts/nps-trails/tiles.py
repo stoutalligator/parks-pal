@@ -32,6 +32,10 @@ WHOLE = range(8, 12)
 REACH = {12: 5000, 13: 2000, 14: 700, 15: 300}
 BARE_ZOOMS = range(7, 11)
 HALF = 20037508.342789244
+# Flat coasts, where "low ground is sea" drowns the land: their sea is everything outside the counties,
+# plus the Census water areas. Check the border parks before adding them: foreign land is outside the counties too.
+SHORE = {'biscayne', 'everglades'}
+TIGER = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/'
 
 
 def mercator(lon, lat):
@@ -138,26 +142,39 @@ def scale(trails):
     return float(low), float(max(high, low + BANDS))
 
 
-def water(park, box3857, side):
-    """A mask of lakes (and rivers wide enough to be areas) over the box."""
-    mask = Image.new('L', (side, side), 0)
+def paint(mask, url, where, box3857, side, fill):
+    """Fills every shape the service has over the box."""
     width = box3857[2] - box3857[0]
-    sources = [(basemap.LAKES, 'areasqkm>0.005' if width < 30000 else 'areasqkm>0.05')]
-    if park in basemap.RIVERS:
-        sources.append((basemap.RIVERS[park], '1=1'))
     px = lambda q: ((q[0] - box3857[0]) / width * side, (box3857[3] - q[1]) / width * side)
-    for url, where in sources:
-        found = json.loads(basemap.ask(url, dict(geometry=','.join(map(str, box3857)), geometryType='esriGeometryEnvelope', inSR=3857,
-                                                 outSR=3857, spatialRel='esriSpatialRelIntersects', outFields='objectid', f='geojson',
-                                                 where=where, maxAllowableOffset=width / side)))['features']
-        for f in found:
+    offset = 0
+    while True:
+        got = json.loads(basemap.ask(url, dict(geometry=','.join(map(str, box3857)), geometryType='esriGeometryEnvelope', inSR=3857,
+                                               outSR=3857, spatialRel='esriSpatialRelIntersects', outFields='objectid', f='geojson',
+                                               where=where, maxAllowableOffset=width / side, resultOffset=offset)))
+        for f in got['features']:
             g = f['geometry']
             for poly in g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]:
                 one = Image.new('L', (side, side), 0)
                 pen = ImageDraw.Draw(one)
                 for i, ring in enumerate(poly):
                     pen.polygon([px(c) for c in ring], fill=0 if i else 255)
-                mask.paste(255, (0, 0), one)
+                mask.paste(fill, (0, 0), one)
+        if not (got.get('exceededTransferLimit') or got.get('properties', {}).get('exceededTransferLimit')):
+            return
+        offset += len(got['features'])
+
+
+def water(park, box3857, side):
+    """A mask of lakes (and rivers wide enough to be areas) over the box, and the sea for SHORE parks."""
+    mask = Image.new('L', (side, side), 255 if park in SHORE else 0)
+    if park in SHORE:
+        paint(mask, TIGER + 'State_County/MapServer/1/query', '1=1', box3857, side, 0)
+        paint(mask, TIGER + 'Hydro/MapServer/1/query', '1=1', box3857, side, 255)
+    # 466 is swamp and marsh, which is ground to walk on, not open water.
+    size = 'areasqkm>0.005' if box3857[2] - box3857[0] < 30000 else 'areasqkm>0.05'
+    paint(mask, basemap.LAKES, f'ftype<>466 AND {size}', box3857, side, 255)
+    if park in basemap.RIVERS:
+        paint(mask, basemap.RIVERS[park], '1=1', box3857, side, 255)
     return mask
 
 
@@ -173,7 +190,7 @@ def block(park, zoom, bx, by, tiles, low, high, colors, folder):
     z = Image.fromarray(basemap.soften(basemap.soften(dem, 2), 2).astype('float32'), 'F').resize((side, side), Image.BICUBIC)
     im = draw(np.asarray(z).astype(float), low, high, colors)
     blue = Image.new('RGB', (side, side), basemap.WATER)
-    if park in basemap.SEA:
+    if park in basemap.SEA - SHORE:
         sea = Image.fromarray(np.where((dem <= .2) | ~land, 255, 0).astype('uint8')).resize((side, side), Image.BILINEAR)
         im.paste(blue, (0, 0), sea.point(lambda v: 255 if v > 127 else 0))
     im.paste(blue, (0, 0), water(park, box, side))

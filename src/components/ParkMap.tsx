@@ -60,8 +60,8 @@ const flatY = (lat: number) => (-Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI)
 
 /** The squares covering the view: the ones at its own zoom, and wider ones to show until those arrive. */
 function squares(map: ParkTiles, view: View2, w: number, px: number) {
-  // About one picture pixel to every one and a half screen points or finer.
-  const zoom = Math.min(Math.max(Math.ceil(Math.log2(360 / (px * 320))), map.minZoom), map.maxZoom);
+  // At least two and a half picture pixels to a screen point, for sharp phone screens.
+  const zoom = Math.min(Math.max(Math.ceil(Math.log2(360 / (px * 200))), map.minZoom), map.maxZoom);
   const sharp = new Set<string>();
   const wider = new Set<string>();
   const range = (z: number, from: number, length: number) => {
@@ -148,7 +148,8 @@ export default function ParkMap({ lines, selectedId, fitIds, onSelect, height: f
     return { x: (left + right) / 2 - (width * px) / 2, y: (up + down) / 2 - (top + clear / 2) * px, h: height * px };
   }, [flat, selectedId, fitIds, map, width, height, top, bottom]);
 
-  // Everything is drawn once in the coordinates of the first view; after that only the camera moves.
+  // The camera is measured from the first view. Everything is laid out at its on-screen size for the last camera it
+  // settled on, and only the movement since then is applied to the whole layer: iOS blurs a magnified layer.
   const [base, setBase] = useState<{ x: number; y: number; px: number } | null>(null);
   const s = useSharedValue(1);
   const tx = useSharedValue(0);
@@ -211,7 +212,7 @@ export default function ParkMap({ lines, selectedId, fitIds, onSelect, height: f
   let minScale = 1;
   let maxScale = 1;
   if (ready) {
-    const closest = Math.max(MIN_SPAN, map ? (height * 360) / (2 ** map.maxZoom * 1024) : 0);
+    const closest = Math.max(MIN_SPAN, map ? (height * 360) / (2 ** map.maxZoom * 640) : 0);
     const fit = cameraFor(fitted!, base!).s;
     maxScale = Math.max((base!.px * height) / closest, fit);
     minScale = Math.min((base!.px * height) / Math.max(fitted!.h * 4, closest), fit);
@@ -247,7 +248,10 @@ export default function ParkMap({ lines, selectedId, fitIds, onSelect, height: f
     setArrivals((n) => n + 1);
   }).current;
 
-  const camera = useAnimatedStyle(() => ({ transform: [{ translateX: tx.value }, { translateY: ty.value }, { scale: s.value }] }));
+  const camera = useAnimatedStyle(() => {
+    const since = s.value / drawn.s;
+    return { transform: [{ translateX: tx.value - drawn.tx * since }, { translateY: ty.value - drawn.ty * since }, { scale: since }] };
+  }, [drawn]);
 
   const zoomBy = (factor: number) => {
     if (!ready) return;
@@ -375,10 +379,10 @@ export default function ParkMap({ lines, selectedId, fitIds, onSelect, height: f
         key={name}
         name={name}
         uri={tileUri(map!, name)}
-        x={(c.left - base!.x) / each}
-        y={(c.top - base!.y) / each}
+        x={((c.left - base!.x) / each) * drawn.s + drawn.tx}
+        y={((c.top - base!.y) / each) * drawn.s + drawn.ty}
         // A hair larger than its slot, so no seam shows between neighbours.
-        size={c.span / each + 0.5 / seen.s}
+        size={(c.span / each) * drawn.s + 0.5}
         onShown={onShown}
       />
     );
@@ -394,8 +398,7 @@ export default function ParkMap({ lines, selectedId, fitIds, onSelect, height: f
           <Animated.View style={[styles.layer, camera]} pointerEvents="none">
             {ready && map && [...shown.wider, ...shown.stale, ...shown.sharp].map(tile)}
             {view && (
-              // Drawn in screen points for one camera, and placed back into the drawing from there.
-              <View style={[styles.layer, { width, height, transform: [{ translateX: -drawn.tx / drawn.s }, { translateY: -drawn.ty / drawn.s }, { scale: 1 / drawn.s }] }]}>
+              <View style={[styles.layer, { width, height }]}>
                 {drawing}
                 {marker && <View style={[styles.marker, { left: toScreen(marker[0], flatY(marker[1]))[0] - 9, top: toScreen(marker[0], flatY(marker[1]))[1] - 9 }]} />}
                 {names.map((l) => (

@@ -197,6 +197,10 @@
   "Fiery Furnace Loop": {
    "text": "Entry to the Fiery Furnace is managed by permits and ranger-led tours to ensure the experience of solitude and wilderness.",
    "url": "https://www.nps.gov/thingstodo/explore-the-fiery-furnace.htm"
+  },
+  "Upper Delicate Arch Viewpoint": {
+   "text": "See the most famous arch in the park at a distance from one of these viewpoints. Lower Viewpoint is level and wheelchair-accessible; with a roundtrip distance of 200 ft (61 m). Upper Viewpoint is moderately strenuous: Roundtrip Distance: 0.5 mi (0.8 km) Time: 30-45 min Elevation Change: 171 ft (52 m)",
+   "url": "https://www.nps.gov/places/delicate-arch-viewpoints.htm"
   }
  },
  "badl": {
@@ -321,12 +325,40 @@
   "Dodson Trail": {
    "text": "A rugged, strenuous 10 mile trail through the desert. The Dodson Trail crosses the southern Chisos Mountains foothills, resulting in large elevation gains and losses throughout the hike.",
    "url": "https://www.nps.gov/places/dodson-trailhead.htm"
+  },
+  "Mule Ears Spring": {
+   "text": "A 3.8-mile roundtrip hike across rolling desert terrain to a year-round spring and historic rock corral.",
+   "url": "https://www.nps.gov/places/mule-ears-trail.htm"
   }
  },
  "blca": {
   "Rim Rock Trail": {
    "text": "This 1-mile (1.6 km) trail, which meanders along the canyon rim, connects the South Rim Visitor Center to the South Rim Campground.",
    "url": "https://www.nps.gov/thingstodo/hike-the-rim-rock-trail.htm"
+  },
+  "Uplands Trail": {
+   "text": "This .9-mile (1.4 km) trail links the Rim Rock Trail (near the campground) to the upper Oak Flat Loop Trail near the South Rim Visitor Center.",
+   "url": "https://www.nps.gov/thingstodo/uplands-trail.htm"
+  },
+  "Oak Flat Trail": {
+   "text": "This 1.6 mi (2.6 km) trail offers variety to the hiker who would like to explore below the rim without going all the way to the river. The trail is narrow in places and traverses some steep slopes.",
+   "url": "https://www.nps.gov/thingstodo/oak-flat.htm"
+  },
+  "Warner Point Trail": {
+   "text": "Warner Point Trail provides views of various mountain ranges, the Black Canyon, and the Gunnison River. Nature trail guides are available at High Point Overlook or the South Rim Visitor Center.",
+   "url": "https://www.nps.gov/thingstodo/warner-trail.htm"
+  },
+  "Chasm View Nature Trail": {
+   "text": "This short loop trail breaks out of the pinyon/juniper forest at the North Chasm View to provide excellent views of Painted Wall and Serpent Point.",
+   "url": "https://www.nps.gov/thingstodo/chasm-view-trail.htm"
+  },
+  "Cedar Point Nature Trail": {
+   "text": "This short, moderately sloped trail offers visitors a chance to brush up on local flora with guideposts describing the various plants along the way.",
+   "url": "https://www.nps.gov/thingstodo/cedar-point.htm"
+  },
+  "Deadhorse Trail": {
+   "text": "Deadhorse Trail takes hikers into the Black Canyon of the Gunnison Wilderness Area. It offers good views of Deadhorse Gulch and East Portal on the Gunnison River, as well as good birding.",
+   "url": "https://www.nps.gov/thingstodo/deadhorse-trail.htm"
   }
  },
  "brca": {
@@ -781,6 +813,10 @@
   "Oak Hill Trail": {
    "text": "The Oak Hill area is a favored area for birding, running, hiking, fishing, photography, and cross country skiing. Once farmed, the area is now returning to forest. Two trails intertwine here – the shorter 1.8-mile Oak Hill and the longer 5-mile Plateau trail. They skirt farm ponds and deep ravines.",
    "url": "https://www.nps.gov/places/000/oak-hill-trailhead.htm"
+  },
+  "Boston Run Trail": {
+   "text": "The far corner of the main parking lot for Happy Days Lodge provides access to Boston Run Trail. This 3.1-mile loop explores the woods and ravines along a headwater stream of the Cuyahoga River.",
+   "url": "https://www.nps.gov/places/000/boston-run-trailhead.htm"
   }
  },
  "dena": {
@@ -795,6 +831,10 @@
   "Savage River Loop": {
    "text": "Savage River is a beautiful spot along the Denali Park Road, and marks the farthest point into Denali that a visitor may drive their own vehicle in summer.",
    "url": "https://www.nps.gov/places/savage-river.htm"
+  },
+  "Horseshoe Lake Trail": {
+   "text": "Horseshoe Lake is a lovely destination about 2 miles from the Denali Visitor Center. A trail loops around the entire lake, which is occasionally home to moose, beavers and a variety of bird-life. An early-morning visit to the lake is particularly pleasant, though any time of day is great to hike to the lake.",
+   "url": "https://www.nps.gov/thingstodo/denali-horseshoe-lake.htm"
   }
  },
  "deva": {
@@ -837,6 +877,14 @@
   "Fall Canyon": {
    "text": "The route up Fall Canyon is a moderately strenuous hike with towering narrows.",
    "url": "https://www.nps.gov/places/fall-canyon.htm"
+  },
+  "Salt Creek Boardwalk": {
+   "text": "Take a stroll along the boardwalk to discover the unique organisms which depend on the saline waters of Salt Creek.",
+   "url": "https://www.nps.gov/places/salt-creek.htm"
+  },
+  "Dante's Ridge (Mount Perry)": {
+   "text": "A strenuous hiking route along a ridge to a high point, with stunning views of the floor of Death Valley and the Panamint Mountain Range.",
+   "url": "https://www.nps.gov/places/dantes-ridge-mt-perry.htm"
   }
  },
  "ever": {
@@ -911,6 +959,10 @@
   "Borrow Pit Trail": {
    "text": "Trail that borders the borrow pit at the Shark Valley Tower. Limestone was gathered or 'borrowed' to build local construction before the park. This is a great place to see alligators and other wildlife, open year round",
    "url": "https://www.nps.gov/places/borrow-pit-trail.htm"
+  },
+  "Mahogany Hammock Boardwalk": {
+   "text": "This self-guiding boardwalk trail meanders through a dense, jungle-like hardwood \"hammock.\" Lush vegetation includes gumbo-limbo trees, air plants, and the largest living mahogany tree (Swietenia mahogani) in the United States. The trail is 0.5 miles (800 meters) roundtrip and is wheelchair accessible.",
+   "url": "https://www.nps.gov/places/mahogany-hammock.htm"
   }
  },
  "glac": {
@@ -1033,6 +1085,10 @@
   "Highland Route": {
    "text": "Highland Route",
    "url": "https://www.nps.gov/thingstodo/hike-the-highland-route.htm"
+  },
+  "Bristlecone Grove": {
+   "text": "The Bristlecone Trail is not to be missed on a visit to the park. This 2.8-mile round-trip hike takes visitors through some of the oldest organisms on Earth, and offers opportunities for introspection as you consider your place in the universe.",
+   "url": "https://www.nps.gov/thingstodo/hike-to-the-wheeler-peak-bristlecone-grove.htm"
   }
  },
  "grca": {
@@ -1063,6 +1119,14 @@
   "Uncle Jim Trail": {
    "text": "The Uncle Jim Trail is CLOSED until further notice because of extensive damage from the Dragon Bravo Wildfire. —The Uncle Jim Trail was a loop trail accessed via the Ken Patrick Trail from the North Kaibab Trailhead parking lot. Both the Uncle Jim Trail and the Ken Patrick Trail west of Cape Royal Road are CLOSED during the 2026 season.",
    "url": "https://www.nps.gov/places/000/uncle-jim-trail.htm"
+  },
+  "Bridle Trail": {
+   "text": "From the North Kaibab Trailhead, the Bridle Path climbs a hill then parallels the road (AZ 67) reaching the large parking area of the former Grand Canyon Lodge in 1.6 miles (2.6 km); allow one hour - one way. Pets on a leash, stock use, and bicycles are permitted on this hard packed trail. Limited fall day-use operations will be in place on the North Rim, between October 15, and November 30, 2026 - unless the North Rim is closed by a major snowstorm before November 30.",
+   "url": "https://www.nps.gov/places/000/bridle-path-north-end.htm"
+  },
+  "Ken Patrick Trail": {
+   "text": "This scenic, hilly section of trail follows the rim to Cape Royal Road. Many parts are recovering from wildfire, providing vast views and making it quite exposed to sun, wind, and cold. This is a great hike from Point Imperial, whether you hike the whole section or turn around after a few minutes. — Note: the section of the trail from Cape Royal Road to the South Kaibab Trailhead is CLOSED due to damage from the Dragon Bravo fire.",
+   "url": "https://www.nps.gov/places/000/ken-patrick-trail-point-imperial.htm"
   }
  },
  "grsa": {
@@ -1195,6 +1259,18 @@
   "Twentymile Loop": {
    "text": "Hike 1.2 miles (1.9 km) roundtrip along a wide gravel roadbed that follows a mountain stream to a cascade surrounded by moss-covered rocks and mixed hardwood forest.",
    "url": "https://www.nps.gov/thingstodo/twentymile-cascade.htm"
+  },
+  "Kephart Prong": {
+   "text": "Follow the flow of mountain streams 4 miles (6.4 km) roundtrip through hardwood forest and across several log footbridges to the remains of a CCC camp and the Kephart Shelter.",
+   "url": "https://www.nps.gov/thingstodo/hike-kephart-prong.htm"
+  },
+  "Porters Creek (Fern Branch Falls)": {
+   "text": "Porters Creek is a peaceful trail that is filled with history and natural wonders, hike as far as you'd like to explore. If you are up for about a 4-mile roundtrip hike you can visit the beautiful Fern Branch Falls.",
+   "url": "https://www.nps.gov/thingstodo/hike-porters-creek.htm"
+  },
+  "Goldmine Loop": {
+   "text": "Hike 4 miles (6.4 km) on Lakeshore and Goldmine Loop trails through a hardwood forest filled with signs of old homesites and farms. This trail is moderate but includes some rocky areas and shallow stream crossings.",
+   "url": "https://www.nps.gov/thingstodo/goldmine-loop.htm"
   }
  },
  "grte": {
@@ -1483,6 +1559,10 @@
   "Tolleston Dunes Trail": {
    "text": "The Tolleston Dunes Trail winds amid 4,700 year-old sand dunes that were formed when Lake Michigan's water level was 25 feet higher than today. Tolleston is the second youngest of four distinct dune systems found within the national park. Together these dune ridges provide a glimpse into the changing shoreline of Lake Michigan.",
    "url": "https://www.nps.gov/places/tolleston-dunes-trail.htm"
+  },
+  "Pinhook Upland Trail": {
+   "text": "The Pinhook Bog Trail System features two very different habitats. The Upland Trail highlights a rich beech and maple forest growing on top of a glacial moraine formed about 15,000 years ago. The Bog Trail leads to a bog in a depression in the moraine created when a large piece of ice broke off the melting glacier. The bog features an incredible habitat with unique plants.",
+   "url": "https://www.nps.gov/places/upland-trail.htm"
   }
  },
  "isro": {
@@ -1525,6 +1605,86 @@
   "Suzy's Cave": {
    "text": "Discover Suzy’s Cave, a wave-washed cliff and an inland sea arch, found on Isle Royale’s eastern end.",
    "url": "https://www.nps.gov/thingstodo/hike-to-suzy-s-cave.htm"
+  },
+  "Greenstone 1: Lookout Louise to Mount Franklin": {
+   "text": "This secluded section of the Greenstone Ridge Trail reaches to the northeastern tip of Isle Royale. Mileage: About 5 miles",
+   "url": "https://www.nps.gov/thingstodo/greenstone-section-1-hike-from-lookout-louise-to-mount-franklin.htm"
+  },
+  "Harbor to Hills 1: Rock Harbor to Three Mile": {
+   "text": "The Rock Harbor Trail hugs the Rock Harbor Channel offering scenic views of the outer islands. Mileage: About 3.6 miles",
+   "url": "https://www.nps.gov/thingstodo/harbor-to-hills-section-1-hike-from-rock-harbor-to-three-mile.htm"
+  },
+  "Feldtmann Loop 1: Windigo to Feldtmann Lake": {
+   "text": "Hike on the Feldtmann Lake Trail and experience remnants of an old Lake Superior shoreline. Mileage: About 8.5 miles",
+   "url": "https://www.nps.gov/thingstodo/feldtmann-loop-section-1-hike-from-windigo-to-feldtmann-lake.htm"
+  },
+  "Feldtmann Loop 2: Feldtmann Lake to Siskiwit Bay": {
+   "text": "Climb the steep path to the Feldtmann Ridge and enjoy scenic views of Feldtmann Lake and the western wilderness of Isle Royale. Mileage: About 10.3 miles",
+   "url": "https://www.nps.gov/thingstodo/feldtmann-loop-section-2-hike-from-feldtmann-lake-to-siskiwit-bay.htm"
+  },
+  "Greenstone 2: Mount Franklin to Mount Ojibway": {
+   "text": "Travel from one scenic viewpoint to another starting at Mount Franklin, a picturesque overlook along the Greenstone Ridge. Mileage: About 2.8 miles",
+   "url": "https://www.nps.gov/thingstodo/greenstone-section-2-hike-from-mount-franklin-to-mount-ojibway.htm"
+  },
+  "Greenstone 3: Mount Ojibway to Chickenbone Lake": {
+   "text": "Take in the stunning vistas from the eastern Greenstone Ridge, including views from Ojibway Tower. Mileage: About 5.7 miles",
+   "url": "https://www.nps.gov/thingstodo/greenstone-section-3-hike-from-mount-ojibway-to-chickenbone-lake.htm"
+  },
+  "Greenstone 4: Chickenbone Lake to Hatchet Lake": {
+   "text": "Begin this trek with scenic views near Chickenbone Lake then travel through a variety of forest types to Hatchet Lake. Mileage: About 7.2 miles",
+   "url": "https://www.nps.gov/thingstodo/greenstone-section-4-hike-from-chickenbone-lake-to-hatchet-lake.htm"
+  },
+  "Greenstone 5: Hatchet Lake to Ishpeming Tower": {
+   "text": "Discover scenic views, an old fire tower, and the hardwood forest on Isle Royale's west end. Mileage: About 3.8 miles",
+   "url": "https://www.nps.gov/thingstodo/greenstone-section-5-hike-from-hatchet-lake-to-ishpeming-tower.htm"
+  },
+  "Greenstone 6: Ishpeming Tower to South Desor": {
+   "text": "This rolling trail through hardwood forest offers an opportunity for self reflection. Mileage: About 3.5 miles",
+   "url": "https://www.nps.gov/thingstodo/greenstone-section-6-hike-from-ishpeming-tower-to-south-desor.htm"
+  },
+  "Greenstone 7: South Desor to Island Mine": {
+   "text": "Unknowingly trek over the highest peak on the island—Mount Desor—on this section through hardwood forest. Mileage: About 5.2 miles",
+   "url": "https://www.nps.gov/thingstodo/greenstone-section-7-hike-from-south-desor-to-island-mine.htm"
+  },
+  "Harbor to Hills 2: Three Mile to Daisy Farm": {
+   "text": "Hike along the Rock Harbor Trail from Three Mile to Daisy Farm and enjoy views of Rock Harbor Channel, Rock Harbor Lighthouse, and Edisen Fishery. Mileage: About 4.2 miles",
+   "url": "https://www.nps.gov/thingstodo/harbor-to-hills-section-2-hike-from-three-mile-to-daisy-farm.htm"
+  },
+  "Harbor to Hills 3: Daisy Farm to Moskey Basin": {
+   "text": "This section of the Rock Harbor Trail strays away from Rock Harbor Channel and meanders through forests speckled with rocky outcroppings. Mileage: About 3.9 miles",
+   "url": "https://www.nps.gov/thingstodo/harbor-to-hills-section-3-hike-from-daisy-farm-to-moskey-basin.htm"
+  },
+  "Harbor to Hills 4: Moskey Basin to Lake Richie": {
+   "text": "Hike by streams, through wetlands, and atop rocky outcroppings on the Lake Richie Trail. Mileage: About 1.9 miles",
+   "url": "https://www.nps.gov/thingstodo/harbor-to-hills-section-4-hike-from-moskey-basin-to-lake-richie.htm"
+  },
+  "Harbor to Hills 5: Lake Richie to West Chickenbone": {
+   "text": "Hike from one interior lake to the next on the Indian Portage Trail. Mileage: About 3.6 miles",
+   "url": "https://www.nps.gov/thingstodo/harbor-to-hills-section-5-hike-from-lake-richie-to-west-chickenbone.htm"
+  },
+  "Minong 1: McCargoe Cove to Todd Harbor": {
+   "text": "Try out Isle Royale's most challenging trail by trekking this more traveled section of this primitive trail. Mileage: About 6.7 miles",
+   "url": "https://www.nps.gov/thingstodo/minong-section-1-hike-from-mccargoe-cove-to-todd-harbor.htm"
+  },
+  "Minong 2: Todd Harbor to Little Todd": {
+   "text": "Enjoy scenic views of interior lakes, Lake Superior, and Canada on this strenuous, primitive trail. Mileage: About 6.8 miles",
+   "url": "https://www.nps.gov/thingstodo/minong-section-2-hike-from-todd-harbor-to-little-todd.htm"
+  },
+  "Minong 3: Little Todd to North Desor": {
+   "text": "Trek the most challenging section of the primitive Minong Ridge Trail with strenuous hill climbs, unsure footing, and picturesque ridgetop views. Mileage: About 5.7 miles",
+   "url": "https://www.nps.gov/thingstodo/minong-section-3-hike-from-little-todd-to-north-desor.htm"
+  },
+  "Minong 4: North Desor to Windigo": {
+   "text": "Discover remnants of a wildfire, carefully trek over beaver dams, and roll with the ridges of the longest section of the primitive Minong Ridge Trail. Mileage: About 13 miles",
+   "url": "https://www.nps.gov/thingstodo/minong-section-4-hike-from-north-desor-to-windigo.htm"
+  },
+  "Feldtmann Loop 3: Siskiwit Bay to Island Mine": {
+   "text": "Comb Carnelian Beach and relish in the remnants of the historic Island Mine on this section of the Feldtmann Loop. Mileage: About 4.3 miles",
+   "url": "https://www.nps.gov/thingstodo/feldtmann-loop-section-3-hike-from-siskiwit-bay-to-island-mine.htm"
+  },
+  "Feldtmann Loop 4: Island Mine to Windigo": {
+   "text": "Walk along an old mining road on the western end of the Greenstone Ridge then descend to Windigo. Mileage: About 6.5 miles",
+   "url": "https://www.nps.gov/thingstodo/feldtmann-loop-section-4-greenstone-ridge-hike-from-island-mine-to-windigo.htm"
   }
  },
  "jotr": {
@@ -1755,6 +1915,10 @@
   "Turnhole Bend Trail": {
    "text": "Located on the southern side of the park on Brownsville Road, the 1/2 mile (0.8 km) Turnhole Bend Nature Trail takes hikers past deep sinkholes before leading to the overlook. The overlook consists of two benches and a informational sign, with views of the Green River and the north side of the park.",
    "url": "https://www.nps.gov/places/turnhole-bend-overlook.htm"
+  },
+  "Cedar Sink Trail": {
+   "text": "Stunning rock faces, cave springs, and geological panoramas, you will experience a wide array of seasonal wildflowers and biodiversity.",
+   "url": "https://www.nps.gov/thingstodo/cedar-sink-trail.htm"
   }
  },
  "meve": {
@@ -1883,6 +2047,14 @@
   "Chenuis Falls": {
    "text": "Chenuis Falls is a series of cascades over smooth bedrock ending in a beautiful pool.",
    "url": "https://www.nps.gov/places/chenuis-falls.htm"
+  },
+  "Trail of the Shadows": {
+   "text": "Human and natural history come together in the forest and meadows of Longmire along the easy Trail of the Shadows. For a longer hike, climb up Rampart Ridge for views overlooking Longmire, the Nisqually River Valley, and Mount Rainier.",
+   "url": "https://www.nps.gov/places/trail-of-the-shadows-rampart-ridge-trailhead.htm"
+  },
+  "Skyline Trail": {
+   "text": "Experience the famous subalpine Paradise Meadows via the Skyline Trail. A network of trails in the area provides options for all abilities.",
+   "url": "https://www.nps.gov/places/paradise-meadows-skyline.htm"
   }
  },
  "neri": {
@@ -2165,6 +2337,10 @@
   "Mount 'Alava Trail": {
    "text": "Difficult = 7mi/11.27km total; 1,607ft/490m elevation gain; 4-5 hours. Trail can be steep, slippery, and rocky in places. Stunning panoramic views from the summit. Lush rainforest environment, great for bird and fruit bat watching.",
    "url": "https://www.nps.gov/thingstodo/mount-alava-trail.htm"
+  },
+  "Mount 'Alava Adventure Trail": {
+   "text": "Difficult = 7mi/11.27km total; 1,607ft/490m elevation gain; 4-5 hours. Trail can be steep, slippery, and rocky in places. Stunning panoramic views from the summit. Lush rainforest environment, great for bird and fruit bat watching.",
+   "url": "https://www.nps.gov/thingstodo/mount-alava-trail.htm"
   }
  },
  "ocmu": {
@@ -2285,6 +2461,42 @@
   "Kalaloch Creek Nature Trail": {
    "text": "Kalaloch Creek Nature Trail is a short (0.8 mile/1.3 km) loop through coastal rain forest, starting in Loop A of the Kalaloch campground.",
    "url": "https://www.nps.gov/places/000/kalaloch-creek-nature-trail.htm"
+  },
+  "Mini Trail": {
+   "text": "Perhaps the shortest trail in Olympic, the Mini Trail takes you into the rain forest with just a few steps. Perfect for little ones and anyone else with love for the forest but limited mobility.",
+   "url": "https://www.nps.gov/places/000/-sign-mini-trail-trailhead-wayside-254f.htm"
+  },
+  "Sam's River Loop": {
+   "text": "Queets River Trailhead is the beginning of two trails, the Sam's River Loop (2.8 miles/4.5 km), and the longer (16.2 miles/26.1 km) Queets River Trail. Sam's River Loop is a level day hike through different ages and stages of temperate rain forest, but winter storms often damage this trail, so you may have to scramble over fallen trees and other obstacles!",
+   "url": "https://www.nps.gov/places/000/sams-river-loop-trailhead-at-queets-river.htm"
+  },
+  "Maple Glade Trail": {
+   "text": "From the Quinault Rain Forest Ranger Station, enjoy this idyllic half-mile (0.8 km) loop through the big-leaf maples of the Quinault Rain Forest. For a longer walk, continue to the historic Kestner Homestead.",
+   "url": "https://www.nps.gov/places/000/maple-glade-rain-forest-trailhead.htm"
+  },
+  "Lover's Lane Loop": {
+   "text": "This route passes through old growth forest and subalpine meadows, passing Mink Lake and Deer Lake if one chooses to complete the full 11 mile/17.7 km loop. Make sure to carry 10 essentials and for trail conditions or to plan a backpacking trip, contact the Wilderness Information Center https://www.nps.gov/olym/planyourvisit/wic.htm",
+   "url": "https://www.nps.gov/places/000/mink-lake-lovers-lane-trailhead.htm"
+  },
+  "Mink Lake Trail": {
+   "text": "This route passes through old growth forest and subalpine meadows, passing Mink Lake and Deer Lake if one chooses to complete the full 11 mile/17.7 km loop. Make sure to carry 10 essentials and for trail conditions or to plan a backpacking trip, contact the Wilderness Information Center https://www.nps.gov/olym/planyourvisit/wic.htm",
+   "url": "https://www.nps.gov/places/000/mink-lake-lovers-lane-trailhead.htm"
+  },
+  "Moments in Time Nature Trail": {
+   "text": "Take a peaceful stroll at Barnes Point on Lake Crescent on the Moments in Time Trail.",
+   "url": "https://www.nps.gov/thingstodo/momentsintime.htm"
+  },
+  "Pyramid Peak Trail": {
+   "text": "The Pyramid Peak trail is accessed from Camp David Junior Road on the North shore of Lake Crescent. The trail and climbs 2,600 feet in 3.5 miles (792 meters in 5.6 km); one section of the trail crosses a steep, exposed landslide. Like Mount Storm King, the summit has a fantastic panoramic view of the lake and Strait of Juan de Fuca from above, but the hike is longer and much more gradual.",
+   "url": "https://www.nps.gov/places/000/pyramid-peak-trailhead-from-spruce-railroad-trail.htm"
+  },
+  "Spruce Railroad Trail": {
+   "text": "Accessed from either the East Beach Road or Camp David Junior Road, the Spruce Railroad Trail hugs the shore of Lake Crescent for 4 miles (6.4 km) along an old railroad route. As a continuation of the Olympic Discovery Trail, bicycles and pets are permitted on this trail.",
+   "url": "https://www.nps.gov/places/000/spruce-railroad-trailhead-east.htm"
+  },
+  "Beach 4": {
+   "text": "A short but rather steep trail through coastal forest leads to a lovely driftwood footbridge and Beach 4. A wonderful place to tidepool and look for seals, with particular treats for those interested in geology - Swiss cheese textured stone! The phenomenon is caused by piddock clams, which burrow into solid rock to protect themselves from the pounding surf.",
+   "url": "https://www.nps.gov/places/000/beach-4-trailhead-and-parking-area.htm"
   }
  },
  "pefo": {
@@ -2435,6 +2647,10 @@
   "Lost Man Creek Trail": {
    "text": "Lost Man Creek flows through a landscape greatly changed from the 1960s when much of this area was clearcut logged. What used to be a logging road has been converted into a hike and bike trail. Lost Man Creek trail is now a narrow single-track mountain-biking trail. The first couple of miles is in old-growth redwood groves.",
    "url": "https://www.nps.gov/thingstodo/bike-lost-man-creek-trail.htm"
+  },
+  "Karl Knapp and Foothill Loop": {
+   "text": "Located in the southern third of the parks, this family-friendly loop trail takes you under some of the tallest trees in the world and follows along a beautiful creek. There is parking, restrooms, and picnic tables located near Prairie Creek Visitor Center.",
+   "url": "https://www.nps.gov/thingstodo/knapp_foothill-trail.htm"
   }
  },
  "romo": {
@@ -2483,6 +2699,10 @@
   "Ladybug Trail": {
    "text": "This 4.2 mile (6.8 km) one-way trail, or 8.4 mile (13.5 km) out and back, is a moderate climb. After traveling through forests and passing over creeks, the path reaches Ladybug Camp, where ladybugs can be found during cooler months. The route then narrows and heads uphill to giant sequoias and Whiskey Log Camp.",
    "url": "https://www.nps.gov/places/000/ladybug-trailhead.htm"
+  },
+  "Buena Vista Peak": {
+   "text": "Would you like to hike, but don’t have a lot of time? Head to Buena Vista Peak, which is only a 1-mile hike to a spectacular viewpoint. You’ll be rewarded with views of Redwood Canyon and the Kings Canyon high country.",
+   "url": "https://www.nps.gov/thingstodo/buena-vista-trail.htm"
   }
  },
  "shen": {
@@ -3067,6 +3287,22 @@
   "Poopenaut Valley": {
    "text": "Enjoy the wildflowers in spring as you hike down to the Tuolumne River in Poopenaut Valley. Poopenaut Valley (strenuous)2.5 miles (4 km) round-trip; 3 to 4 hours1,229 feet (375 m) elevation gainVisit the Hetch Hetchy Entrance to get more information about hikes in this area. Hours :Year-round, however, winter weather conditions may cause road closures. Call 209-372-0200 for the latest road and weather conditions,Hetch Hetchy Road Daily Hours:8am to 7pm, (April 1 to April 3",
    "url": "https://www.nps.gov/places/000/poopenaut-valley-trailhead.htm"
+  },
+  "Sentinel Dome": {
+   "text": "Get a 360-degree view of the park at Sentinel Dome and/or hike to an expanse on the south rim of Yosemite Valley, getting a close view of El Capitan and Yosemite Valley, at Taft Point.",
+   "url": "https://www.nps.gov/places/000/sentinel-dome-and-taft-point-trailhead.htm"
+  },
+  "Taft Point": {
+   "text": "Get a 360-degree view of the park at Sentinel Dome and/or hike to an expanse on the south rim of Yosemite Valley, getting a close view of El Capitan and Yosemite Valley, at Taft Point.",
+   "url": "https://www.nps.gov/places/000/sentinel-dome-and-taft-point-trailhead.htm"
+  },
+  "Dog Lake": {
+   "text": "Beginning from Dog Lake parking, the trail climbs through the forest to Dog Lake, then take a spur to the summit of Lembert Dome. There is no marked trail on the bare rock on Lembert Dome; choose the easiest path to the summit for panoramic views of Tuolumne Meadows and the surrounding peaks.",
+   "url": "https://www.nps.gov/places/000/lembert-dome-and-dog-lake-trailhead.htm"
+  },
+  "Glen Aulin": {
+   "text": "Hike through meadow and forest on this scenic trail that leads you to Glen Aulin and beyond. Soda Springs Soda Springs-carbonated, cold water bubbling out of the ground-is protected within a log enclosure. A side path leads to the nearby historic Parsons Memorial Lodge, which offers exhibits in the summer. (limited hours-see Yosemite Guide for schedule). Glen Aulin Follow the Tuolumne River as it drops to Glen Aulin. Tuolumne Fall and White Cascade are four miles from the",
+   "url": "https://www.nps.gov/places/000/glen-aulin-trailhead.htm"
   }
  },
  "zion": {
@@ -3129,6 +3365,10 @@
   "La Verkin Creek and Kolob Arch": {
    "text": "The La Verkin Creek Trail to the Kolob Arch allows hikers outstanding opportunities for solitude in a primitive area of Zion Wilderness. The trail begins at Lee Pass with stunning views of the Kolob Canyons as it crosses Timber Creek and continues to descend toward La Verkin Creek. After seven miles a spur trail leads hikers to a viewpoint where they can see the Kolob Arch.",
    "url": "https://www.nps.gov/thingstodo/la-verkin-creek-trail-to-kolob-arch.htm"
+  },
+  "The Narrows (bottom up)": {
+   "text": "The Narrows is a strenuous hike that follows the Virgin River through a narrow slot canyon. After 1 mile (0.6 km) on the easy, paved Riverside Walk, head down a set of stairs and into the river. The rest of your hike will take place in the Virgin River, where the flow rate can change day by day and the streambed is rocky with unstable footing. Flash flooding and hypothermia are constant dangers.",
+   "url": "https://www.nps.gov/thingstodo/hike-the-narrows.htm"
   }
  },
  "jeff": {
@@ -3141,6 +3381,22 @@
   "Fort Jefferson Moat Walkway": {
    "text": "As you walk around the moat during your time at the fort, see if you can identify different areas of the exterior scarp wall that have been stabilized over time.",
    "url": "https://www.nps.gov/drto/learn/historyculture/fort-jefferson-preservation.htm"
+  }
+ },
+ "care": {
+  "Morrell Cabin": {
+   "text": "The Lesley Morrell Line Cabin provides a glimpse into the ranching past of Capitol Reef National Park. Access requires a high clearance vehicle. Check road conditions and weather before attempting.",
+   "url": "https://www.nps.gov/places/morrell-cabin.htm"
+  }
+ },
+ "viis": {
+  "Reef Bay Trail to the Petroglyphs": {
+   "text": "Reef Bay Trail is a strenuous hike that will take you past some of the oldest and tallest trees on the island. Danish sugar plantation ruins, stone walls from cattle grazing, and ancient rock carvings left behind by the pre-Colombian Taino can be found along the trail. During rainy season the waterfall can be spectacular.",
+   "url": "https://www.nps.gov/thingstodo/reef-bay-trail.htm"
+  },
+  "Ram Head Trail": {
+   "text": "Salt Pond is perfect for someone looking for a pleasant stroll to a beautiful beach. Just a quarter mile hike from the parking area to beach, has only a slight grade.",
+   "url": "https://www.nps.gov/thingstodo/salt-pond-and-ram-head-trails.htm"
   }
  }
 }
