@@ -6,7 +6,7 @@ import { ProfileStackParamList } from '@/navigation/types';
 import { useApp } from '@/context/AppContext';
 import { colors, spacing, radius, shadows, typography } from '@/theme';
 import { getParkById } from '@/data/parks';
-import { tripSpreads } from '@/data/scrapbookPages';
+import { tripSpreads, tripSummary } from '@/data/scrapbookPages';
 import { tripRating } from '@/data/tripRules';
 import { addDays, dayCountBetween, formatDateRange, parseLocalDate } from '@/utils/dates';
 import { convertMiles, distanceLabel } from '@/utils/units';
@@ -14,7 +14,8 @@ import ScreenHeader from '@/components/ScreenHeader';
 import Paper from '@/components/Paper';
 import PageTurner from '@/screens/Scrapbook/PageTurner';
 import { SpreadPage, TripCover, PAGE_FOOTER, PAGE_HEADER, PAGE_PADDING } from '@/screens/Scrapbook/BookPages';
-import { AllCover, ContentsPage, RollupPage, PostcardsPage, PARKS_PER_CONTENTS } from '@/screens/Scrapbook/AllParksPages';
+import { AllCover, ContentsPage, MapPage, RollupPage, PostcardsPage, contentsPlan } from '@/screens/Scrapbook/AllParksPages';
+import { usePhotoShapes } from '@/screens/Scrapbook/photoShapes';
 import { Trip } from '@/types';
 
 type Props = NativeStackScreenProps<ProfileStackParamList, 'ScrapbookBook'>;
@@ -23,6 +24,8 @@ const dayCount = (trip: Trip) => dayCountBetween(trip.startDate, trip.endDate ||
 const daysText = (n: number) => (n === 1 ? '1 day' : `${n} days`);
 const monthYear = (trip: Trip) => parseLocalDate(trip.startDate).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const parkName = (trip: Trip) => getParkById(trip.parkId)?.name ?? 'Trip';
+
+const NO_PHOTOS: string[] = [];
 
 export default function ScrapbookBookScreen({ route, navigation }: Props) {
   const { tripId } = route.params;
@@ -34,6 +37,8 @@ export default function ScrapbookBookScreen({ route, navigation }: Props) {
   const logged = useMemo(() => trips.filter((t) => t.tripType === 'logged').sort((a, b) => b.startDate.localeCompare(a.startDate)), [trips]);
   const trip = tripId ? logged.find((t) => t.id === tripId) : undefined;
 
+  const shapes = usePhotoShapes(trip?.photos ?? NO_PHOTOS);
+
   const open = (screen: string, params: object) => (navigation as any).navigate(screen, params);
 
   const pages = useMemo(() => {
@@ -44,13 +49,19 @@ export default function ScrapbookBookScreen({ route, navigation }: Props) {
       if (!trip) return [];
       const name = parkName(trip);
       const count = dayCount(trip);
-      const spreads = tripSpreads(trip, badges.filter((b) => b.earnedTripId === trip.id).map((b) => b.id), size);
+      const spreads = tripSpreads(trip, badges.filter((b) => b.earnedTripId === trip.id).map((b) => b.id), size, shapes);
+      const dates = formatDateRange(trip.startDate, trip.endDate || trip.startDate);
+      const rating = tripRating(trip) ?? 0;
       const byDay = spreads.some((s) => s.day > 0);
       return [
         <TripCover
           parkId={trip.parkId}
           name={name}
-          dates={formatDateRange(trip.startDate, trip.endDate || trip.startDate)}
+          place={getParkById(trip.parkId)?.state ?? ''}
+          rating={rating}
+          patches={tripSummary(trip).patches}
+          height={area.height}
+          dates={dates}
           detail={[daysText(count), trip.milesHiked ? `${convertMiles(trip.milesHiked, units).toFixed(1)} ${distanceLabel(units)}` : ''].filter(Boolean).join(' · ')}
         />,
         ...spreads.map((spread, i) => {
@@ -58,9 +69,8 @@ export default function ScrapbookBookScreen({ route, navigation }: Props) {
           const dayDate = (n: number) => addDays(trip.startDate, n - 1);
           const first = spread.days[0];
           const last = spread.days[spread.days.length - 1];
-          const whole = formatDateRange(trip.startDate, trip.endDate || trip.startDate);
-          let title = summary ? 'Field notes' : byDay ? 'The whole trip' : name;
-          let subtitle = whole;
+          let title = summary ? 'Field notes' : byDay || name.length > 18 ? 'The whole trip' : name;
+          let subtitle = dates;
           if (spread.days.length === 1) {
             title = `Day ${first}`;
             subtitle = parseLocalDate(dayDate(first)).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -72,12 +82,13 @@ export default function ScrapbookBookScreen({ route, navigation }: Props) {
             <SpreadPage
               spread={spread}
               parkId={trip.parkId}
-              title={spread.part ? `${title}, more` : title}
+              title={spread.part ? `${title}, continued` : title}
               subtitle={subtitle}
               pageLabel={`${name} · ${i + 1}`}
               seed={i}
               units={units}
-              totals={{ days: count, miles: trip.milesHiked ?? 0, climbFt: trip.elevationGainFt ?? 0, rating: tripRating(trip) }}
+              dates={dates}
+              totals={{ days: count, miles: trip.milesHiked ?? 0, climbFt: trip.elevationGainFt ?? 0, rating }}
               onTrail={(t) => open('TrailDetail', { trailId: t.trailId })}
             />
           );
@@ -86,7 +97,7 @@ export default function ScrapbookBookScreen({ route, navigation }: Props) {
     }
 
     const parkIds = [...new Set(logged.map((t) => t.parkId))];
-    const contentsCount = Math.ceil(logged.length / PARKS_PER_CONTENTS);
+    const plan = contentsPlan(parkIds, logged.length, area);
     const earned = badges.filter((b) => b.earned).length;
     const miles = logged.reduce((sum, t) => sum + (t.milesHiked ?? 0), 0);
     const totals = [
@@ -102,7 +113,7 @@ export default function ScrapbookBookScreen({ route, navigation }: Props) {
       if (!t.photos.length && last?.length === 1 && !last[0].photos.length) last.push(t);
       else sheets.push([t]);
     }
-    const rollupPage = (i: number) => 1 + contentsCount + i;
+    const rollupPage = (i: number) => 1 + plan.pages + i;
     const pageOf = (t: Trip) => rollupPage(sheets.findIndex((s) => s.includes(t)));
     const statsOf = (t: Trip) => {
       const rating = tripRating(t);
@@ -113,42 +124,42 @@ export default function ScrapbookBookScreen({ route, navigation }: Props) {
       ].filter(Boolean).join(' · ');
     };
     const since = logged.length ? logged[logged.length - 1].startDate.slice(0, 4) : '';
+    const listed = logged.map((t) => ({ key: t.id, parkId: t.parkId, name: parkName(t), when: monthYear(t), page: pageOf(t) }));
     return [
       <AllCover
         title={userProfile.name ? `${userProfile.name}’s Parks` : 'Our Parks'}
         detail={`${logged.length === 1 ? '1 trip' : `${logged.length} trips`} · since ${since}`}
         parkIds={parkIds}
+        height={area.height}
       />,
-      ...Array.from({ length: contentsCount }, (_, c) => (
-        <ContentsPage
-          totals={totals}
-          parks={logged.slice(c * PARKS_PER_CONTENTS, (c + 1) * PARKS_PER_CONTENTS).map((t) => ({
-            key: t.id,
-            parkId: t.parkId,
-            name: parkName(t),
-            when: monthYear(t),
-            page: pageOf(t),
-          }))}
-          pageLabel={String(c + 1)}
-          onPark={setIndex}
-        />
+      <MapPage
+        totals={totals}
+        parkIds={[...new Set([...logged].reverse().map((t) => t.parkId))]}
+        parks={listed.slice(0, plan.under)}
+        map={plan.map}
+        pageLabel="1"
+        onPark={setIndex}
+      />,
+      ...Array.from({ length: plan.pages - 1 }, (_, c) => (
+        <ContentsPage parks={listed.slice(c * plan.perPage, (c + 1) * plan.perPage)} rows={plan.perPage / 4} room={plan.room} pageLabel={String(c + 2)} onPark={setIndex} />
       )),
       ...sheets.map((sheet, i) => {
         const [t] = sheet;
         const openBook = (trip: Trip) => () => open('ScrapbookBook', { tripId: trip.id });
         return t.photos.length ? (
-          <RollupPage trip={t} name={parkName(t)} when={monthYear(t)} stats={statsOf(t)} seed={i} pageLabel={String(rollupPage(i))} onOpen={openBook(t)} />
+          <RollupPage trip={t} name={parkName(t)} when={monthYear(t)} stats={statsOf(t)} seed={i} pageLabel={String(rollupPage(i))} page={area} onOpen={openBook(t)} />
         ) : (
           <PostcardsPage
             halves={sheet.map((trip) => ({ trip, name: parkName(trip), when: monthYear(trip), stats: statsOf(trip), onOpen: openBook(trip) }))}
             seed={i}
             pageLabel={String(rollupPage(i))}
+            page={area}
           />
         );
       }),
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [area, logged, trip, tripId, units, badges, userProfile.name]);
+  }, [area, logged, trip, tripId, units, badges, userProfile.name, shapes]);
 
   const at = Math.min(index, Math.max(0, pages.length - 1));
   const measure = (e: LayoutChangeEvent) => {

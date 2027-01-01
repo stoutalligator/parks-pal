@@ -7,8 +7,8 @@ import { useParkMap } from '@/data/parkMaps';
 import { colors, radius } from '@/theme';
 import { TrailLine } from '@/types';
 
-/** A small square map of the trail, or the felt tile for one with no line. */
-export default function TrailThumb({ trailId, size = 52 }: { trailId?: string; size?: number }) {
+/** A small square map of the trail, or `fallback` (the felt tile if left out) for one with no line. */
+export default function TrailThumb({ trailId, size = 52, fallback }: { trailId?: string; size?: number; fallback?: React.ReactElement }) {
   const { trails } = useApp();
   const trail = trailId ? trails.find((t) => t.id === trailId) : undefined;
   const parkId = trail?.parkId;
@@ -25,7 +25,7 @@ export default function TrailThumb({ trailId, size = 52 }: { trailId?: string; s
 
   const box = { width: size, height: size };
   const line = trail && lines[trail.id];
-  if (!line) return <Image source={require('@/assets/scrapbook/trail-felt.png')} style={[styles.thumb, box]} />;
+  if (!line) return fallback ?? <Image source={require('@/assets/scrapbook/trail-felt.png')} style={[styles.thumb, box]} />;
   return (
     <View style={[styles.thumb, box]} pointerEvents="none">
       <ParkMap lines={{ [trail.id]: line }} selectedId={trail.id} height={size} map={map} small />

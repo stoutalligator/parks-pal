@@ -64,6 +64,9 @@ export default function PageTurner({ count, index, onIndexChange, width, height,
 
   return (
     <View style={{ width, height }} {...pan.panHandlers}>
+      {[2, 1].filter((n) => index + n < count).map((n) => (
+        <View key={`edge-${n}`} style={[styles.edge, { right: -n * 2.5, bottom: -n * 1.5 }]} pointerEvents="none" />
+      ))}
       {shown.map((n) => (
         <Animated.View
           key={n}
@@ -94,6 +97,8 @@ export default function PageTurner({ count, index, onIndexChange, width, height,
 const corners = { borderTopLeftRadius: radius.sm, borderBottomLeftRadius: radius.sm, borderTopRightRadius: radius.xl, borderBottomRightRadius: radius.xl };
 
 const styles = StyleSheet.create({
+  // The pages still to come, showing at the edge.
+  edge: { position: 'absolute', left: 0, top: 3, ...corners, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   page: { ...StyleSheet.absoluteFillObject, ...corners, backgroundColor: colors.surface, transformOrigin: 'left', backfaceVisibility: 'hidden', ...shadows.lg },
   clip: { flex: 1, overflow: 'hidden', ...corners },
   gutter: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 10, backgroundColor: colors.textPrimary, opacity: 0.07 },

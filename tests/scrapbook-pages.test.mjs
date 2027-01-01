@@ -9,7 +9,7 @@ import ts from 'typescript';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = fs.readFileSync(path.join(root, 'src/data/scrapbookPages.ts'), 'utf8');
 const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
-const { tripSpreads, tripSummary, wrapNote, presetFor, NOTE_TOP, NOTE_BOTTOM, CAPTION_HEIGHT } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const { tripSpreads, tripSummary, wrapNote, presetFor, captionHeight, doodleFor, excerpt, listedName, textWidth, NOTE_TOP, NOTE_BOTTOM, PHOTO_BORDER } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
 
 const size = { width: 320, height: 450 };
 const day = (dayNumber, extra = {}) => ({ dayNumber, date: '', activities: [], trailsHiked: [], wildlifeSightings: [], ...extra });
@@ -25,7 +25,10 @@ const trail = (n) => ({ trailId: `t${n}`, name: `Trail ${n}`, miles: 1, elevatio
 const writing = (p) => {
   if (p.type === 'note') return { ...p, y: p.y + NOTE_TOP, height: p.height - NOTE_TOP - NOTE_BOTTOM };
   if (p.type === 'field-notes') return p;
-  if (p.type === 'photo') return p.photo.caption ? { ...p, y: p.y + p.height - CAPTION_HEIGHT, height: CAPTION_HEIGHT } : null;
+  if (p.type === 'photo') {
+    const height = captionHeight(p.photo, p.width) + PHOTO_BORDER;
+    return p.photo.caption ? { ...p, y: p.y + p.height - height, height } : null;
+  }
   return ['trail', 'scrawl'].includes(p.type) ? p : null;
 };
 const overlap = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height - 4 && b.y < a.y + a.height - 4;
@@ -161,7 +164,8 @@ test('light days share a page, and full days keep their own', () => {
 });
 
 test('long words are broken so no line is too long', () => {
-  assert.ok(wrapNote('a'.repeat(100), 320).every((line) => line.length <= 37));
+  assert.ok(wrapNote('a'.repeat(100), 320).every((line) => textWidth(line) <= 320));
+  assert.equal(wrapNote('a'.repeat(100), 320).join(''), 'a'.repeat(100));
 });
 
 test('the all-trips page takes a photo from each day and counts repeats', () => {
@@ -174,4 +178,82 @@ test('the all-trips page takes a photo from each day and counts repeats', () => 
   assert.deepEqual(s.patches, [{ kind: 'activity', name: 'Hiking', count: 2 }]);
   assert.equal(s.quote, 'Windy.');
   assert.equal(s.quoteDay, 2);
+});
+
+/** The picture inside a photo's card. */
+const picture = (p) => ({ width: p.width - PHOTO_BORDER * 2, height: p.height - PHOTO_BORDER * 2 - captionHeight(p.photo, p.width) });
+
+test('a busy day never squashes its photos', () => {
+  const activities = ['Hiking', 'Photography', 'Scenic Drive'].map((activity) => ({ activity }));
+  const busy = day(1, { activities, weather: 'Sunny', trailsHiked: [trail(1), trail(2)], journal: 'The chains were freezing and my legs are done. Worth every switchback.' });
+  const quiet = day(2, { activities: [{ activity: 'Sunset' }], journal: 'Slow drive out through the tunnel.' });
+  for (const page of [size, { width: 311, height: 329 }, { width: 329, height: 514 }]) {
+    for (const shape of [1.5, 0.75, 0.46, 3]) {
+      const photos = ['a', 'b', 'c'];
+      const spreads = tripSpreads(trip({ photos, photoCaptions: ['one', '', 'three'], photoDays: [1, 1, 1], days: [busy, quiet] }), [], page, Object.fromEntries(photos.map((p) => [p, shape])));
+      const shown = Math.min(2.2, Math.max(0.56, shape));
+      for (const p of pieces(spreads, 'photo')) {
+        const { width, height } = picture(p);
+        assert.ok(Math.min(width, height) >= page.width * 0.19, `${Math.round(width)} by ${Math.round(height)} is too small`);
+        assert.ok(width / height < shown * 1.4 && width / height > shown / 1.4, `a ${shape} photo is drawn ${Math.round(width)} by ${Math.round(height)}`);
+      }
+      fits(spreads, page);
+    }
+  }
+});
+
+test('a note carries on to another page only between sentences', () => {
+  const sentence = (n) => `On day one we saw thing number ${n}, and it was worth the walk.`;
+  const photos = Array.from({ length: 8 }, (_, i) => `p${i}`);
+  for (const sentences of [1, 3, 8, 20]) {
+    const journal = Array.from({ length: sentences }, (_, i) => sentence(i)).join(' ');
+    const spreads = tripSpreads(trip({ photos, photoDays: photos.map(() => 1), days: [day(1, { journal })] }), [], size);
+    const notes = pieces(spreads, 'note');
+    assert.equal(notes.map((n) => n.text).join(' ').replace(/\s+/g, ' '), journal);
+    for (const n of notes) assert.match(n.text, /walk\.$/);
+    // A short one isn't parted at all.
+    if (sentences === 1) assert.equal(notes.length, 1);
+  }
+});
+
+test('a sentence that never ends still fits, losing nothing', () => {
+  const journal = 'and then we drove on '.repeat(60).trim();
+  const spreads = tripSpreads(trip({ photos: ['a'], photoDays: [1], days: [day(1, { journal })] }), [], { width: 311, height: 329 });
+  assert.equal(pieces(spreads, 'note').map((n) => n.text).join(' ').replace(/\s+/g, ' '), journal);
+  fits(spreads, { width: 311, height: 329 });
+});
+
+test('the painting and the stamp each go in a book once', () => {
+  const spreads = tripSpreads(trip({ days: [1, 2, 3, 4, 5, 6].map((n) => day(n, { journal: 'We went a long way today and it was good. '.repeat(3), trailsHiked: [trail(n)] })) }), [], size);
+  assert.equal(pieces(spreads, 'stamp').length, 1);
+  assert.ok(spreads.filter((s) => s.painting).length <= 1);
+});
+
+test('a sighting typed by hand finds its patch, unless it could be two', () => {
+  const inPark = ['American Bison', 'Elk', 'Gray Wolf', 'Black Bear', 'Grizzly Bear'];
+  const listed = [...inPark, 'Moose', 'Gopher Snake', 'Roosevelt Elk'];
+  const named = (typed) => listedName(typed, listed, inPark);
+  assert.deepEqual(
+    ['Elk', 'bison', '2 elk', 'wolves', 'baby black bear', 'moose', 'Bear', 'snake', 'Dave', ''].map(named),
+    ['Elk', 'American Bison', 'Elk', 'Gray Wolf', 'Black Bear', 'Moose', undefined, undefined, undefined, undefined]
+  );
+});
+
+test('an activity of their own keeps its name, and the field notes say what was seen', () => {
+  const t = trip({ days: [day(1, { activities: [{ activity: 'Other', viewpoint: 'Horse ride' }, { activity: 'Sunset', viewpoint: 'The bridge' }], wildlifeSightings: ['Elk'], floraSightings: ['Yucca'] }), day(2, { wildlifeSightings: ['Elk'] })] });
+  const spreads = tripSpreads(t, [], size);
+  assert.ok(pieces(spreads, 'patch').some((p) => p.patch.label === 'Horse ride'));
+  const notes = rows(spreads);
+  assert.deepEqual(notes.filter((r) => r.kind === 'text').map((r) => r.text), ['The bridge', 'Horse ride']);
+  assert.deepEqual(notes.flatMap((r) => r.patches ?? []).map((p) => p.name), ['Elk', 'Yucca']);
+});
+
+test('a quote ends with a sentence where it can', () => {
+  assert.equal(excerpt('Rain at first. Then sun all afternoon. We stayed until dark.', 40), 'Rain at first. Then sun all afternoon.');
+  assert.equal(excerpt('one two three four five six seven', 15), 'one two three\u2026');
+});
+
+test('drawings suit what was seen', () => {
+  const art = (name) => doodleFor({ kind: 'animal', name });
+  assert.deepEqual(['Gray Wolf', 'Western Rattlesnake', 'Belted Kingfisher', 'Gray Whale'].map(art), ['tracks', undefined, 'feathers', 'waves']);
 });

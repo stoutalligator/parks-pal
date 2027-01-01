@@ -1,12 +1,21 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity, ImageSourcePropType } from 'react-native';
-import { colors, spacing, radius, shadows, typography } from '@/theme';
+import Svg, { Path } from 'react-native-svg';
+import { colors, spacing, radius, shadows, typography, fontSizes } from '@/theme';
+import { activeTheme } from '@/theme/themeStore';
 import { getParkScene } from '@/data/parkImages';
+import { getParkById } from '@/data/parks';
 import { getBadgeImage } from '@/data/badgeImages';
 import { ACTIVITY_PATCHES, WEATHER_PATCHES } from '@/data/patches';
 import { ANIMAL_ART } from '@/data/animalArt';
 import { PLANT_ART } from '@/data/plantArt';
-import { NOTE_LINE, NOTE_TOP, CAPTION_HEIGHT, FIELD_PADDING, FIELD_ROW, FieldRow, BookPatch, BookPhoto, Piece, Spread, Doodle } from '@/data/scrapbookPages';
+import { ALL_ANIMALS } from '@/data/animals';
+import { ALL_PLANTS } from '@/data/plants';
+import { ALL_BADGES } from '@/data/badges';
+import {
+  CAPTION_LINE, DAY_LABEL, FIELD_PADDING, FIELD_ROW, NOTE_LINE, NOTE_SIDE, NOTE_TOP, PHOTO_BORDER, POSTMARK,
+  BookPatch, BookPhoto, Doodle, FieldRow, Piece, Spread, captionHeight, doodleFor, listedName, textWidth, wrapNote,
+} from '@/data/scrapbookPages';
 import { convertMiles, convertFeet, distanceLabel, elevationLabel, formatDistance, formatElevation } from '@/utils/units';
 import { Stars } from '@/components/trips/TapedPage';
 import TrailThumb from '@/components/trips/TrailThumb';
@@ -21,10 +30,16 @@ export const PAGE_FOOTER = 28;
 // Pages are laid out to the point, so text on them doesn't follow the phone's text size.
 const fixed = { allowFontScaling: false } as const;
 
-function patchArt({ kind, name }: BookPatch): ImageSourcePropType | undefined {
+const ANIMAL_NAMES = Object.keys(ANIMAL_ART);
+const PLANT_NAMES = Object.keys(PLANT_ART);
+
+function patchArt({ kind, name }: BookPatch, parkId: string): ImageSourcePropType | undefined {
   if (kind === 'activity') return ACTIVITY_PATCHES[name as keyof typeof ACTIVITY_PATCHES];
   if (kind === 'weather') return WEATHER_PATCHES[name as WeatherType];
-  return kind === 'animal' ? ANIMAL_ART[name] : PLANT_ART[name];
+  // People can type in a sighting of their own, so "bison" still finds the American Bison.
+  const [art, listed, all] = kind === 'animal' ? [ANIMAL_ART, ANIMAL_NAMES, ALL_ANIMALS] : [PLANT_ART, PLANT_NAMES, ALL_PLANTS];
+  const found = listedName(name, listed, all.filter((a) => a.parkId === parkId).map((a) => a.name));
+  return found ? art[found] : undefined;
 }
 
 const WEATHER_NAMES: Partial<Record<WeatherType, string>> = {
@@ -34,16 +49,23 @@ const WEATHER_NAMES: Partial<Record<WeatherType, string>> = {
   Foggy: 'Foggy',
 };
 
-const patchName = (p: BookPatch) => (p.kind === 'weather' ? WEATHER_NAMES[p.name as WeatherType] ?? p.name : p.name);
+const patchName = (p: BookPatch) => p.label ?? (p.kind === 'weather' ? WEATHER_NAMES[p.name as WeatherType] ?? p.name : p.name);
 
-export function PatchArt({ patch, size }: { patch: BookPatch; size: number }) {
-  const art = patchArt(patch);
+/** A felt patch. Something they added themselves has no art, so it gets a stitched one with a drawing and its name. */
+export function PatchArt({ patch, parkId, size, named = true }: { patch: BookPatch; parkId: string; size: number; named?: boolean }) {
+  const art = patchArt(patch, parkId);
   const round = { width: size, height: size, borderRadius: size / 2 };
-  return art ? (
-    <Image source={art} style={round} />
-  ) : (
-    <View style={[round, styles.plain]}>
-      <Text {...fixed} style={styles.plainLetter}>{patch.name.slice(0, 1).toUpperCase()}</Text>
+  if (art) return <Image source={art} style={round} />;
+  const name = patch.label ?? (patch.name === 'Other' ? '' : patch.name);
+  return (
+    <View style={[round, styles.homemade]}>
+      <View style={[styles.homemadeStitch, { borderRadius: size / 2 }]} />
+      <Image source={DOODLE_ART[doodleFor(patch) ?? 'compass']} style={{ width: size * 0.68, height: size * 0.52, marginBottom: named && name ? size * 0.14 : 0 }} resizeMode="contain" />
+      {named && name ? (
+        <View style={styles.homemadeTag}>
+          <Text {...fixed} style={styles.homemadeName} numberOfLines={2}>{name}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -83,19 +105,16 @@ export function PagePaper() {
   return <Image source={require('@/assets/scrapbook/paper.png')} style={styles.paper} resizeMode="repeat" />;
 }
 
-export function hasArt(patch: BookPatch): boolean {
-  return !!patchArt(patch);
-}
-
 const TILTS = [-2.5, 2, -1.5, 3];
 const turn = (degrees: number) => ({ transform: [{ rotate: `${degrees}deg` }] });
 const tilt = (n: number) => turn(TILTS[n % TILTS.length]);
 
-export function Snapshot({ photo, n, captioned = true, style }: { photo: BookPhoto; n: number; captioned?: boolean; style?: object }) {
+export function Snapshot({ photo, n, width, captioned = true, style }: { photo: BookPhoto; n: number; width: number; captioned?: boolean; style?: object }) {
+  const caption = captionHeight(photo, width);
   return (
     <View style={[styles.snapshot, style]}>
       <Image source={{ uri: photo.uri }} style={styles.snapshotImage} resizeMode="cover" />
-      {captioned && photo.caption ? <Text {...fixed} style={styles.caption} numberOfLines={1}>{photo.caption}</Text> : null}
+      {captioned && photo.caption ? <Text {...fixed} style={[styles.caption, { height: caption }]} numberOfLines={caption / CAPTION_LINE}>{photo.caption}</Text> : null}
       {n % 3 === 1 ? (
         // Across two opposite corners.
         <>
@@ -120,12 +139,37 @@ export interface Totals {
   rating?: number;
 }
 
-function FieldNotes({ rows, totals, units, onTrail }: { rows: FieldRow[]; totals?: Totals; units: Units; onTrail: (trail: TripTrailEntry) => void }) {
+const WAVES = [14, 32, 50, 68, 86, 104].map((y) => `M2 ${y} q 9 -9 18 0 t 18 0 t 18 0 t 18 0`).join(' ');
+
+/** Cancelled like a letter: the park, the date, and the wavy lines that run off beside it. */
+function Postmark({ parkId, date, scale }: { parkId: string; date: string; scale: number }) {
+  const name = getParkById(parkId)?.name ?? '';
+  // Sized so its longest word fits across the ring, and all of it on three lines.
+  const widest = Math.max(...name.split(/[\s-]+/).map((word) => textWidth(word, 1)));
+  let fontSize = Math.min(fontSizes.lg, 84 / (widest * 1.1));
+  while (fontSize > 9 && wrapNote(name, (84 * 15) / (fontSize * 1.1)).length > 3) fontSize -= 1;
+  return (
+    <View style={[styles.postmark, { transform: [{ scale }] }]}>
+      <Svg width={78} height={118} style={styles.postmarkWaves}>
+        <Path d={WAVES} stroke={colors.brown} strokeWidth={2} fill="none" strokeLinecap="round" />
+      </Svg>
+      <View style={styles.postmarkRing}>
+        <View style={styles.postmarkInner}>
+          <Text {...fixed} style={styles.postmarkSmall}>VISITED</Text>
+          <Text {...fixed} style={[styles.postmarkName, { fontSize, lineHeight: fontSize * 1.1 }]} numberOfLines={3}>{name}</Text>
+          <Text {...fixed} style={styles.postmarkSmall} numberOfLines={2}>{date.toUpperCase()}</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function FieldNotes({ rows, parkId, totals, units, onTrail }: { rows: FieldRow[]; parkId: string; totals?: Totals; units: Units; onTrail: (trail: TripTrailEntry) => void }) {
   const stats = totals
     ? [
         { value: String(totals.days), label: totals.days === 1 ? 'day' : 'days' },
-        { value: convertMiles(totals.miles, units).toFixed(1), label: distanceLabel(units) === 'mi' ? 'miles' : 'km' },
-        { value: Math.round(convertFeet(totals.climbFt, units)).toLocaleString(), label: `${elevationLabel(units)} climb` },
+        ...(totals.miles ? [{ value: convertMiles(totals.miles, units).toFixed(1), label: distanceLabel(units) === 'mi' ? 'miles' : 'km' }] : []),
+        ...(totals.climbFt ? [{ value: Math.round(convertFeet(totals.climbFt, units)).toLocaleString(), label: `${elevationLabel(units)} climb` }] : []),
         ...(totals.rating ? [{ value: `${totals.rating} ★`, label: 'rating' }] : []),
       ]
     : [];
@@ -154,9 +198,19 @@ function FieldNotes({ rows, totals, units, onTrail }: { rows: FieldRow[]; totals
             <Text {...fixed} style={styles.fieldText} numberOfLines={1}>{row.text}</Text>
           ) : (
             <View style={styles.fieldBadges}>
-              {row.badgeIds.map((id, n) => (
-                <Image key={id} source={getBadgeImage(id, 'small')} style={[styles.fieldBadge, tilt(n + 1)]} resizeMode="contain" />
-              ))}
+              {row.kind === 'badges'
+                ? row.badgeIds.map((id, n) => (
+                    <View key={id} style={styles.fieldItem}>
+                      <Image source={getBadgeImage(id, 'small')} style={[styles.fieldBadge, tilt(n + 1)]} resizeMode="contain" />
+                      <Text {...fixed} style={styles.fieldName} numberOfLines={2}>{ALL_BADGES.find((b) => b.id === id)?.name}</Text>
+                    </View>
+                  ))
+                : row.patches.map((patch) => (
+                    <View key={`${patch.kind}-${patch.name}`} style={styles.fieldItem}>
+                      <PatchArt patch={patch} parkId={parkId} size={46} named={false} />
+                      <Text {...fixed} style={styles.fieldName} numberOfLines={2}>{patch.name}</Text>
+                    </View>
+                  ))}
             </View>
           )}
         </View>
@@ -165,8 +219,22 @@ function FieldNotes({ rows, totals, units, onTrail }: { rows: FieldRow[]; totals
   );
 }
 
+const SKETCHES: Doodle[] = ['trail', 'mountains', 'signpost', 'pines', 'viewpoint', 'flowers'];
+const SKETCH_PAPER = [colors.primaryTint, colors.skyTint, colors.roseTint];
+
+/** For a trail with no mapped line: trails next to each other get different drawings. */
+function TrailSketch({ n }: { n: number }) {
+  return (
+    <View style={[styles.sketch, { backgroundColor: SKETCH_PAPER[n % SKETCH_PAPER.length] }]}>
+      <Image source={DOODLE_ART[SKETCHES[n % SKETCHES.length]]} style={styles.sketchArt} resizeMode="contain" />
+    </View>
+  );
+}
+
 interface PieceProps {
   totals?: Totals;
+  /** The trip's dates, for the postmark. */
+  dates: string;
   piece: Piece;
   parkId: string;
   seed: number;
@@ -174,7 +242,7 @@ interface PieceProps {
   onTrail: (trail: TripTrailEntry) => void;
 }
 
-function PieceContent({ piece, parkId, seed, units, totals, onTrail }: PieceProps): React.ReactElement {
+function PieceContent({ piece, parkId, seed, units, totals, dates, onTrail }: PieceProps): React.ReactElement {
   switch (piece.type) {
     case 'stamp':
       return (
@@ -182,27 +250,24 @@ function PieceContent({ piece, parkId, seed, units, totals, onTrail }: PieceProp
           <ParkIcon parkId={parkId} size={piece.width - 12} />
         </View>
       );
+    case 'postmark':
+      return <Postmark parkId={parkId} date={dates} scale={piece.width / POSTMARK.width} />;
     case 'doodle':
       return <Image source={DOODLE_ART[piece.art]} style={styles.doodle} resizeMode="contain" />;
     case 'photo':
-      return <Snapshot photo={piece.photo} n={seed} style={styles.grow} />;
+      return <Snapshot photo={piece.photo} n={seed} width={piece.width} style={styles.grow} />;
     case 'patch':
-      return patchArt(piece.patch) ? (
+      return (
         <View style={styles.sticker} accessibilityLabel={patchName(piece.patch)}>
-          <PatchArt patch={piece.patch} size={piece.width} />
-        </View>
-      ) : (
-        // Something they added themselves has no art, so it gets a written label.
-        <View style={styles.label}>
-          <Text {...fixed} style={styles.plainName} numberOfLines={3}>{piece.patch.name}</Text>
+          <PatchArt patch={piece.patch} parkId={parkId} size={piece.width} />
         </View>
       );
     case 'trail': {
       const t = piece.trail;
       return (
         <TouchableOpacity style={styles.tile} onPress={() => onTrail(t)} disabled={!t.trailId} activeOpacity={0.7}>
-          <TrailThumb trailId={t.trailId} size={piece.width - 40} />
-          <Text {...fixed} style={styles.tileName} numberOfLines={piece.stats ? 1 : 2}>{t.name}</Text>
+          <TrailThumb trailId={t.trailId} size={84} fallback={<TrailSketch n={seed} />} />
+          <Text {...fixed} style={styles.tileName} numberOfLines={piece.stats ? 2 : 3}>{t.name}</Text>
           {piece.stats ? <Text {...fixed} style={styles.tileStats} numberOfLines={1}>{distance(t, units)}</Text> : null}
         </TouchableOpacity>
       );
@@ -221,11 +286,22 @@ function PieceContent({ piece, parkId, seed, units, totals, onTrail }: PieceProp
           {Array.from({ length: piece.lines }, (_, i) => (
             <View key={i} style={[styles.rule, { top: NOTE_TOP + (i + 1) * NOTE_LINE - 2 }]} />
           ))}
-          <Text {...fixed} style={styles.noteText} numberOfLines={piece.lines}>{piece.text}</Text>
+          <Text {...fixed} style={styles.noteText} numberOfLines={piece.lines}>
+            {piece.text.split('\n').map((line, i) => {
+              const day = line.match(DAY_LABEL)?.[0] ?? '';
+              return (
+                <React.Fragment key={i}>
+                  {i ? '\n' : ''}
+                  {day ? <Text style={styles.noteDay}>{day}</Text> : null}
+                  {line.slice(day.length)}
+                </React.Fragment>
+              );
+            })}
+          </Text>
         </View>
       );
     case 'field-notes':
-      return <FieldNotes rows={piece.rows} totals={totals} units={units} onTrail={onTrail} />;
+      return <FieldNotes rows={piece.rows} parkId={parkId} totals={totals} units={units} onTrail={onTrail} />;
   }
 }
 
@@ -233,7 +309,18 @@ export function PageNumber({ label }: { label: string }) {
   return <Text {...fixed} style={styles.pageNumber}>{label}</Text>;
 }
 
-export function TripCover({ parkId, name, dates, detail }: { parkId: string; name: string; dates: string; detail: string }) {
+export function TripCover({ parkId, name, place, dates, detail, rating, patches, height }: {
+  parkId: string;
+  name: string;
+  place: string;
+  dates: string;
+  detail: string;
+  rating: number;
+  /** The best of the trip, sewn on. */
+  patches: BookPatch[];
+  height: number;
+}) {
+  const roomy = height > 540;
   return (
     <View style={styles.cover}>
       <View style={styles.coverWindow}>
@@ -242,18 +329,42 @@ export function TripCover({ parkId, name, dates, detail }: { parkId: string; nam
       </View>
       <View style={styles.coverCloth}>
         <Leather />
-        <ParkIcon parkId={parkId} size={96} ring={4} style={styles.coverIcon} />
+        <ParkIcon parkId={parkId} size={roomy ? 96 : 72} ring={4} style={[styles.coverIcon, { marginTop: roomy ? -50 : -40 }]} />
         <Text {...fixed} style={styles.coverName} numberOfLines={2}>{name}</Text>
+        {roomy ? <Text {...fixed} style={styles.coverPlace} numberOfLines={1}>{place}</Text> : null}
+        <CoverRule />
         <Text {...fixed} style={styles.coverDates}>{dates}</Text>
         <Text {...fixed} style={styles.coverDetail}>{detail}</Text>
+        {patches.length ? (
+          <View style={[styles.coverPatches, !(rating && roomy) && styles.coverFoot]}>
+            {patches.map((patch, i) => (
+              <View key={`${patch.kind}-${patch.name}-${patch.label ?? ''}`} style={[styles.coverPatch, tilt(i), { marginTop: i % 2 ? 8 : 0 }]}>
+                <PatchArt patch={patch} parkId={parkId} size={50} named={false} />
+              </View>
+            ))}
+          </View>
+        ) : rating || !roomy ? null : <Image source={DOODLE_ART.mountains} style={styles.coverDoodle} resizeMode="contain" />}
+        {rating && (roomy || !patches.length) ? <Text {...fixed} style={styles.coverStars} accessibilityLabel={`${rating} of 5 stars`}>{'★'.repeat(Math.round(rating))}</Text> : null}
       </View>
       <Binding spine={18} />
     </View>
   );
 }
 
-export function SpreadPage({ spread, parkId, title, subtitle, pageLabel, seed, units, totals, onTrail }: {
+/** A pressed line with a small diamond in the middle. */
+export function CoverRule() {
+  return (
+    <View style={styles.coverRule}>
+      <View style={styles.coverLine} />
+      <View style={styles.coverDiamond} />
+      <View style={styles.coverLine} />
+    </View>
+  );
+}
+
+export function SpreadPage({ spread, parkId, title, subtitle, pageLabel, seed, units, totals, dates, onTrail }: {
   totals?: Totals;
+  dates: string;
   spread: Spread;
   parkId: string;
   title: string;
@@ -289,7 +400,7 @@ export function SpreadPage({ spread, parkId, title, subtitle, pageLabel, seed, u
               turn(piece.tilt),
             ]}
           >
-            <PieceContent piece={piece} parkId={parkId} seed={seed + i} units={units} totals={totals} onTrail={onTrail} />
+            <PieceContent piece={piece} parkId={parkId} seed={seed + i} units={units} totals={totals} dates={dates} onTrail={onTrail} />
           </View>
         ))}
       </View>
@@ -297,6 +408,9 @@ export function SpreadPage({ spread, parkId, title, subtitle, pageLabel, seed, u
     </View>
   );
 }
+
+// Shadows don't show on the dark theme's pages, so things stuck to them are a lighter paper.
+export const CARD = activeTheme().dark ? colors.skyTint : colors.surface;
 
 const styles = StyleSheet.create({
   sheet: { flex: 1, backgroundColor: colors.surface },
@@ -313,9 +427,9 @@ const styles = StyleSheet.create({
   piece: { position: 'absolute' },
   pageNumber: { ...typography.caption, color: colors.textMuted, height: PAGE_FOOTER, textAlign: 'right', paddingRight: PAGE_PADDING, paddingTop: spacing.xs },
 
-  snapshot: { backgroundColor: colors.surface, padding: 6, ...shadows.md },
+  snapshot: { backgroundColor: CARD, padding: PHOTO_BORDER, ...shadows.md },
   snapshotImage: { flex: 1, width: '100%', backgroundColor: colors.surfaceWarm },
-  caption: { ...typography.labelBold, color: colors.textPrimary, textAlign: 'center', height: CAPTION_HEIGHT - 6 },
+  caption: { ...typography.labelSmall, lineHeight: CAPTION_LINE, color: colors.textPrimary, textAlign: 'center' },
   tape: { position: 'absolute', width: 62, height: 18 },
   tapeTop: { top: -9, alignSelf: 'center' },
   tapeTopLeft: { top: 1, left: -18, transform: [{ rotate: '-42deg' }] },
@@ -324,22 +438,25 @@ const styles = StyleSheet.create({
 
   stampRing: { flex: 1, borderWidth: 2, borderStyle: 'dashed', borderColor: colors.orange, alignItems: 'center', justifyContent: 'center' },
   sticker: { ...shadows.md, borderRadius: radius.full },
-  plain: { backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
-  plainLetter: { ...typography.h5, color: colors.brown },
-  label: { alignSelf: 'center', marginTop: '22%', minWidth: '100%', backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.tan, borderRadius: radius.sm, paddingVertical: 4, ...shadows.sm },
-  plainName: { ...typography.caption, color: colors.brown, textAlign: 'center', lineHeight: 13, paddingHorizontal: 3 },
+  homemade: { backgroundColor: colors.cream, borderWidth: 3, borderColor: colors.brown, alignItems: 'center', justifyContent: 'center' },
+  homemadeStitch: { position: 'absolute', top: 2, left: 2, right: 2, bottom: 2, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.brown },
+  homemadeTag: { position: 'absolute', bottom: 0, left: -16, right: -16, alignItems: 'center' },
+  homemadeName: { ...typography.caption, fontFamily: typography.labelBold.fontFamily, color: colors.textPrimary, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.brown, borderRadius: radius.sm, overflow: 'hidden', paddingHorizontal: 5, lineHeight: 13, textAlign: 'center' },
 
-  tile: { flex: 1, alignItems: 'center', backgroundColor: colors.surface, borderRadius: radius.md, paddingTop: 6, ...shadows.md },
-  tileName: { ...typography.caption, color: colors.textPrimary, paddingHorizontal: 4, lineHeight: 14 },
+  tile: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: CARD, borderRadius: radius.md, ...shadows.md },
+  tileName: { ...typography.labelSmall, color: colors.textPrimary, paddingHorizontal: 6, lineHeight: 15, marginTop: 3, textAlign: 'center' },
+  sketch: { width: 84, height: 84, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  sketchArt: { width: 74, height: 58 },
   tileStats: { ...typography.caption, color: colors.textSecondary, lineHeight: 13 },
   scrawlWrap: { flex: 1, justifyContent: 'flex-end', alignItems: 'flex-start' },
   scrawl: { ...typography.h5, color: colors.primary, borderBottomWidth: 3, borderBottomColor: colors.orange },
-  note: { flex: 1, backgroundColor: colors.surface, paddingHorizontal: spacing.md, paddingTop: NOTE_TOP, ...shadows.md },
+  note: { flex: 1, backgroundColor: CARD, paddingHorizontal: NOTE_SIDE, paddingTop: NOTE_TOP, ...shadows.md },
   noteText: { ...typography.body, color: colors.textPrimary, lineHeight: NOTE_LINE },
-  rule: { position: 'absolute', left: spacing.md, right: spacing.md, height: 1, backgroundColor: colors.divider },
+  noteDay: { fontFamily: typography.h5.fontFamily, color: colors.primary },
+  rule: { position: 'absolute', left: NOTE_SIDE, right: NOTE_SIDE, height: 1, backgroundColor: colors.divider },
 
 
-  field: { flex: 1, backgroundColor: colors.surface, paddingHorizontal: spacing.lg, paddingVertical: FIELD_PADDING, ...shadows.md },
+  field: { flex: 1, backgroundColor: CARD, paddingHorizontal: spacing.lg, paddingVertical: FIELD_PADDING, ...shadows.md },
   fieldTape: { position: 'absolute', top: -10, alignSelf: 'center', width: 90, height: 26 },
   fieldStats: { flexDirection: 'row' },
   fieldStat: { flex: 1, alignItems: 'center' },
@@ -349,16 +466,34 @@ const styles = StyleSheet.create({
   fieldTrail: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   fieldText: { ...typography.body, color: colors.textPrimary, flexShrink: 1 },
   rigid: { flexShrink: 0 },
-  fieldBadges: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs },
-  fieldBadge: { width: 52, height: 62 },
+  fieldBadges: { flex: 1, flexDirection: 'row', paddingTop: spacing.xs },
+  fieldItem: { width: '25%', alignItems: 'center', gap: 2 },
+  fieldBadge: { width: 52, height: 60 },
+  fieldName: { ...typography.caption, lineHeight: 13, color: colors.textSecondary, textAlign: 'center' },
+
+  postmark: { ...POSTMARK, transformOrigin: 'top left', flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', opacity: 0.75 },
+  postmarkWaves: { marginRight: -6 },
+  postmarkRing: { width: 118, height: 118, borderRadius: 59, borderWidth: 3, borderColor: colors.brown, padding: 4 },
+  postmarkInner: { flex: 1, borderRadius: 52, borderWidth: 1, borderColor: colors.brown, alignItems: 'center', justifyContent: 'center', gap: 3, paddingHorizontal: 9 },
+  postmarkName: { ...typography.h5, color: colors.brown, textAlign: 'center' },
+  postmarkSmall: { ...typography.caption, fontFamily: typography.labelBold.fontFamily, fontSize: fontSizes.xs - 2, letterSpacing: 0.6, color: colors.brown, textAlign: 'center' },
 
   cover: { flex: 1, backgroundColor: colors.primary },
   // The paintings are 3:2, so a window no taller than this keeps them close to their own size.
-  coverWindow: { width: '100%', height: '56%', borderBottomWidth: 5, borderBottomColor: colors.surface },
+  coverWindow: { width: '100%', height: '50%', borderBottomWidth: 5, borderBottomColor: colors.surface },
   coverArt: { width: '100%', height: '100%' },
   coverCloth: { flex: 1, alignItems: 'center', paddingHorizontal: PAGE_PADDING },
-  coverIcon: { marginTop: -50, marginBottom: spacing.sm },
+  coverIcon: { marginBottom: spacing.xs },
   coverName: { ...typography.h2, color: colors.onPrimary, textAlign: 'center' },
-  coverDates: { ...typography.labelBold, color: colors.onPrimary, marginTop: spacing.xs },
-  coverDetail: { ...typography.caption, color: colors.onPrimary, opacity: 0.8 },
+  coverPlace: { ...typography.labelSmall, color: colors.onPrimary, opacity: 0.85 },
+  coverRule: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginVertical: spacing.sm },
+  coverLine: { width: 56, height: 1.5, backgroundColor: colors.onPrimary, opacity: 0.55 },
+  coverDiamond: { width: 7, height: 7, backgroundColor: colors.onPrimary, opacity: 0.75, transform: [{ rotate: '45deg' }] },
+  coverDates: { ...typography.labelBold, color: colors.onPrimary },
+  coverDetail: { ...typography.caption, color: colors.onPrimary, opacity: 0.85 },
+  coverPatches: { flexDirection: 'row', gap: spacing.xs, marginTop: 'auto', marginBottom: spacing.sm },
+  coverFoot: { marginBottom: spacing.xl },
+  coverPatch: { borderRadius: radius.full, ...shadows.md },
+  coverDoodle: { width: 120, height: 84, marginTop: 'auto', marginBottom: spacing.xl },
+  coverStars: { ...typography.h5, color: colors.onPrimary, letterSpacing: 4, marginBottom: spacing.lg },
 });

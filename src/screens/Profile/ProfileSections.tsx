@@ -149,14 +149,14 @@ export function Shelf({ trips, onAll, onBook, onLog }: { trips: Trip[]; onAll: (
       <View>
         <View style={styles.books}>
           {books.length ? (
-            <PressableScale onPress={() => onBook()} containerStyle={styles.slot} style={[styles.book, styles.pinned]} accessibilityLabel="All my parks scrapbook">
+            <PressableScale onPress={() => onBook()} containerStyle={styles.slot} style={[styles.book, styles.pinned]} accessibilityLabel="All our parks scrapbook">
               <Leather round={radius.md} />
               <Binding spine={9} />
               <View style={styles.ribbon}>
                 <Text style={styles.ribbonText}>Pinned</Text>
               </View>
               <View style={styles.pinnedText}>
-                <Text style={styles.pinnedTitle}>All my parks</Text>
+                <Text style={styles.pinnedTitle}>All our parks</Text>
                 <Text style={styles.pinnedDetail}>{plural(books.length, 'trip')}</Text>
               </View>
             </PressableScale>
