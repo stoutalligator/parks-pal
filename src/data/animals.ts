@@ -656,4 +656,15 @@ export const ALL_ANIMALS: Animal[] = [
   { id: 'chiricahua-mexican-jay', parkId: 'chiricahua', name: 'Mexican Jay', description: 'Noisy blue-and-gray jay that travels in family flocks through oak and pine woodlands year-round.', rarity: 'Common' },
   { id: 'chiricahua-elegant-trogon', parkId: 'chiricahua', name: 'Coppery-tailed Trogon', description: 'Mexican bird, formerly called the elegant trogon, that reaches only a few U.S. sky islands.', rarity: 'Rare' },
   { id: 'chiricahua-black-bear', parkId: 'chiricahua', name: 'Black Bear', description: 'Roams the Chiricahua Mountains and is sometimes seen in the park, especially in summer.', rarity: 'Rare' },
+
+  // --- Ocmulgee Mounds (upcoming park — hidden until the app_config switch is on) ---
+  { id: 'ocmulgee-white-tailed-deer', parkId: 'ocmulgee', name: 'White-Tailed Deer', description: 'A familiar sight along the forest edges and open fields around the mounds.', rarity: 'Common' },
+  { id: 'ocmulgee-american-alligator', parkId: 'ocmulgee', name: 'American Alligator', description: 'Seen in the wetlands in warmer months, often lying still at the water’s edge.', rarity: 'Uncommon' },
+  { id: 'ocmulgee-river-otter', parkId: 'ocmulgee', name: 'River Otter', description: 'A playful swimmer of the ponds and creek, most likely seen in the cooler months.', rarity: 'Rare' },
+  { id: 'ocmulgee-beaver', parkId: 'ocmulgee', name: 'Beaver', description: 'The builder of the wetlands, more often noticed by gnawed stumps than seen.', rarity: 'Uncommon' },
+  { id: 'ocmulgee-great-egret', parkId: 'ocmulgee', name: 'Great Egret', description: 'A tall white wading bird that fishes in the shallows.', rarity: 'Common' },
+  { id: 'ocmulgee-anhinga', parkId: 'ocmulgee', name: 'Anhinga', description: 'A dark waterbird with a long snake-like neck that spears fish underwater.', rarity: 'Uncommon' },
+  { id: 'ocmulgee-eastern-bluebird', parkId: 'ocmulgee', name: 'Eastern Bluebird', description: 'A small blue and rust songbird of the open fields around the mounds.', rarity: 'Common' },
+  { id: 'ocmulgee-river-cooter', parkId: 'ocmulgee', name: 'River Cooter', description: 'A large freshwater turtle often stacked up on logs in the sun.', rarity: 'Common' },
+  { id: 'ocmulgee-cottonmouth', parkId: 'ocmulgee', name: 'Cottonmouth', description: 'A venomous water snake of wet edges. Give it plenty of space.', rarity: 'Uncommon' },
 ];

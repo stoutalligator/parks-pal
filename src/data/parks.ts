@@ -86,6 +86,7 @@ export const ALL_PARKS: Park[] = [
 // listed in the remote `enabled_upcoming_parks` switch (see src/data/appConfig.ts).
 export const UPCOMING_PARKS: Park[] = [
   { id: 'chiricahua', name: 'Chiricahua', state: 'Arizona', region: 'Mountain', description: 'A "wonderland of rocks" in southeast Arizona, where thousands of rhyolite spires, pinnacles, and impossibly balanced boulders rise from a sky island. They were left by a massive volcanic eruption about 27 million years ago. Hike among the hoodoos to Heart of Rocks and Big Balanced Rock, look for coatis and Mexican birds like the coppery-tailed trogon that barely reach the U.S., and tour the historic Faraway Ranch.', establishedYear: 2026, acres: 11985, darkSkyPark: true, status: 'notVisited', isFavorite: false, lat: 32.01, lng: -109.36 },
+  { id: 'ocmulgee', name: 'Ocmulgee Mounds', state: 'Georgia', region: 'Southeast', description: 'More than 12,000 years of people have lived on this rise above the Ocmulgee River in Macon, Georgia, the ancestral homeland of the Muscogee (Creek) Nation. Stand below the 55-foot Great Temple Mound, step inside the reconstructed Earth Lodge onto a clay floor about 1,000 years old, and walk wetland trails where egrets fish and alligators sun themselves in warmer months.', establishedYear: 2026, acres: 1860, darkSkyPark: false, status: 'notVisited', isFavorite: false, lat: 32.838, lng: -83.602 },
 ];
 
 // The parks a user can see: every established park plus any upcoming park

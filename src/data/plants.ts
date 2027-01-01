@@ -631,4 +631,14 @@ export const ALL_PLANTS: Plant[] = [
   { id: 'chiricahua-parrys-agave', parkId: 'chiricahua', name: 'Parry\'s Agave', description: 'A compact, artichoke-shaped agave that sends up a tall candelabra of yellow flowers in summer among the rock spires.', rarity: 'Common', type: 'Succulent', bloomMonths: [6, 7, 8] },
   { id: 'chiricahua-schotts-yucca', parkId: 'chiricahua', name: 'Schott\'s Yucca', description: 'A tall, trunked yucca of the park\'s drier west side, bearing big clusters of creamy white flowers in summer.', rarity: 'Uncommon', type: 'Succulent', bloomMonths: [7, 8] },
   { id: 'chiricahua-beardlip-penstemon', parkId: 'chiricahua', name: 'Beardlip Penstemon', description: 'Slender spikes of scarlet, tube-shaped flowers that brighten the pine-oak woodland in summer and draw hummingbirds.', rarity: 'Uncommon', type: 'Wildflower', bloomMonths: [6, 7, 8, 9] },
+
+  // --- Ocmulgee Mounds ---
+  { id: 'ocmulgee-loblolly-pine', parkId: 'ocmulgee', name: 'Loblolly Pine', description: 'A tall, fast-growing southern pine of the upland woods.', rarity: 'Common', type: 'Tree', bloomMonths: [] },
+  { id: 'ocmulgee-water-oak', parkId: 'ocmulgee', name: 'Water Oak', description: 'A bottomland oak with small leaves that widen at the tip.', rarity: 'Common', type: 'Tree', bloomMonths: [] },
+  { id: 'ocmulgee-sweetgum', parkId: 'ocmulgee', name: 'Sweetgum', description: 'A woodland tree with star-shaped leaves and bright fall color.', rarity: 'Common', type: 'Tree', bloomMonths: [] },
+  { id: 'ocmulgee-swamp-tupelo', parkId: 'ocmulgee', name: 'Swamp Tupelo', description: 'A wetland tree that is comfortable with its roots under water.', rarity: 'Uncommon', type: 'Tree', bloomMonths: [] },
+  { id: 'ocmulgee-flowering-dogwood', parkId: 'ocmulgee', name: 'Flowering Dogwood', description: 'A small understory tree covered in white blooms each spring.', rarity: 'Common', type: 'Tree', bloomMonths: [3, 4] },
+  { id: 'ocmulgee-eastern-redbud', parkId: 'ocmulgee', name: 'Eastern Redbud', description: 'A small tree that turns pink-purple before its leaves appear.', rarity: 'Common', type: 'Tree', bloomMonths: [2, 3] },
+  { id: 'ocmulgee-dwarf-palmetto', parkId: 'ocmulgee', name: 'Dwarf Palmetto', description: 'A low fan palm of moist bottomland.', rarity: 'Uncommon', type: 'Shrub', bloomMonths: [5, 6] },
+  { id: 'ocmulgee-purple-passionflower', parkId: 'ocmulgee', name: 'Purple Passionflower', description: 'A climbing vine with intricate fringed purple flowers.', rarity: 'Common', type: 'Vine', bloomMonths: [6, 7, 8] },
 ];

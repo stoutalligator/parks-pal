@@ -6730,4 +6730,119 @@ export const ANIMAL_DETAILS: Record<string, AnimalDetail> = {
     "viewingTip": "These social jays often seem unafraid of people, but NPS asks visitors not to feed them, so watch with binoculars, keep picnic food packed away, and stay well back from any nest during the spring breeding season.",
     "didYouKnow": "A flock of roughly 5 to 25 jays shares a permanent territory, and many flock members, not just the parents, help feed the nestlings. Much of what is known about this comes from a banded flock studied every year from 1969 to 2006 at a research station in the Chiricahua Mountains."
   },
+  "ocmulgee-white-tailed-deer": {
+    "id": "ocmulgee-white-tailed-deer",
+    "scientificName": "Odocoileus virginianus",
+    "bestTimeOfDay": "Dawn and dusk",
+    "bestSeason": "All year",
+    "whereToLook": "Forest edges and open fields",
+    "tags": [
+      "Dawn and Dusk"
+    ],
+    "viewingTip": "Stay on the trail and watch from a distance; never feed them.",
+    "didYouKnow": "A raised white tail works as an alarm signal to other deer."
+  },
+  "ocmulgee-american-alligator": {
+    "id": "ocmulgee-american-alligator",
+    "scientificName": "Alligator mississippiensis",
+    "bestTimeOfDay": "Late morning to afternoon",
+    "bestSeason": "Mar-Nov",
+    "whereToLook": "Clay Pond",
+    "tags": [
+      "Wetlands",
+      "Keep Your Distance"
+    ],
+    "viewingTip": "Stay well back, keep pets away from the water and never feed one.",
+    "didYouKnow": "Alligators dig water holes that other wildlife depend on in dry spells."
+  },
+  "ocmulgee-river-otter": {
+    "id": "ocmulgee-river-otter",
+    "scientificName": "Lontra canadensis",
+    "bestTimeOfDay": "Early morning",
+    "bestSeason": "Winter",
+    "whereToLook": "Clay Pond and Walnut Creek",
+    "tags": [
+      "Wetlands",
+      "Elusive"
+    ],
+    "viewingTip": "Wait quietly and watch the water for a trail of bubbles.",
+    "didYouKnow": "Otters can close their ears and nostrils while they dive."
+  },
+  "ocmulgee-beaver": {
+    "id": "ocmulgee-beaver",
+    "scientificName": "Castor canadensis",
+    "bestTimeOfDay": "Dusk",
+    "bestSeason": "All year",
+    "whereToLook": "Walnut Creek wetlands",
+    "tags": [
+      "Wetlands",
+      "Dusk"
+    ],
+    "viewingTip": "Look for chewed stumps, then wait quietly near the water at dusk.",
+    "didYouKnow": "A beaver’s front teeth are orange because their enamel contains iron."
+  },
+  "ocmulgee-great-egret": {
+    "id": "ocmulgee-great-egret",
+    "scientificName": "Ardea alba",
+    "bestTimeOfDay": "Morning",
+    "bestSeason": "All year",
+    "whereToLook": "Clay Pond",
+    "tags": [
+      "Birding",
+      "Wetlands"
+    ],
+    "viewingTip": "Look for a still white shape at the water’s edge and give it room to feed.",
+    "didYouKnow": "The great egret is the symbol of the National Audubon Society."
+  },
+  "ocmulgee-anhinga": {
+    "id": "ocmulgee-anhinga",
+    "scientificName": "Anhinga anhinga",
+    "bestTimeOfDay": "Midday",
+    "bestSeason": "Spring to fall",
+    "whereToLook": "Walnut Creek wetlands",
+    "tags": [
+      "Birding",
+      "Wetlands"
+    ],
+    "viewingTip": "Check branches over the water for a bird drying its spread wings.",
+    "didYouKnow": "Anhingas swim with only the head and neck showing, which earns them the name snakebird."
+  },
+  "ocmulgee-eastern-bluebird": {
+    "id": "ocmulgee-eastern-bluebird",
+    "scientificName": "Sialia sialis",
+    "bestTimeOfDay": "Morning",
+    "bestSeason": "All year",
+    "whereToLook": "Open fields around the mounds",
+    "tags": [
+      "Birding",
+      "All Year"
+    ],
+    "viewingTip": "Watch fence posts and low branches, where they perch to hunt insects.",
+    "didYouKnow": "Bluebirds nest in cavities and readily use nest boxes."
+  },
+  "ocmulgee-river-cooter": {
+    "id": "ocmulgee-river-cooter",
+    "scientificName": "Pseudemys concinna",
+    "bestTimeOfDay": "Midday",
+    "bestSeason": "Spring to fall",
+    "whereToLook": "Logs in ponds and slow water",
+    "tags": [
+      "Basking"
+    ],
+    "viewingTip": "Approach slowly; turtles slide into the water at sudden movement.",
+    "didYouKnow": "River cooters eat mostly plants as adults."
+  },
+  "ocmulgee-cottonmouth": {
+    "id": "ocmulgee-cottonmouth",
+    "scientificName": "Agkistrodon piscivorus",
+    "bestTimeOfDay": "Warm days and evenings",
+    "bestSeason": "Spring to fall",
+    "whereToLook": "Wet edges along the wetland trails",
+    "tags": [
+      "Venomous",
+      "Keep Your Distance"
+    ],
+    "viewingTip": "Watch where you step, never approach or handle one, and back away slowly.",
+    "didYouKnow": "It shows the white inside of its mouth as a warning, which gives it its name."
+  },
 };

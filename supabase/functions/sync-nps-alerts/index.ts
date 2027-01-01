@@ -11,7 +11,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 
 // Must match every npsCode in src/data/parkGuides.ts (tests/nps-codes.test.mjs
 // fails if they drift). Sequoia and Kings Canyon share 'seki'.
-const NPS_CODES = ["acad","arch","badl","bibe","bisc","blca","brca","cany","care","cave","chir","chis","cong","crla","cuva","dena","deva","drto","ever","gaar","glac","glba","grba","grca","grsa","grsm","grte","gumo","hale","havo","hosp","indu","isro","jeff","jotr","katm","kefj","kova","lacl","lavo","maca","meve","mora","neri","noca","npsa","olym","pefo","pinn","redw","romo","sagu","seki","shen","thro","viis","voya","whsa","wica","wrst","yell","yose","zion"];
+const NPS_CODES = ["acad","arch","badl","bibe","bisc","blca","brca","cany","care","cave","chir","chis","cong","crla","cuva","dena","deva","drto","ever","gaar","glac","glba","grba","grca","grsa","grsm","grte","gumo","hale","havo","hosp","indu","isro","jeff","jotr","katm","kefj","kova","lacl","lavo","maca","meve","mora","neri","noca","npsa","ocmu","olym","pefo","pinn","redw","romo","sagu","seki","shen","thro","viis","voya","whsa","wica","wrst","yell","yose","zion"];
 
 // The anon key that can call this function is public, so skip the NPS fetch
 // if a sync already ran recently — keeps anyone from burning the NPS quota.

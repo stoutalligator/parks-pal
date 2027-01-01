@@ -357,6 +357,15 @@ export const PARK_GUIDES: Record<string, ParkGuide> = {
       { when: 'Evening', text: 'Watch the white sand turn pink and gold at sunset. Note that the park can briefly close for missile range testing.' },
     ],
   },
+  ocmulgee: {
+    npsCode: 'ocmu',
+    oneDay: [
+      { when: 'Morning', text: 'See the museum in the Visitor Center, then walk to the Earth Lodge and step inside.' },
+      { when: 'Midday', text: 'Follow the Main Trail to the Trading Post site and the 55-foot Great Temple Mound, staying off the mound slopes.' },
+      { when: 'Afternoon', text: 'Walk the Opelofa Trail past Clay Pond, watching for egrets, turtles and, in warm months, alligators.' },
+      { when: 'Evening', text: 'Drive to the Funeral Mound and walk its short loop before the gates close at 5.' },
+    ],
+  },
   chiricahua: {
     npsCode: 'chir',
     oneDay: [
