@@ -1272,15 +1272,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const spottedAnimalIds = animalSightings.map((row) => row.animal_id).filter((id): id is string => !!id);
     return ALL_BADGES.map((badge) => {
       const goal = badge.id === 'parks-all' ? parks.length : badge.goal ?? 1;
-      const rawProgress = BADGE_PROGRESS[badge.id]?.({ parks, trips: loggedTrips, completedTrailIds, spottedAnimalIds, mapSecrets: mapSecrets.found }) ?? 0;
+      const rawProgress = BADGE_PROGRESS[badge.id]?.({ parks, trips: loggedTrips, completedTrailIds, spottedAnimalIds, mapSecrets: mapSecrets.found, animals: animalSightings, plants: plantSightings, hikes: trailCompletions }) ?? 0;
       const progress = Math.min(rawProgress, goal);
       const earned = progress >= goal;
       const earnedTripId = earned
-        ? badgeTrip(badge.id, goal, { parks, trips: loggedTrips, trails: trailCompletions, animals: animalSightings, mapSecrets: mapSecrets.found })
+        ? badgeTrip(badge.id, goal, { parks, trips: loggedTrips, trails: trailCompletions, animals: animalSightings, plants: plantSightings, mapSecrets: mapSecrets.found })
         : undefined;
       return { ...badge, progress, goal, earned, earnedDate: earned ? earnedDates[badge.id] : undefined, earnedTripId };
     });
-  }, [parks, trips, trailCompletions, animalSightings, earnedDates, mapSecrets]);
+  }, [parks, trips, trailCompletions, animalSightings, plantSightings, earnedDates, mapSecrets]);
 
   // The first time a badge's live-computed progress clears its goal, freeze
   // an earned_date server-side so "earned N days ago" stays stable rather
