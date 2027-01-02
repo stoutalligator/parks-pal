@@ -260,7 +260,7 @@ export default function StatsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  tabs: { flexGrow: 0, borderBottomWidth: 1, borderBottomColor: colors.divider },
+  tabs: { flexGrow: 0, flexShrink: 0, borderBottomWidth: 1, borderBottomColor: colors.divider },
   tabsContent: { paddingHorizontal: spacing.xl },
   scroll: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, paddingBottom: spacing['5xl'], gap: spacing.md },
 
