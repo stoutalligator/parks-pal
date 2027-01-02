@@ -12,7 +12,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 import basemap
 from hikes_common import HERE
@@ -32,9 +32,11 @@ WHOLE = range(8, 12)
 REACH = {12: 5000, 13: 2000, 14: 700, 15: 300}
 BARE_ZOOMS = range(7, 11)
 HALF = 20037508.342789244
-# Flat coasts, where "low ground is sea" drowns the land: their sea is everything outside the counties,
-# plus the Census water areas. Check the border parks before adding them: foreign land is outside the counties too.
-SHORE = {'biscayne', 'everglades'}
+# Coasts where "low ground is sea" alone drowns flat land: inside the counties their sea is the Census water areas,
+# and only outside them (open ocean, or across a border) does low ground count.
+SHORE = {'biscayne', 'everglades', 'acadia', 'olympic', 'isle-royale'}
+# Height in metres below which ground outside the counties is water: sea level, unless the water is a lake.
+LEVEL = {'isle-royale': 184.5}
 TIGER = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/'
 
 
@@ -165,14 +167,15 @@ def paint(mask, url, where, box3857, side, fill):
 
 
 def water(park, box3857, side):
-    """A mask of lakes (and rivers wide enough to be areas) over the box, and the sea for SHORE parks."""
-    mask = Image.new('L', (side, side), 255 if park in SHORE else 0)
+    """A mask of lakes (and rivers wide enough to be areas) over the box, and coastal water for SHORE parks."""
+    mask = Image.new('L', (side, side), 0)
     if park in SHORE:
-        paint(mask, TIGER + 'State_County/MapServer/1/query', '1=1', box3857, side, 0)
         paint(mask, TIGER + 'Hydro/MapServer/1/query', '1=1', box3857, side, 255)
     # 466 is swamp and marsh, which is ground to walk on, not open water.
     size = 'areasqkm>0.005' if box3857[2] - box3857[0] < 30000 else 'areasqkm>0.05'
-    paint(mask, basemap.LAKES, f'ftype<>466 AND {size}', box3857, side, 255)
+    # Lake Superior's outline from this source loses Isle Royale; the Census water areas and LEVEL cover it.
+    big = ' AND areasqkm<20000' if park in LEVEL else ''
+    paint(mask, basemap.LAKES, f'ftype<>466 AND {size}{big}', box3857, side, 255)
     if park in basemap.RIVERS:
         paint(mask, basemap.RIVERS[park], '1=1', box3857, side, 255)
     return mask
@@ -190,8 +193,12 @@ def block(park, zoom, bx, by, tiles, low, high, colors, folder):
     z = Image.fromarray(basemap.soften(basemap.soften(dem, 2), 2).astype('float32'), 'F').resize((side, side), Image.BICUBIC)
     im = draw(np.asarray(z).astype(float), low, high, colors)
     blue = Image.new('RGB', (side, side), basemap.WATER)
-    if park in basemap.SEA - SHORE:
-        sea = Image.fromarray(np.where((dem <= .2) | ~land, 255, 0).astype('uint8')).resize((side, side), Image.BILINEAR)
+    if park in basemap.SEA:
+        sea = Image.fromarray(np.where((dem <= LEVEL.get(park, .2)) | ~land, 255, 0).astype('uint8')).resize((side, side), Image.BILINEAR)
+        if park in SHORE:
+            outside = Image.new('L', (side, side), 255)
+            paint(outside, TIGER + 'State_County/MapServer/1/query', '1=1', box, side, 0)
+            sea = ImageChops.multiply(sea, outside)
         im.paste(blue, (0, 0), sea.point(lambda v: 255 if v > 127 else 0))
     im.paste(blue, (0, 0), water(park, box, side))
     for x, y in tiles:
